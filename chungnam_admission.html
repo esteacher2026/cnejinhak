@@ -1375,6 +1375,7 @@
     line-height: 1.5;
     color: var(--ink);
   }
+  @media (min-width: 1024px) { .te-content strong { word-break: keep-all; } }
   .te-content .te-school {
     font-size: 12.5px;
     color: var(--muted);
@@ -5057,8 +5058,8 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
               <div class="timeline-event" data-cat="early" data-date="2026-07-16">
                 <div class="te-date">7.16 <small>목요일</small></div>
                 <div class="te-content">
-                  <strong>전기학교 전형요강 공고</strong>
-                  <div class="te-school">특목고·특성화고·일반고 특성화학과·마이스터고·고등기술학교·각종학교</div>
+                  <strong>전기 특목고 등 전형요강 공고</strong>
+                  <div class="te-school">특목고(외고제외)·고등기술학교·각종학교·마이스터고</div>
                 </div>
                 <span class="te-tag early">전기</span>
               </div>
@@ -5072,6 +5073,13 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
               <div class="timeline-month-year">2026</div>
             </div>
             <div class="timeline-events">
+              <div class="timeline-event" data-cat="early" data-date="2026-08-28">
+                <div class="te-date">8.28 <small>금요일</small></div>
+                <div class="te-content">
+                  <strong>특성화고·일반고 특성화학과 전형요강 공고</strong>
+                </div>
+                <span class="te-tag early">전기</span>
+              </div>
               <div class="timeline-event" data-cat="late" data-date="2026-08-28">
                 <div class="te-date">8.28 <small>금요일</small></div>
                 <div class="te-content">
@@ -5172,7 +5180,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
                 </div>
                 <span class="te-tag both">추가</span>
               </div>
-              <div class="timeline-event" data-cat="late" data-date="2026-11-30">
+              <div class="timeline-event" data-cat="early late" data-date="2026-11-30">
                 <div class="te-date">11.30 <small>월요일</small></div>
                 <div class="te-content">
                   <strong>후기학교·특성화고 내신성적 산출 기준일</strong>
@@ -5204,7 +5212,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
                 </div>
                 <span class="te-tag early">전기</span>
               </div>
-              <div class="timeline-event" data-cat="late" data-date="2026-12-08">
+              <div class="timeline-event" data-cat="early" data-date="2026-12-08">
                 <div class="te-date">12.8 <small>화요일</small></div>
                 <div class="te-content">
                   <strong>특성화고·일반고 특성화학과 합격자 발표</strong>
@@ -5254,7 +5262,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
                 </div>
                 <span class="te-tag late">후기</span>
               </div>
-              <div class="timeline-event" data-cat="late" data-date="2026-12-16">
+              <div class="timeline-event" data-cat="early late" data-date="2026-12-16">
                 <div class="te-date">12.16 <small>수 14:00</small></div>
                 <div class="te-content">
                   <strong>특성화고·일반고 특성화학과 / 학교장전형·자율형 공립고 예비소집</strong>
@@ -5297,14 +5305,14 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
               <div class="timeline-event" data-cat="addition" data-date="2027-01-18">
                 <div class="te-date">1.18–19 <small>월–화</small></div>
                 <div class="te-content">
-                  <strong>특성화고·자율형 사립고·외국어고·일반고(학교장전형)·자율형 공립고 추가모집 접수</strong>
+                  <strong>특성화고·일반고 특성화학과·자율형 사립고·외국어고·일반고(학교장전형)·자율형 공립고 추가모집 접수</strong>
                 </div>
                 <span class="te-tag both">추가</span>
               </div>
               <div class="timeline-event" data-cat="addition" data-date="2027-01-20">
                 <div class="te-date">1.20 <small>수요일</small></div>
                 <div class="te-content">
-                  <strong>특성화고·자율형 사립고·외국어고·일반고(학교장전형)·자율형 공립고 추가모집 전형</strong>
+                  <strong>특성화고·일반고 특성화학과·자율형 사립고·외국어고·일반고(학교장전형)·자율형 공립고 추가모집 전형</strong>
                 </div>
                 <span class="te-tag both">추가</span>
               </div>
@@ -5318,7 +5326,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
               <div class="timeline-event" data-cat="addition" data-date="2027-01-29">
                 <div class="te-date">1.29 <small>금요일</small></div>
                 <div class="te-content">
-                  <strong>특성화고·자율형 사립고·외국어고·학교장전형·자율형 공립고 추가모집 합격자 발표 (까지)</strong>
+                  <strong>특성화고·일반고 특성화학과·자율형 사립고·외국어고·학교장전형·자율형 공립고 추가모집 합격자 발표 (까지)</strong>
                 </div>
                 <span class="te-tag both">추가</span>
               </div>
@@ -5326,7 +5334,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
                 <div class="te-date">1.29 <small>금 ~</small></div>
                 <div class="te-content">
                   <strong>수시모집 시작</strong>
-                  <div class="te-school">교육과정 이수에 지장이 없는 시기까지 (특목고·고등기술학교·각종학교·마이스터고 제외)</div>
+                  <div class="te-school">교육과정 이수에 지장이 없는 시기까지 (교육감전형 제외)</div>
                 </div>
                 <span class="te-tag both">수시</span>
               </div>
@@ -8090,7 +8098,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
   // ========================================
   // 전형 일정 필터 + D-Day 계산
   // ========================================
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterBtns = document.querySelectorAll('.timeline-filter .filter-btn');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
@@ -8098,7 +8106,7 @@ mark.v2-mark{scroll-margin-top:calc(var(--stick) + 90px)}
 
       const filter = btn.dataset.filter;
       document.querySelectorAll('.timeline-event').forEach(ev => {
-        if (filter === 'all' || ev.dataset.cat === filter) {
+        if (filter === 'all' || ev.dataset.cat.split(' ').includes(filter)) {
           ev.style.display = 'grid';
         } else {
           ev.style.display = 'none';
