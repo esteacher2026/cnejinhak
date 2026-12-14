@@ -1232,7 +1232,7 @@ footer.page-footer { align-items: flex-end; }
     <div class="sec"><span class="no">03</span><h2>모의평가에서 수능까지</h2><span class="sub">표준점수 최고점 · 1등급 구분 점수 · 1등급 비율</span></div>
     <div class="big-table-wrap"><table class="big-table" id="flowTable"></table></div>
 
-    <div class="sec"><span class="no">04</span><h2>선택과목별 원점수 등급컷</h2><span class="sub">6월 · 9월 · 수능 · 원점수는 추정치</span></div>
+    <div class="sec"><span class="no">04</span><h2>선택과목별 원점수 등급컷</h2><span class="sub">6월 · 9월 · 수능 · 원점수 등급컷과 만점 표준점수는 추정치</span></div>
     <div class="card"><h3>국어 · 수학 선택과목 <span class="hint">100점 만점</span></h3><p class="take" id="takeRawKM"></p><div class="tw"><table class="tbl" id="rawKM"></table></div></div>
     <div class="grid-2" style="margin-top:20px">
       <div class="card"><h3>사회탐구 1·2등급 원점수 컷 <span class="hint">50점 만점</span></h3><p class="take" id="takeRawSoc"></p><div class="tw"><table class="tbl" id="rawSoc"></table></div></div>
@@ -1754,7 +1754,7 @@ function renderLookup(){
       '<span class="rv">'+r.pct+'<small>백분위</small></span>'+
       '<span class="rv">'+r.top.toFixed(2)+'<small>%</small></span>'+
       '<span class="rv" style="font-size:13px">'+gradePill(r.grade)+'<small>등급</small></span>'+
-      '<span class="rv">'+fmtNum(r.same)+'<small>명</small></span></div>';
+      '<span class="rv">'+(r.same ? fmtNum(r.same)+'<small>명</small>' : '<small>받은 사람 없음</small>')+'</span></div>';
   }).join('');
   $('#lkResult').innerHTML = title+head+lines;
 }
@@ -1937,7 +1937,7 @@ function renderCompare(){
 
   // 04 원점수 등급컷 (추정)
   const tri = (fn) => E3.map((e,i) => { const v = fn(e); return '<td'+(i===0?' class="sep"':'')+(i===2?' class="strong"':'')+'>'+(v==null?'—':v)+'</td>'; }).join('');
-  let t = '<thead><tr><th rowspan="2">선택과목</th><th colspan="3" class="grp">만점 표준점수</th><th colspan="3" class="grp">1등급 컷</th><th colspan="3" class="grp">2등급 컷</th><th colspan="3" class="grp">3등급 컷</th></tr>'+
+  let t = '<thead><tr><th rowspan="2">선택과목</th><th colspan="3" class="grp">만점 표준점수(추정)</th><th colspan="3" class="grp">1등급 컷</th><th colspan="3" class="grp">2등급 컷</th><th colspan="3" class="grp">3등급 컷</th></tr>'+
     '<tr>'+[0,1,2,3].map(()=>'<th class="sep">6월</th><th>9월</th><th>수능</th>').join('')+'</tr></thead><tbody>';
   [['국어',KOR],['수학',MATH]].forEach(([nm,arr]) => {
     t += '<tr class="sub"><td colspan="13">'+nm+'</td></tr>';
@@ -2016,6 +2016,10 @@ function renderConvert(){
   const r = distStat(from,k,Number(raw));
   if(!r || r.out){
     $('#cvResult').innerHTML = title+'<div class="res-msg">'+SER[from].n+' '+nameOf(k)+'의 표준점수 범위('+sF.dist[sF.dist.length-1].s+'~'+sF.maxstd+'점) 밖입니다.</div>'; return;
+  }
+  if(!r.same){                       // 도수분포에 없는 점수(받은 응시자 없음)
+    const ab = sF.dist.filter(p => p.s > r.score).pop(), bl = sF.dist.find(p => p.s < r.score);
+    $('#cvResult').innerHTML = title+'<div class="res-msg">'+SER[from].n+' '+nameOf(k)+'에서 '+r.score+'점을 받은 응시자는 없습니다(표준점수 도수분포에 없는 점수).<br>가까운 점수: '+[bl,ab].filter(Boolean).map(p => p.s+'점').join(' · ')+'</div>'; return;
   }
   let best=null;
   sT.dist.forEach(p => { const q = rawPct(sT,p.s).pct, gap = Math.abs(q-r.rawp);
@@ -2117,7 +2121,7 @@ function renderMin(){
      '상대평가 영역은 등급 비율이 거의 일정하므로, 수능 최저 충족 여부는 영어보다 국어·수학·탐구에서 갈리는 경우가 많아집니다.'],
     ['과학탐구 응시자는 등급 인원 감소를 확인해야 합니다',
      '과학탐구Ⅰ 4과목의 2등급 이내 인원은 '+fmtNum(cumN(sx,2))+'건 → <b>'+fmtNum(cumN(sy,2))+'건</b>으로 줄었습니다(과목 응시 건 기준). '+
-     '응시자가 줄면 같은 비율이어도 등급을 받는 인원이 줄고, 남은 응시 집단의 성적 분포에 따라 등급 받기가 더 어려웠을 수 있습니다. 과학탐구를 지정한 수능 최저는 학생의 실제 등급으로 꼼꼼히 확인해야 합니다.'],
+     '2등급 이내 비율은 '+cumP(sx,2).toFixed(2)+'% → '+cumP(sy,2).toFixed(2)+'%로 '+(cumP(sy,2)>=cumP(sx,2)?'조금 높았지만':'낮아졌고')+' 응시자가 줄어 등급을 받는 인원이 줄었습니다. 과학탐구를 지정한 수능 최저는 학생의 실제 등급으로 꼼꼼히 확인해야 합니다.'],
     ['사회탐구는 응시자가 늘어 등급 인원이 늘었습니다',
      '사회탐구 9과목 응시는 '+fmtNum(SO.p.N)+'건 → '+fmtNum(SO.s.N)+'건, 2등급 이내 인원은 '+fmtNum(cumN(SO.p,2))+'건 → <b>'+fmtNum(cumN(SO.s,2))+'건</b>입니다. '+
      '과목별 응시자 변화는 위 표에서 확인할 수 있습니다.'],
