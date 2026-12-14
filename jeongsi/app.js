@@ -3,9 +3,10 @@
  * 대학발표 2024·2025·2026 정시(수능위주) 입시결과를 모집단위별로 3개년 비교.
  * 헤드라인 지표는 수능 평균백분위 70%컷(국·수·탐 영역 평균). 표의 값은 발표 원본 그대로이고,
  * 연도 간 비교값(a)만 2025를 2026과 같은 방식으로 다시 계산한 값일 수 있다(af="c", 상세에 발표값 병기).
+ * 다른 해와 다른 기준으로 적힌 것으로 보이는 값(bf)에는 ※ 와 이유를 붙인다(값은 그대로).
  */
 let DATA = { metadata: {}, records: [] };
-const DATA_VERSION = "22";
+const DATA_VERSION = "23";
 const DATA_URL = `./data/jeongsi-data.json?v=${DATA_VERSION}`;
 const DEFAULT_HIDDEN_UNV_CDS = new Set(["0000053", "0000065"]);
 // 대학발표 정시 입시결과 3개년. 반영 과목수는 일부 모집단위만 배지 표기.
@@ -38,6 +39,17 @@ const AF_TEXT = {
   s: "백분위가 아닌 합계 점수로 발표된 값",
   g: "등급처럼 보이는 값",
 };
+// 기준이 다른 해로 보이는 값(bf)의 짧은 이름. 없는 코드는 BF_DEFAULT. 판정은 scripts/basis_flags.py
+const BF_DEFAULT = "기준이 다른 해로 보임";
+const BF_LABEL = {
+  s: "세 영역 합계로 보임",
+  o: "한 영역 값",
+  l: "반영하지 않는 영역이 든 평균으로 보임",
+  n: "평균 낸 영역 수가 다름",
+  z: "빈 영역을 0으로 센 평균으로 보임",
+  x: "빈칸을 채운 숫자로 보임",
+};
+const AREA_NAME = { "국": "국어", "수": "수학", "탐": "탐구" };
 const TK_NAME = { "사": "사회탐구", "과": "과학탐구", "직": "직업탐구" };
 const SORT_OPTIONS = [
   ["avg70_desc", "평균백분위 70% 높은순"],
@@ -149,11 +161,79 @@ function calcNote(record, year) {
   const areas = d.ac ? `${d.ac} 두 영역` : "국·수·탐 세 영역";
   return `${areas} 평균으로 다시 계산한 값(대학 발표 ${d.p70?.avg ?? "–"})`;
 }
+
+/* ---------- 기준이 다른 해로 보이는 값(bf) ---------- */
+function basisFlags(record, year) { return yearData(record, year)?.bf || []; }
+// 받침에 맞는 조사: josa("2026", "은", "는") → "2026은"
+function josa(word, withFinal, without) {
+  const ch = String(word).slice(-1);
+  const final = /[0-9]/.test(ch) ? "013678".includes(ch) : (ch.charCodeAt(0) - 0xac00) % 28 > 0;
+  return `${word}${final ? withFinal : without}`;
+}
+// {2024: -17.6, 2026: -21.3} → "2024보다 17.6, 2026보다 21.3 낮습니다"
+function diffText(diffs) {
+  const part = (sign) => Object.entries(diffs).filter(([, d]) => Math.sign(d) === sign)
+    .map(([y, d]) => `${y}보다 ${Math.abs(d)}`).join(", ");
+  const low = part(-1), high = part(1);
+  if (low && high) return `${low} 낮고 ${high} 높습니다`;
+  return low ? `${low} 낮습니다` : `${high} 높습니다`;
+}
+function basisReason(record, year, [code, x, v, prev]) {
+  const d = yearData(record, year);
+  const first = d.bf[0][0] === code;      // 둘째 이유부터는 짧게
+  const areas = (text) => text.split("·").map((a) => a.replace(/^./, (k) => AREA_NAME[k] || k)).join("·");
+  if (code === "u") return `이 대학은 ${year} 평균만 모집단위 중앙값으로 ${diffText(x)}. 환산점수 70%컷은 거의 그대로여서 평균을 다른 기준으로 적은 것으로 보입니다.`;
+  if (code === "c") return `이 대학의 ${year} 값은 환산점수를 100점 만점으로 바꾼 값과 같거나 거의 같습니다. 영어나 반영 비율이 섞여 국·수·탐 백분위 평균과 다릅니다.${Object.keys(x).length ? ` 모집단위 중앙값으로 ${diffText(x)}.` : ""}`;
+  if (code === "w") {
+    const own = d.p50?.avg ? ` 이 모집단위의 50%컷 평균은 ${d.p50.avg}입니다.` : "";
+    return first
+      ? `이 대학의 ${year} 70%컷 평균은 같은 해 50%컷 평균보다 중앙값으로 ${x} 낮습니다(다른 대학은 보통 1~2 차이). 70%컷을 다른 기준으로 적은 것으로 보입니다.${own}`
+      : `같은 해 50%컷 평균보다도 중앙값으로 ${x} 낮습니다(다른 대학은 보통 1~2 차이).${own}`;
+  }
+  if (code === "t") return first ? `이 대학은 ${year} 탐구 백분위가 2026의 절반 수준으로 적혀 있어 평균도 낮습니다.` : "탐구 백분위도 2026의 절반 수준으로 적혀 있습니다.";
+  if (code === "x") return "환산점수가 9999로 적혀 있어 실제 성적이 아니라 빈칸을 채운 숫자로 보입니다.";
+  if (code === "s") return `이 대학은 ${year}에 평균 대신 세 영역 합계를 낸 것으로 보입니다. 3으로 나누면 ${fmtNum(d.a / 3)}입니다.`;
+  if (code === "z") return `${josa(areas(x), "이", "가")} 빈칸인데 0으로 세어 3으로 나눈 평균으로 보입니다. 나머지 영역만 평균 내면 ${v}입니다.`;
+  if (code === "o") return `평균이 아니라 ${areas(x)} 백분위 하나입니다. 세 영역 평균과 바로 견줄 수 없고, 학생 백분위도 ${areas(x)}만 놓고 견주어야 합니다.`;
+  if (code === "l") {
+    const name = x.split("·").map((a) => AREA_NAME[a[0]]).join("·");
+    const out = `${josa(name, "을", "를")} 빼면 평균이 ${v}입니다.`;
+    return prev
+      ? `2025에는 ${prev}만 평균 냈는데 ${year}에는 ${areas(x)}까지 넣었습니다. ${out}`
+      : `${josa(areas(x), "이", "가")} 평균에 들어 있습니다. 대학이 반영하지 않거나 거의 반영하지 않는 영역으로 보이며, ${out}`;
+  }
+  if (code === "n" && year === RESULT_YEAR) return `${year}은 탐구가 발표되지 않아 ${x} 두 영역 평균입니다. 그 전 해는 세 영역 평균으로 보여 바로 견줄 수 없습니다.`;
+  if (code === "n") {
+    return x
+      ? `${year}는 ${x} 두 영역 평균이고 2026은 세 영역 평균이라 바로 견줄 수 없습니다. 2026도 ${x}만 평균 내면 ${v}입니다.`
+      : `이 대학의 ${year} 평균은 두 영역 평균으로 보이고 2026은 세 영역 평균이라 바로 견줄 수 없습니다.`;
+  }
+  // h·q: 환산점수 70%컷은 비슷한데 평균만 크게 다름
+  const years = x.split("·");
+  const diffs = Object.fromEntries(years.map((y) => [y, Math.round((d.a - avg70(record, y)) * 10) / 10]));
+  const same = v ? `비슷한데(만점의 ${v}% 안)` : "같은데";
+  const end = code === "q" ? "어느 해가 어긋난 값인지는 가릴 수 없습니다." : "다른 기준으로 적은 값일 수 있습니다.";
+  return `환산점수 70%컷은 ${josa(years.join("·"), "과", "와")} ${same} 평균만 ${diffText(diffs)}. ${end}`;
+}
+// 표시가 없으면 "", 있으면 "한 영역 값 — 이유"
+function basisText(record, year) {
+  const flags = basisFlags(record, year);
+  if (!flags.length) return "";
+  return `${BF_LABEL[flags[0][0]] || BF_DEFAULT} — ${flags.map((f) => basisReason(record, year, f)).join(" ")}`;
+}
+function basisMark(record, year) {
+  const flags = basisFlags(record, year);
+  return flags.length ? `<sup class="bf-mark" role="img" aria-label="${BF_LABEL[flags[0][0]] || BF_DEFAULT}">※</sup>` : "";
+}
+
 function resultScore(record, year) {
   const pct = avg70(record, year);
   if (pct !== null) {
-    const note = calcNote(record, year);
-    return { type: "pct", value: pct, title: note ? `${year} 평균백분위 70%컷 — ${note}` : `${year} 평균백분위 70%컷` };
+    const note = calcNote(record, year), basis = basisText(record, year);
+    return {
+      type: "pct", value: pct, mark: basisMark(record, year),
+      title: `${year} 평균백분위 70%컷${note ? ` — ${note}` : ""}${basis ? `\n※ ${basis}` : ""}`,
+    };
   }
   const scale = hwansan70(record, year);
   if (scale !== null) return { type: "scale", value: scale, title: `${year} 대학별 환산점수 70%컷` };
@@ -409,6 +489,7 @@ function mount() {
     <div class="notice-bar" role="note">
       <span class="notice-tag">⚠ 주의</span>
       <span>평균백분위 70%컷은 국어·수학·탐구 영역의 평균입니다. 2025는 대학마다 평균 계산 방식이 달라 2026과 같은 방식으로 다시 계산해 비교합니다(대학 발표값은 상세 화면에 함께 표시). 파란 '환'은 대학별 환산점수라 대학끼리 비교할 수 없습니다.</span>
+      <span class="notice-bf"><b class="bf-mark">※</b> 표시는 다른 해와 다른 기준으로 적힌 것으로 보이는 값입니다. 값은 그대로 두었으니 작년·2년 전 컷으로 쓸 때는 빼고 보세요. 이유는 값에 마우스를 올리거나 상세를 열면 나옵니다.</span>
     </div>
 
     <main class="main-layout">
@@ -866,7 +947,8 @@ function renderSummary(records) {
   const fillRate = seatsW ? (filled / seatsW) * 100 : null;
   // 3년 흐름: 세 해 비교값이 모두 있는 모집단위만 평균
   const full = records.filter((r) => YEARS.every((y) => avg70(r, y) !== null));
-  const mean = (y) => full.reduce((s, r) => s + avg70(r, y), 0) / full.length;
+  const mean = (list, y) => fmtNum(list.reduce((s, r) => s + avg70(r, y), 0) / list.length);
+  const clean = full.filter((r) => !YEARS.some((y) => basisFlags(r, y).length));
   const total = DATA.records.filter((r) => r._ok && !isDefaultHiddenRecord(r) && (state.showNoCut || !r.nc)).length;
 
   lastChips = activeFilterChips();
@@ -886,8 +968,11 @@ function renderSummary(records) {
   const trend = full.length
     ? `<div class="trend-line" title="2025는 2026과 같은 방식(국·수·탐 영역 평균)으로 맞춘 값입니다.">
         <span class="t-label">평균백분위 70%컷 3년 흐름</span>
-        ${YEARS.map((y) => `<span>${y} <b>${fmtNum(mean(y))}</b></span>`).join('<span class="arrow" aria-hidden="true">→</span>')}
+        ${YEARS.map((y) => `<span>${y} <b>${mean(full, y)}</b></span>`).join('<span class="arrow" aria-hidden="true">→</span>')}
         <span class="t-note">세 해 모두 값이 있는 ${full.length.toLocaleString("ko-KR")}개 모집단위 평균</span>
+        ${clean.length < full.length ? `<span class="t-basis"><b class="bf-mark">※</b> ${clean.length
+          ? `기준이 다른 해로 보이는 값이 든 ${(full.length - clean.length).toLocaleString("ko-KR")}곳을 빼면 ${YEARS.map((y) => mean(clean, y)).join(" → ")} (${clean.length.toLocaleString("ko-KR")}곳)`
+          : "모두 기준이 다른 해로 보이는 값이 들어 있어 흐름으로 읽기 어렵습니다"}</span>` : ""}
       </div>`
     : "";
   const ncLine = !state.showNoCut && lastHiddenNoCut
@@ -1023,7 +1108,7 @@ function renderWide(records) {
         </div>
         ${pagerHtml(records.length, start)}
       </div>
-      <p class="wide-note">평균70 = 평균백분위 70%컷. 파란 <span class="inline-scale">환</span>은 백분위 대신 낸 대학별 환산점수, 회색 기울임은 합계·등급처럼 백분위가 아닌 발표값이라 비교에서 뺀 값입니다.</p>
+      <p class="wide-note">평균70 = 평균백분위 70%컷. 파란 <span class="inline-scale">환</span>은 백분위 대신 낸 대학별 환산점수, 회색 기울임은 합계·등급처럼 백분위가 아닌 발표값이라 비교에서 뺀 값입니다. <b class="bf-mark">※</b>는 다른 해와 다른 기준으로 적힌 것으로 보이는 값이라, 이 값이 낀 25→26 변화는 흐리게 보입니다.</p>
     </div>`;
 }
 function renderWideRow(record) {
@@ -1031,13 +1116,13 @@ function renderWideRow(record) {
     const d = yearData(record, y);
     if (!d) return `<td class="ys muted-cell" colspan="4">자료 없음</td>`;
     const gunNote = d.g ? `<i class="gun-note" title="${y}에는 ${gunLabel(d.g)}">${escapeHtml(d.g)}</i>` : "";
-    return `<td class="num ys">${gunNote}${fmt(d.m?.[2])}</td><td class="num">${fmt(d.c)}</td><td class="num">${fmt(d.w)}</td><td class="num avg${y === RESULT_YEAR ? " now" : ""}">${wideScore(record, y)}</td>`;
+    return `<td class="num ys">${gunNote}${fmt(d.m?.[2])}</td><td class="num">${fmt(d.c)}</td><td class="num">${fmt(d.w)}</td><td class="num avg${y === RESULT_YEAR ? " now" : ""}${basisFlags(record, y).length ? " bf" : ""}">${wideScore(record, y)}</td>`;
   }).join("");
   return `
     <tr ${rowAttrs(record)}>
       <td class="stick-col"><div class="cell-main"><strong title="${escapeAttr(record.university)}">${escapeHtml(record.university)}</strong><span class="w-dept" title="${escapeAttr(record.dept)}">${escapeHtml(record.dept)}${record.variant ? ` <span class="variant-tag">${escapeHtml(record.variant)}</span>` : ""}</span><span title="${escapeAttr(record.jname)}">${gunTag(record)} <b class="jeonhyeong">${escapeHtml(shortAdmission(record.jname))}</b>${rowStatusTags(record)}</span></div></td>
       ${cells}
-      <td class="num ys">${deltaHtml(avgDelta(record))}</td>
+      <td class="num ys">${deltaHtml(record) || "–"}</td>
     </tr>`;
 }
 function wideScore(record, y) {
@@ -1045,12 +1130,16 @@ function wideScore(record, y) {
   if (m.type === "empty") return "–";
   if (m.type === "scale") return `<span class="inline-scale" title="${escapeAttr(m.title)}">환 ${escapeHtml(m.value)}</span>`;
   if (m.type === "off") return `<span class="off-val" title="${escapeAttr(m.title)}">${escapeHtml(m.value)}</span>`;
-  return `<span title="${escapeAttr(m.title)}">${escapeHtml(m.value)}</span>`;
+  return `<span title="${escapeAttr(m.title)}">${escapeHtml(m.value)}${m.mark}</span>`;
 }
-function deltaHtml(d) {
-  if (d === null) return "–";
-  const cls = d >= 0.5 ? "up" : d <= -0.5 ? "down" : "flat";
-  return `<span class="delta ${cls}">${d > 0 ? "+" : ""}${fmtNum(d)}</span>`;
+// 25→26 변화. 어느 한 해라도 기준이 다른 해로 보이면 흐리게 하고 ※
+function deltaHtml(record, label = "", title = "") {
+  const d = avgDelta(record);
+  if (d === null) return "";
+  const off = [2025, 2026].filter((y) => basisFlags(record, y).length);
+  const cls = off.length ? "off" : d >= 0.5 ? "up" : d <= -0.5 ? "down" : "flat";
+  const tip = off.length ? `${josa(off.join("·"), "이", "가")} 기준이 다른 해로 보여 실제 변화로 읽기 어렵습니다` : title;
+  return `<span class="delta ${cls}"${tip ? ` title="${escapeAttr(tip)}"` : ""}>${label}${d > 0 ? "+" : ""}${fmtNum(d)}${off.length ? '<sup class="bf-mark">※</sup>' : ""}</span>`;
 }
 
 function cellVal(v) { return v == null ? "–" : v; }
@@ -1075,10 +1164,10 @@ function score3(record) {
   const cells = YEARS.map((y) => {
     const metric = resultScore(record, y);
     const now = y === RESULT_YEAR;
-    const cls = ["y", now ? "now" : "", metric.type === "scale" ? "scale" : "", metric.type === "empty" ? "empty" : "", metric.type === "off" ? "off" : ""].filter(Boolean).join(" ");
+    const cls = ["y", now ? "now" : "", metric.type === "scale" ? "scale" : "", metric.type === "empty" ? "empty" : "", metric.type === "off" ? "off" : "", metric.mark ? "bf" : ""].filter(Boolean).join(" ");
     const label = metric.type === "scale" ? "<em>환</em>" : "";
     const value = metric.value == null ? "–" : metric.value;
-    return `<span class="${cls}" title="${escapeAttr(metric.title)}"><i>${String(y).slice(2)}</i>${label}<b>${escapeHtml(value)}</b></span>`;
+    return `<span class="${cls}" title="${escapeAttr(metric.title)}"><i>${String(y).slice(2)}</i>${label}<b>${escapeHtml(value)}${metric.mark || ""}</b></span>`;
   }).join("");
   return `<div class="yr3 score3">${cells}</div>`;
 }
@@ -1133,12 +1222,7 @@ function detailHero(record) {
   const yearBadge = (entry) =>
     entry && entry.year !== RESULT_YEAR ? ` <span class="year-tag">${String(entry.year).slice(2)}</span>` : "";
 
-  let extras = "";
-  const dl = avgDelta(record);
-  if (dl !== null) {
-    const cls = dl >= 0.5 ? "up" : dl <= -0.5 ? "down" : "flat";
-    extras += `<span class="delta ${cls}" title="평균백분위 70%컷 전년 대비(2025는 2026과 같은 방식으로 맞춘 값)">25→26 ${dl > 0 ? "+" : ""}${fmtNum(dl)}</span>`;
-  }
+  let extras = deltaHtml(record, "25→26 ", "평균백분위 70%컷 전년 대비(2025는 2026과 같은 방식으로 맞춘 값)");
   const target = toNumber(state.percentile);
   if (target !== null && cut) {
     const d = Math.round((target - cut.value) * 10) / 10;
@@ -1148,7 +1232,7 @@ function detailHero(record) {
   const primary = cut
     ? `<div class="cut-box primary">
         <span class="cut-label">평균백분위 70%컷${yearBadge(cut)}</span>
-        <strong>${escapeHtml(cut.value)}</strong>
+        <strong>${escapeHtml(cut.value)}${basisMark(record, cut.year)}</strong>
         ${extras || `<span class="cut-note">국·수·탐 평균 · 높을수록 우수</span>`}
       </div>`
     : scale
@@ -1174,6 +1258,14 @@ function detailHero(record) {
     </div>`;
 }
 
+// 기준이 다른 해로 보이는 값 설명(툴팁이 없는 휴대전화에서도 보이게 글로)
+function basisNotes(record) {
+  const items = YEARS.filter((y) => basisFlags(record, y).length)
+    .map((y) => `<li><b>${y}</b> <strong>${escapeHtml(avg70(record, y))}</strong> ${escapeHtml(basisText(record, y))}</li>`);
+  if (!items.length) return "";
+  return `<div class="basis-note"><p><b class="bf-mark">※</b> <b>기준이 다른 해로 보이는 값이 있습니다.</b> 표시만 달고 값은 그대로 두었습니다. 작년·2년 전 컷으로 쓸 때는 이 해를 빼거나, 같은 기준의 값끼리만 견주세요.</p><ul>${items.join("")}</ul></div>`;
+}
+
 // 비교값을 다시 계산했거나 비교에서 뺀 연도 설명
 function avgNotes(record) {
   const items = [];
@@ -1182,7 +1274,9 @@ function avgNotes(record) {
     if (!d?.af) continue;
     if (d.af === "c") {
       const why = d.ac
-        ? `이 모집단위의 2026 발표 평균이 ${d.ac} 두 영역 평균이라 같은 영역으로 맞췄습니다.`
+        ? ["kor", "math", "ta"].every((k) => d.p70[k])
+          ? `이 모집단위의 2026 발표 평균이 ${d.ac} 두 영역 평균이라 같은 영역으로 맞췄습니다.`
+          : `${y}는 ${d.ac} 두 영역 값만 있어 그 두 영역을 한 번씩만 넣어 평균 냈습니다.`
         : "2025 발표 평균은 대학마다 계산 방식이 달라(탐구를 두 과목으로 따로 센 곳이 많음) 2026과 같은 방식으로 맞췄습니다.";
       items.push(`<li><b>${y}</b> 비교에 쓴 평균백분위 70%컷 <strong>${escapeHtml(d.a)}</strong> = ${d.ac ? `${escapeHtml(d.ac)} 두 영역` : "국·수·탐 세 영역"} 평균으로 다시 계산한 값(대학 발표 ${escapeHtml(d.p70?.avg ?? "–")}). ${why}</li>`);
     } else if (AF_TEXT[d.af]) {
@@ -1217,6 +1311,7 @@ function renderDetail(record, drawer = false) {
           <p class="detail-jeonhyeong">${escapeHtml(record.jname)}</p>
         </div>
         ${detailHero(record)}
+        ${basisNotes(record)}
         ${record.areas ? `<p class="area-note">⚠ 이 모집단위는 수능 <b>${record.areas.length}과목</b>(${record.areas.join("·")})만 반영합니다(반영비율 표 기준). 평균백분위는 이 과목들의 평균이라 4과목 반영 대학과 직접 비교는 부적절합니다.</p>` : ""}
         ${scaleOnlyNotice(record)}
         ${avgNotes(record)}
@@ -1300,7 +1395,7 @@ function scoreInline(record, year) {
   if (metric.type === "off") {
     return `<span class="off-val" title="${escapeAttr(metric.title)}">${escapeHtml(metric.value)}</span>`;
   }
-  return `<strong title="${escapeAttr(metric.title)}">${escapeHtml(metric.value)}</strong>`;
+  return `<strong title="${escapeAttr(metric.title)}">${escapeHtml(metric.value)}${metric.mark}</strong>`;
 }
 
 // 탐구 칸: 2026은 탐1·탐2를 영역 표시와 함께, 2025는 두 과목 평균(ta)
@@ -1320,8 +1415,10 @@ function avgCell(record, year, key, p) {
   const pub = `<strong>${fmt(p.avg)}</strong>`;
   if (key !== "p70") return pub;
   const d = yearData(record, year);
-  if (d?.af === "c") return `${pub}<div class="sub-val" title="${escapeAttr(calcNote(record, year))}">비교 ${escapeHtml(d.a)}</div>`;
+  const mark = basisMark(record, year);
+  if (d?.af === "c") return `${pub}<div class="sub-val" title="${escapeAttr(resultScore(record, year).title)}">비교 ${escapeHtml(d.a)}${mark}</div>`;
   if (d?.af === "s" || d?.af === "g") return `${pub}<div class="sub-val off" title="${escapeAttr(AF_TEXT[d.af])}">비교 제외</div>`;
+  if (mark) return `<span title="${escapeAttr(resultScore(record, year).title)}">${pub}${mark}</span>`;
   return pub;
 }
 
@@ -1375,6 +1472,7 @@ function remarkText(record) {
     if (!d) continue;
     if (d.af === "c") out.push(`${y} 평균은 ${calcNote(record, y)}`);
     else if (AF_TEXT[d.af]) out.push(`${y} 발표 평균 ${d.p70?.avg ?? ""}은 ${AF_TEXT[d.af]}이라 비교 제외`);
+    if (d.bf) out.push(`${y} ※ ${basisText(record, y)}`);
     if (d.g) out.push(`${y} 모집군 ${gunLabel(d.g)}`);
     if (d.dn) out.push(`${y} 학과 이름 ${d.dn}`);
     if (d.note) out.push(`${y} ${d.note}`);
@@ -1399,6 +1497,10 @@ const XLSX_COLS = [
     [`${y} 평균백분위70`, 12, (r) => avg70(r, y)],
   ]),
   ["25→26 변화", 10, (r) => avgDelta(r)],
+  ["기준이 다른 해(※)", 12, (r) => {
+    const years = YEARS.filter((y) => basisFlags(r, y).length);
+    return years.length ? `※ ${years.join("·")}` : "";
+  }],
   ["2025 평균(대학 발표)", 12, (r) => pubAvg70(r, 2025)],
   ["2025 국어70", 9, (r) => p70v(r, 2025, "kor")],
   ["2025 수학70", 9, (r) => p70v(r, 2025, "math")],
@@ -1428,9 +1530,10 @@ function xlsxGuideRows(count) {
     ["1. 평균백분위70은 수능 평균백분위 70%컷(국어·수학·탐구 영역 평균)입니다. 높을수록 합격자 성적이 높았다는 뜻입니다."],
     ["2. 2025는 대학마다 평균 계산 방식이 달라(탐구를 두 과목으로 따로 센 곳이 많음) 2026과 같은 방식으로 다시 계산한 값입니다. 대학 발표값은 '2025 평균(대학 발표)' 열에 있습니다."],
     ["3. 합계 점수나 등급처럼 백분위가 아닌 값으로 발표된 칸은 평균백분위70을 비웠습니다(비고 열 참고)."],
-    ["4. 환산점수는 대학마다 만점과 계산식이 달라 대학끼리 비교하면 안 됩니다. 같은 대학 안에서만 참고하세요."],
-    ["5. 충원은 추가 합격 인원입니다. 빈칸은 대학이 값을 내지 않은 곳입니다."],
-    ["6. 백분위·경쟁률 등은 대학 발표 값을 그대로 옮겼습니다. 지원 전에는 반드시 대학 모집요강과 대학 발표 원문을 확인하세요."],
+    ["4. '기준이 다른 해(※)' 열에 적힌 해의 평균백분위70은 다른 해와 다른 기준으로 적힌 것으로 보이는 값입니다. 값은 그대로 두었으니 작년·2년 전 컷으로 쓸 때는 빼고 보세요. 이유는 비고 열에 있습니다."],
+    ["5. 환산점수는 대학마다 만점과 계산식이 달라 대학끼리 비교하면 안 됩니다. 같은 대학 안에서만 참고하세요."],
+    ["6. 충원은 추가 합격 인원입니다. 빈칸은 대학이 값을 내지 않은 곳입니다."],
+    ["7. 백분위·경쟁률 등은 대학 발표 값을 그대로 옮겼습니다. 지원 전에는 반드시 대학 모집요강과 대학 발표 원문을 확인하세요."],
     [""],
     ["출처: 대입정보포털(어디가) 대학 발표 정시(수능위주전형) 입시결과"],
     ["제작: 충청남도교육청진로융합교육원 교육연구사 정재연"],

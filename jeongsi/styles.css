@@ -204,6 +204,10 @@ button:disabled {
   font-weight: 800;
 }
 
+.notice-bf {
+  flex: 1 0 100%;
+}
+
 /* ---------- 레이아웃 ---------- */
 
 .main-layout {
@@ -1964,6 +1968,99 @@ td.col-primary {
   margin-top: 10px;
 }
 
+/* 기준이 다른 해로 보이는 값(※) */
+.bf-mark {
+  color: #b86a00;
+  font-style: normal;
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+sup.bf-mark {
+  margin-left: 1px;
+  font-size: max(0.82em, 10px);
+  line-height: 0;
+  vertical-align: 0.3em;
+}
+
+.cut-box strong sup.bf-mark {
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+}
+
+.yr3 .y.bf,
+.col-primary .yr3 .y.bf,
+.wide-table td.avg.bf {
+  background: #fff4dc;
+}
+
+.yr3 .y.bf b,
+.wide-table td.avg.bf span {
+  cursor: help;
+}
+
+/* 좁은 화면: 칸이 넓어지지 않게 연도 숫자 옆 빈자리에 */
+@media (max-width: 760px) {
+  .yr3 .y.bf {
+    position: relative;
+  }
+
+  .yr3 .y.bf sup.bf-mark {
+    position: absolute;
+    top: 12px;
+    right: 1px;
+    margin: 0;
+    line-height: 1;
+  }
+}
+
+.delta.off {
+  color: var(--muted-2);
+  cursor: help;
+}
+
+.trend-line .t-basis {
+  flex: 1 0 100%;
+  color: var(--amber);
+  font-size: 12px;
+}
+
+.trend-line .t-basis .bf-mark {
+  color: #b86a00;
+  font-size: inherit;
+}
+
+.basis-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f0d9b0;
+  border-radius: var(--radius-sm);
+  background: #fff8ea;
+  color: #5d4310;
+  font-size: 12.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.basis-note p {
+  margin: 0;
+}
+
+.basis-note ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.basis-note li {
+  margin: 4px 0 0;
+}
+
+.basis-note li > b {
+  margin-right: 2px;
+}
+
 /* 상세 서랍(1540px 이하 목록, 넓은 표에서는 늘) */
 .drawer-backdrop {
   position: fixed;
@@ -1974,6 +2071,7 @@ td.col-primary {
 
 .detail-panel.drawer {
   position: fixed;
+  align-self: stretch; /* 화면 높이에 맞춤: start가 남으면 내용만큼 길어져 아래쪽(70%컷 표의 ※)까지 내릴 수 없음 */
   top: 0;
   right: 0;
   bottom: 0;
