@@ -356,7 +356,7 @@ const UNIS=[
     csat:null,
     type:{인문:'언어논술',자연:'수리논술'}},
   {name:'대전대',region:'지방',track:['자연'],jeon:'한의논술',quota:[7,null,null],medi:true,
-    sb:{ratio:'논술100',parts:[['논술',100]]},
+    sb:{ratio:'논술90',parts:[['논술',90],['학생부',10]]},
     csat:[
       {unit:'한의예',area:'국,수,영,탐(2)',rule:'3개 합 5',math:true,note:'수학포함, 탐구 소수점 절사, 한국사5'}
     ],
@@ -663,7 +663,7 @@ function pass(u,skip){if(st.q&&!u.name.includes(st.q))return false;for(const k i
 function facets(){for(const k in FIL){const pool=L.filter(u=>pass(u,k));$(k).innerHTML=FIL[k].map(([l,f])=>{const n=pool.filter(f).length,on=st.sel[k].has(l);return `<button type="button" class="fchip${on?' on':''}${n?'':' dim'}" data-k="${k}" data-l="${esc(l)}" aria-pressed="${on}">${esc(l)}<small>${n}</small></button>`}).join('')}}
 function dHtml(u){return u.d==null?'<span class="d nw">신설</span>':`<span class="d ${u.d>0?'up':u.d<0?'dn':'eq'}">${u.d>0?'+':''}${u.d}</span>`}
 function spark(u){const v=[u.quota[2],u.quota[1],u.quota[0]];const nn=v.filter(x=>x!=null);if(nn.length<2)return '';const mn=Math.min(...nn),mx=Math.max(...nn),r=mx-mn||1;const pts=v.map((x,i)=>x==null?null:[6+i*29,18-(x-mn)/r*14]).filter(Boolean);return `<svg class="spark" viewBox="0 0 70 22" aria-label="2026→2028 모집인원 추이"><polyline fill="none" stroke="#0f2747" stroke-width="1.6" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.3" fill="${i===pts.length-1?'#0d9488':'#8a98ad'}"/>`).join('')}</svg>`}
-function mbar(u){return `<div class="mbar">${u.sb.parts.map(([n,v])=>`<span style="flex:${v};background:${n==='논술'?'var(--navy)':n==='교과'?'var(--teal)':'var(--muted-2)'}" title="${n} ${v}%">${n} ${v}</span>`).join('')}</div>`}
+function mbar(u){return `<div class="mbar">${u.sb.parts.map(([n,v])=>`<span style="flex:${v};background:${n==='논술'?'var(--navy)':n==='교과'||n==='학생부'?'var(--teal)':'var(--muted-2)'}${n==='학생부'?';min-width:max-content;padding:0 4px':''}" title="${n} ${v}%">${n} ${v}</span>`).join('')}</div>`}
 function csatLine(u){if(!u.csat)return '<span class="no">미적용</span>';const f=u.csat[0];return `<span class="rule">${esc(f.rule)}</span> · ${esc(f.area)}${f.math?' <span class="tag sh">수학 포함</span>':''}<div style="font-size:12px;color:var(--muted)">${esc(f.unit)}${u.csat.length>1?` 외 ${u.csat.length-1}개 기준`:''}</div>`}
 function card(u){return `<article class="uc" data-u="${esc(u.name)}" tabindex="0" role="button" aria-label="${esc(u.name)} 상세 보기"><div class="uc-t"><div><h3>${esc(u.name)}</h3><div class="tags"><span class="tag">${esc(u.region)}</span>${u.track.map(t=>`<span class="tag">${t}</span>`).join('')}${u.medi?'<span class="tag md">의약학</span>':''}${u.form==='약술형'?'<span class="tag sh">약술형</span>':''}${u.sci?'<span class="tag sc">과학논술</span>':''}${u.jeon!=='논술'?`<span class="tag">${esc(u.jeon)}</span>`:''}</div></div><div class="qt"><b>${u.quota[0].toLocaleString()}</b><span>2028 모집 ${dHtml(u)}</span>${spark(u)}</div></div>
   <div class="uc-r"><span class="k">수능최저</span><div>${csatLine(u)}</div></div>
