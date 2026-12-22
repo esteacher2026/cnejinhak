@@ -165,10 +165,6 @@ td.dim{color:var(--muted2)}
 .gradebar .g:last-child{border-right:0}
 .gradebar .g small{display:block;font-size:10px;opacity:.85;font-weight:500}
 
-/* anomaly */
-.anoms{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.anoms li{display:flex;gap:10px;background:var(--redSoft);border:1px solid #fecaca;border-radius:var(--rs);padding:12px 14px;font-size:12.5px;color:#7f1d1d}
-.anoms li .n{flex:none;width:22px;height:22px;border-radius:6px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px}
 
 /* footer */
 .foot{background:var(--ink);color:rgba(255,255,255,.7);font-size:12px;margin-top:30px}
@@ -218,7 +214,7 @@ details.raw{margin-top:10px}details.raw summary{cursor:pointer;font-size:12.5px;
 .ec{display:grid;justify-items:center;gap:2px;font-size:12px}.ec b{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:12px}
 .eg{font-size:10.5px;color:var(--muted2);font-weight:700}
 .ebar{width:100%;height:46px;background:var(--line3);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden}.ebar i{display:block;width:100%;background:var(--brand);border-radius:4px 4px 0 0}
-.ec.an .ebar i{background:var(--red)}.ec.an b{color:var(--red)}
+
 .uc2-f{padding:12px 22px;background:var(--soft);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}.uc2-f a{color:var(--brand2);font-weight:700;margin-left:8px}
 dialog#cmpdlg{border:0;border-radius:16px;padding:0;width:min(1000px,calc(100% - 24px));max-height:88vh;box-shadow:var(--shadow-lg)}
 dialog#cmpdlg::backdrop{background:rgba(9,20,38,.55)}
@@ -269,24 +265,22 @@ dialog#cmpdlg::backdrop{background:rgba(9,20,38,.55)}
   <button class="tab on" data-v="lookup">대학별 조회</button>
   <button class="tab" data-v="jeongsi">정시 전형 분석</button>
   <button class="tab" data-v="csat">수능 체제·지표</button>
-  <button class="tab" data-v="notes">원문 이상치</button>
 </div></nav>
 
 <main id="main"><div class="wrap">
   <div id="view-lookup" class="view"></div>
   <div id="view-jeongsi" class="view" hidden></div>
   <div id="view-csat" class="view" hidden></div>
-  <div id="view-notes" class="view" hidden></div>
 </div></main>
 
 <footer class="foot"><div class="wrap">
   <div>
     <b>2028 수능·정시 안내</b><br>
-    2028 대입 정시(수능위주전형) 분석용 단일 HTML · 표 데이터는 원문을 셀 단위로 대조 전사
+    2028 대입 정시(수능위주전형) 분석용 단일 HTML · 서울 15개 대학 반영방법은 대학별 시행계획 기준
   </div>
   <div class="foot-credit">
     <span><span class="label">제작</span><b>충청남도교육청진로융합교육원</b> 교육연구사 정재연</span>
-    <span><span class="label">출처</span>한국대학교육협의회 2028학년도 대입전형시행계획 주요사항(2026.4.30) · 쎈(SEN)진학</span>
+    <span><span class="label">출처</span>한국대학교육협의회 2028학년도 대학입학전형시행계획 주요사항 · 대학별 2028학년도 대학입학전형 시행계획 · 쎈(SEN)진학</span>
     <span style="margin-top:4px;color:rgba(255,255,255,.4)">최종 지원 판단에는 대학별 정시모집요강 원문 확인이 반드시 필요합니다.</span>
   </div>
 </div></footer>
@@ -298,27 +292,19 @@ dialog#cmpdlg::backdrop{background:rgba(9,20,38,.55)}
 /* === data.js 인라인 (빌드 자동 생성) === */
 /* =====================================================================
    2028 수능·정시 안내 — 데이터 단일 출처
-   출처: 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026.4.30)
+   출처: 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」, 대학별 2028학년도 시행계획
          및 진학지도 자료 "06 정시모집(수능위주전형)"(교재 134~149쪽)
-   ※ 모든 표 데이터는 원문 PDF 이미지를 셀 단위로 대조하여 그대로 전사함.
-   ※ 원문 자체의 이상치는 임의 수정하지 않고 보존하며 anomalies로 표시함.
+   ※ 서울 15개 대학의 모집군별 인원·반영비율·영어·한국사·탐구는 대학별 시행계획과 대조하여 정정함(2026-12-22).
+   ※ 2027 대입 권역별 인원은 「2027학년도 대학입학전형시행계획 주요사항」(2025.4.30) 값임.
    ===================================================================== */
 window.SUNEUNG_DATA = {
   meta: {
     title: "2028 수능·정시 안내",
     subtitle: "수능 체제 변화부터 서울 15개 대학·국가거점국립대 정시 전형까지",
-    source: "한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026. 4. 30.) · 쎈(SEN)진학",
+    source: "한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」 · 대학별 2028학년도 대학입학전형 시행계획 · 쎈(SEN)진학",
     notice: "본 자료는 2026년 4월 30일 발표된 2028학년도 대입전형시행계획안을 정리한 것으로, 최종 모집요강 발표 및 수시 미충원 이월에 따라 변동될 수 있습니다. 지원 전 반드시 대학별 모집요강 원문을 확인하시기 바랍니다.",
     seoul15: ["건국대","경희대","고려대","동국대","서강대","서울대","서울시립대","성균관대","숙명여대","연세대","이화여대","중앙대","한국외대","한양대","홍익대"]
   },
-
-  /* 원문 자체의 이상치(수정하지 않고 보존) */
-  anomalies: [
-    "정시 2027 합계 인원: 「모집 시기별 인원 변화」 표는 68,134명, 「권역별 정시 모집인원」 표는 68,184명으로 원문에서 50명 차이가 있습니다(권역별 합계는 수도권+비수도권 단순합과도 일치하지 않음). 각 표는 원문 그대로 표기했습니다.",
-    "서강대 영어 가산점은 7등급 49.5점·8등급 46점으로 원문에 인쇄되어 있습니다(등급이 낮아질수록 점수가 떨어지지 않는 비단조 구간 — 원문 표기 그대로 보존).",
-    "고려대 한국사 반영 표기가 인문·자연은 '가점', 가정·간호는 '가산점'으로 원문에 다르게 적혀 있어 그대로 두었습니다(둘 다 가산 방식).",
-    "[대학 원문으로 정정] 숙명여대 정시는 예외적으로 대학 2028 시행계획에 따라 고쳤습니다. 가군 인문계·자연계 전형방법 '수능 100' → '수능 80 + 서류(교과위주) 20'(나군 약학부·자유전공학부, 다군 첨단공학부는 수능 100), 모집군별 인원(수능 일반학생전형) 가군 644 → 573, 나군 3 → 313."
-  ],
 
   /* =================== PART A. 수능 체제의 변화 =================== */
   partA: {
@@ -426,7 +412,7 @@ window.SUNEUNG_DATA = {
       susi: "281,895", susiRate: "80.8", jeongsiDelta: "-1,240",
       suneungJuwi: "61,779", suneungJuwiRate: "17.7",
       sudogwonConcentration: "42,314", sudogwonRate: "68.5",
-      seoul15_2028: "20,661", seoul15_2027: "21,983", seoul15Delta: "-1,322"
+      seoul15_2028: "20,661", seoul15_2027: "21,966", seoul15Delta: "-1,305"
     },
 
     // 표 8. 정시모집 주요 일정
@@ -477,9 +463,9 @@ window.SUNEUNG_DATA = {
           { region: "합계", in: "62,858", out: "4,036", sum: "66,894", rate: "19.2%", total: "348,789", isSum: true }
         ]},
         { y: "2027 대입", rows: [
-          { region: "수도권", in: "39,597", out: "3,678", sum: "43,275", rate: "32.1%", total: "134,787" },
-          { region: "비수도권", in: "19,743", out: "177", sum: "19,920", rate: "9.4%", total: "210,930" },
-          { region: "합계", in: "64,143", out: "3,991", sum: "68,184", rate: "19.7%", total: "345,717", isSum: true }
+          { region: "수도권", in: "42,287", out: "3,744", sum: "46,031", rate: "34.2%", total: "134,787" },
+          { region: "비수도권", in: "21,856", out: "247", sum: "22,103", rate: "10.5%", total: "210,930" },
+          { region: "합계", in: "64,143", out: "3,991", sum: "68,134", rate: "19.7%", total: "345,717", isSum: true }
         ]}
       ]
     },
@@ -487,7 +473,7 @@ window.SUNEUNG_DATA = {
     // 표 12. 서울 소재 15개 대학 정시 모집인원(전체) 및 비율
     seoul15: {
       title: "서울 소재 15개 대학 정시 모집인원(전체) 및 비율",
-      foot: "비율은 각 대학의 전체 모집인원 대비 정시모집 비율을 의미함. 2028 수치는 시행계획 단계의 정리이며 최종 모집요강·수시 이월에 따라 변동될 수 있음.",
+      foot: "비율은 각 대학의 전체 모집인원(전형기간 자율화 전형 제외) 대비 정시모집 비율을 의미함. 2028 수치는 시행계획 단계의 정리이며 최종 모집요강·수시 이월에 따라 변동될 수 있음.",
       rows: [
         { u: "건국대", i28: "1,472", r28: "45.4", i27: "1,464", r27: "45.1", di: "8", dr: "0.3" },
         { u: "경희대", i28: "2,404", r28: "45.9", i27: "2,427", r27: "46.1", di: "-23", dr: "-0.2" },
@@ -500,33 +486,33 @@ window.SUNEUNG_DATA = {
         { u: "숙명여대", i28: "1,068", r28: "46.0", i27: "1,086", r27: "46.8", di: "-18", dr: "-0.8" },
         { u: "연세대", i28: "1,355", r28: "33.8", i27: "1,686", r27: "43.1", di: "-331", dr: "-9.3" },
         { u: "이화여대", i28: "1,380", r28: "39.1", i27: "1,372", r27: "38.9", di: "8", dr: "0.2" },
-        { u: "중앙대", i28: "2,091", r28: "41.5", i27: "2,062", r27: "43.7", di: "29", dr: "-2.2" },
+        { u: "중앙대", i28: "2,091", r28: "43.6", i27: "2,062", r27: "43.7", di: "29", dr: "-0.1" },
         { u: "한국외대", i28: "1,552", r28: "41.6", i27: "1,551", r27: "41.6", di: "1", dr: "0.0" },
-        { u: "한양대", i28: "1,116", r28: "34.1", i27: "1,445", r27: "44.8", di: "-329", dr: "-10.7" },
+        { u: "한양대", i28: "1,116", r28: "34.1", i27: "1,428", r27: "44.8", di: "-312", dr: "-10.7" },
         { u: "홍익대", i28: "808", r28: "31.7", i27: "904", r27: "35.5", di: "-96", dr: "-3.8" }
       ],
-      total: { i28: "20,661", i27: "21,983", di: "-1,322" }
+      total: { i28: "20,661", i27: "21,966", di: "-1,305" }
     },
 
     // 표 13. 서울 소재 15개 대학 정시 모집군별 모집인원
     byGun: {
       title: "서울 소재 15개 대학 정시 모집군별 모집인원",
-      foot: "수능 일반전형(실기, 기초생활및차상위, 농어촌학생, 특성화고교졸업자, 정원 외 등 제외) 기준이며, 고려대·서강대 지역균형 및 교과우수전형을 포함한 인원. '/'로 구분된 값은 한 모집군 내 둘 이상의 전형 인원을 함께 표기한 것.",
+      foot: "수능위주전형 중 일반전형 인원임. 실기/실적위주전형, 별도로 구분한 수능(실기)전형, 기초생활수급자 및 차상위계층·농어촌학생·특성화고교졸업자 등 특별전형은 제외하고 정원 외 계약학과는 포함함. '/'로 구분된 값은 앞이 고려대 교과우수전형·서강대 지역균형전형, 뒤가 일반전형 인원임. 중앙대는 다빈치캠퍼스를 포함함.",
       rows: [
         { u: "건국대", ga: "499", na: "335", da: "226" },
         { u: "경희대", ga: "1,194", na: "765", da: "" },
         { u: "고려대", ga: "489/1,128", na: "", da: "" },
         { u: "동국대", ga: "332", na: "327", da: "196" },
         { u: "서강대", ga: "", na: "90/439", da: "95" },
-        { u: "서울대", ga: "", na: "1,107", da: "" },
-        { u: "서울시립대", ga: "167", na: "564", da: "" },
+        { u: "서울대", ga: "", na: "1,072", da: "" },
+        { u: "서울시립대", ga: "131", na: "543", da: "" },
         { u: "성균관대", ga: "596", na: "674", da: "187" },
         { u: "숙명여대", ga: "573", na: "313", da: "68" },
-        { u: "연세대", ga: "1,013", na: "120", da: "" },
+        { u: "연세대", ga: "1,039", na: "", da: "" },
         { u: "이화여대", ga: "85", na: "621", da: "117" },
         { u: "중앙대", ga: "654", na: "625", da: "438" },
         { u: "한국외대", ga: "513", na: "486", da: "368" },
-        { u: "한양대", ga: "422", na: "405", da: "120" },
+        { u: "한양대", ga: "364", na: "384", da: "120" },
         { u: "홍익대", label: "홍익대(서울)", ga: "", na: "78", da: "668" }
       ]
     },
@@ -571,7 +557,7 @@ window.SUNEUNG_DATA = {
         { u: "숙명여대", j: "일반학생(수능)", unit: "약학부, 자유전공학부", m: "수능100", note: "나군" },
         { u: "숙명여대", j: "일반학생(수능)", unit: "체육교육과", m: "수능60+실기40", note: "나군" },
         { u: "숙명여대", j: "일반학생(수능)", unit: "첨단공학부", m: "수능100", note: "다군" },
-        { u: "연세대", j: "일반/고른기회(수능)", unit: "전 모집단위(의예과 제외)", m: "수능90+서류10", note: "" },
+        { u: "연세대", j: "일반/고른기회(수능)", unit: "일반계열(의예과 제외)", m: "수능90+서류10", note: "" },
         { u: "연세대", j: "일반/고른기회(수능)", unit: "의예과", m: "[1단계(2.5배수)] 수능100 → [2단계] 수능85+서류10+면접5", note: "" },
         { u: "이화여대", j: "수능", unit: "전 모집단위", m: "수능100", note: "" },
         { u: "이화여대", j: "수능-학생부", unit: "전 모집단위", m: "수능85+서류15", note: "" },
@@ -594,14 +580,14 @@ window.SUNEUNG_DATA = {
           { unit: "B형", kor: "35", math: "45", eng: "10", sa: "(10)", gwa: "(10)", hansa: "감점", n: "1" }
         ]},
         { u: "경희대", subs: [
-          { gyeyeol: "인문", unit: "사회", kor: "40", math: "35", eng: "감점", sa: "25", gwa: "", hansa: "감점", n: "1" },
-          { gyeyeol: "인문", unit: "인문", kor: "35", math: "35", eng: "감점", sa: "30", gwa: "", hansa: "감점", n: "1" },
+          { gyeyeol: "인문", unit: "", kor: "40", math: "35", eng: "감점", tamgu: "25", hansa: "감점", n: "1", note: "탐구 상위 1과목" },
+          { gyeyeol: "사회", unit: "", kor: "35", math: "35", eng: "감점", tamgu: "30", hansa: "감점", n: "1", note: "탐구 상위 1과목" },
           { gyeyeol: "자연", unit: "", kor: "30", math: "40", eng: "감점", sa: "10", gwa: "20", hansa: "감점", n: "2" }
         ]},
         { u: "고려대", subs: [
-          { gyeyeol: "인문", unit: "", kor: "36", math: "36", eng: "감점", tamgu: "28", hansa: "가점", n: "2" },
-          { gyeyeol: "자연", unit: "", kor: "31", math: "38", eng: "감점", tamgu: "31", hansa: "가점", n: "2" },
-          { gyeyeol: "가정, 간호", unit: "", kor: "36", math: "36", eng: "감점", tamgu: "28", hansa: "가산점", n: "2" }
+          { gyeyeol: "인문", unit: "", kor: "36", math: "36", eng: "감점", tamgu: "28", hansa: "감점", n: "2" },
+          { gyeyeol: "자연", unit: "", kor: "31", math: "38", eng: "감점", tamgu: "31", hansa: "감점", n: "2" },
+          { gyeyeol: "가정, 간호", unit: "", kor: "36", math: "36", eng: "감점", tamgu: "28", hansa: "감점", n: "2" }
         ]},
         { u: "동국대", subs: [
           { gyeyeol: "인문, 체교, 영화영상", unit: "", kor: "35", math: "25", eng: "15", sa: "15", gwa: "10", hansa: "감점", n: "2" },
@@ -622,20 +608,20 @@ window.SUNEUNG_DATA = {
           { gyeyeol: "자연", unit: "", kor: "30", math: "40", eng: "감점", tamgu: "30", hansa: "감점", n: "2" }
         ]},
         { u: "성균관대", subs: [
-          { unit: "자유전공계열, 사회과학계열, 글로벌AI융합학부", korMath: "우수한 영역순 45,30", eng: "10", tamgu: "15", hansa: "감점", n: "2" },
-          { unit: "의상학과, 자연과학계열, 반도체시스템공학과, 약학과", kor: "15", math: "(40)/(30)", eng: "15", tamgu: "(30)/(40)", hansa: "감점", n: "2" },
-          { unit: "의예", kor: "30", math: "35", eng: "15", tamgu: "20", hansa: "감점", n: "2" },
-          { unit: "스포츠과학", kor: "35", math: "25", eng: "10", tamgu: "30", hansa: "감점", n: "2" },
-          { unit: "경영학과, 영상학과, 공학계열", korMath: "우수한 영역순 45,30", eng: "10", tamgu: "15", hansa: "감점", n: "2" },
-          { unit: "인문과학계열, 글로벌리더학부, 전자전기공학부, 바이오신약·규제과학과, 컴퓨터공학과, 지능형소프트웨어학과", kor: "(35)/(30)", math: "25", eng: "10", tamgu: "(30)/(35)", hansa: "감점", n: "2" },
-          { unit: "글로벌경제학부, 건설환경공학부, 반도체융합공학과", korMath: "우수한 영역순 45,35", eng: "10", tamgu: "10", hansa: "감점", n: "2" },
-          { unit: "글로벌경영학과, 배터리학과, 글로벌바이오메디컬공학과, 에너지학과, 양자정보공학과", korMath: "우수한 영역순 35,30", eng: "10", tamgu: "25", hansa: "감점", n: "2" },
-          { unit: "사회과학계열(특화형)", kor: "40", math: "10", eng: "10", tamgu: "40", hansa: "감점", n: "2", note: "탐구 영역은 2개 과목을 반영하며, 변환점수가 높은 과목 순으로 70%, 30% 반영" },
-          { unit: "자연과학계열(특화형)", kor: "10", math: "40", eng: "10", tamgu: "40", hansa: "감점", n: "2" }
+          { unit: "자유전공계열, 사회과학계열, 글로벌AI융합학부", korMath: "우수한 영역순 45,30", eng: "10", tamgu: "15", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" },
+          { unit: "의상학과, 자연과학계열, 반도체시스템공학과, 약학과", kor: "15", math: "(40)/(30)", eng: "15", tamgu: "(30)/(40)", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" },
+          { unit: "의예과", kor: "30", math: "35", eng: "15", tamgu: "20", hansa: "감점", n: "2", note: "탐구 2과목 동일 비율" },
+          { unit: "스포츠과학과", kor: "35", math: "25", eng: "10", tamgu: "30", hansa: "감점", n: "1", note: "탐구 상위 1과목" },
+          { unit: "경영학과, 영상학과, 공학계열", korMath: "우수한 영역순 45,30", eng: "10", tamgu: "15", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" },
+          { unit: "인문과학계열, 글로벌리더학부, 전자전기정보공학부, 바이오신약·규제과학과, 컴퓨터공학과, 지능형소프트웨어학과", kor: "(35)/(30)", math: "25", eng: "10", tamgu: "(30)/(35)", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" },
+          { unit: "글로벌경제학과, 건설환경공학부, 반도체융합공학과", korMath: "우수한 영역순 45,35", eng: "10", tamgu: "10", hansa: "감점", n: "1", note: "다군 · 탐구 상위 1과목" },
+          { unit: "글로벌경영학과, 배터리학과, 글로벌바이오메디컬공학과, 에너지학과, 양자정보공학과", korMath: "우수한 영역순 35,30", eng: "10", tamgu: "25", hansa: "감점", n: "1", note: "다군 · 탐구 상위 1과목" },
+          { unit: "사회과학계열·인문과학계열(특화형)", kor: "40", math: "10", eng: "10", tamgu: "40", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" },
+          { unit: "자연과학계열·공학계열(특화형)", kor: "10", math: "40", eng: "10", tamgu: "40", hansa: "감점", n: "2", note: "탐구 2과목은 변환점수가 높은 과목 순으로 70%, 30% 반영" }
         ]},
         { u: "숙명여대", subs: [
-          { gyeyeol: "인문1", unit: "", kor: "35", math: "20", eng: "20", sa: "15", gwa: "15", hansa: "가산점", n: "2" },
-          { gyeyeol: "인문2", unit: "", kor: "35", math: "25", eng: "15", sa: "15", gwa: "15", hansa: "가산점", n: "2" },
+          { gyeyeol: "인문1", unit: "", kor: "35", math: "20", eng: "20", sa: "15", gwa: "10", hansa: "가산점", n: "2" },
+          { gyeyeol: "인문2", unit: "", kor: "35", math: "25", eng: "15", sa: "15", gwa: "10", hansa: "가산점", n: "2" },
           { gyeyeol: "자연", unit: "", kor: "25", math: "35", eng: "15", sa: "10", gwa: "15", hansa: "가산점", n: "2" },
           { gyeyeol: "자유전공학부", unit: "인문", kor: "35", math: "25", eng: "15", sa: "15", gwa: "10", hansa: "가산점", n: "2" },
           { gyeyeol: "자유전공학부", unit: "자연", kor: "25", math: "35", eng: "15", sa: "10", gwa: "15", hansa: "가산점", n: "2" }
@@ -660,11 +646,11 @@ window.SUNEUNG_DATA = {
           { gyeyeol: "수능89-산업보안,자연", unit: "B형", kor: "25", math: "35", eng: "10", sa: "10", gwa: "20", hansa: "가산점", n: "2" },
           { gyeyeol: "전공개방, 수능67-인문,사범", unit: "", kor: "30", math: "30", eng: "10", sa: "15", gwa: "15", hansa: "가산점", n: "2" },
           { gyeyeol: "전공개방, 수능67-사회과학,경영경제,간호", unit: "", kor: "35", math: "30", eng: "10", sa: "15", gwa: "10", hansa: "가산점", n: "2" },
-          { gyeyeol: "전공개방, 수능67-자연", unit: "", kor: "30", math: "35", eng: "10", sa: "10", gwa: "15", hansa: "", n: "" }
+          { gyeyeol: "전공개방, 수능67-자연", unit: "", kor: "30", math: "35", eng: "10", sa: "10", gwa: "15", hansa: "가산점", n: "2" }
         ]},
         { u: "한국외대", note: "A·B유형 중 상위 점수", subs: [
-          { unit: "A형", kor: "30", math: "20", eng: "20", tamgu: "30", hansa: "가산점", n: "1" },
-          { unit: "B형", kor: "20", math: "30", eng: "20", tamgu: "30", hansa: "가산점", n: "1" }
+          { unit: "A형", kor: "30", math: "20", eng: "20", tamgu: "30", hansa: "감점", n: "1" },
+          { unit: "B형", kor: "20", math: "30", eng: "20", tamgu: "30", hansa: "감점", n: "1" }
         ]},
         { u: "한양대", note: "A·B유형 중 상위 점수", subs: [
           { unit: "A형", korMath: "우수한 영역순 35,30", eng: "10", tamgu: "25", hansa: "감점", n: "2" },
@@ -682,11 +668,11 @@ window.SUNEUNG_DATA = {
       title: "서울 소재 대학 수능 탐구영역 반영 방법",
       groups: [
         { g: "통합사회·통합과학 모두 반영", rows: [
-          { u: "경희대", unit: "자연계열", sa: "10%", gwa: "20%", note: "인문계열은 통합사회 중심 반영" },
+          { u: "경희대", unit: "자연계열", sa: "10%", gwa: "20%", note: "" },
           { u: "고려대", unit: "인문·자연·가정·간호 등", span: "28% 또는 31% 내 반영", note: "" },
           { u: "동국대", unit: "인문·자연 등", sa: "15% 또는 10%", gwa: "10% 또는 15%", note: "계열별 비율 차이" },
           { u: "서울대", unit: "인문/자연/학부대학 등", sa: "16.7% 또는 10.0% 또는 13.3%", gwa: "10.0% 또는 16.7% 또는 13.3%", note: "모집단위별 비율 차이" },
-          { u: "성균관대", unit: "인문·자연 등", span: "15~40%", note: "모집단위별 비율 차이" },
+          { u: "성균관대", unit: "가군·나군 모집단위(스포츠과학과 제외)", span: "15~40%", note: "모집단위별 비율 차이" },
           { u: "숙명여대", unit: "인문·자연·자유전공학부", sa: "15% 또는 10%", gwa: "10% 또는 15%", note: "계열별 비율 차이" },
           { u: "중앙대", unit: "수능89·수능67 주요 모집단위", sa: "5~25%", gwa: "5~20%", note: "전형/모집단위별 A·B형 확인 필요" },
           { u: "홍익대", unit: "인문·자연", sa: "15% 또는 10%", gwa: "10% 또는 20%", note: "계열별 비율 차이" }
@@ -694,14 +680,15 @@ window.SUNEUNG_DATA = {
         { g: "통합사회 또는 통합과학 중 1개 반영", rows: [
           { u: "건국대", unit: "A형/B형", span: "10%", note: "A·B형 중 상위 점수 반영 구조" },
           { u: "국민대", unit: "인문계·자연계·자유전공(A/B)·미래융합전공(A/B)", span: "20%", note: "우수 영역 1개 반영" },
-          { u: "경희대", unit: "인문(사회/인문)", span: "25%/30%", note: "통합사회만 반영" },
+          { u: "경희대", unit: "인문계열/사회계열", span: "25%/30%", note: "우수 영역 1개 반영" },
           { u: "동덕여대", unit: "인문·사회과학·경영·자연정보과학·문화지식융합·ARETE교양대학 등", span: "20%", note: "우수 영역 1개 반영" },
-          { u: "동덕여대", unit: "약학과", span: "", note: "통합과학만 반영" },
+          { u: "동덕여대", unit: "약학과", span: "20%", note: "통합과학만 반영" },
           { u: "명지대", unit: "인문사회·자연공학", span: "20%", note: "인문사회는 사회탐구, 자연공학은 과학탐구에 10% 가산점" },
           { u: "삼육대", unit: "인문·자연", span: "우수 영역 순 35%/25%/25%/15% 중 하나", note: "탐구가 4개 영역 중 어느 순위에 해당하는지에 따라 반영비율 변동" },
           { u: "삼육대", unit: "약학과", span: "15%", note: "통합과학만 반영" },
           { u: "서울여대", unit: "인문사회계열·자연계열·첨단미디어디자인전공 등", span: "우수 영역 순 35%/30%/20%/15% 중 하나", note: "탐구가 반영될 경우 성적 우수 순위에 따라 비율이 달라짐" },
           { u: "서울여대", unit: "수학과", span: "우수 영역 순 30%/20%/15% 중 하나", note: "수학 35% 필수 반영, 국어·영어·탐구 중 성적 우수 영역 순 반영" },
+          { u: "성균관대", unit: "다군 모집단위, 스포츠과학과", span: "10%/25%, 30%", note: "변환점수가 높은 1개 반영" },
           { u: "이화여대", unit: "간호, 인공지능데이터사이언스학부 등", span: "20%", note: "일부 모집단위 탐구 우수 영역 1개 반영" },
           { u: "한국외대", unit: "A형/B형", span: "30%", note: "A·B형 중 상위 점수 반영 구조" },
           { u: "한성대", unit: "주간 모집단위", span: "20%", note: "인문/사회/패션/디자인 계열은 국어 35%, 수학 25%, 탐구 20%, 영어 20%. IT공과·AI계열은 국어 25%, 수학 35%, 탐구 20%, 영어 20%" },
@@ -720,7 +707,7 @@ window.SUNEUNG_DATA = {
         { u: "경희대", method: "감점", s: ["0", "0", "-2", "-4", "-8", "-12", "-18", "-24", "-30"] },
         { u: "고려대", method: "감점", s: ["0", "-1", "-3", "-6", "-12", "-15", "-18", "-21", "-24"] },
         { u: "동국대", method: "비율 반영", s: ["200", "199", "197", "190", "180", "140", "90", "20", "0"] },
-        { u: "서강대", method: "가산점", s: ["50", "49.5", "48.5", "47", "45", "42.5", "49.5", "46", "32"], anomaly: true },
+        { u: "서강대", method: "가산점", s: ["50", "49.5", "48.5", "47", "45", "42.5", "39.5", "36", "32"] },
         { u: "서울대", method: "감점", s: ["0", "-0.5", "-2", "-4", "-6", "-8", "-10", "-12", "-14"] },
         { u: "서울시립대", label: "서울시립대 인문Ⅰ", method: "감점", s: ["0", "-3", "-12", "-24", "-44", "-60", "-84", "-108", "-120"] },
         { u: "서울시립대", label: "서울시립대 인문Ⅱ", method: "감점", s: ["0", "-5", "-13", "-32", "-56", "-80", "-112", "-144", "-160"] },
@@ -836,7 +823,7 @@ function renderJeongsi(){
     <div class="stat"><div class="k">수시모집</div><div class="v">${B.stats.susi}<small>명 · ${B.stats.susiRate}%</small></div></div>
     <div class="stat"><div class="k">수능위주전형</div><div class="v">${B.stats.suneungJuwi}<small>명 · ${B.stats.suneungJuwiRate}%</small></div></div>
   </div>`;
-  scaleInner+=`<div class="callout">정시 수능위주전형 모집인원(${B.stats.suneungJuwi}명) 중 <b>${B.stats.sudogwonRate}%(${B.stats.sudogwonConcentration}명)</b>가 수도권 대학에 집중되어 있습니다. 전국 비율(${B.stats.jeongsiRate}%)만 보면 정시가 축소된 듯하지만, 서울 15개 대학·국가거점국립대·의약학계열은 정시가 정원의 30~40%를 선발하는 결정적 통로입니다.</div>`;
+  scaleInner+=`<div class="callout">정시 수능위주전형 모집인원(${B.stats.suneungJuwi}명) 중 <b>${B.stats.sudogwonRate}%(${B.stats.sudogwonConcentration}명)</b>가 수도권 대학에 집중되어 있습니다. 전국 비율(${B.stats.jeongsiRate}%)만 보면 정시가 축소된 듯하지만, 서울 15개 대학의 정시 비율은 31.5~46.0%로 전국 평균보다 높습니다. 국가거점국립대 9개교는 대학별로 13.8~28.2%입니다.</div>`;
   scaleInner+=`<div class="subh">모집 시기별 인원 변화 ${tablabel('9')}</div>`;
   scaleInner+=(()=>{
     let h='<div class="tw"><table><thead><tr><th rowspan="2">구분</th><th colspan="2">수시모집</th><th colspan="2">정시모집</th><th colspan="2">총 모집</th></tr><tr class="sub"><th>인원(명)</th><th>증감(명)</th><th>인원(명)</th><th>증감(명)</th><th>인원(명)</th><th>증감(명)</th></tr></thead><tbody>';
@@ -866,7 +853,7 @@ function renderJeongsi(){
         h+=`<th>${esc(r.region)}</th><td class="num">${r.in}</td><td class="num">${r.out}</td><td class="num">${r.sum}</td><td class="num">${r.rate}</td><td class="num">${r.total}</td></tr>`;
       });
     });
-    return h+'</tbody></table></div><div class="tfoot warn">※ 2027 합계(정원내 64,143·정원외 3,991·계 68,184)는 원문 표기 그대로이며 수도권+비수도권 단순합과 일치하지 않습니다. → 원문 이상치 탭 참고</div>';
+    return h+'</tbody></table></div>';
   })();
   s+=blk('j-scale','2','정시모집 규모와 수능위주전형의 위치','9·10·11',scaleInner);
 
@@ -909,7 +896,7 @@ function renderJeongsi(){
   s+=blk('j-inq','7',B.inquiry.title,'17',renderInquiryTable());
 
   // 영어 반영방법
-  s+=blk('j-eng','8',B.english.title,'18',renderEnglishTable(null)+`<div class="tfoot warn">※ 서강대 7등급 49.5·8등급 46은 원문 표기 그대로(비단조)입니다. → 원문 이상치 탭 참고</div><div class="tfoot">※ ${esc(B.english.note18)}</div>`,'영어는 성적표에 등급만 제공되며, 대학마다 환산점수·가산점·감점·비율로 다르게 활용합니다.');
+  s+=blk('j-eng','8',B.english.title,'18',renderEnglishTable(null)+`<div class="tfoot">※ ${esc(B.english.note18)}</div>`,'영어는 성적표에 등급만 제공되며, 대학마다 환산점수·가산점·감점·비율로 다르게 활용합니다.');
 
   // 국가거점
   s+=blk('j-nat','9',B.national.title,'19',
@@ -996,7 +983,7 @@ function renderEnglishTable(u){
   rows.forEach(r=>{
     h+=`<tr><th class="l">${esc(r.label||r.u)}${r.noteRef?'<sup>주</sup>':''}</th><td>${esc(r.method)}</td>`;
     if(r.special) h+=`<td colspan="9" class="dim">${esc(r.special)}</td>`;
-    else h+=r.s.map((v,idx)=>{const an=r.anomaly&&(idx===6||idx===7);return `<td class="num"${an?' style="background:var(--redSoft);color:var(--red);font-weight:700"':''}>${esc(v)}</td>`;}).join('');
+    else h+=r.s.map(v=>`<td class="num">${esc(v)}</td>`).join('');
     h+='</tr>';
   });
   return h+'</tbody></table></div>';
@@ -1089,7 +1076,7 @@ function engViz(u){
     if(r.special)return `<div class="ev"><div class="ev-h"><b>${esc(r.label||r.u)}</b><span class="typetag t-blue">${esc(r.method)}</span></div><div class="rv-na">${esc(r.special)}</div></div>`;
     const v=r.s.map(Number);const loss=v.map(x=>r.method==='감점'?-x:v[0]-x);const mx=Math.max(...loss.slice(0,9))||1;
     return `<div class="ev"><div class="ev-h"><b>${esc(r.label||r.u)}</b><span class="typetag t-blue">${esc(r.method)}</span><span class="ev-s">1등급 대비 2등급 <b>${fmtLoss(loss[1])}</b> · 3등급 <b>${fmtLoss(loss[2])}</b> · 4등급 <b>${fmtLoss(loss[3])}</b>점</span></div>
-    <div class="egrid">${r.s.map((s,i)=>{const an=r.anomaly&&(i===6||i===7);return `<div class="ec${an?' an':''}"><span class="eg">${i+1}</span><span class="ebar"><i style="height:${Math.max(3,r.method==='감점'?100-loss[i]/mx*100:v[i]/v[0]*100)}%"></i></span><b>${esc(s)}</b></div>`}).join('')}</div></div>`;
+    <div class="egrid">${r.s.map((s,i)=>{return `<div class="ec"><span class="eg">${i+1}</span><span class="ebar"><i style="height:${Math.max(3,r.method==='감점'?100-loss[i]/mx*100:v[i]/v[0]*100)}%"></i></span><b>${esc(s)}</b></div>`}).join('')}</div></div>`;
   }).join('');
 }
 const fmtLoss=x=>x===0?'0':('-'+(Math.round(x*10)/10));
@@ -1112,12 +1099,12 @@ function selectUniv(u,scroll){
   const hasInq=B.inquiry.groups.some(g=>g.rows.some(r=>r.u===u));
   let h=`<article class="uc2"><div class="uc2-h"><div class="uc2-t"><h2>${esc(u)}</h2><div class="ucard-tags">${types.map(t=>`<span class="typetag t-${t.c}">${esc(t.t)}</span>`).join('')}</div>
     <div class="uc2-nav"><button type="button" class="nb${inC?' on':''}" data-cmp="${esc(u)}">${inC?'비교함에서 빼기':'+ 비교함에 담기'}</button><button type="button" class="nb" data-step="-1" aria-label="이전 대학">‹</button><button type="button" class="nb" data-step="1" aria-label="다음 대학">›</button></div></div>
-    <div class="kq">${s15?`<div><span>2028 정시 인원</span><b>${s15.i28}<small>명</small></b></div><div><span>전체 대비 정시 비율</span><b>${s15.r28}<small>%</small></b></div><div><span>2027 대비</span><b class="${numCls(s15.di)}">${parseFloat(s15.di)>0?'+':''}${s15.di}<small>명</small></b><em>비율 ${s15.dr}%p</em></div>`:''}${gun?`<div class="kq-g"><span>모집군별 인원(일반전형)</span>${gunViz(gun)}</div>`:''}</div></div>
+    <div class="kq">${s15?`<div><span>2028 정시 인원</span><b>${s15.i28}<small>명</small></b></div><div><span>전체 대비 정시 비율</span><b>${s15.r28}<small>%</small></b></div><div><span>2027 대비</span><b class="${numCls(s15.di)}">${parseFloat(s15.di)>0?'+':''}${s15.di}<small>명</small></b><em>비율 ${s15.dr}%p</em></div>`:''}${gun?`<div class="kq-g"><span>모집군별 인원(수능위주 일반전형)</span>${gunViz(gun)}</div>`:''}</div></div>
     <section class="sec"><div class="sec-h">수능 영역별 반영비율 ${tablabel('16')}</div>${ratioViz(u)}<details class="raw"><summary>원문 표로 보기</summary>${renderRatioTable(u)}<div class="tfoot">※ 영어·한국사의 ‘감점/가산점’은 비율이 아닌 점수 조정 방식입니다. ‘( )’는 1과목 반영 또는 대체 비율입니다.</div></details></section>
     <section class="sec"><div class="sec-h">전형방법 ${tablabel('15')}</div>${renderMethodsTable(u)}</section>
     ${hasInq?`<section class="sec"><div class="sec-h">탐구영역 반영 방법 ${tablabel('17')}</div>${renderInquiryTable(u)}</section>`:''}
     <section class="sec"><div class="sec-h">영어 등급별 점수 ${tablabel('18')}</div>${engViz(u)}
-    ${u==='서강대'?'<div class="tfoot warn">※ 서강대 영어 가산점 7등급 49.5·8등급 46은 원문 표기 그대로(비단조)입니다.</div>':''}${u==='중앙대'?`<div class="tfoot">※ ${esc(B.english.note18)}</div>`:''}</section>
+    ${u==='중앙대'?`<div class="tfoot">※ ${esc(B.english.note18)}</div>`:''}</section>
     <div class="uc2-f">시행계획 단계 자료입니다. 최종 반영비율·영어 점수는 ${esc(u)} 2028학년도 정시모집요강으로 확인하세요. <a href="2028admission-plan-download.html" target="_blank" rel="noopener">시행계획 원문 ↗</a> <a href="jeongsi/" target="_blank" rel="noopener">2026 정시 입시결과 ↗</a></div></article>`;
   $('#ucard').innerHTML=h;renderCmpBar();
   if(location.hash!=='#lookup/'+encodeURIComponent(u))history.replaceState(null,'','#lookup/'+encodeURIComponent(u));
@@ -1142,17 +1129,10 @@ function openCmp(){
   if(!$('#cmpdlg').open)$('#cmpdlg').showModal();
 }
 
-/* ============ VIEW: 원문 이상치 ============ */
-function renderNotes(){
-  $('#view-notes').innerHTML=blk('notes-blk','!','원문 자체의 이상치(보존 항목)','',
-    `<p class="lead">아래 항목은 원문(시행계획 정리 자료)에 인쇄된 그대로의 수치·표기로, 임의로 수정하지 않고 보존했습니다. 상담 시 참고하시되 최종 수치는 대학별 모집요강에서 확인하시기 바랍니다.</p>`+
-    '<ul class="anoms">'+D.anomalies.map((a,i)=>`<li><span class="n">${i+1}</span><div>${esc(a)}</div></li>`).join('')+'</ul>');
-}
-
 /* ============ NAV / SEARCH / EVENTS ============ */
 function show(v){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
-  ['lookup','jeongsi','csat','notes'].forEach(x=>$('#view-'+x).hidden=(x!==v));
+  ['lookup','jeongsi','csat'].forEach(x=>$('#view-'+x).hidden=(x!==v));
   if(v!=='lookup') history.replaceState(null,'','#'+v); else if(LK.u) history.replaceState(null,'','#lookup/'+encodeURIComponent(LK.u));
   window.scrollTo({top:0,behavior:'auto'});
 }
@@ -1209,12 +1189,12 @@ window.addEventListener('scroll',()=>{
 $('#toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 
 // init
-renderLookupShell(); renderJeongsi(); renderCsat(); renderNotes();
+renderLookupShell(); renderJeongsi(); renderCsat();
 const h=decodeURIComponent(location.hash.replace('#',''));
 let first=null; try{first=localStorage.getItem('sn28.u')}catch(e){}
 const hu=h.startsWith('lookup/')?h.slice(7):null;
 selectUniv(D.meta.seoul15.includes(hu)?hu:(D.meta.seoul15.includes(first)?first:D.meta.seoul15[0]));
-if(['jeongsi','csat','notes'].includes(h)) show(h); else show('lookup');
+if(['jeongsi','csat'].includes(h)) show(h); else show('lookup');
 document.getElementById('cmpdlg').addEventListener('click',e=>{if(e.target.id==='cmpdlg')e.target.close()});
 document.addEventListener('keydown',e=>{if(document.querySelector('#view-lookup:not([hidden])')&&!/input|textarea|select/i.test(document.activeElement.tagName)&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const L=D.meta.seoul15;selectUniv(L[(L.indexOf(LK.u)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length])}});
 </script>

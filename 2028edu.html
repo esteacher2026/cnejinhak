@@ -12,7 +12,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2028학년도 입학전형 시행계획 — 교육대학교 9개교</title>
+<title>2028학년도 입학전형 시행계획 — 교육대학교 10개교</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -518,6 +518,7 @@
     --cj-border: rgba(24,72,160,0.18);
     --cj-border-acc: rgba(80,144,224,0.32);
   }
+  #page-jeonju { display: none; }
   #page-cheongju { display: none; }
 
   .cj-hero { position:relative; min-height:280px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:60px 60px 50px; border-bottom:1px solid var(--cj-border-acc); overflow:hidden; background:linear-gradient(135deg,var(--cj-bg-dark) 0%,#060c18 100%); }
@@ -636,6 +637,7 @@
     <option value="daegu">대구교육대학교</option>
     <option value="busan">부산교육대학교</option>
     <option value="jinju">진주교육대학교</option>
+    <option value="jeonju">전주교육대학교</option>
     <option value="cheongju">청주교육대학교</option>
     <option value="chuncheon">춘천교육대학교</option>
   </select>
@@ -678,7 +680,7 @@
         <div class="se-stat-card">
           <div class="se-stat-label">수시 합계</div>
           <div class="se-stat-value">245<span>명</span></div>
-          <div class="se-stat-delta delta-neu">정원내 228</div>
+          <div class="se-stat-delta delta-neu">정원내 205</div>
         </div>
         <div class="se-stat-card">
           <div class="se-stat-label">정시(나군)</div>
@@ -688,7 +690,7 @@
         <div class="se-stat-card">
           <div class="se-stat-label">수능 최저</div>
           <div class="se-stat-value" style="font-size:16px;">전형별 상이</div>
-          <div class="se-stat-delta delta-neu">교직인성 2개 합 6↑</div>
+          <div class="se-stat-delta delta-neu">교직인성 2개 합 6 이내</div>
         </div>
         <div class="se-stat-card">
           <div class="se-stat-label">모집시기</div>
@@ -759,7 +761,7 @@
           </div>
           <div class="se-key-box-gold">
             <div class="se-key-box-title">수능 최저</div>
-            <p>국·수·영·탐 중 2개 합 <strong>8등급 이내</strong> + 한국사 4등급↑</p>
+            <p>국·수·영·탐 중 2개 합 <strong>8등급 이내</strong> + 한국사 4등급 이내</p>
           </div>
         </div>
         <div class="se-panel">
@@ -770,7 +772,7 @@
           </div>
           <div class="se-key-box-gold">
             <div class="se-key-box-title">수능 최저</div>
-            <p>국·수·영·탐 중 2개 합 <strong>8등급 이내</strong> + 한국사 4등급↑</p>
+            <p>국·수·영·탐 중 2개 합 <strong>8등급 이내</strong> + 한국사 4등급 이내</p>
           </div>
         </div>
       </div>
@@ -853,7 +855,7 @@
     <div style="position:relative;z-index:1;width:100%;">
       <div class="gi-hero-label">Gyeongin National University of Education · 2028학년도 입학전형 시행계획</div>
       <h1>경인교육대학교<br><span>2028학년도</span> 대학입학전형</h1>
-      <div class="gi-hero-sub">초등교육과 · 경기도 안양시 · 2026년 4월 발표</div>
+      <div class="gi-hero-sub">초등교육과 · 인천광역시·경기도 안양시 · 2026년 4월 발표</div>
       <div class="gi-hero-badge">GINUE · 경인교대</div>
     </div>
   </div>
@@ -883,13 +885,13 @@
         </div>
         <div class="gi-stat-card">
           <div class="gi-stat-label">정시(나군)</div>
-          <div class="gi-stat-value">171<span>명</span></div>
-          <div class="gi-stat-delta delta-pos">2026 이월 2명 포함</div>
+          <div class="gi-stat-value">181<span>명</span></div>
+          <div class="gi-stat-delta delta-pos">일반학생 171명(2026 이월 2명 포함)</div>
         </div>
         <div class="gi-stat-card">
           <div class="gi-stat-label">수능 최저</div>
           <div class="gi-stat-value" style="font-size:14px;">교과전형 적용</div>
-          <div class="gi-stat-delta delta-neu">4개 영역 합 14↑</div>
+          <div class="gi-stat-delta delta-neu">4개 영역 합 14 이내</div>
         </div>
         <div class="gi-stat-card">
           <div class="gi-stat-label">성비 적용</div>
@@ -907,7 +909,9 @@
           <tr><td>학생부종합 농어촌학생전형</td><td>21명</td><td>정원 외</td></tr>
           <tr><td>학생부종합 장애인학생전형</td><td>20명</td><td>정원 외</td></tr>
           <tr><td>학생부종합 서해5도학생전형</td><td>3명</td><td>정원 외</td></tr>
-          <tr><td colspan="1" style="color:var(--gi-purple);font-weight:500;">정시(나)</td><td><strong style="color:var(--gi-text-accent)">수능 일반학생전형</strong></td><td><strong style="color:#fff">171명</strong></td><td>정원 내</td></tr>
+          <tr><td rowspan="3" style="color:var(--gi-purple);font-weight:500;">정시(나)</td><td><strong style="color:var(--gi-text-accent)">수능 일반학생전형</strong></td><td><strong style="color:#fff">171명</strong></td><td>정원 내</td></tr>
+          <tr><td>수능 저소득층학생전형</td><td>7명</td><td>정원 외</td></tr>
+          <tr><td>탈북학생전형</td><td>3명</td><td>정원 외 (전형기간 자율)</td></tr>
         </tbody>
       </table>
     </div>
@@ -916,7 +920,7 @@
       <div class="gi-section-title">📋 수시모집 전형방법</div>
       <div class="two-col">
         <div class="gi-panel">
-          <div class="gi-panel-title">📚 학생부종합 교직적성전형 (225명)</div>
+          <div class="gi-panel-title">📚 학생부종합 교직적성전형 (225명) — 그 외 학생부종합전형도 같은 방법</div>
           <div class="gi-key-box">
             <div class="gi-key-box-title">1단계 (250%)</div>
             <p>서류평가 <strong>100%</strong> (1,000점)</p>
@@ -951,7 +955,7 @@
     </div>
 
     <div class="gi-section" id="gi-jeongsi">
-      <div class="gi-section-title">🎯 정시모집 — 나군 (171명)</div>
+      <div class="gi-section-title">🎯 정시모집 — 나군 (181명)</div>
       <div class="two-col">
         <div class="gi-panel">
           <div class="gi-panel-title">수능 일반학생전형 (171명)</div>
@@ -965,9 +969,13 @@
           </div>
         </div>
         <div class="gi-panel">
-          <div class="gi-panel-title">탈북학생전형 (3명)</div>
+          <div class="gi-panel-title">정원 외 전형 (10명)</div>
           <div class="gi-key-box">
-            <div class="gi-key-box-title">전형방법</div>
+            <div class="gi-key-box-title">저소득층학생전형 (7명)</div>
+            <p>수능성적 <strong>90%</strong> + 출결 <strong>10%</strong> (한국사 5등급 이하는 등급별 감점)</p>
+          </div>
+          <div class="gi-key-box">
+            <div class="gi-key-box-title">탈북학생전형 (3명)</div>
             <p>면접평가 <strong>100%</strong> (수능 미반영)</p>
           </div>
           <div class="gi-key-box-gold">
@@ -1066,14 +1074,14 @@
       <table class="gj-table">
         <thead><tr><th>모집시기</th><th>전형명</th><th>모집인원</th><th>정원구분</th><th>비고</th></tr></thead>
         <tbody>
-          <tr><td rowspan="7" style="color:var(--gj-cyan);font-weight:500;">수시</td><td><strong style="color:var(--gj-text-accent)">교직적성인재</strong></td><td><strong style="color:#fff">25명</strong></td><td>정원 내</td><td>3배수 선발</td></tr>
+          <tr><td rowspan="6" style="color:var(--gj-cyan);font-weight:500;">수시</td><td><strong style="color:var(--gj-text-accent)">교직적성인재</strong></td><td><strong style="color:#fff">25명</strong></td><td>정원 내</td><td>3배수 선발</td></tr>
           <tr><td><strong style="color:var(--gj-text-accent)">지역인재선발</strong> <span class="tag-new">충남·세종·대전</span></td><td><strong style="color:#fff">185명</strong></td><td>정원 내</td><td>1.5배수 선발</td></tr>
           <tr><td>국가보훈대상자</td><td>5명</td><td>정원 내</td><td>2배수 선발</td></tr>
           <tr><td>농어촌학생</td><td>14명</td><td>정원 외</td><td>2배수 선발</td></tr>
           <tr><td>기회균형선발</td><td>5명</td><td>정원 외</td><td>2배수 선발</td></tr>
           <tr><td>장애인 등 대상자</td><td>3명</td><td>정원 외</td><td>2배수 선발</td></tr>
+          <tr><td rowspan="2" style="color:var(--gj-cyan);font-weight:500;">정시(나)</td><td><strong style="color:var(--gj-text-accent)">일반학생</strong></td><td><strong style="color:#fff">99명</strong></td><td>정원 내</td><td>2배수 선발</td></tr>
           <tr><td>만학도</td><td>5명</td><td>정원 외</td><td>만 30세 이상</td></tr>
-          <tr><td colspan="1" style="color:var(--gj-cyan);font-weight:500;">정시(나)</td><td><strong style="color:var(--gj-text-accent)">일반학생</strong></td><td><strong style="color:#fff">99명</strong></td><td>정원 내</td><td>2배수 선발</td></tr>
         </tbody>
       </table>
     </div>
@@ -1129,7 +1137,7 @@
           <div class="gj-panel-title">만학도전형 (정원외 5명)</div>
           <div class="gj-key-box">
             <div class="gj-key-box-title">전형방법</div>
-            <p>수능 90% + 면접 10% (일괄합산)</p>
+            <p>일반학생전형과 같음 (1단계 수능 100% → 2단계 수능 90% + 면접 10%)</p>
           </div>
           <div class="gj-key-box">
             <div class="gj-key-box-title">지원 자격</div>
@@ -1223,18 +1231,19 @@
         </div>
         <div class="gw-stat-card">
           <div class="gw-stat-label">특수 전형</div>
-          <div class="gw-stat-value" style="font-size:14px;">전남 교육감</div>
+          <div class="gw-stat-value" style="font-size:14px;">전남광주교육감</div>
           <div class="gw-stat-delta delta-neu">추천·다문화 60명</div>
         </div>
       </div>
       <table class="gw-table">
         <thead><tr><th>모집시기</th><th>전형명</th><th>모집인원</th><th>정원구분</th></tr></thead>
         <tbody>
-          <tr><td rowspan="10" style="color:var(--gw-yellow);font-weight:500;">수시</td><td><strong style="color:var(--gw-text-accent)">교직적성우수자전형</strong></td><td><strong style="color:#fff">50명</strong></td><td>정원 내</td></tr>
-          <tr><td>다문화전형</td><td>5명</td><td>정원 내</td></tr>
-          <tr><td><strong style="color:var(--gw-text-accent)">전남교육감추천전형</strong> <span class="tag-new">장학+의무복무</span></td><td><strong style="color:#fff">50명</strong></td><td>정원 내</td></tr>
-          <tr><td>전남교육감다문화전형</td><td>10명</td><td>정원 내</td></tr>
-          <tr><td><strong style="color:var(--gw-text-accent)">지역인재전형</strong> <span class="tag-change">50→60 확대</span></td><td><strong style="color:#fff">60명</strong></td><td>정원 내</td></tr>
+          <tr><td rowspan="11" style="color:var(--gw-yellow);font-weight:500;">수시</td><td><strong style="color:var(--gw-text-accent)">학생부교과(지역인재전형)</strong></td><td><strong style="color:#fff">50명</strong></td><td>정원 내</td></tr>
+          <tr><td><strong style="color:var(--gw-text-accent)">교직적성우수자전형</strong> <span class="tag-change">53→50 축소</span></td><td><strong style="color:#fff">50명</strong></td><td>정원 내</td></tr>
+          <tr><td>다문화전형 <span class="tag-change">교과→종합</span></td><td>5명</td><td>정원 내</td></tr>
+          <tr><td><strong style="color:var(--gw-text-accent)">전남광주교육감추천전형</strong> <span class="tag-new">장학+의무복무</span> <span class="tag-change">60→50 축소</span></td><td><strong style="color:#fff">50명</strong></td><td>정원 내</td></tr>
+          <tr><td>전남광주교육감다문화전형</td><td>10명</td><td>정원 내</td></tr>
+          <tr><td><strong style="color:var(--gw-text-accent)">학생부종합(지역인재전형)</strong> <span class="tag-change">50→60 확대</span></td><td><strong style="color:#fff">60명</strong></td><td>정원 내</td></tr>
           <tr><td>사회통합전형</td><td>7명</td><td>정원 내</td></tr>
           <tr><td>농어촌학생전형 <span class="tag-change">7→9 확대</span></td><td>9명</td><td>정원 외</td></tr>
           <tr><td>기초/차상위/한부모전형 <span class="tag-change">10→6 축소</span></td><td>6명</td><td>정원 외</td></tr>
@@ -1250,6 +1259,17 @@
       <div class="gw-section-title">📋 수시모집 전형방법</div>
       <div class="two-col">
         <div class="gw-panel">
+          <div class="gw-panel-title">📖 학생부교과(지역인재전형) (50명) — 일괄합산</div>
+          <div class="gw-key-box">
+            <div class="gw-key-box-title">전형방법</div>
+            <p>교과성적 <strong>80%</strong> (800점) + 교과 정성평가 <strong>20%</strong> (200점)</p>
+          </div>
+          <div class="gw-key-box">
+            <div class="gw-key-box-title">교과성적 반영</div>
+            <p>석차등급이 표기된 전 과목 (성취도는 정성평가에 반영)</p>
+          </div>
+        </div>
+        <div class="gw-panel">
           <div class="gw-panel-title">📚 교직적성우수자전형 / 다문화 / 기초차상위 / 농어촌 (일괄합산)</div>
           <div class="gw-key-box">
             <div class="gw-key-box-title">전형방법</div>
@@ -1257,20 +1277,27 @@
           </div>
         </div>
         <div class="gw-panel">
-          <div class="gw-panel-title">🎓 전남교육감추천 / 지역인재 / 사회통합 / 장애인 / 만학도 (다단계)</div>
+          <div class="gw-panel-title">🎓 전남광주교육감추천·다문화 / 종합 지역인재 / 사회통합 / 장애인 / 만학도 (다단계)</div>
           <div class="gw-key-box">
             <div class="gw-key-box-title">1단계 선발</div>
-            <p>서류평가 <strong>100%</strong> → 전형별 배수 선발 (250~400%)</p>
+            <p>서류평가 <strong>100%</strong> → 전남광주교육감추천·다문화, 지역인재 250% / 사회통합, 장애인, 만학도 400%</p>
           </div>
           <div class="gw-key-box">
             <div class="gw-key-box-title">2단계</div>
             <p>서류평가 <strong>70%</strong> + 면접평가 <strong>30%</strong> (대면 면접)</p>
           </div>
         </div>
-      </div>
-      <div class="gw-key-box" style="margin-top:16px;">
-        <div class="gw-key-box-title">🌟 전남교육감추천전형 특이사항</div>
-        <p>전라남도교육청에서 4년간 장학금 지급 + 졸업 후 전라남도 초등교사 임용시험 응시 및 임용 후 <strong>5년간 의무 복무</strong></p>
+        <div class="gw-panel">
+          <div class="gw-panel-title">🌟 전남광주교육감추천·다문화전형 특이사항</div>
+          <div class="gw-key-box">
+            <div class="gw-key-box-title">장학금과 의무 복무</div>
+            <p>전라남도교육청에서 4년간 장학금 지급 + 졸업 후 전라남도 초등교사 임용시험 응시 및 임용 후 <strong>5년간 의무 복무</strong></p>
+          </div>
+          <div class="gw-key-box">
+            <div class="gw-key-box-title">전형명</div>
+            <p>2026년 4월 시행계획에는 전남교육감추천전형·전남교육감다문화전형으로 안내</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1424,9 +1451,9 @@
           </div>
         </div>
         <div class="dg-panel">
-          <div class="dg-panel-title">🎓 지역인재 / 국가보훈 / 다문화 (2배수)</div>
+          <div class="dg-panel-title">🎓 지역인재 / 국가보훈 / 다문화 / 농어촌 / 장애인 / 재외국민</div>
           <div class="dg-key-box">
-            <div class="dg-key-box-title">1단계 (2배수)</div>
+            <div class="dg-key-box-title">1단계 (2배수, 농어촌학생은 3배수)</div>
             <p>서류평가 <strong>100%</strong></p>
           </div>
           <div class="dg-key-box">
@@ -1601,7 +1628,7 @@
             <strong>S</strong> 자기관리역량</p>
           </div>
           <div class="bs-key-box">
-            <div class="bs-key-box-title">면접평가 역량</div>
+            <div class="bs-key-box-title">면접평가 역량 (학생 3명 내외 대상)</div>
             <p><strong>C</strong> 의사소통역량<br>
             <strong>P</strong> 교직 인성 및 전문성 개발 역량<br>
             <strong>A</strong> 창의융합역량</p>
@@ -1630,8 +1657,8 @@
           <div class="bs-panel-title">면접고사 평가기준</div>
           <div class="bs-key-box">
             <div class="bs-key-box-title">평가방법</div>
-            <p>3명 내외 집단면접 / COMPASS 기반<br>
-            의사소통역량, 교직인성, 창의융합역량 평가</p>
+            <p>COMPASS 인재상 지표를 바탕으로 예비교사의 자질 평가<br>
+            의사소통역량, 교직 인성 및 전문성 개발 역량, 창의융합역량</p>
           </div>
         </div>
       </div>
@@ -1652,7 +1679,7 @@
           <tr>
             <td style="color:var(--bs-rose);font-weight:500;">활용지표</td>
             <td>표준점수</td>
-            <td>표준점수 (등급환산)</td>
+            <td>표준점수</td>
             <td>등급 환산점수</td>
             <td>표준점수</td>
           </tr>
@@ -1840,6 +1867,177 @@
 
 
 <!-- ══════════════════════════════════════════════
+     전주교육대학교
+══════════════════════════════════════════════ -->
+<div id="page-jeonju">
+  <div class="cj-hero">
+    <div class="cj-hero-grid"></div>
+    <div style="position:relative;z-index:1;width:100%;">
+      <div class="cj-hero-label">Jeonju National University of Education · 2028학년도 입학전형 시행계획</div>
+      <h1>전주교육대학교<br><span>2028학년도</span> 대학입학전형</h1>
+      <div class="cj-hero-sub">초등교육과 · 전북특별자치도 전주시 · 2026년 3월 발표</div>
+      <div class="cj-hero-badge">JNUE · 전주교대</div>
+    </div>
+  </div>
+
+  <nav class="cj-nav">
+    <div class="cj-nav-inner">
+      <a class="cj-nav-link" href="#jn-overview">전형 개요</a>
+      <a class="cj-nav-link" href="#jn-susi">수시모집</a>
+      <a class="cj-nav-link" href="#jn-jeongsi">정시모집</a>
+      <a class="cj-nav-link" href="#jn-score">수능 반영</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="cj-section" id="jn-overview">
+      <div class="cj-section-title">📊 2028학년도 전형 개요</div>
+      <div class="cj-stat-row">
+        <div class="cj-stat-card">
+          <div class="cj-stat-label">총 모집인원</div>
+          <div class="cj-stat-value">290<span>명</span></div>
+          <div class="cj-stat-delta delta-neu">수시 206 + 정시 84</div>
+        </div>
+        <div class="cj-stat-card">
+          <div class="cj-stat-label">수시 정원내</div>
+          <div class="cj-stat-value">173<span>명</span></div>
+          <div class="cj-stat-delta delta-neu">교직적성우수자 48명</div>
+        </div>
+        <div class="cj-stat-card">
+          <div class="cj-stat-label">정시(나군)</div>
+          <div class="cj-stat-value">84<span>명</span></div>
+          <div class="cj-stat-delta delta-neu">일반학생 79명</div>
+        </div>
+        <div class="cj-stat-card">
+          <div class="cj-stat-label">지역인재</div>
+          <div class="cj-stat-value">115<span>명</span></div>
+          <div class="cj-stat-delta delta-neu">전북특별자치도</div>
+        </div>
+        <div class="cj-stat-card">
+          <div class="cj-stat-label">수능 최저</div>
+          <div class="cj-stat-value" style="font-size:16px;">없음</div>
+          <div class="cj-stat-delta delta-neu">전 전형 미적용</div>
+        </div>
+      </div>
+      <table class="cj-table">
+        <thead><tr><th>모집시기</th><th>전형명</th><th>모집인원</th><th>정원구분</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="8" style="color:var(--cj-steel);font-weight:500;">수시</td><td><strong style="color:var(--cj-text-accent)">학생부종합(교직적성우수자)</strong></td><td><strong style="color:#fff">48명</strong></td><td>정원 내</td></tr>
+          <tr><td><strong style="color:var(--cj-text-accent)">학생부종합(지역인재선발)</strong></td><td><strong style="color:#fff">115명</strong></td><td>정원 내</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅰ(국가보훈대상자)</td><td>5명</td><td>정원 내</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅰ(다문화가정자녀)</td><td>5명</td><td>정원 내</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅱ(농어촌학생)</td><td>11명</td><td>정원 외</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅱ(기회균형선발)</td><td>4명</td><td>정원 외</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅱ(장애인등 대상자)</td><td>8명</td><td>정원 외</td></tr>
+          <tr><td>학생부종합 고른기회전형Ⅱ(만학도전형)</td><td>10명</td><td>정원 외</td></tr>
+          <tr><td rowspan="2" style="color:var(--cj-steel);font-weight:500;">정시(나)</td><td><strong style="color:var(--cj-text-accent)">수능(일반학생)</strong></td><td><strong style="color:#fff">79명</strong></td><td>정원 내</td></tr>
+          <tr><td>수능 고른기회전형Ⅱ(만학도전형)</td><td>5명</td><td>정원 외</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cj-section" id="jn-susi">
+      <div class="cj-section-title">📋 수시모집 전형방법</div>
+      <div class="two-col">
+        <div class="cj-panel">
+          <div class="cj-panel-title">📚 교직적성우수자 (48명) — 2단계 면접</div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">1단계 (400%)</div>
+            <p>서류평가 <strong>100%</strong> (700점)</p>
+          </div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">2단계 (최종)</div>
+            <p>1단계 점수 <strong>70%</strong> (700점) + 면접 <strong>30%</strong> (300점)</p>
+          </div>
+          <div class="cj-key-box-gold">
+            <div class="cj-key-box-title">학교폭력 조치사항</div>
+            <p>1호: 1단계 점수 100점 감점 / 2호: 150점 감점 / 3호: 200점 감점<br>
+            <strong style="color:#f87171;">4~9호: 부적격(지원 자격 제한)</strong></p>
+          </div>
+        </div>
+        <div class="cj-panel">
+          <div class="cj-panel-title">🎓 지역인재선발 (115명) — 2단계 면접</div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">1단계 (300%)</div>
+            <p>서류평가 <strong>100%</strong> (700점)</p>
+          </div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">2단계 (최종)</div>
+            <p>1단계 점수 <strong>70%</strong> (700점) + 면접 <strong>30%</strong> (300점)</p>
+          </div>
+          <div class="cj-key-box-gold">
+            <div class="cj-key-box-title">지원 자격</div>
+            <p>전북특별자치도 소재 정규 고등학교에 입학하여 고교 3년 전 교육과정을 이수한 졸업(예정)자</p>
+          </div>
+        </div>
+      </div>
+      <div class="cj-panel" style="margin-top:16px;">
+        <div class="cj-panel-title">🤝 고른기회전형Ⅰ·Ⅱ (국가보훈대상자·다문화가정자녀·농어촌학생·기회균형선발·장애인등 대상자)</div>
+        <div class="two-col">
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">1단계 (200%)</div>
+            <p>서류평가 <strong>100%</strong> (700점)</p>
+          </div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">2단계 (최종)</div>
+            <p>1단계 점수 <strong>70%</strong> + 면접 <strong>30%</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cj-section" id="jn-jeongsi">
+      <div class="cj-section-title">🎯 정시모집 — 나군 일반학생 (79명)</div>
+      <div class="two-col">
+        <div class="cj-panel">
+          <div class="cj-panel-title">수능위주(일반학생) — 면접 실시</div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">1단계</div>
+            <p>수능성적 <strong>100%</strong> (900점)</p>
+          </div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">2단계 (최종)</div>
+            <p>1단계 점수 <strong>90%</strong> (900점) + 면접 <strong>10%</strong> (100점)</p>
+          </div>
+          <div class="cj-key-box-gold">
+            <div class="cj-key-box-title">학교폭력 조치사항</div>
+            <p>1호: 1단계 점수 100점 감점 / 2호: 150점 감점 / 3호: 200점 감점<br>
+            <strong style="color:#f87171;">4~9호: 부적격(지원 자격 제한)</strong></p>
+          </div>
+        </div>
+        <div class="cj-panel">
+          <div class="cj-panel-title">고른기회전형Ⅱ (정원 외)</div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">전형방법</div>
+            <p>일반학생과 같음 (1단계 수능 100%, 2단계 1단계 점수 90% + 면접 10%)</p>
+          </div>
+          <div class="cj-key-box">
+            <div class="cj-key-box-title">해당 전형</div>
+            <p>만학도전형 5명 / 농어촌학생·기회균형선발·장애인등 대상자는 수시 미충원 시 선발</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cj-section" id="jn-score">
+      <div class="cj-section-title">📝 정시 수능 영역별 반영비율</div>
+      <table class="cj-table">
+        <thead><tr><th>영역</th><th>국어</th><th>수학</th><th>영어</th><th>탐구(사회+과학)</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--cj-steel);font-weight:500;">반영비율</td><td><strong style="color:#fff">25%</strong></td><td><strong style="color:#fff">25%</strong></td><td><strong style="color:#fff">25%</strong></td><td><strong style="color:#fff">25%</strong></td></tr>
+          <tr><td style="color:var(--cj-steel);font-weight:500;">활용지표</td><td>백분위</td><td>백분위</td><td>등급 환산점수</td><td>백분위 (2과목 평균)</td></tr>
+          <tr><td colspan="5" style="color:var(--cj-text-sub);font-size:12px;">영어: 1등급 225 / 2등급 202.5 / 3등급 180 / 4등급 157.5 / 5등급 112.5 / 6등급 90 / 7등급 67.5 / 8등급 45 / 9등급 0점</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="cj-footer">
+    ※ 본 자료는 2028학년도 전주교육대학교 대학입학전형 시행계획(2026.03 기준)이며, 변경될 수 있습니다.
+  </div>
+</div><!-- /page-jeonju -->
+
+
+<!-- ══════════════════════════════════════════════
      청주교육대학교
 ══════════════════════════════════════════════ -->
 <div id="page-cheongju">
@@ -1940,7 +2138,7 @@
         </div>
       </div>
       <div class="cj-panel" style="margin-top:16px;">
-        <div class="cj-panel-title">🤝 그 외 전형 (국가보훈·다문화·농어촌·장애인·기회균형) — 3단계 선발</div>
+        <div class="cj-panel-title">🤝 그 외 전형 (국가보훈·다문화·농어촌·장애인·기회균형) — 2단계 면접</div>
         <div class="two-col">
           <div class="cj-key-box">
             <div class="cj-key-box-title">1단계 (300%)</div>
@@ -2029,7 +2227,7 @@
     <div style="position:relative;z-index:1;width:100%;">
       <div class="cc-hero-label">Chuncheon National University of Education · 2028학년도 입학전형 시행계획</div>
       <h1>춘천교육대학교<br><span>2028학년도</span> 대학입학전형</h1>
-      <div class="cc-hero-sub">초등교육학과 · 강원도 춘천시 · 2026년 4월 발표</div>
+      <div class="cc-hero-sub">초등교육학과 · 강원특별자치도 춘천시 · 2026년 4월 발표</div>
       <div class="cc-hero-badge">CNUE · 춘천교대</div>
     </div>
   </div>
@@ -2077,15 +2275,15 @@
       <table class="cc-table">
         <thead><tr><th>모집시기</th><th>전형명</th><th>모집인원</th><th>수능 최저</th></tr></thead>
         <tbody>
-          <tr><td rowspan="7" style="color:var(--cc-lavender);font-weight:500;">수시</td><td><strong style="color:var(--cc-text-accent)">학생부종합(교직적·인성인재)</strong></td><td><strong style="color:#fff">96명</strong></td><td>3개 영역 합 9↑</td></tr>
-          <tr><td><strong style="color:var(--cc-text-accent)">학생부종합(강원교육인재)</strong></td><td><strong style="color:#fff">60명</strong></td><td>3개 영역 합 10↑</td></tr>
-          <tr><td>학생부종합(국가보훈대상자)</td><td>4명</td><td>3개 영역 합 12↑</td></tr>
-          <tr><td>학생부종합(다문화가정의 자녀)</td><td>2명</td><td>3개 영역 합 14↑</td></tr>
-          <tr><td>학생부종합(농어촌학생)</td><td>12명</td><td>3개 영역 합 12↑</td></tr>
-          <tr><td>학생부종합(기초생활·차상위)</td><td>5명</td><td>3개 영역 합 12↑</td></tr>
-          <tr><td>학생부종합(특수교육대상자)</td><td>5명</td><td>3개 영역 합 14↑</td></tr>
-          <tr><td rowspan="2" style="color:var(--cc-lavender);font-weight:500;">정시(나)</td><td><strong style="color:var(--cc-text-accent)">수능(일반학생)</strong></td><td><strong style="color:#fff">120명</strong></td><td>3개 영역 합 14↑</td></tr>
-          <tr><td>수능(만학도) <span class="tag-new">신설</span></td><td>10명</td><td>3개 영역 합 14↑</td></tr>
+          <tr><td rowspan="7" style="color:var(--cc-lavender);font-weight:500;">수시</td><td><strong style="color:var(--cc-text-accent)">학생부종합(교직적·인성인재)</strong></td><td><strong style="color:#fff">96명</strong></td><td>3개 영역 합 9 이내</td></tr>
+          <tr><td><strong style="color:var(--cc-text-accent)">학생부종합(강원교육인재)</strong></td><td><strong style="color:#fff">60명</strong></td><td>3개 영역 합 10 이내</td></tr>
+          <tr><td>학생부종합(국가보훈대상자)</td><td>4명</td><td>3개 영역 합 12 이내</td></tr>
+          <tr><td>학생부종합(다문화가정의 자녀)</td><td>2명</td><td>3개 영역 합 12 이내</td></tr>
+          <tr><td>학생부종합(농어촌학생)</td><td>12명</td><td>3개 영역 합 12 이내</td></tr>
+          <tr><td>학생부종합(기초생활·차상위)</td><td>5명</td><td>3개 영역 합 12 이내</td></tr>
+          <tr><td>학생부종합(특수교육대상자)</td><td>5명</td><td>3개 영역 합 14 이내</td></tr>
+          <tr><td rowspan="2" style="color:var(--cc-lavender);font-weight:500;">정시(나)</td><td><strong style="color:var(--cc-text-accent)">수능(일반학생)</strong></td><td><strong style="color:#fff">120명</strong></td><td>3개 영역 합 14 이내</td></tr>
+          <tr><td>수능(만학도) <span class="tag-new">신설</span></td><td>10명</td><td>3개 영역 합 14 이내</td></tr>
         </tbody>
       </table>
     </div>
@@ -2114,10 +2312,10 @@
           <table class="cc-table" style="font-size:12px;">
             <thead><tr><th>전형</th><th>기준</th><th>한국사</th></tr></thead>
             <tbody>
-              <tr><td>교직적·인성</td><td>3개 영역 합 <strong style="color:#fff">9</strong>이내</td><td rowspan="7">4등급↑</td></tr>
+              <tr><td>교직적·인성</td><td>3개 영역 합 <strong style="color:#fff">9</strong>이내</td><td rowspan="7">4등급 이내</td></tr>
               <tr><td>강원교육인재</td><td>3개 영역 합 <strong style="color:#fff">10</strong>이내</td></tr>
               <tr><td>국가보훈</td><td>3개 영역 합 <strong style="color:#fff">12</strong>이내</td></tr>
-              <tr><td>다문화</td><td>3개 영역 합 <strong style="color:#fff">14</strong>이내</td></tr>
+              <tr><td>다문화</td><td>3개 영역 합 <strong style="color:#fff">12</strong>이내</td></tr>
               <tr><td>농어촌</td><td>3개 영역 합 <strong style="color:#fff">12</strong>이내</td></tr>
               <tr><td>기초생활·차상위</td><td>3개 영역 합 <strong style="color:#fff">12</strong>이내</td></tr>
               <tr><td>특수교육대상자</td><td>3개 영역 합 <strong style="color:#fff">14</strong>이내</td></tr>
@@ -2224,8 +2422,8 @@
           </tr>
           <tr>
             <td style="color:var(--cc-lavender);font-weight:500;">정시 수능최저</td>
-            <td>3개 영역 합 14↑</td>
-            <td>3개 영역 합 14↑ (동일)</td>
+            <td>3개 영역 합 14 이내</td>
+            <td>3개 영역 합 14 이내 (동일)</td>
           </tr>
           <tr>
             <td style="color:var(--cc-lavender);font-weight:500;">면접</td>
@@ -2238,14 +2436,14 @@
   </div>
   <div class="cc-footer">
     ※ 본 자료는 2028학년도 춘천교육대학교 대학입학전형 시행계획(2026.04 기준)이며, 변경될 수 있습니다.<br>
-    입학처: <strong>033-260-6081~3</strong> | 강원도 춘천시 공지로 126
+    입학처: <strong>033-260-6081~3</strong> | 강원특별자치도 춘천시 공지로 126
   </div>
 </div><!-- /page-chuncheon -->
 
 
 <script>
 function switchUniv(val) {
-  ['seoul','gyeongin','gongju','gwangju','daegu','busan','jinju','cheongju','chuncheon'].forEach(function(id) {
+  ['seoul','gyeongin','gongju','gwangju','daegu','busan','jinju','jeonju','cheongju','chuncheon'].forEach(function(id) {
     var el = document.getElementById('page-' + id);
     if(el) el.style.display = (val === id) ? 'block' : 'none';
   });
@@ -2257,6 +2455,7 @@ function switchUniv(val) {
     'daegu':     '#051008',
     'busan':     '#120508',
     'jinju':     '#100c02',
+    'jeonju':    '#050a14',
     'cheongju':  '#050a14',
     'chuncheon': '#0a0614'
   };
@@ -2264,7 +2463,7 @@ function switchUniv(val) {
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 // 초기 상태
-['gyeongin','gongju','gwangju','daegu','busan','jinju','cheongju','chuncheon'].forEach(function(id) {
+['gyeongin','gongju','gwangju','daegu','busan','jinju','jeonju','cheongju','chuncheon'].forEach(function(id) {
   var el = document.getElementById('page-' + id);
   if(el) el.style.display = 'none';
 });
