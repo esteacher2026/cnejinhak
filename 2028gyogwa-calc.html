@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 입력한 성적이 밖으로 나가지 않도록 통신·양식 전송·바깥 그림을 모두 막는다. 글꼴만 cdn.jsdelivr.net에서 받는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>2028학년도 학생부교과전형 교과 환산점수 산출</title>
+<meta name="description" content="과목별 석차등급과 성취도를 입력하면 2028학년도 학생부교과전형의 대학별 교과 환산점수와 성취도에 따른 점수 변화를 산출합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EST 진학정보실">
+<meta property="og:title" content="2028학년도 학생부교과전형 교과 환산점수 산출">
+<meta property="og:description" content="과목별 석차등급과 성취도를 입력하면 성취도를 반영하는 대학의 교과 환산점수와 성취도에 따른 점수 변화를 산출합니다.">
+<meta property="og:url" content="https://jinhak.esteacher.kr/2028gyogwa-calc.html">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAKb0lEQVR4nLVXe5RVZfl+3vf79j7XmTMXGEBAoCRSC8vRJG+TaVYwDILrHMsS5QfNGKV2deWy5eHUWq1WNzRLnXEWKl2sOQkCg7ZCo5EyS/l5nVEEJiCH2zjXM+e29/6+tz9mBEJq2Vr1/v1++3n2812e5wX+k0p2KCQ71H+zn97xh7JJC5AQgDNXd8R7+8bmB9acKxZzrJXJYIAJIwQcUKyen1rNzx14aMWwnLT+PyQghGSWkU0ZAuAuab88sLTCGvtxUe4ktiUABIaMWJEQgVwhsLALWDPIRL9zObiztLnlLwIA6TQjk7HvjMBEMwGINrVfVrS0RoBLiQha/O5wSO9WkIJiHCoHMttaGXM0B76V2ojLB3NFs8BYnm7BNcx2/XTKfW3/pi8Pj6uRMv+ewETT/M+uj7066n8vEL2axAeJyUdd3koEtuCash+8G0IREalUYh0Bl4VRcjQ/H1I47Cg+OJg311gVOh1iXq92/CUDG1peO1GJtxOYAK9Ydu/cgu9kja48x/GHeyIu7fIDmSvEnh/YcyxoEJAdWsxrvo7uhVubQ3l0ujK58y34Ymacppl6Q8q+DECN+fxJEIbiylw8+mjL3hMVfht41eKfzh9F5LciMs1l82xFRL9SKNv3+MLzjMELmu3ddaHKbX3ZVFEACFCJmfgICthFA9jVcP0D4acHbZOxyLBSdSHl98RD/NKRHFYzbPclk/R5XbP3eciskeMEJhhNSbbN6S+qZyzpuuqQ94hmdSBXMkt8y75iudXfvGqzAGAAtiGtXzv04BWTvLFsBBIvE6MvWvGh93f/7VkGcOVNd4W29cYesqSuSYTMRmvFyQW6UVvvu/7WltvQkNZ04mlviOadPw4Ez1jhM6vCdrMRdouB1BtjnpsdxfW92ZaRt+719uxP6TJ0BW/Mqe2aDlw6ZAwCwPei1e+bMWV5b7IfnO3JeASAFrVt1IyGqQnn3r4h/7NWaFptyM56c2PLITpR+lDjfXeWddUtyh/JT6pw1g/l/YVG+Enb+bmVAgANaY2uTAAAzfX1TtvORiMzM5dD+FaQWx6O16ytfvXgkwzAHlMVSCyZXZnzy68I66iYIAY35mpTvDXobP4+vQWeuLr9g6Oefo5s+e+wAuvEZrm2mPU7m1OS7FA4q1uO3eGJNQRAPrXtgyj23QCLcyGsFQXkwL+3tKXlISDNaACjKxO4i1u/6umqHyhv8M8W7jkE/wXZeuNF/NYRyBX9jJDD1kq1sFPFpnxgTh2vFAgdBxcChJBNmfCSdZeoJQ9sc/IHfsGBN0ObUl7BW2BIX1AO7P2xpffUARmLurMFEIo4eiN5I2Vj+cMCRMViXvy6h2oZ2ZSpaGqfJ+QudJHfoxXlRIcTIfZv3rVuVQ4NaxQyGYt0msefYhJncdtdRuiHRLTuqnDF+2Vr89XmsRs/ATEdAAVgjFVU+QLBOHmQXKkq9sPaQ8w0GtW2C0BFaTA/mwGgaM01UK5KRPQzzKTJy71Y2vL5TUgm1fiej9+QycmOuF5035MAqQtH9l3oP3rDw9lsykiywxUAYm0NnIhGOdZ++IFb+kE4ptxvxl+/ASIOYiG1h1ixZZ3QBMAYadRU7FOsiz7HpyiVSwcAcPSsccnTazBl7/rY4PDQdiL6pbflc2u7ADrmdNmUV9HUesEYRT6K4eKrs67+VT++cMk6zvGPepd3vYJkipGFAaAI1liQFREmS5ZnXntPtQDzwor35UtmnngFE3P1NgDAR2CRzDJlMnZgqLAZhCe8zpa1SKbdCWCLo90kIpQXult8jakXPP17W3NwjURohRHvuvFDm8Wl6e1axE7TCv0QVEGAsLYD/GYxdDoRx1nJQCmQWWT9I1eqiv0AgD+AkU0Z1dh6uwidFmxpuQ31rQ6yGR+AoL5VoysTuE2t35bw5PO1V/5CYsGO140fdu1gGQy1AwCQgnn+xf2zoEJTHKb+kmdnCEzOdXGATWBqAYJiHhGLGIgP/yabMkh2KHRlTG1T+2lW8G2t1WoBCO+qthPgDna2+OElrdcG7qTbneKRNcETK+57van7x2SlAA8vLl9++WNobnYAoBCUPkFKS9hRu8qW5hLQM5xtGeHAChPBKqKiEGmQjFtld7cCIMOB+ToEA97mVduPyT4B7i5qW+oh8gvHH/mK33ljBgBmr78oyQ7FQ8q5NkPHHc8YNHNQKgZWag05k5RSjwkAJiXDEGsBqyBiIJh8R1oYPRk/nU6zhb0GkFfuQJqR7GAAgp0tvtPU+n+G6J6w9Rf7m1euFQjPuH9BjRXzHcfnZXuu+2MPbrophLY2P9x4z9Xixua7Lr8+VvLPg/ERcc2vAYDDMdonImUjFGPGoJCeeWfPz2YBgu89P3MqwNMgUvUtZCwAhcbWaKSp/Ray9LGEI+cXtqzslOZWp37z4nA4rG9zWX9p7/VPb0Jrs4O7f+yd8Zm7Kkvi/sSFt6eu0tlhODKNxN8ytuHzu5HsUJx/uOVNQHYHRqbHXPUS3LgqlorLABIhVhApigq9L3JVWyNlU15d1J2vHP5/r7P504Mbm98AgGTrE1aXcG4k5LTvvm7HVrQ2O3jiCksg6R2O/JyIaiZF6c+HhvyFVqybiIVul4ksQgCgG+/7Jkh/I+bIH0ZKWMgkh2Zq5+z9H7hhVD3b1mXcxMXkjeS1ph9pK1uKyt3tkl/HCNVWhiV/5rxob93ZKGZTKYN02kVm3AXV4vb7Aw6vqnHKj3rGTBlD4sOON/QDf+uNXz/RT1D7qfbTBnPSG3fxLAgmZ2IN2oxlTWdzKr5s3dyCLw9boXpxYqAgD7Zmn1L0VyI8nojI40d/9UY/kmcTzuomZDLBGZ+5q7J3tOJBS3rppJC30Vhxhzx3kRJv55w50y/ac3gsOJ6yJyxWLbr3u+Dw1ybH0TGQ8xb4qmKONvkHb69/Y+W3Mhmrl64/h41MNghyboj3F7IrDp+c5ghAZGn7oqLPP1Ek0+KuPGmsuDmPLmfiQ5WuvXB4w6r9J2VCIaTXUMO+2e6ON/0XNFMsFqKduZKcF6jodDbFnpDCHaVNqx55W6ifAD0z2RHf441e4QdyM1hfpmH6aqL8VNnYxLAXXsjWOxihwpX5LV/sPnUqnmBUeVXru8d8/otSFFSG8Kd82Z5RNjRfdBTkjR1mxg4CXrYk/RDSIpgGwnwInQ/lTtHwj9bG1FYi4aOjQaNxErXK5HfGnXJqZMPq3pPBjxMAgGRSIZs18WWt7y14ehNYv6faDR5hRlAo29M9i5nGYoaoMCAGJAFIDAg04mjayyTFqKsPFDx7eiHgi0AMTebu+Tb4xs7OlsKpwP+ZAHAs6cxasraqz1Z+31is0GxHw4p6tMYRZhr2jVRGHO4v+nYqAyawEg6sTPUDmWtVJCEgsPW2R11ZM7Zh1VMnKnyKHTzFXHBCXg83tV7gGXWzhSwC6wRBABuAIWXLbkhAENaANSBTPsKsHo+46oH8hhueOj4Tpsa941/UvxjN/nkmnJPsSPQFY/XGDz4ggllWpAqAx0yDTGqv1vzS3Jh6+aWfL88fW58GIUOn/Ot3Xv+Dcfzk+gez0oiV4DbuoAAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>/* 색: 자료집·엑셀 대시보드와 한 묶음(청록, 주황, 모래색). 청록 = 석차등급, 주황 = 성취도 (표시와 막대에 같은 색). mut2는 모래색 바탕의 옅은 글씨 */
+:root{--deep:#0a3944;--teal:#005f73;--acc:#f0922a;--tint:#f6f0e4;--hov:#efe6d6;--line:#dbe3e8;--hair:#e9eef1;--ink:#142026;--ink2:#4e5c62;--mut:#5f6d73;--mut2:#5a6a71;--top:0px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;word-break:keep-all;-webkit-font-smoothing:antialiased;background:#fff}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- 짜임 ---------- */
+.app{display:grid;grid-template-columns:208px minmax(0,1fr) 388px;min-height:100vh}
+.bar{display:none}
+nav{background:var(--tint);position:sticky;top:0;height:100vh;overflow:auto;padding:30px 0 40px;scrollbar-width:thin;overscroll-behavior:contain}
+main{padding:30px 30px 60px 32px;min-width:0}
+aside{background:var(--deep);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:30px 30px 34px;scrollbar-width:thin;scrollbar-color:#2c5c68 transparent;overscroll-behavior:contain}
+
+/* ---------- 대학 목록 ---------- */
+.org{margin:0 24px 10px;font-size:12px;font-weight:700;letter-spacing:-.03em;line-height:1.4;color:var(--teal);white-space:nowrap}main>.org{display:none;margin:0 0 4px}
+.ask{margin:-8px 0 16px;font-size:13px;font-weight:700;line-height:1.6;letter-spacing:-.01em;color:#9a5b00}.ovw .ask{margin-top:9px}
+nav h1{font-size:23px;font-weight:800;line-height:1.28;letter-spacing:-.03em;margin:0 24px 22px}
+nav h1 small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.01em;margin-bottom:5px}
+nav input{width:calc(100% - 48px);margin:0 24px;border:0;border-bottom:2px solid var(--deep);border-radius:0;background:none;padding:7px 0;font-weight:500;font-size:14px;outline:0;-webkit-appearance:none;appearance:none}
+nav input::placeholder{color:var(--mut2)}
+nav .key{margin:9px 24px 0;font-size:12px;color:var(--mut2)}
+nav h3{font-size:12.5px;font-weight:800;color:var(--teal);margin:19px 24px 5px}
+nav #list button{display:block;width:100%;text-align:left;border:0;background:none;font-size:14.2px;font-weight:500;line-height:1.25;padding:6px 24px;letter-spacing:-.01em}
+nav #list i{font-style:normal;font-size:11.5px;color:var(--mut2);margin-left:4px;font-weight:500}
+nav #list button:hover{background:var(--hov)}
+nav #list button.pend{color:var(--mut2)}
+nav #list button.on{background:var(--deep);color:#fff;font-weight:700}
+nav #list button.on i{color:#a9c6ce}
+nav #list button:focus-visible{outline-offset:-2px}
+nav .no{margin:20px 24px;font-size:13.5px;color:var(--ink2)}
+
+/* ---------- 성적표 ---------- */
+.top{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 18px}
+.top h2{font-size:23px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.28}
+.top p{margin:0 0 3px;font-size:14px;color:var(--ink2)}
+.top p b{font-weight:700;color:var(--ink)}
+.trk{margin-left:auto;font-size:14px;color:var(--ink2);display:flex;align-items:baseline;gap:12px}
+.trk button{border:0;background:none;padding:2px 0;font-size:15px;font-weight:500;color:var(--mut);border-bottom:2.5px solid transparent}
+.trk button.on{color:var(--ink);font-weight:800;border-color:var(--acc)}
+.txt{border:0;background:none;padding:2px 0;font-size:13.5px;font-weight:700;color:var(--teal)}
+.txt:hover{text-decoration:underline;text-underline-offset:3px}
+.ttl,.how .tc{display:none}.nb{white-space:nowrap}
+.how{margin:9px 0 16px;font-size:13px;line-height:1.6;color:var(--ink2);max-width:74ch}
+.t{width:100%;border-collapse:collapse;table-layout:fixed}
+.t col.n{width:226px}.t col.c{width:40px}.t col.g{width:152px}.t col.a{width:134px}.t col.d{width:62px}.t col.x{width:26px}
+.t thead th{position:sticky;top:var(--top);background:#fff;z-index:3;font-size:12.5px;font-weight:700;color:var(--ink2);text-align:left;line-height:1.35;padding:0;vertical-align:bottom}
+.t thead tr.h1 th{height:24px}
+.t thead tr.h2 th{top:calc(var(--top) + 24px);padding-bottom:8px}
+.t thead th[rowspan]{padding-bottom:8px}
+.t .ce{text-align:center!important}.t .ri{text-align:right!important}
+.t th .k,.lgd .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.k.g{background:var(--teal)}.k.a{background:var(--acc)}
+.t thead .q{visibility:hidden}
+tr.tm td{padding:18px 0 6px;border-bottom:1.5px solid var(--teal);color:var(--teal);font-size:14px;font-weight:800}
+tr.tm:first-child td{padding-top:6px}
+tr.tm div{display:flex;align-items:baseline;gap:10px}
+tr.tm small{font-size:12.5px;font-weight:500;color:var(--mut)}
+tr.tm .txt{margin-left:auto}
+tr.s{scroll-margin:calc(var(--top) + 92px) 0 40px;outline:0}
+tr.s td{height:34px;border-bottom:1px solid var(--hair);font-size:14px;padding:0}
+tr.s:hover td{background:#f7fafb}
+tr.s:focus td,tr.s:focus-within td{background:#e9f2f5}
+tr.s:focus td:first-child,tr.s:focus-within td:first-child{box-shadow:-10px 0 0 #e9f2f5,-13px 0 0 var(--teal)}
+tr.s .n{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.25;cursor:default}
+tr.s .n i{font-style:normal;font-size:12px;font-weight:500;color:var(--mut);margin-left:7px;letter-spacing:0;white-space:nowrap}
+tr.s .c input{width:30px;height:24px;border:0;border-bottom:1.5px solid transparent;border-radius:0;background:none;text-align:center;font-size:14px;padding:0;outline:0}
+tr.s:hover .c input{border-color:#c4d1d6}
+tr.s .c input:focus{border-color:var(--teal);background:#fff}
+tr.off .n b,tr.off .c input{color:#6a787f}
+tr.s .n b{font-weight:inherit}
+.mk{display:inline-flex}
+.mk button{width:24.5px;height:25px;border-radius:50%;border:0;background:none;color:var(--mut);font-size:13px;font-weight:500;padding:0;line-height:25px}
+.mk button:hover{background:#d9e6eb;color:var(--ink)}
+.mk.g button.on{background:var(--teal);color:#fff;font-weight:700}
+.mk.a button.on{background:var(--acc);color:#2c1b00;font-weight:800}
+.mk.un.g button.on{background:#d3e1e6;color:#38535c}
+.mk.un.a button.on{background:#f8e7cd;color:#6b5836}
+.none{font-size:12.5px;color:var(--mut)}
+.want{font-size:12.5px;font-weight:600;color:#9a5b00}
+td.p{padding-left:14px!important}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) var(--pw,auto);align-items:center;gap:9px}
+.pt.one{display:block}
+.pt .br{display:flex;gap:2px;height:9px;min-width:0}
+.pt .br b{display:block;height:9px;flex:none}
+.br b.g{background:var(--teal)}.br b.a{background:var(--acc)}.br b.z{background:#7c98a1}
+.br b:last-child{border-radius:0 3px 3px 0}
+.pt span{text-align:right;min-width:26px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.pt span i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink2);margin-right:5px}
+.pt span i+i,.pt span .pl{margin:0 0 0 4px}
+.pt.one span{text-align:left}
+td.lo,td.hi{color:var(--ink2);font-weight:800;color:var(--ink);white-space:nowrap}
+td.z{color:var(--mut)!important;font-weight:500!important}
+.dl{width:22px;height:22px;border:0;background:none;color:#7d8a90;font-size:17px;line-height:20px;padding:0;border-radius:50%;opacity:0}
+tr.s:hover .dl,tr.s:focus .dl,tr.s:focus-within .dl,.dl:focus-visible{opacity:1}
+.dl:hover{background:#dfe8ec;color:var(--ink)}
+tr.ds td{border-bottom:1px solid var(--hair);padding:0 0 7px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+tr.has td{border-bottom:0!important}
+.ds label{white-space:nowrap;margin-right:10px;display:inline-block}
+.ds input{width:44px;height:23px;border:0;border-bottom:1.5px solid #a9bac1;border-radius:0;background:none;text-align:right;font-weight:600;font-size:13px;padding:0 1px;margin-left:4px;color:var(--ink);outline:0}
+.ds input:focus{border-color:var(--teal);background:#eef5f7}
+.ds em{font-style:normal;font-weight:700;color:#9a5b00}
+.ds .d,.ds .o{display:none}
+.ds.fd .d,.ds.fo .d,.ds.fo .o{display:inline-block}
+tr.em td{height:34px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--hair)}
+.foot{margin:36px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink2);max-width:92ch}
+.foot p{margin:0 0 7px}
+
+/* ---------- 대학별 산출 결과 ---------- */
+.s2 b{font-weight:inherit}
+.vw{display:flex;gap:20px}
+.vw button{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;color:#93a1a7;line-height:inherit}
+.vw button:hover{color:var(--ink2)}
+.vw button.on{color:var(--ink)}
+.ovw main>.how,.ovw .lgd,.ovw main>.t,.ovw #clear{display:none}
+.srt{display:flex;gap:16px;margin:0 0 10px}
+.srt button{border:0;background:none;padding:2px 0;font-size:14px;font-weight:500;color:var(--mut);border-bottom:2.5px solid transparent}
+.srt button.on{color:var(--ink);font-weight:800;border-color:var(--acc)}
+.ov{width:100%;border-collapse:collapse;table-layout:fixed}
+.ov col.v{width:138px}.ov col.u{width:74px}.ov col.w{width:124px}.ov col.sw{width:20%}
+.ov thead th{position:sticky;top:var(--top);background:#fff;z-index:3;font-size:12.5px;font-weight:700;color:var(--ink2);text-align:left;line-height:1.35;padding:0;vertical-align:bottom}
+.ov thead tr:first-child th{height:24px}
+.ov thead tr+tr th{top:calc(var(--top) + 24px);padding-bottom:7px}
+.ov thead th[rowspan]{padding-bottom:7px}
+.ov .ri{text-align:right}.ov .ce{text-align:center}
+.rg2 th{padding:18px 0 6px;border-bottom:1.5px solid var(--teal);color:var(--teal);font-size:14px;font-weight:800;text-align:left}
+.s2{cursor:pointer}
+.s2 td{height:38px;padding:4px 0;border-bottom:1px solid var(--hair);font-size:14px;font-weight:700;white-space:nowrap}
+.s2:hover td{background:#f7fafb}
+.s2.on td{background:#e9f2f5}
+.s2.on td:first-child{box-shadow:-10px 0 0 #e9f2f5,-13px 0 0 var(--teal)}
+.s2 .n{white-space:normal;line-height:1.3}
+.s2 .n button{border:0;background:none;padding:0;font-size:15px;font-weight:600;letter-spacing:-.015em;text-align:left}
+.s2 .n button i{font-style:normal;font-size:12px;font-weight:500;color:var(--mut);margin-left:4px}
+.s2 .n small{font-size:12px;font-weight:500;color:var(--mut);margin-left:8px}
+.s2 .v b{font-size:15.5px;font-weight:800}
+.s2 td>i{font-style:normal;font-size:12px;font-weight:500;color:var(--mut);margin-left:5px}
+.s2 .z,.s2 .no{font-weight:500;color:var(--mut);font-size:13px}
+.s2 .no{padding-left:26px}
+.sw span{position:relative;display:block;height:9px;margin:0 12px}
+.sw span::after{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;width:1.5px;background:var(--ink2)}
+.sw u{position:absolute;top:0;height:9px;background:var(--acc);border-radius:2px;text-decoration:none}
+.pn{margin-top:16px}
+
+/* ---------- 과목 추가 ---------- */
+tr.pk>td{padding:0 0 6px}
+.pick{background:var(--tint);padding:16px 20px 18px;margin:0 -12px}
+.pick .ph{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.pick .ph input{flex:0 1 260px;min-width:0;border:0;border-bottom:2px solid var(--deep);border-radius:0;background:none;padding:6px 0;font-size:15px;font-weight:600;outline:0}
+.pick .ph input::placeholder{font-weight:500;color:var(--mut2)}
+.pick .ph p{margin:0;font-size:12.5px;color:var(--ink2)}
+.pick .ph .txt{margin-left:auto;font-size:14px}
+.pg{display:grid;grid-template-columns:62px 1.05fr 1.35fr 1.8fr 1.6fr;column-gap:14px}
+.pg>*{border-top:1px solid #e0d5c1;padding:7px 0 6px;font-size:13.5px;line-height:1.5;min-width:0}
+.pg .hd{border-top:0;padding:0 0 5px;font-size:12px;font-weight:700;color:var(--ink2)}
+.pg .gr{font-weight:800;color:var(--teal);font-size:13px}
+.pg button{border:0;background:none;padding:2px 0;margin:0 12px 0 0;font-size:13.8px;font-weight:500;text-align:left;letter-spacing:-.01em;line-height:1.45}
+.pg button:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.pg button.in{color:var(--teal);font-weight:800;box-shadow:inset 0 -6px 0 #cfe3e8}
+.pg button.hit{background:var(--deep);color:#fff;padding:2px 7px;margin-left:-7px;margin-right:5px}
+.own{margin-top:4px;padding-top:11px;border-top:1px solid #e0d5c1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;font-size:13.5px}
+.own b{font-weight:800}
+.own select{border:0;border-bottom:1.5px solid #a9bac1;background:none;font-size:13.8px;font-weight:600;padding:3px 0;border-radius:0}
+.own p{margin:0;flex-basis:100%;font-size:12.5px;color:var(--ink2)}
+.go{border:0;background:var(--deep);color:#fff;font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:3px}
+.go:hover{background:#114d5b}
+
+/* ---------- 산출 결과 ---------- */
+aside h2{margin:0;font-size:29px;font-weight:800;letter-spacing:-.035em;line-height:1.22}
+aside h2 i{display:block;font-style:normal;font-size:14px;font-weight:500;letter-spacing:0;color:#a9c6ce;margin-top:3px}
+aside .adm{margin:7px 0 0;font-size:13px;line-height:1.55;color:#b6ced5}
+.opt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px}
+.opt button{border:0;background:none;color:#9dbdc6;font-size:14px;font-weight:500;padding:2px 0;border-bottom:2px solid transparent;text-align:left}
+.opt button:hover{color:#fff}
+.opt button.on{color:#fff;font-weight:700;border-color:var(--acc)}
+aside :focus-visible{outline-color:#fff}
+.score{margin:26px 0 0;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.score b{font-size:88px;font-weight:800;letter-spacing:-.055em;line-height:.95}
+.score.sm b{font-size:68px}.score.xs b{font-size:55px}
+.score span{font-size:19px;font-weight:500;color:#a9c6ce}
+.say{margin:28px 0 0;font-size:35px;font-weight:800;letter-spacing:-.04em;line-height:1.18}
+.rg{margin:30px 0 0}
+.rg p{margin:0 0 30px;font-size:13.5px;color:#cfe0e5}
+.ax{position:relative;height:4px;background:#2c5c68;border-radius:2px;margin:0 2px}
+.ax u{position:absolute;top:0;height:4px;background:#6fa3b1;text-decoration:none}
+.ax s{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--deep)}
+.ax em{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--deep)}
+.ends{display:flex;justify-content:space-between;margin-top:15px}
+.ends div{font-size:12.5px;color:#a9c6ce;line-height:1.5}.ends div:last-child{text-align:right}
+.ends b{display:block;font-size:23px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+.ends b i{font-style:normal;font-size:14px;font-weight:600;color:#ffc877;margin:0 7px;letter-spacing:0}.ends b i.no{font-size:12.5px;font-weight:500;color:#a9c6ce}
+.ends div:first-child b i{margin-right:0}.ends div:last-child b i{margin-left:0}
+.ends.one{margin:-14px 0 9px}.ends.one div{text-align:left}.ends.one b i{margin:0 0 0 7px!important}.rg .tx{margin:0}
+.rg.xs .ends b{font-size:19px}.rg.xs .ends b i{font-size:13px}.rg.xs .ends b i.no{font-size:12px}
+aside h4{margin:28px 0 7px;font-size:13px;font-weight:800;color:#ffc877}
+aside .tx{margin:0;font-size:13.5px;line-height:1.66;color:#dbe8ec}
+aside .tx+.tx{margin-top:5px}
+aside .txt{color:#ffc877}
+aside .go{background:var(--acc);color:#2c1b00;margin-top:16px;padding:8px 16px;font-size:14px}
+aside .go:hover{background:#f8a64c}
+aside .src{margin-top:26px;font-size:12px;color:#9dbdc6;line-height:1.6}
+.ix{width:100%;border-collapse:collapse;font-size:13px}
+.ix th,.ix td{border-top:1px solid #2c5c68;padding:5px 0;text-align:left;font-weight:600;color:#fff;white-space:nowrap}
+.ix th{font-weight:500;color:#cfe0e5;padding-right:10px}.ix td{width:76px}.ix td+td{width:58px}
+.ix i{font-style:normal;color:#9dbdc6;font-weight:500}
+.ix u,.tb u{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.ix u.g,.tb u.g{background:#4fb3c8}.ix u.a,.tb u.a{background:var(--acc)}
+.tb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+.tb td,.tb th{padding:6px 0;border-top:1px solid #2c5c68;text-align:right;font-weight:600;color:#fff}
+.tb th{text-align:left;font-weight:500;color:#cfe0e5;font-size:12.5px;width:76px}
+.tb td small{display:block;font-size:11.5px;font-weight:500;color:#a9c6ce;line-height:1.2}
+.tb thead th,.tb thead td{border-top:0;font-size:12px;font-weight:500;color:#a9c6ce;padding:0 0 4px;vertical-align:bottom}.tb.sm{font-size:12.5px}.tb.sm th{width:58px;white-space:nowrap}.tb thead [colspan]{text-align:center;padding:0 0 1px 24px}.tb thead [colspan],.tb thead th{color:#cfe0e5;font-size:12.5px}
+
+/* ---------- 덧창 ---------- */
+#tip{position:fixed;z-index:30;background:var(--ink);color:#fff;font-size:12.8px;line-height:1.55;padding:7px 11px;border-radius:4px;pointer-events:none;max-width:300px}
+#tip b{font-weight:700}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:5px;display:flex;gap:18px;align-items:baseline;white-space:nowrap}
+#toast button{border:0;background:none;color:#ffc877;font-weight:800;font-size:14px;padding:0}
+#veil{position:fixed;inset:0;background:rgba(10,32,38,.45);z-index:18}
+.lgd{display:none}.lgd small{font-size:12.5px;font-weight:500}
+
+/* ---------- 좁은 화면 ----------
+   과목별 환산점수 칸이 126px보다 좁아지지 않도록 나눔: 1360부터 세 칸, 1180부터 두 칸, 768부터 표 모양 */
+@media screen and (min-width:1760px){.app{grid-template-columns:232px minmax(0,1fr) 440px}main{padding:36px 48px 70px}main>*{max-width:1180px}aside{padding:36px 38px 40px}nav{padding-top:36px}}
+@media screen and (max-width:1500px){.app{grid-template-columns:192px minmax(0,1fr) 352px}main{padding:28px 24px 56px 26px}aside{padding:28px 24px 32px}nav h1,nav h3,nav .org{margin-left:20px;margin-right:12px}nav h1{font-size:21px}nav input{width:calc(100% - 40px);margin:0 20px}nav .key{margin-left:20px}nav #list button{padding-left:20px;padding-right:12px}
+  .t col.n{width:200px}.t col.g{width:146px}.t col.a{width:126px}.t col.d{width:56px}.t col.x{width:22px}.mk button{width:23.6px}td.p{padding-left:10px!important}.score b{font-size:80px}.score.sm b{font-size:60px}.score.xs b{font-size:49px}}
+@media screen and (max-width:1359px){:root{--top:58px}
+  .app{grid-template-columns:minmax(0,1fr) 352px}
+  main>.org{display:block}
+  .ttl{display:block;margin:0 0 12px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink2)}.ttl b{font-weight:800;color:var(--teal)}
+  .bar{position:sticky;top:0;z-index:12;height:58px;display:flex;align-items:center;gap:16px;background:var(--deep);color:#fff;padding:0 24px}
+  .bar button{border:0;background:none;color:#fff;font-size:18px;font-weight:800;letter-spacing:-.02em;padding:4px 0;text-align:left;min-width:0;display:flex;align-items:baseline;gap:9px}
+  .bar button small{flex:none;font-size:13px;font-weight:700;color:#ffc877;letter-spacing:0}
+  .bar #menu::after,.bar #bs::after{content:'';flex:none;width:7px;height:7px;border:solid #ffc877;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.bar #bs::after{display:none}
+  .bar button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar #bs{margin-left:auto;flex:none;display:block;font-size:14px;font-weight:500;letter-spacing:0;color:#a9c6ce;white-space:nowrap;cursor:default}.bar #bs b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.03em;margin-right:4px}
+  .bar :focus-visible{outline-color:#fff}
+  aside{top:58px;height:calc(100vh - 58px)}
+  nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:20;transform:translateX(-102%);transition:transform .18s;visibility:hidden}
+  body.nav nav{transform:none;visibility:visible;box-shadow:0 0 40px rgba(10,32,38,.3)}}
+@media screen and (max-width:1179px){.bar #bs{cursor:pointer}.bar #bs::after{display:inline-block;margin-left:9px}.app{display:block}main{padding:26px 28px 40px}aside{position:static;height:auto;padding:30px 28px 44px;scroll-margin-top:58px}aside>*{max-width:560px}}
+@media screen and (min-width:768px) and (max-width:1000px){.ov col.sw{width:0}.sw span{display:none}}
+@media screen and (min-width:768px) and (max-width:859px){.t col.n{width:172px}.pt{display:block}.pt .br{display:none}.pt span{display:block;text-align:left}}
+@media screen and (max-width:767px){
+  .bar{padding:0 16px;gap:10px}.bar button{font-size:16.5px}
+  main{padding:22px 16px 36px}aside{padding:28px 16px 44px}
+  .lgd{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+  .t,.t tbody,.t tr,.t td{display:block}.t thead,.t colgroup{display:none}
+  tr.s{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,22fr) minmax(0,10fr) minmax(0,24fr) 30px;grid-template-areas:"n n n c x" "g g a a a" "p l l h h";align-items:center;padding:9px 0 8px;border-bottom:1px solid var(--hair);gap:4px 0}
+  tr.s td{border:0!important;height:auto}tr.s.has{border-bottom:0}
+  tr.s:focus,tr.s:focus-within{background:#e9f2f5;box-shadow:-13px 0 0 #e9f2f5,-16px 0 0 var(--teal)}
+  tr.s:focus td:first-child,tr.s:focus-within td:first-child{box-shadow:none}
+  tr.s .n{grid-area:n}tr.s .c{grid-area:c;text-align:right!important;white-space:nowrap}tr.s .gg{grid-area:g;text-align:left!important}tr.s .gg .mk{margin-left:-9px}tr.s .aa{grid-area:a;text-align:right!important}tr.s .p{grid-area:p;padding:0!important}tr.s .lo{grid-area:l;padding-left:14px}tr.s .hi{grid-area:h;padding-left:12px}tr.s .x{grid-area:x;text-align:right}
+  tr.s .c input{width:26px;border-color:#c4d1d6}.dl{opacity:1}
+  tr.s .c::after{content:'학점';font-size:12px;color:var(--mut);margin-left:3px}
+  td.p:empty,td.lo:empty,td.hi:empty{display:none}
+  tr.s .lo:not(:empty)::before{content:'낮을 때 ';font-size:12px;font-weight:500;color:var(--mut)}
+  tr.s .hi:not(:empty)::before{content:'높을 때 ';font-size:12px;font-weight:500;color:var(--mut)}
+  .mk button{width:28px;height:32px;line-height:32px;font-size:14px;border-radius:16px}
+  tr.tm td{padding-top:20px}
+  .vw{gap:16px;font-size:20px!important}
+  .ov,.ov tbody,.ov tr,.ov td,.ov th{display:block}.ov thead,.ov colgroup,.sw{display:none!important}
+  .s2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(112px,max-content);align-items:baseline;gap:2px 6px;padding:9px 0;border-bottom:1px solid var(--hair)}
+  .s2 td{border:0;height:auto;padding:0;font-size:13.5px}.s2 .n{grid-column:1/3}.s2 .v{grid-column:3}.s2 .u{order:9;font-weight:600}
+  .s2 td.ri:not(.v):not(.u){text-align:left}.s2 .u::before{content:'성취도 ';font-size:12px;font-weight:500;color:var(--mut)}
+  .s2 .u+td::before{content:'낮을 때 ';font-size:12px;font-weight:500;color:var(--mut)}.s2 .sw+td::before{content:'높을 때 ';font-size:12px;font-weight:500;color:var(--mut)}
+  .s2 td.ri:not(.v) i{margin-left:3px}.s2 .no{grid-column:1/4;padding:0}
+  .s2.on{background:#e9f2f5;box-shadow:-13px 0 0 #e9f2f5,-16px 0 0 var(--teal)}.s2.on td{background:none}.s2.on td:first-child{box-shadow:none}
+  .pick{margin:0 -16px;padding:14px 16px 18px}.pick .ph{flex-wrap:wrap}.pick .ph p{order:3;flex-basis:100%}
+  .pg{grid-template-columns:1fr}.pg .hd,.pg .nil{display:none}.pg>*{border-top:0;padding:1px 0}.pg .gr{border-top:1px solid #e0d5c1;padding-top:9px;margin-top:6px}
+  .pg button{padding:6px 0;margin-right:16px;font-size:14.5px}
+  .pg [data-ty]::before{content:attr(data-ty);font-size:12px;color:var(--mut);margin-right:12px}
+  .score b{font-size:74px}.ds label{margin-right:8px}
+  #toast{left:16px;right:16px;transform:none;justify-content:space-between;white-space:normal}}
+@media screen and (max-width:479px){.s2 b.d{display:none}.s2 td.ri b.d+i{margin-left:0!important;font-size:13px;font-weight:700;color:var(--ink)}.bar button small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media screen and (max-width:359px){.mk button{width:24px}tr.s .lo{padding-left:4px}tr.s .hi{padding-left:0}td.lo,td.hi{font-size:13px!important}.tb{font-size:12.5px}.tb th{width:58px}.tb.sm{font-size:11.5px}.tb.sm th{width:50px;font-size:11.5px}.score.sm b{font-size:56px}.score.xs b{font-size:44px}.score span{font-size:17px}}
+@media (hover:none){.dl{opacity:1}.how .kb{display:none}.how .tc{display:inline}}
+@media (prefers-reduced-motion:reduce){nav{transition:none!important}}
+
+/* ---------- 인쇄(Ctrl+P) ----------
+   산출 결과를 앞에, 성적표를 뒤에 두고 바탕은 희게. 선택한 값만 남기며 브라우저의 '배경 그래픽' 설정과 관계없이 표시 색이 나오게 함. 화면의 조건들은 screen으로 묶여 있어 여기에 섞이지 않음 */
+@page{size:A4;margin:12mm 13mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav,.how,.txt,.srt,.vw button:not(.on),.trk button:not(.on),.opt button:not(.on),.mk button:not(.on),.dl,#tip,#toast,#veil,.pk,tr.em,tr.tm:has(+tr.em),tr.nil,.np,aside .go{display:none!important}
+  .app{display:flex;flex-direction:column;min-height:0}
+  aside{order:-1;position:static;height:auto;overflow:visible;background:none;color:var(--ink);padding:0;columns:2;column-gap:30px}
+  aside::before{content:'2028학년도 학생부교과전형 교과 환산점수 산출 · 충청남도교육청진로융합교육원';display:block;column-span:all;margin:0 0 13px;padding:0 0 6px;border-bottom:2px solid var(--teal);font-size:12.5px;font-weight:700;color:var(--teal)}
+  aside h2{font-size:23px}aside h2 i{display:inline;margin-left:7px}
+  aside h2 i,aside .adm,.score span,.rg p,.ends div,.ends b i.no,.ix th,.ix i,.tb th,.tb td small,.tb thead th,.tb thead td,.tb thead [colspan],aside .src{color:var(--ink2)!important}
+  aside .adm{font-size:11.5px;margin-top:3px}.opt{margin-top:6px}.opt button.on{color:var(--ink);font-size:12.5px;padding:0;border:0}
+  .score{margin-top:12px}.score b{font-size:56px}.score.sm b{font-size:50px}.score.xs b{font-size:43px}.score span{font-size:15px}
+  .say{margin-top:14px;font-size:24px}
+  .rg{margin-top:14px;break-inside:avoid}.rg p{margin-bottom:15px;font-size:11.5px}.ends{margin-top:11px}.ends div{font-size:11px}.ends b,.rg.xs .ends b{font-size:17px;color:var(--ink)}.ends b i,.rg.xs .ends b i{font-size:12px;color:#9a5b00}
+  .ax{background:#dbe5e8}.ax u{background:#8fb0b9}.ax em{background:var(--teal);box-shadow:0 0 0 2px #fff}.ax s{box-shadow:0 0 0 3px #fff}
+  aside h4{margin:13px 0 3px;font-size:11.5px;color:var(--teal);break-after:avoid}
+  aside .tx{font-size:11.2px;line-height:1.55;color:var(--ink);orphans:2;widows:2}aside .tx+.tx{margin-top:2px}aside .src{margin-top:11px;font-size:10.5px}
+  .ix,.tb,.tb.sm{font-size:11.2px;break-inside:avoid}.ix th,.ix td,.tb td,.tb th{padding:2.5px 0;border-color:#dfe6e9;color:var(--ink)}.tb td small{font-size:10px}.tb thead th,.tb thead td,.tb thead [colspan]{font-size:10.5px}
+  .ix u.g,.tb u.g{background:var(--teal)}
+  main{padding:18px 0 0}.top h2{font-size:17px}.top p,.trk{font-size:12px;margin-bottom:1px}.trk button.on{font-size:12.5px;padding:0;border:0}
+  .t{margin-top:5px}.t col.n{width:222px}.t col.c{width:38px}.t col.g{width:78px}.t col.a{width:70px}.t col.d{width:62px}.t col.x{width:0}
+  .t thead th{position:static;font-size:10.8px}.t thead tr.h1 th{height:auto}.t thead tr.h2 th,.t thead th[rowspan]{padding-bottom:3px}
+  tr.tm td,tr.tm:first-child td{padding:9px 0 3px;font-size:12px;break-after:avoid}tr.tm small{font-size:11px}
+  tr.s{break-inside:avoid}tr.s.has{break-after:avoid}tr.s td{height:22px;font-size:11.8px;background:none!important;box-shadow:none!important}tr.s .n{font-size:12.4px}tr.s .n i{font-size:10.8px}
+  tr.s .c input{height:18px;font-size:11.8px;border:0!important}
+  .mk button{width:19px;height:19px;line-height:19px;font-size:11.2px}.pt .br,.pt .br b{height:7px}.pt span{font-size:12.2px}.pt span i{font-size:11px}
+  tr.ds td{padding:0 0 3px;font-size:10.8px;line-height:1.6}.ds input{height:17px;font-size:11px;width:36px;border:0}
+  .ovw aside{display:none}.ovw main{padding:0}.ovw main::before{content:'2028학년도 학생부교과전형 교과 환산점수 산출 · 충청남도교육청진로융합교육원';display:block;margin:0 0 11px;padding:0 0 6px;border-bottom:2px solid var(--teal);font-size:12.5px;font-weight:700;color:var(--teal)}
+  .ov{margin-top:6px}.ov col.v{width:112px}.ov col.u{width:62px}.ov col.w{width:104px}.ov col.sw{width:21%}.ov thead th{position:static;font-size:10.8px}.ov thead tr:first-child th{height:auto}
+  .rg2 th{padding:8px 0 2px;font-size:12px;break-after:avoid}.s2{break-inside:avoid}.s2 td{height:20px;padding:1px 0;font-size:11.4px;background:none!important;box-shadow:none!important}
+  .s2 .n button{font-size:12px}.s2 .n button i,.s2 .n small,.s2 td>i,.s2 .z,.s2 .no{font-size:10.4px}.s2 .v b{font-size:12.4px}.sw span,.sw u{height:7px}.sw span::after{top:-3px;bottom:-3px}
+  .ask,.ovw .ask{margin:5px 0 0;font-size:11px;line-height:1.5}
+  .foot{margin-top:14px;font-size:10.5px;line-height:1.6;max-width:none;break-inside:avoid}.foot p{margin-bottom:3px}}
+</style>
+</head>
+<body>
+<header class="bar"><button id="menu" aria-expanded="false" aria-controls="nav"><small>대학 선택</small><span id="bu"></span></button><button id="bs" aria-label="산출 결과로 이동"></button></header>
+<div class="app">
+<nav id="nav" aria-label="대학 목록">
+<p class="org">충청남도교육청진로융합교육원</p>
+<h1><small>2028학년도 학생부교과전형</small>교과 환산점수<br>산출</h1>
+<input id="q" type="search" placeholder="대학 이름 검색" autocomplete="off" spellcheck="false" aria-label="대학 이름 검색">
+<p class="key">옅은 글씨: 모집요강 확정 전</p>
+<div id="list"></div>
+</nav>
+<main>
+<p class="org">충청남도교육청진로융합교육원</p>
+<p class="ttl">2028학년도 학생부교과전형 <b>교과 환산점수 산출</b></p>
+<div class="top"><h2 class="vw"><button data-v="s">과목별 성적</button><button data-v="u">대학별 산출 결과</button></h2><p id="sum"></p><button class="txt" id="clear" hidden>모두 지우기</button>
+<div class="trk" role="group" aria-label="계열">계열<button data-t="0">인문</button><button data-t="1">자연</button></div></div>
+<p class="how"><span class="kb">석차등급(1~5)과 성취도(A~E)를 표에서 누르거나, 과목을 선택하고 키보드로 입력합니다. 석차등급이 <span class="nb">점(·)으로</span> 기재된 과목은 점(·)을 누르거나 키보드 0을 입력합니다.</span><span class="tc">석차등급(1~5)과 성취도(A~E)를 표에서 누릅니다. 석차등급이 <span class="nb">점(·)으로</span> 기재된 과목은 점(·)을 누릅니다.</span> 점수에 반영되지 않은 값은 흐리게 표시됩니다.</p>
+<p class="ask">반영 방법은 모집요강에서 변경될 수 있으므로, 지원 전 대학별 2028학년도 수시 모집요강을 반드시 확인하시기 바랍니다.</p>
+<div class="lgd"><span><span class="k g"></span>석차등급</span><span><span class="k a"></span>성취도</span><small>낮을 때·높을 때: 성취도가 한 단계 다를 때의 점수 변화</small></div>
+<table class="t">
+<colgroup><col class="n"><col class="c"><col class="g"><col class="a"><col><col class="d"><col class="d"><col class="x"></colgroup>
+<thead><tr class="h1"><th rowspan="2">과목</th><th rowspan="2" class="ce">학점</th><th rowspan="2" class="ce"><span class="k g"></span>석차등급</th><th rowspan="2" class="ce"><span class="k a"></span>성취도</th><th rowspan="2" style="padding-left:14px" id="hp">과목별 환산점수</th><th colspan="2" class="ri"><span class="hs">성취도 한 단계</span></th><th rowspan="2"><span class="sr">삭제</span></th></tr>
+<tr class="h2"><th class="ri"><span class="hs">낮을 때</span></th><th class="ri"><span class="hs">높을 때</span></th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<div id="all" hidden></div>
+<div class="foot">
+<p>교과성적만 산출하며 출결, 면접, 수능최저학력기준, 학교폭력 조치사항은 반영하지 않습니다. 보통교과 과목을 기준으로 하고 전문교과는 산출 대상에서 제외합니다. 대학마다 만점, 산출 방법, 소수점 처리 기준이 달라 대학 간 점수는 서로 비교할 수 없습니다.</p>
+<p>2028년 2월 고등학교 졸업예정자를 기준으로 시행계획에 따라 산출한 참고 자료이며, 수시 모집요강은 2027. 5. 31.까지 발표됩니다. 근거에 적은 쪽은 시행계획 PDF 파일의 쪽 번호입니다.</p>
+<p class="np">입력한 성적은 저장하거나 전송하지 않으며, 화면을 닫으면 사라집니다.</p>
+<p>출처: 2028학년도 대학입학전형 시행계획</p>
+</div>
+</main>
+<aside id="side" aria-label="산출 결과"></aside>
+</div>
+<div id="veil" hidden></div><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script>/* 2028학년도 학생부교과전형 — 대학별 교과 환산점수 산출 엔진
+
+   과목 자료 한 줄: { g, t, n, y, s, c, r, a, v, d, o, m }
+     g 교과(군)  국 수 영 한(한국사) 사 과 기(기술·가정/정보) 외(제2외국어/한문) 체 예 교(교양)
+     t 과목 유형 0 공통 1 일반선택 2 진로선택 3 융합선택(사회·과학 외) 4 융합선택(사회·과학)
+     n 과목명  y 학년  s 학기  c 이수학점  r 석차등급 1~5 또는 null  a 성취도 'A'~'E' 또는 null
+     v 3이면 성취도 3단계 과목(과학탐구실험·체육·예술)
+     d 성취도별 분포비율 [A,B,C,D,E](%)  o 원점수  m 과목평균
+   점수표 T: g 석차등급, a 성취도, a2 둘째 성취도 표, x 조합표[등급][성취도]  — 자료집 자료에서 빌드할 때 읽어 온다
+   결과: { score, max, unit, low, items, steps, notes, need, needWhat, empty, partial }
+     items: { i, p, w, by, g, a, grp }  by = r 석차등급 / a 성취도 / ra 합산 / x 조합표 / hi 유리한 쪽(실제 적용은 pick) / f 부족 과목 대체 */
+(function (root) {
+'use strict';
+const L = 'ABCDE';
+
+/* ---------- 도우미 ---------- */
+const norm = (x, n) => parseFloat((x * Math.pow(10, n)).toPrecision(13));
+const rnd = (x, n) => Math.round(norm(x, n)) / Math.pow(10, n);      // 반올림하여 소수 n자리
+const cut = (x, n) => Math.floor(norm(x, n)) / Math.pow(10, n);      // 버림하여 소수 n자리
+const fmt = (x, n) => Number(rnd(x, n == null ? 2 : n)).toLocaleString('ko-KR', { maximumFractionDigits: n == null ? 2 : n });
+const fix = (x, n) => rnd(x, n == null ? 2 : n).toLocaleString('ko-KR', { minimumFractionDigits: n == null ? 2 : n, maximumFractionDigits: n == null ? 2 : n });
+const inG = (s, set) => set.includes(s.g) || (s.g === '한' && set.includes('사'));   // 한국사는 사회에 포함
+const hasR = s => s.r >= 1 && s.r <= 5;
+const has5 = s => !!s.a && s.v !== 3;
+const ix = s => L.indexOf(s.a);
+const sum = (l, f) => l.reduce((t, x) => t + f(x), 0);
+const wsum = l => sum(l, x => x.w);
+const wavg = l => sum(l, x => x.p * x.w) / wsum(l);
+const mean = l => sum(l, x => x.p) / l.length;
+const rank = l => l.slice().sort((x, y) => y.p - x.p || y.w - x.w || x.i - y.i);      // 점수가 높은 순, 같으면 이수학점이 큰 순
+const top = (l, n) => rank(l).slice(0, n);
+/* 전체 n과목, 그 가운데 cond에 드는 과목은 k과목까지. 점수가 높은 순(sorted를 주면 그 순서)으로 고른다 */
+const gr = x => x.s.r || L.indexOf(x.s.a) + 1;                                       // 석차등급. 없으면 성취도 A~E를 1~5등급으로 읽음
+const byGrade = l => l.slice().sort((x, y) => gr(x) - gr(y) || y.p - x.p || y.w - x.w || x.i - y.i);
+const byGradeCredit = l => l.slice().sort((x, y) => gr(x) - gr(y) || y.w - x.w || y.p - x.p || x.i - y.i);   // 등급이 같으면 이수단위가 큰 순
+const topLim = (l, n, cond, k, sorted) => { const o = []; let c = 0; for (const x of sorted || rank(l)) { if (o.length >= n) break; if (cond(x)) { if (c >= k) continue; c++; } o.push(x); } return o; };
+const fill = (l, n, p, extra) => { let k = 0; while (l.length < n) { l.push(Object.assign({ i: -1, p, w: 1, by: 'f' }, extra)); k++; } return k; };
+
+const mk = s => ({ i: s.i, w: s.c, t: s.t, sg: s.g, s });
+const R = (s, tb) => Object.assign(mk(s), { p: tb[s.r - 1], g: tb[s.r - 1], by: 'r' });
+const A = (s, tb) => Object.assign(mk(s), { p: tb[ix(s)], a: tb[ix(s)], by: 'a' });
+const RA = (s, tg, ta, kr, ka) => { const g = tg[s.r - 1] * kr, a = ta[ix(s)] * ka; return Object.assign(mk(s), { p: g + a, g, a, by: 'ra' }); };
+const X = (s, tx) => Object.assign(mk(s), { p: tx[s.r - 1][ix(s)], by: 'x' });
+const HI = (s, tg, ta) => { const g = tg[s.r - 1], a = ta[ix(s)]; return Object.assign(mk(s), { p: Math.max(g, a), g, a, by: 'hi', pick: a > g ? 'a' : 'r' }); };
+
+const wstep = (l, name) => `Σ(${name || '과목 점수'} × 이수학점) ÷ Σ이수학점 = ${fmt(sum(l, x => x.p * x.w))} ÷ ${fmt(wsum(l))} = ${fmt(wavg(l), 4)}`;
+const EMPTY = why => ({ empty: true, why: why || '반영 대상 과목이 입력되지 않음', items: [], steps: [], notes: [] });
+const need = (l, what) => ({ need: l.map(s => s.i), needWhat: what, items: [], steps: [], notes: [] });
+const out = (score, max, items, steps, o) => Object.assign({ score, max, unit: '점', items, steps, notes: [] }, o);
+
+/* 누적비율(%) → 석차등급 점수. mode pair: 해당 성취도 + 바로 아래, below: 해당 성취도 이하 전부 */
+function cum(s, tb, mode) {
+  if (s.a === 'A') return tb[0];
+  if (!s.d) return null;
+  const k = ix(s), d = s.d.map(x => +x || 0);
+  const q = rnd(mode === 'pair' ? d[k] + (k < 4 ? d[k + 1] : 0) : d.slice(k).reduce((t, x) => t + x, 0), 1);
+  return tb[q >= 90.1 ? 0 : q >= 66.1 ? 1 : q >= 34.1 ? 2 : q >= 10.1 ? 3 : 4];
+}
+
+/* ---------- 대학별 산식 ---------- */
+const F = {};
+
+/* 국립한밭대: 국·수·영 교과별 상위 4과목, 사회·과학 상위 6과목(선택과목 3과목까지 유리한 지표). 학점 가중 없음 */
+F.hanbat = (S, T, o) => {
+  const W = { eng: [20, 25, 35, 20], hum: [25, 25, 25, 25], biz: [25, 25, 30, 20], free: [20, 25, 30, 25] }[o];
+  const ok = S.filter(s => s.t <= 2 && s.v !== 3 && hasR(s) && inG(s, '국영수사과'));
+  if (!ok.length) return EMPTY();
+  const items = [], steps = []; let A0 = 0, short = 0;
+  ['국', '영', '수'].forEach((g, k) => {
+    const l = top(ok.filter(s => s.g === g).map(s => R(s, T.g)), 4); short += fill(l, 4, T.g[4]);
+    l.forEach(x => { x.grp = { 국: '국어', 영: '영어', 수: '수학' }[g]; }); items.push(...l); A0 += mean(l) * W[k] / 100;
+    steps.push(`${l[0].grp} 상위 4과목 평균 ${fmt(mean(l), 3)} × ${W[k]}%`);
+  });
+  const l = bestSix(ok.filter(s => inG(s, '사과')), T); short += fill(l, 6, T.g[4]);
+  l.forEach(x => { x.grp = '사회·과학'; }); items.push(...l); A0 += mean(l) * W[3] / 100;
+  steps.push(`사회·과학 상위 6과목 평균 ${fmt(mean(l), 3)} × ${W[3]}%`);
+  const cr = sum(S.filter(s => inG(s, '국영수사과')), s => s.c), B = cr >= 100 ? 1.1 : 1;
+  steps.push(`평균등급점수 ${fmt(A0, 4)} × 45점 × 가중치 ${B}(이수학점 합 ${fmt(cr)}학점)`);
+  return out(A0 * 45 * B, rnd(450 * B, 2), items, steps, { short });
+};
+/* 사회·과학에서 6과목을 고르되 선택과목(일반·진로) 3과목까지 성취도로 바꿔 읽어 합이 가장 큰 조합 */
+function bestSix(l, T) {
+  let st = new Map([['0,0', { v: 0, w: 0, x: [] }]]);
+  l.forEach(s => {
+    const nx = new Map(st), r = R(s, T.g), h = s.t >= 1 && has5(s) ? HI(s, T.g, T.a) : null;
+    st.forEach((cur, key) => {
+      const [n, q] = key.split(',').map(Number); if (n >= 6) return;
+      const put = (k, x) => { const v = cur.v + x.p, w = cur.w + x.w, old = nx.get(k); if (!old || v > old.v + 1e-9 || (Math.abs(v - old.v) < 1e-9 && w > old.w)) nx.set(k, { v, w, x: cur.x.concat(x) }); };
+      put(`${n + 1},${q}`, r); if (h && h.pick === 'a' && q < 3) put(`${n + 1},${q + 1}`, h);
+    });
+    st = nx;
+  });
+  let best = null; const N = Math.min(6, l.length);
+  st.forEach((c, k) => { if (+k.split(',')[0] === N && (!best || c.v > best.v + 1e-9)) best = c; });
+  return best ? rank(best.x) : [];
+}
+
+/* 목원대(교과면접): 성취도 상위 10과목 평균 × 10 */
+F.mokwon = (S, T) => {
+  const l = top(S.filter(s => inG(s, '국영수사과') && has5(s)).map(s => A(s, T.a)), 10);
+  if (!l.length) return EMPTY();
+  const short = fill(l, 10, T.a[4]);
+  return out(mean(l) * 10, 100, l, [`상위 10과목 성취도 환산점수의 합 ${fmt(sum(l, x => x.p))} ÷ 10 × 10`], { short });
+};
+
+/* 배재대: 국·수·영 우수 7과목 + 국·수·영·사·과·제2외국어/한문 우수 7과목(앞의 7과목 제외). (석차등급 배점 + 성취도 가산점)의 학점 가중평균 × 5를 묶음별로 합산, 2학년 과목당 1점·3학년 과목당 2점 가산 */
+F.paichai = (S, T) => {
+  const all = S.filter(s => s.t <= 2 && s.c >= 2 && inG(s, '국수영사과외') && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 1, 1)); if (!all.length) return EMPTY();
+  const a = byGrade(all.filter(x => inG(x.s, '국수영'))).slice(0, 7), b = byGrade(all.filter(x => !a.includes(x))).slice(0, 7), yr = sum(a.concat(b), x => x.s.y === 3 ? 2 : x.s.y === 2 ? 1 : 0);
+  const short = fill(a, 7, T.g[4]) + fill(b, 7, T.g[4]); a.forEach(x => { x.grp = '국어·수학·영어 우수 7과목'; }); b.forEach(x => { x.grp = '그 밖의 우수 7과목'; });
+  const p1 = wavg(a) * 5, p2 = wavg(b) * 5;
+  return out(p1 + p2 + yr, 1000, a.concat(b), [`국어·수학·영어 7과목: ${wstep(a, '(배점 + 가산점)')}, × 5 = ${fmt(p1)}`, `그 밖의 7과목: ${wstep(b, '(배점 + 가산점)')}, × 5 = ${fmt(p2)}`, `2·3학년 반영 과목 가산점 ${fmt(yr)}점`], { short });
+};
+
+/* 충남대: (석차등급 점수 + 성취도 점수)의 이수학점 가중평균. 사회·과학 융합선택의 석차등급 점수는 분포비율로 정함 */
+F.cnu = (S, T) => {
+  const ok = S.filter(s => inG(s, '국수영사과기외') && has5(s) && (hasR(s) || s.t === 4));
+  if (!ok.length) return EMPTY();
+  const bad = ok.filter(s => !hasR(s) && cum(s, T.g, 'pair') == null); if (bad.length) return need(bad, '성취도별 분포비율');
+  const l = ok.map(s => { if (hasR(s)) return RA(s, T.g, T.a, 1, 1); const g = cum(s, T.g, 'pair'), a = T.a[ix(s)]; return Object.assign(mk(s), { p: g + a, g, a, by: 'ra', dist: s.a !== 'A' }); });
+  return out(wavg(l), 100, l, [wstep(l, '(석차등급 점수 + 성취도 점수)')]);
+};
+
+/* 한남대: [1] 석차등급 과목 + [2] 성취도 과목 상위 2 */
+F.hannam = (S, T, o) => {
+  const base = S.filter(s => inG(s, '국수영사과') && hasR(s)).map(s => R(s, T.g));
+  if (!base.length) return EMPTY();
+  let l = [], short = 0; const lack = { w: 1 };
+  if (o === 'nat') { const m = top(base.filter(x => x.sg === '수'), 3); short += fill(m, 3, T.g[4], lack); const rest = top(base.filter(x => !m.includes(x)), 15); short += fill(rest, 15, T.g[4], lack); l = m.concat(rest); }
+  else { const n = o === 'art' ? 13 : 18; l = top(base, n); short += fill(l, n, T.g[4], lack); }
+  l.forEach(x => { x.grp = '석차등급 반영 과목'; });
+  const used = new Set(l.map(x => x.i));
+  const b = top(S.filter(s => has5(s) && !used.has(s.i)).map(s => A(s, T.a)), 2); short += fill(b, 2, T.a[4], lack); b.forEach(x => { x.grp = '성취도 반영 과목'; });
+  l = l.concat(b);
+  return out(rnd(wavg(l), 2), 900, l, [wstep(l, '환산점수')], { short });
+};
+
+/* 고려대(세종): 석차등급 가중평균 + 진로선택 성취도 가산(A 3%, B 1%) */
+F.ksejong = (S, T, o) => {
+  const ok = S.filter(s => inG(s, o === 'nat' ? '국수영과' : '국수영사') && hasR(s) && s.t !== 4);
+  if (!ok.length) return EMPTY();
+  const l = ok.map(s => { const x = R(s, T.g); if (s.t === 2 && has5(s) && inG(s, o === 'nat' ? '수과' : '국사')) { const k = { A: 0.03, B: 0.01 }[s.a] || 0; x.a = x.g * k; x.p = x.g + x.a; x.by = 'ra'; } return x; });
+  return out(wavg(l), 1000, l, [wstep(l, '(석차등급 점수 + 성취도 가산)')]);
+};
+
+/* 대전가톨릭대: 성취도 점수 + 석차등급 보정(1등급 5, 2등급 3) */
+F.dcath = (S, T) => {
+  const f = s => { const g = hasR(s) ? [5, 3, 0, 0, 0][s.r - 1] : 0, a = T.a[ix(s)]; return Object.assign(mk(s), { p: g + a, g, a, by: hasR(s) ? 'ra' : 'a' }); };
+  const l1 = top(S.filter(s => inG(s, '국수영') && has5(s)).map(f), 8), l2 = top(S.filter(s => inG(s, '사과') && has5(s)).map(f), 4);
+  const l = l1.concat(l2); if (!l.length) return EMPTY();
+  l1.forEach(x => { x.grp = '국어·수학·영어'; }); l2.forEach(x => { x.grp = '사회·한국사·과학'; });
+  return out(wavg(l), 105, l, [wstep(l, '(성취도 점수 + 석차등급 보정)')], { few: l.length < 12 ? [l.length, 12] : null });
+};
+
+/* 국립공주대: 변환점수 가중평균(소수점 아래 셋째 자리에서 반올림) × 50 + 500 */
+F.kongju = (S, T) => {
+  const l = S.filter(s => inG(s, '국수영사과기외') && (hasR(s) || (s.t === 4 && has5(s)))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a));
+  if (!l.length) return EMPTY();
+  const m = rnd(wavg(l), 2), v = m * 50 + 500, cr = sum(S.filter(s => inG(s, '국수영사과기외')), s => s.c), r = out(v, 900, l, [wstep(l, '변환점수'), `${fix(m)} × 50 + 500 = ${fix(v)}`]);
+  if (cr < 90) r.notes.push(`입력한 반영 교과(군) 과목의 이수학점 합은 ${fmt(cr)}학점. 90학점 미만이면 0.9를 곱하여 ${fix(v * 0.9)}점`);
+  return r;
+};
+
+/* 한국기술교육대 */
+const KT = o => o === 'eng' ? '국수영과' : '국수영사';
+F.koreatech = (S, T, o) => {
+  const l = S.filter(s => inG(s, KT(o)) && ((s.t <= 1 && hasR(s)) || (s.t === 2 && has5(s)))).map(s => s.t === 2 ? A(s, T.a) : R(s, T.g));
+  return l.length ? out(wavg(l), 100, l, [wstep(l)]) : EMPTY();
+};
+F.koreatech2 = (S, T, o) => {
+  const l = S.filter(s => inG(s, KT(o)) && s.t <= 2 && has5(s)).map(s => A(s, T.a));
+  return l.length ? out(wavg(l), 100, l, [wstep(l, '성취도 점수')]) : EMPTY();
+};
+
+/* 건국대(글로컬): (석차 + 성취도) 가중평균 × 70 + 300 */
+F.glocal = (S, T, o) => {
+  if (o === 'free') return better([['hum', '인문·예체능 기준'], ['nat', '자연 기준']], k => F.glocal(S, T, k));
+  const l = S.filter(s => inG(s, o === 'nat' ? '국영수한과' : '국영수사') && s.t <= 2 && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 1, 1));
+  if (!l.length) return EMPTY();
+  const v = wavg(l) * 70 + 300, cr = wsum(l), r = out(v, 1000, l, [wstep(l, '(석차등급 점수 + 성취도 점수)'), `${fmt(wavg(l), 4)} × 70 + 300 = ${fmt(v)}`]);
+  if (cr <= 70) r.notes.push(`입력한 반영 과목의 이수학점 합은 ${fmt(cr)}학점. 70학점 이하이면 감산하여 ${fix(v * (0.96 - (70 - cr) * 0.002))}점`);
+  return r;
+};
+function better(ks, f) {                                                 // 두 기준 가운데 높은 쪽
+  const rs = ks.map(([k, n]) => [n, f(k)]).filter(x => x[1].score != null);
+  if (!rs.length) return f(ks[0][0]);
+  rs.sort((a, b) => b[1].score - a[1].score); const r = rs[0][1]; r.steps.push(`두 기준 가운데 높은 쪽 적용: ${rs[0][0]}`); return r;
+}
+
+/* 국립한국교통대: 조합표, 공통·일반 교과별 상위 3 + 진로선택 상위 3. 원문은 '등급이 같은 경우 이수단위가 높은 과목'이어서 석차등급순으로 고른 점수도 안내한다 */
+F.kyotong = (S, T, o) => {
+  const gs = o === 'nat' ? ['국', '영', '수', '과'] : ['국', '영', '수', '사'];
+  const ok = S.filter(s => s.t <= 2 && hasR(s) && has5(s) && inG(s, gs.join(''))).map(s => X(s, T.x));
+  if (!ok.length) return EMPTY();
+  ok.forEach(x => { x.grp = x.t === 2 ? '진로선택' : '공통·일반선택'; });
+  const pick = by => [...gs.map(g => ok.filter(x => x.t <= 1 && inG(x.s, g))), ok.filter(x => x.t === 2)].flatMap(k => by(k).slice(0, 3));
+  const l = pick(rank), v = wavg(l) * 10, alt = wavg(pick(byGradeCredit)) * 10, r = out(v, 1000, l, [wstep(l, '조합별 점수'), `${fmt(wavg(l), 4)} × 10`], { few: l.length < 15 ? [l.length, 15] : null });
+  if (fix(alt) !== fix(v)) r.notes.push(`상위 과목을 석차등급순으로 선정하면 ${fix(alt)}점`); return r;
+};
+
+/* 서원대: 국·수·영 상위 6 + 국·수·영·탐구·기술가정/정보 상위 6. 석차등급이 산출되는 과목은 모두 석차등급, 산출되지 않는 과목만 성취도. 이수학점 미반영 */
+F.seowon = (S, T, o) => {
+  const all = S.filter(s => inG(s, '국수영사과기') && (hasR(s) || has5(s))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a));
+  if (!all.length) return EMPTY();
+  if (o === 'math') { const l = top(all.filter(x => x.sg === '수'), 5), short = fill(l, 5, T.g[4]); return out(mean(l) * 100, 1000, l, [`수학 교과 상위 5과목 평균 ${fmt(mean(l), 4)} × 100`], { short }); }
+  const a = top(all.filter(x => inG(x.s, '국수영')), 6); let short = fill(a, 6, T.g[4]); a.forEach(x => { x.grp = '국어·수학·영어'; });
+  const b = top(all.filter(x => !a.includes(x)), 6); short += fill(b, 6, T.g[4]); b.forEach(x => { x.grp = '국어·수학·영어·탐구·기술가정/정보'; });
+  const l = a.concat(b);
+  return out(mean(l) * 100, 1000, l, [`12과목 점수의 합 ${fmt(sum(l, x => x.p))} ÷ 12 × 100`], { short });
+};
+
+/* 중원대: 상위 12(10)과목 가중평균 × 10(6). 사회·과학 융합선택 최대 2과목 */
+F.jungwon = (S, T, o) => {
+  const n = o === 'b' ? 10 : 12, k = o === 'b' ? 6 : 10;
+  const l = topLim(S.filter(s => inG(s, '국수영사과') && (hasR(s) || (s.t === 4 && has5(s)))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a)), n, x => x.t === 4, 2);
+  if (!l.length) return EMPTY();
+  return out(rnd(wavg(l) * k, 2), 100 * k, l, [wstep(l, '변환점수'), `교과평균 × ${k}`], { few: l.length < n ? [l.length, n] : null });
+};
+
+/* 청주대: α = 석차등급 + 성취도 A 비율/100, 1000 - 200 × (α - 1), 합 ÷ 15 + 진로·융합 성취도 A 1점씩 */
+F.cheongju = (S, T, o) => {
+  const ok = S.filter(s => hasR(s) && has5(s) && s.c >= 3 && (s.t >= 1 || inG(s, o === 'art' ? '국영' : '국수영')));
+  if (!ok.length) return EMPTY();
+  const bad = ok.filter(s => !s.d || s.d[0] == null || s.d[0] === ''); if (bad.length) return need(bad, '성취도 A 분포비율');
+  const f = s => Object.assign(mk(s), { p: 1000 - 200 * (s.r + s.d[0] / 100 - 1), by: 'r', dist: true });
+  const l = []; (o === 'art' ? ['국', '영'] : ['국', '수', '영']).forEach(g => { const k = top(ok.filter(s => s.t === 0 && s.g === g).map(f), 2); k.forEach(x => { x.grp = '공통과목'; }); l.push(...k); });
+  const e = top(ok.filter(s => s.t >= 1).map(f), o === 'art' ? 11 : 9); e.forEach(x => { x.grp = '선택과목'; }); l.push(...e);
+  const plus = S.filter(s => s.t >= 2 && s.a === 'A' && s.v !== 3), base = sum(l, x => x.p) / 15;
+  plus.forEach(s => { const x = l.find(y => y.i === s.i); if (x) x.plus = 1; else l.push(Object.assign(mk(s), { p: 0, w: 0, plus: 1, by: 'plus', grp: '성취도 A 가산점' })); });
+  return out(base + plus.length, 1000, l, [`산정 점수의 합 ${fmt(sum(l, x => x.p))} ÷ 15 = ${fmt(base)}`, `진로선택·융합선택 성취도 A ${plus.length}과목 가산 ${plus.length}점`], { few: l.filter(x => x.w).length < 15 ? [l.filter(x => x.w).length, 15] : null });
+};
+
+/* 충북대: (석차 + 성취도) 가중평균 × 4 + 40 */
+F.cbnu = (S, T) => {
+  const ok = S.filter(s => inG(s, '국영수사과') && has5(s));
+  if (!ok.length) return EMPTY();
+  const bad = ok.filter(s => !hasR(s) && cum(s, T.g, 'below') == null); if (bad.length) return need(bad, '성취도별 분포비율');
+  const l = ok.map(s => { if (hasR(s)) return RA(s, T.g, T.a, 1, 1); const g = cum(s, T.g, 'below'), a = T.a[ix(s)]; return Object.assign(mk(s), { p: g + a, g, a, by: 'ra', dist: s.a !== 'A' }); });
+  return out(wavg(l) * 4 + 40, 80, l, [wstep(l, '(석차등급 점수 + 성취도 점수)'), `${fmt(wavg(l), 4)} × 4.0 + 40`]);
+};
+
+/* 고려대(서울): 석차등급이 있으면 석차등급, 없으면 성취도. 가중평균 × 0.8 */
+F.korea = (S, T) => {
+  const l = S.filter(s => !'체예교'.includes(s.g) && s.v !== 3 && (hasR(s) || has5(s))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a));
+  return l.length ? out(wavg(l) * 0.8, 80, l, [wstep(l), `교과 평균 점수 ${fmt(wavg(l), 4)} × 0.8`]) : EMPTY();
+};
+
+/* 동국대: 공통과목을 뺀 상위 10과목 조합표 점수의 합(100점) → 700점 */
+F.dongguk = (S, T) => {
+  const l = top(S.filter(s => inG(s, '국수영사과') && s.t >= 1 && hasR(s) && has5(s)).map(s => X(s, T.x)), 10);
+  return l.length ? out(sum(l, x => x.p) * 7, 700, l, [`상위 10과목 영역 점수의 합 ${fmt(sum(l, x => x.p))} ÷ 100 × 700`], { few: l.length < 10 ? [l.length, 10] : null, flat: true }) : EMPTY('공통과목을 제외한 반영 대상 과목이 입력되지 않음');
+};
+
+/* 서강대: (5 - 등급평균) × 200 + 성취도 가중평균 */
+F.sogang = (S, T) => {
+  const ok = S.filter(s => !'체예교'.includes(s.g) && (hasR(s) || s.a)), g = ok.filter(hasR), a = ok.filter(s => s.a);
+  if (!g.length || !a.length) return EMPTY();
+  const m = rnd(sum(g, s => s.r * s.c) / sum(g, s => s.c), 4), p1 = rnd((5 - m) * 200, 2), p2 = rnd(sum(a, s => T.a[ix(s)] * s.c) / sum(a, s => s.c), 2);
+  const l = ok.map(s => Object.assign(mk(s), { p: s.a ? T.a[ix(s)] : null, rk: hasR(s) ? s.r : null, a: s.a ? T.a[ix(s)] : undefined, by: hasR(s) && s.a ? 'ra' : s.a ? 'a' : 'r' }));
+  return out(rnd(p1 + p2, 2), 900, l, [`석차등급: 등급평균 ${m.toFixed(4)} → (5 - ${m.toFixed(4)}) × 200 = ${fix(p1)}`, `성취도: Σ(환산점수 × 학점) ÷ Σ학점 = ${fix(p2)}`], { split: [p1, p2] });
+};
+
+/* 서경대: 교과 영역별 가중평균 × 비율 */
+F.seokyeong = (S, T, o) => {
+  const W = { lang: [50, 10, 10, 30], math: [10, 10, 50, 30], etc: [25, 25, 25, 25] }[o], N = ['국어', '영어', '수학', '사회·과학'];
+  const ok = S.filter(s => inG(s, '국영수사과') && s.t !== 4 && hasR(s) && has5(s)).map(s => X(s, T.x));
+  if (!ok.length) return EMPTY();
+  const items = [], steps = []; let v = 0, zero = [];
+  ['국', '영', '수', '사과'].forEach((g, k) => { const l = ok.filter(x => inG(x.s, g)); l.forEach(x => { x.grp = N[k]; }); items.push(...l);
+    if (wsum(l) < 4) { zero.push(N[k]); steps.push(`${N[k]} 이수학점 4학점 미만 → 0점`); return; }
+    v += wavg(l) * W[k] / 100; steps.push(`${N[k]} 평균 ${fmt(wavg(l), 3)} × ${W[k]}%`); });
+  const r = out(v, 100, items, steps); if (zero.length) r.notes.push(`${zero.join('·')} 영역은 이수학점이 4학점 미만이어서 0점으로 산출`); return r;
+};
+
+/* 성공회대: 480 + 상위 12과목 점수의 합 */
+F.skhu = (S, T) => {
+  const l = top(S.filter(s => inG(s, '국영수사과') && (hasR(s) || has5(s)) && s.v !== 3).map(s => hasR(s) ? R(s, T.g) : A(s, T.a)), 12);
+  return l.length ? out(480 + sum(l, x => x.p), 600, l, [`480 + 12과목 점수의 합 ${fmt(sum(l, x => x.p))}`], { few: l.length < 12 ? [l.length, 12] : null, flat: true }) : EMPTY();
+};
+
+/* 성신여대: 공통과목 전부 + 선택과목 상위 10. 평균 × 0.2 + 70 */
+F.sungshin = (S, T, o) => {
+  if (o === 'free') return better([['hum', '사회 교과 기준'], ['nat', '과학 교과 기준']], k => F.sungshin(S, T, k));
+  const TH = [40, 50, 70, 50, 40];
+  const ok = S.filter(s => inG(s, o === 'nat' ? '국영수과' : '국영수사') && s.t !== 4 && hasR(s) && has5(s)).map(s => { const x = X(s, T.x); if (s.d && s.d[ix(s)] > TH[ix(s)]) { x.p *= 0.999; x.dist = true; } return x; });
+  if (!ok.length) return EMPTY();
+  const c = ok.filter(x => x.t === 0), e = top(ok.filter(x => x.t >= 1), 10); c.forEach(x => { x.grp = '공통과목'; }); e.forEach(x => { x.grp = '선택과목'; });
+  const l = c.concat(e);
+  return out(wavg(l) * 0.2 + 70, 90, l, [wstep(l, '조합별 점수'), `${fmt(wavg(l), 4)} × 0.2 + 70`], { few: e.length < 10 ? [e.length, 10, '선택과목'] : null });
+};
+
+/* 덕성여대: 과목마다 석차등급 점수와 성취도 점수 중 높은 점수의 이수학점 가중평균 + 모집단위 연계 교과의 진로선택 이수학점 × 3% */
+F.duksung = (S, T, o) => {
+  const l = S.filter(s => s.t <= 2 && inG(s, '국영수사과') && hasR(s) && has5(s)).map(s => HI(s, T.g, T.a)); if (!l.length) return EMPTY();
+  const [set, name] = { glo: ['국사', '국어·사회'], sci: ['수과', '수학·과학'], free: ['국수', '국어·수학'] }[o], cr = sum(l.filter(x => x.t === 2 && inG(x.s, set)), x => x.w), b = cr * 0.03;
+  return out(wavg(l) + b, 100, l, [wstep(l, '과목 점수'), `${name} 교과 진로선택 과목 ${fmt(cr)}학점 × 3% = 가산점 ${fmt(b)}`]);
+};
+
+/* 연세대(서울): 공통·일반·진로 (석차 + 성취도) 가중평균 */
+F.yonsei = (S, T) => {
+  const l = S.filter(s => !'체예교'.includes(s.g) && s.t <= 2 && s.v !== 3 && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 1, 1));
+  if (!l.length) return EMPTY();
+  const r = out(wavg(l), 100, l, [wstep(l, '(석차등급 점수 + 성취도 점수)')]);
+  const b = S.filter(s => (s.t >= 3 || '체예'.includes(s.g) || s.v === 3) && ((s.v === 3 && s.a === 'C') || (s.v !== 3 && s.a === 'E')));
+  if (b.length) r.notes.push(`융합선택·체육·예술·과학탐구실험 가운데 감점 대상 ${b.length}과목(${b.map(s => s.n).join(', ')}). 감점 방법은 모집요강에서 확정`);
+  return r;
+};
+
+/* 가천대(지역균형): 사회·과학 상위 10과목 성취도 가중평균 */
+F.gachon = (S, T) => {
+  const l = top(S.filter(s => inG(s, '사과') && has5(s)).map(s => A(s, T.a)), 10);
+  return l.length ? out(wavg(l), 100, l, [wstep(l, '성취도 점수')], { few: l.length < 10 ? [l.length, 10] : null }) : EMPTY('사회·과학 교과 과목이 입력되지 않음');
+};
+
+/* 가톨릭대(지역균형): 공통·일반 석차등급, 진로·융합·석차등급 미기재 성취도. 가중평균 × 0.9 */
+F.cuk = (S, T) => {
+  const l = S.filter(s => inG(s, '국수영사과') && ((s.t <= 1 && hasR(s)) || s.a)).map(s => {
+    if (s.t <= 1 && hasR(s)) return R(s, T.g); return A(s, T.g);
+  });
+  return l.length ? out(rnd(wavg(l) * 0.9, 3), 90, l, [wstep(l, '등급별 배점'), `${fmt(wavg(l), 4)} × 90%`], { digits: 3 }) : EMPTY();
+};
+
+/* 경기대(학교장추천): 공통·일반 석차등급, 진로 유리한 쪽, 융합 최대 2과목. 넷째 자리 버림 */
+F.kyonggi = (S, T) => {
+  const ok = S.filter(s => !'체예교'.includes(s.g) && s.v !== 3);
+  const l = ok.filter(s => s.t <= 1 && hasR(s)).map(s => R(s, T.g));
+  ok.filter(s => s.t === 2 && (hasR(s) || has5(s))).forEach(s => l.push(hasR(s) && has5(s) ? HI(s, T.g, T.a) : hasR(s) ? R(s, T.g) : A(s, T.a)));
+  const u = top(ok.filter(s => s.t >= 3 && (hasR(s) || has5(s))).map(s => s.t === 4 || !hasR(s) ? A(s, T.a) : has5(s) ? HI(s, T.g, T.a) : R(s, T.g)), 2); u.forEach(x => { x.grp = '융합선택(최대 2과목)'; }); l.push(...u);
+  return l.length ? out(cut(wavg(l), 3), 100, l, [wstep(l)], { digits: 3 }) : EMPTY();
+};
+
+/* 명지대: 가중평균 + 이수학점 × 0.05, 넷째 자리 버림, × 9 */
+F.mju = (S, T, o) => {
+  const set = { hum: '국수영사', nat: '국수영과', art: '국영' }[o];
+  const all = S.filter(s => inG(s, set)), l = all.filter(s => hasR(s) || s.a).map(s => hasR(s) ? R(s, T.g) : A(s, T.a));
+  if (!l.length) return EMPTY();
+  const cr = sum(all, s => s.c), v = cut(wavg(l) + cr * 0.05, 3);
+  return out(v * 9, 900, l, [wstep(l), `${fmt(wavg(l), 4)} + 이수학점 ${fmt(cr)} × 0.05 = ${fmt(v, 3)}`, `${fmt(v, 3)} × 9`], { digits: 3 });
+};
+
+/* 성결대: 석차등급 상위 12과목. 석차 × 8 + 성취도 × 2 */
+F.sku = (S, T) => {
+  const ok = S.filter(s => inG(s, '국수영사과') && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 0.8, 0.2));
+  if (!ok.length) return EMPTY();
+  const l = ok.sort((x, y) => x.s.r - y.s.r || y.a - x.a || y.w - x.w || x.i - y.i).slice(0, 12);
+  const short = fill(l, 12, T.g[4] * 0.8 + T.a[4] * 0.2, { g: T.g[4] * 0.8, a: T.a[4] * 0.2 });
+  return out(wavg(l) * 10, 1000, l, [wstep(l, '(석차등급 점수 × 0.8 + 성취도 점수 × 0.2)'), `${fmt(wavg(l), 4)} × 10`], { short });
+};
+
+/* 아주대: 0.8·0.2 합산, 사회·과학 융합선택은 성취도 상위 5과목 */
+F.ajou = (S, T) => {
+  const l = S.filter(s => inG(s, '국수영사과') && s.t !== 4 && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 0.8, 0.2));
+  const u = top(S.filter(s => s.t === 4 && has5(s)).map(s => A(s, T.a)), 5); u.forEach(x => { x.grp = '사회·과학 융합선택(상위 5과목)'; }); l.push(...u);
+  return l.length ? out(wavg(l), 100, l, [wstep(l)]) : EMPTY();
+};
+
+/* 평택대(PTU교과·기회균형): 석차등급 단순평균 */
+F.ptu = (S, T, o) => {
+  const set = { kme: '국수영', sci: '국수영과', soc: '국수영사' }[o], l = [];
+  S.filter(s => inG(s, set)).forEach(s => {
+    if (hasR(s)) l.push(Object.assign(mk(s), { p: s.r, by: 'r' }));
+    else if (s.v === 3 && s.a) l.push(Object.assign(mk(s), { p: [1, 2, 4][ix(s)], by: 'a' }));
+    else if (s.t === 4 && has5(s)) l.push(Object.assign(mk(s), { p: ix(s) + 1, by: 'a' }));
+  });
+  return l.length ? out(mean(l), 1, l, [`등급의 합 ${fmt(sum(l, x => x.p))} ÷ ${l.length}과목`], { unit: '등급', low: true }) : EMPTY();
+};
+
+/* 가톨릭관동대: 조합표 가중평균 × 0.9 */
+F.cku = (S, T, o) => {
+  const f = s => hasR(s) ? X(s, T.x) : A(s, T.a), ok = s => has5(s) && (hasR(s) || s.t === 4);
+  if (o === 'gen') {
+    const c = S.filter(s => inG(s, '국영수과사') && ok(s)).map(f), l = topLim(c, 12, x => x.t === 4, 2, byGrade(c));
+    return l.length ? out(wavg(l) * 0.9, 900, l, [wstep(l, '환산점수'), `${fmt(wavg(l), 4)} × 90%`], { few: l.length < 12 ? [l.length, 12] : null }) : EMPTY();
+  }
+  const K = {}; ['세포와 물질대사', '생물의 유전', '화학 반응의 세계', '화학반응의 세계', '물질과 에너지'].forEach(n => { K[n] = 1.3; }); (o === 'med' ? ['기하', '미적분Ⅱ'] : ['미적분Ⅰ', '확률과 통계']).forEach(n => { K[n] = 1.2; });
+  const l = S.filter(s => inG(s, '국영수과') && ok(s)).map(s => { const x = f(s), k = K[(s.n || '').trim()]; if (k) { x.p *= k; x.k = k; } return x; });
+  if (!l.length) return EMPTY();
+  const cr = wsum(l), lack = Math.max(0, 56 - cr); if (lack) l.push({ i: -1, p: T.x[4][4], w: lack, by: 'f', grp: '부족 학점' });
+  const r = out(wavg(l) * 0.9, 900, l, [wstep(l, '환산점수'), `${fmt(wavg(l), 4)} × 90%`]); r.notes.push('전공 연계 과목에 1.2~1.3의 가중치를 적용하므로 900점을 넘을 수 있음');
+  if (lack) r.notes.push(`반영 과목 이수학점 합 ${fmt(cr)}학점. 56학점에 부족한 ${fmt(lack)}학점은 기본점수로 산출`); return r;
+};
+
+/* 강원대: 석차 가중평균(500) + 성취도 가중평균(500) */
+F.kangwon = (S, T, o) => {
+  const l = S.filter(s => inG(s, o === 'art' ? '국영사' : '국영수사과') && s.t !== 4 && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 1, 1));
+  return l.length ? out(wavg(l), 1000, l, [wstep(l, '(석차등급 점수 + 성취도 점수)')]) : EMPTY();
+};
+
+/* 연세대(미래): 0.75·0.25 합산 + 0.75. 분포비율에 따라 A→B, B→C */
+F.mirae = (S, T, o) => {
+  if (o === 'mix') return better([['hum', '인문 기준'], ['nat', '자연 기준']], k => F.mirae(S, T, k));
+  const set = { rec: '국수영사과', hum: '국수영사', nat: '국수영과', med: '국수영과' }[o];
+  let l = S.filter(s => inG(s, set) && hasR(s) && has5(s)).map(s => {
+    let k = ix(s), adj = null; if (s.d) { const d = s.d.map(Number); if (k === 0 && d[0] > 40) { k = 1; adj = 'A→B'; } else if (k === 1 && rnd(d[0] + d[1], 1) > 70) { k = 2; adj = 'B→C'; } }
+    const g = T.g[s.r - 1] * 0.75, a = T.a[k] * 0.25; return Object.assign(mk(s), { p: g + a, g, a, by: 'ra', adj, dist: !!adj });
+  });
+  if (!l.length) return EMPTY();
+  const n = o === 'hum' || o === 'nat' ? 16 : 0; if (n) l = top(l, n);
+  return out(wavg(l) + 0.75, 100, l, [wstep(l, '(석차등급 점수 × 0.75 + 성취도 점수 × 0.25)'), `${fmt(wavg(l), 4)} + 0.75`], { few: n && l.length < n ? [l.length, n] : null });
+};
+
+/* 한림대: 1,125 - 225 × 평균석차등급 + 성취도 가산점 + 이수학점 가산점 */
+F.hallym = (S, T, o) => {
+  const G = {}, N = { 국: '국어', 영: '영어', 수: '수학', 사: '사회', 과: '과학' };
+  Object.keys(N).forEach(g => { const l = S.filter(s => inG(s, g) && hasR(s)); if (l.length) G[g] = { m: sum(l, s => s.r * s.c) / sum(l, s => s.c), l }; });
+  if (!G.국 || !G.영 || !G.수 || !(G.사 || G.과)) return EMPTY('국어·영어·수학과 사회 또는 과학 교과의 석차등급이 모두 있어야 산출');
+  const t = !G.과 || (G.사 && G.사.m <= G.과.m) ? '사' : '과';
+  const four = ['국', '영', '수', t], use = o === 'nur' ? four : four.slice().sort((a, b) => G[a].m - G[b].m).slice(0, 3);
+  const W = o === 'nur' ? { 국: 0.2, 영: 0.2, 수: 0.4, 사: 0.2, 과: 0.2 } : { 국: 1 / 3, 영: 1 / 3, 수: 1 / 3, 사: 1 / 3, 과: 1 / 3 };
+  const m = sum(use, g => G[g].m * W[g]), p1 = 1125 - 225 * m;
+  const al = S.filter(s => inG(s, '국영수사과') && has5(s)), p2 = sum(al, s => T.a[ix(s)] * s.c) / sum(al, s => s.c);
+  const cr = sum(S.filter(s => inG(s, '국영수사과')), s => s.c), p3 = cr >= 90 ? 40 : cr >= 70 ? 20 : cr >= 50 ? 10 : 0;
+  const used = new Set(); use.forEach(g => G[g].l.forEach(s => used.add(s.i)));
+  const l = S.filter(s => used.has(s.i) || (inG(s, '국영수사과') && has5(s))).map(s => Object.assign(mk(s), { p: has5(s) ? T.a[ix(s)] : null, rk: used.has(s.i) ? s.r : null, a: has5(s) ? T.a[ix(s)] : undefined, by: used.has(s.i) && has5(s) ? 'ra' : has5(s) ? 'a' : 'r' }));
+  return out(p1 + p2 + p3, 1000, l, [`평균 석차등급(${use.map(g => N[g]).join('·')}) ${fmt(m, 4)} → 1,125 - 225 × ${fmt(m, 4)} = ${fmt(p1)}`, `성취도 가산점 ${fmt(p2)} (최대 60점)`, `이수학점 가산점 ${p3} (${fmt(cr)}학점)`], { split: [p1, p2, p3] });
+};
+
+/* 국립경국대: 국수영 상위 10 + 사회·과학·한국사 상위 5. 가중평균 × 240 + 560 */
+F.gknu = (S, T) => {
+  const ok = S.filter(s => inG(s, '국수영사과') && hasR(s) && has5(s)).map(s => X(s, T.x));
+  if (!ok.length) return EMPTY();
+  const a = top(ok.filter(x => inG(x.s, '국수영')), 10), b = top(ok.filter(x => inG(x.s, '사과')), 5); a.forEach(x => { x.grp = '국어·수학·영어'; }); b.forEach(x => { x.grp = '사회·과학·한국사'; });
+  const l = a.concat(b);
+  return out(wavg(l) * 240 + 560, 800, l, [`Σ(환산점수 × 이수학점) ÷ Σ이수학점 = ${fmt(sum(l, x => x.p * x.w), 4)} ÷ ${fmt(wsum(l))} = ${fmt(wavg(l), 4)}`, `${fmt(wavg(l), 4)} × 240 + 560`], { few: l.length < 15 ? [l.length, 15] : null });
+};
+
+/* 김천대: 공통·일반 교과별 상위 2(70점, 등급순·같으면 이수단위순) + 진로·융합 상위 5(30점) */
+F.gimcheon = (S, T, o) => {
+  const k = { a: 10, b: 9, c: 6 }[o], ok = S.filter(s => inG(s, '국영수사과') && has5(s));
+  const a = []; ['국', '영', '수', '사', '과'].forEach(g => a.push(...byGradeCredit(ok.filter(s => s.t <= 1 && hasR(s) && inG(s, g)).map(s => RA(s, T.g, T.a, 1, 1))).slice(0, 2)));
+  const b = top(ok.filter(s => s.t >= 2).map(s => A(s, T.a.map(x => x * 2))), 5); a.forEach(x => { x.grp = '공통·일반선택(배점 70)'; }); b.forEach(x => { x.grp = '진로·융합선택(배점 30)'; });
+  if (!a.length || !b.length) return EMPTY(!a.length ? '공통·일반선택 과목이 입력되지 않음' : '진로·융합선택 과목이 입력되지 않음');
+  const p1 = rnd(wavg(a) * 0.7, 2), p2 = rnd(wavg(b) * 0.3, 2);
+  return out((p1 + p2) * k, 100 * k, a.concat(b), [`공통·일반선택 ${fmt(wavg(a), 4)} × 0.7 = ${fix(p1)}`, `진로·융합선택 ${fmt(wavg(b), 4)} × 0.3 = ${fix(p2)}`, `(${fix(p1)} + ${fix(p2)}) × ${k}`], { few: a.length + b.length < 15 ? [a.length + b.length, 15] : null });
+};
+
+/* 제주국제대: 학기별 이수단위 가중평균에 학년별 반영비율의 1/2을 곱하여 합산. 한 학기만 있는 학년은 그 학기가 학년 성적(시행계획 23쪽). 성적이 없는 학년의 비율도 23쪽의 표를 따름.
+   3단계 성취도는 A 2등급, B 3등급, C 5등급. 사회·과학 융합선택은 반영 여부가 모집요강에서 확정되어 제외 */
+F.jeju = (S, T) => {
+  const l = S.filter(s => s.g !== '교' && (hasR(s) || (s.v === 3 && s.a))).map(s => { if (hasR(s)) return R(s, T.g); const p = T.g[[2, 3, 5][ix(s)] - 1]; return Object.assign(mk(s), { p, a: p, by: 'a' }); }); if (!l.length) return EMPTY();
+  const ys = [1, 2, 3].filter(y => l.some(x => x.s.y === y)), W = { 123: [20, 40, 40], 23: [50, 50], 13: [40, 60], 12: [40, 60] }[ys.join('')] || [100], steps = []; let v = 0;
+  ys.forEach((y, k) => { const t = [1, 2].map(h => l.filter(x => x.s.y === y && x.s.s === h)).filter(q => q.length), m = sum(t, wavg) / t.length; v += m * W[k] / 100; l.forEach(x => { if (x.s.y === y) x.grp = `${y}학년(${W[k]}%)`; });
+    steps.push(`${y}학년 ${t.map(q => `${q[0].s.s}학기 ${fmt(wavg(q))}`).join(', ')} → ${t.length > 1 ? '평균 ' + fmt(m) + ' ' : ''}× ${W[k]}%`); });
+  const no = [1, 2, 3].filter(y => !ys.includes(y));
+  return out(rnd(v, 2), 900, l, steps, { notes: no.length ? [`${no.join('·')}학년 성적이 없어 ${ys.map((y, k) => `${y}학년 ${W[k]}%`).join(', ')}를 적용`] : [] });
+};
+
+/* 제주대: 상대점수 9구간 + 융합선택 3과목 성취도 */
+F.jejunu = (S, T) => {
+  const ok = S.filter(s => inG(s, '국영수사과') && s.v !== 3), c = ok.filter(s => s.t <= 2 && has5(s));
+  if (!c.length) return EMPTY();
+  const bad = c.filter(s => !s.d || s.o == null || s.o === '' || s.m == null || s.m === ''); if (bad.length) return need(bad, '원점수·과목평균·성취도별 분포비율');
+  const MID = [95, 85, 75, 65, 50], CUT = [[1.75, 1000], [1.23, 980], [0.74, 960], [0.25, 940], [-0.25, 920], [-0.74, 900], [-1.23, 880], [-1.75, 860]];
+  const l = c.map(s => { const sd = rnd(Math.sqrt(rnd(sum(MID.map((v, k) => rnd((v - s.m) * (v - s.m) * s.d[k] / 100, 1)), x => x), 1)), 1), z = rnd((s.o - s.m) / sd + 0.1, 2);
+    const h = CUT.find(x => z >= x[0]); return Object.assign(mk(s), { p: h ? h[1] : 840, by: 'z', sd, z }); });
+  const u = top(ok.filter(s => s.t >= 3 && has5(s)).map(s => A(s, T.a)), 3); u.forEach(x => { x.grp = '융합선택(3과목)'; }); l.push(...u);
+  return out(rnd(wavg(l), 1), 1000, l, [wstep(l, '과목별 환산점수')], { digits: 1, few: u.length < 3 ? [u.length, 3, '융합선택'] : null });
+};
+
+/* 동아대: 가중평균 × 12 + 880 */
+const DA = (l, n) => out(wavg(l) * 12 + 880, 1000, l, [wstep(l, '등급점수'), `${fmt(wavg(l), 4)} × 12 + 880`], { few: l.length < n ? [l.length, n] : null });
+F.donga = (S, T, o) => {
+  const ok = S.filter(s => inG(s, '국영수사과') && s.t !== 4 && (s.t <= 1 ? hasR(s) : has5(s))).map(s => s.t <= 1 ? R(s, T.g) : A(s, T.a)), car = x => x.t >= 2;
+  if (!ok.length) return EMPTY();
+  if (o === 'b') return DA(topLim(ok, 12, car, 4), 12);
+  const l = []; [['국', '국어'], ['영', '영어'], ['수', '수학'], ['사과', '사회·과학']].forEach(([g, n]) => { const k = topLim(ok.filter(x => inG(x.s, g)), 3, car, 1); k.forEach(x => { x.grp = n; }); l.push(...k); });
+  return DA(l, 12);
+};
+F.donga2 = (S, T) => { const l = top(S.filter(s => inG(s, '국영수사과') && s.t !== 4 && has5(s)).map(s => A(s, T.a)), 12); return l.length ? DA(l, 12) : EMPTY(); };
+
+/* 부산외국어대: 성취도 상위 14과목 단순평균 × 9, 정수 */
+F.bufs = (S, T) => {
+  const l = top(S.filter(s => inG(s, '국수영사과외') && s.a).map(s => A(s, T.a)), 14); if (!l.length) return EMPTY();
+  const short = fill(l, 14, T.a[4]); return out(rnd(mean(l) * 9, 0), 900, l, [`14과목 점수의 합 ${fmt(sum(l, x => x.p))} ÷ 14 × 9`], { short, digits: 0 });
+};
+/* 신라대: 성취도 상위 14과목 평균 × 10 */
+F.silla = (S, T) => {
+  const l = top(S.filter(s => inG(s, '국수영사과') && has5(s)).map(s => A(s, T.a)), 14); if (!l.length) return EMPTY();
+  const short = fill(l, 14, T.a[4]); return out(rnd(sum(l, x => x.p) / 14 * 10, 2), 800, l, [`14과목 환산점수의 합 ${fmt(sum(l, x => x.p))} ÷ 14 × 10`], { short });
+};
+
+/* 울산대: 800 - 700 × ((평균등급 - 1) ÷ 4)² + 융합선택 2과목 */
+F.ulsan = (S, T, o) => {
+  const f = s => Object.assign(mk(s), { p: -s.r, rk: s.r, by: 'r' }), all = S.filter(s => inG(s, '국수영사과') && s.t <= 2 && s.v !== 3 && hasR(s) && (o === 'nur' || s.c > 1)).map(f);
+  if (!all.length) return EMPTY();
+  let l = []; const N = [['국', '국어'], ['수', '수학'], ['영', '영어'], ['사과', '사회·과학']];
+  if (o === 'nur') l = all; else N.forEach(([g, n]) => { const k = top(all.filter(x => inG(x.s, g)), 3); k.forEach(x => { x.grp = n; }); l.push(...k); });
+  const m = o === 'nur' ? sum(l, x => x.rk * x.w) / wsum(l) : sum(l, x => x.rk) / l.length, p1 = 800 - 700 * Math.pow((m - 1) / 4, 2);
+  const u = top(S.filter(s => s.t >= 3 && inG(s, '국수영사과') && has5(s)).map(s => A(s, T.a)), 2);
+  if (u.length < 2) {                                                     // 융합선택이 부족하면 반영되지 않은 과목 가운데 학기별 최상위 과목
+    const usedI = new Set(l.map(x => x.i)), rest = all.filter(x => !usedI.has(x.i)), best = {}; rest.forEach(x => { const k = x.s.y + '-' + x.s.s; if (!best[k] || x.rk < best[k].rk) best[k] = x; });
+    Object.values(best).sort((x, y) => x.rk - y.rk).slice(0, 2 - u.length).forEach(x => u.push(Object.assign(mk(x.s), { p: T.a[x.rk <= 2 ? 0 : x.rk <= 3 ? 2 : 4], rk: x.rk, by: 'r', sub: true })));
+  }
+  l.forEach(x => { x.p = null; }); u.forEach(x => { x.grp = '융합선택(2과목)'; });
+  const p2 = sum(u, x => x.p), r = out(p1 + p2, 900, l.concat(u), [`평균등급 ${fmt(m, 4)} → 800 - 700 × ((${fmt(m, 4)} - 1) ÷ 4)² = ${fmt(p1)}`, `융합선택 ${u.length}과목 ${fmt(p2)}`], { split: [p1, p2], few: o !== 'nur' && l.length < 12 ? [l.length, 12] : null });
+  if (u.length < 2) r.notes.push('융합선택 과목과 이를 대신할 과목이 부족하여 그 배점이 빠진 점수'); return r;
+};
+
+/* 경상국립대: 기본점수 + (석차 0.8 + 성취도 0.2) 가중평균. 사회·과학 융합선택은 성취도 */
+F.gnu = (S, T, o) => {
+  const l = S.filter(s => inG(s, o === 'art' ? '국영사과' : '국영수사과') && has5(s) && (hasR(s) || s.t === 4)).map(s => hasR(s) ? RA(s, T.g, T.a, 0.8, 0.2) : A(s, T.a));
+  if (!l.length) return EMPTY(); const med = o === 'med', v = wavg(l);
+  return out(med ? 640 + v * 0.8 : 800 + v, med ? 800 : 1000, l, [wstep(l, '환산점수'), med ? `640 + ${fmt(v, 4)} × 0.8` : `800 + ${fmt(v, 4)}`]);
+};
+
+/* 국립창원대: 진로선택 상위 3과목 성취도, 석차등급 미표기 과목 상위 3과목 성취도 */
+F.cwnu = (S, T, o) => {
+  const ok = S.filter(s => s.v !== 3 && inG(s, s.y === 1 || o === 'hon' ? '국수영사과' : o === 'nat' ? '국수영과' : '국수영사'));
+  const l = ok.filter(s => s.t !== 2 && hasR(s)).map(s => R(s, T.g));
+  const pick = (list, tb, big) => list.map(s => A(s, tb)).sort((x, y) => ix(x.s) - ix(y.s) || (big.includes(x.s.a) ? y.w - x.w : x.w - y.w) || x.i - y.i).slice(0, 3);
+  const c = pick(ok.filter(s => s.t === 2 && has5(s)), T.a, 'A'), u = pick(ok.filter(s => s.t !== 2 && !hasR(s) && has5(s)), T.a2, 'AB');
+  c.forEach(x => { x.grp = '진로선택(상위 3과목)'; }); u.forEach(x => { x.grp = '석차등급 미표기 과목(상위 3과목)'; }); l.push(...c, ...u);
+  return l.length ? out(rnd(wavg(l), 2), 1000, l, [wstep(l, '등급점수')]) : EMPTY();
+};
+
+/* 우석대: 0.8·0.2 합산, 상위 15과목 가중평균 */
+F.woosuk = (S, T, o) => {
+  let l = S.filter(s => inG(s, '국수영사과') && hasR(s) && has5(s)).map(s => RA(s, T.g, T.a, 0.8, 0.2)); if (!l.length) return EMPTY();
+  if (o !== 'med') l = top(l, 15);
+  return out(wavg(l), 100, l, [wstep(l, '(석차등급 점수 × 0.8 + 성취도 점수 × 0.2)')], { few: o !== 'med' && l.length < 15 ? [l.length, 15] : null });
+};
+
+/* 전북대: 교과군별 가중평균 × 가중치 × 5 + 500 */
+F.jbnu = (S, T, o) => {
+  const W = { a: [30, 20, 20, 20, 10], b: [15, 30, 20, 5, 30], c: [25, 25, 20, 15, 15], d: [20, 30, 20, 5, 25], e: [20, 30, 20, 10, 20], f: [30, 20, 20, 15, 15] }[o], N = ['국어', '수학', '영어', '사회', '과학'];
+  const ok = S.filter(s => inG(s, '국영수사과') && s.a).map(s => hasR(s) ? RA(s, T.g, T.a, 0.8, 0.2) : s.v === 3 ? Object.assign(mk(s), { p: [100, 80, 60][ix(s)], a: [100, 80, 60][ix(s)], by: 'a' }) : A(s, T.a));
+  if (!ok.length) return EMPTY();
+  const items = [], steps = []; let v = 0; const none = [];
+  ['국', '수', '영', '사', '과'].forEach((g, k) => { const l = ok.filter(x => inG(x.s, g)); l.forEach(x => { x.grp = N[k]; }); items.push(...l); if (!l.length) { none.push(N[k]); return; } v += wavg(l) * W[k] / 100; steps.push(`${N[k]} ${fmt(wavg(l), 3)} × ${W[k]}%`); });
+  steps.push(`500 + ${fmt(v, 4)} × 5`); const r = out(500 + v * 5, 1000, items, steps); if (none.length) r.notes.push(`${none.join('·')} 교과가 입력되지 않아 0점으로 산출`); return r;
+};
+
+/* 전남대: 660 + 석차 가중평균 × 2.25 + 진로·융합 성취도 상위 3과목 합 */
+F.jnu = (S, T, o) => {
+  const ok = S.filter(s => inG(s, { gen: '국영수사과', hum: '국영수사과외', art: '국영사' }[o])), l = ok.filter(hasR).map(s => R(s, T.g)); if (!l.length) return EMPTY();
+  const u = top(ok.filter(s => s.t >= 2 && has5(s)).map(s => A(s, T.a)), 3);
+  if (u.length < 3) return EMPTY('진로선택·융합선택 과목이 3과목 이상 있어야 산출(미만이면 비교내신 적용)');
+  const p1 = 660 + wavg(l) * 2.25, p2 = sum(u, x => x.p); l.forEach(x => { x.grp = '석차등급 산출 과목'; }); u.forEach(x => { x.grp = '진로·융합선택 성취도 상위 3과목'; });
+  return out(p1 + p2, 900, l.concat(u), [wstep(l, '등급점수'), `660 + ${fmt(wavg(l), 4)} × 2.25 = ${fmt(p1)}`, `성취도 상위 3과목 점수의 합 ${fmt(p2)}`], { split: [p1, p2] });
+};
+
+/* 조선대: 400 + 석차 가중평균 + 진로·융합 성취도 가산점(최대 4) */
+F.chosun = (S, T) => {
+  const ok = S.filter(s => inG(s, '국영수사과')), l = ok.filter(s => s.t <= 2 && hasR(s)).map(s => R(s, T.g)); if (!l.length) return EMPTY();
+  const u = top(ok.filter(s => s.t >= 2 && has5(s)).map(s => A(s, T.a)), 3), m = u.length ? mean(u) : 0, b = !u.length ? 0 : m >= 4 ? 4 : m >= 3 ? 3 : m >= 2 ? 2 : 1;
+  l.forEach(x => { x.grp = '석차등급 반영 과목'; }); u.forEach(x => { x.grp = '성취도 가산점(상위 3과목)'; });
+  return out(400 + wavg(l) + b, 454, l.concat(u), [wstep(l, '등급점수'), `400 + ${fmt(wavg(l), 4)} = ${fmt(400 + wavg(l))}`, u.length ? `성취도 상위 ${u.length}과목 평균 ${fmt(m)} → 가산점 ${b}점` : '진로·융합선택 과목이 없어 가산점 0점'], { split: [400 + wavg(l), b] });
+};
+
+/* ---------- 일부 산출: 과목별 환산점수(평균등급)까지 ---------- */
+const HS = (S, o) => { const cr = g => sum(S.filter(s => inG(s, g) && s.t <= 2 && s.v !== 3), s => s.c); return o === 'hum' ? '국영수사' : o === 'nat' ? '국영수과' : o === 'img' ? (cr('사') >= cr('과') ? '국영수사' : '국영수과') : '국영수사과'; };
+const PART = (l, steps, o) => l.length ? Object.assign({ partial: true, items: l, steps: steps || [], notes: [] }, o) : EMPTY();
+const dk = (S, T, o) => { const set = o === 'art' ? '국영사' : '국영수사과', l = S.filter(s => inG(s, set) && (hasR(s) || (s.t !== 4 && has5(s)))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a)); const u = top(S.filter(s => inG(s, set) && s.t === 4 && has5(s)).map(s => A(s, T.a)), 3); u.forEach(x => { x.grp = '사회·과학 융합선택(상위 3과목)'; }); return PART(l.concat(u)); };
+F.dankookC = dk; F.dankookJ = dk;
+/* 한국항공대: 교과별 전 과목. 사회·과학 진로선택만 유리한 지표. 교과 안의 평균 방법이 시행계획에 없음 */
+F.kau = (S, T, o) => { const W = o === 'eng' ? { 국: 20, 영: 20, 수: 30, 과: 30 } : { 국: 20, 영: 30, 수: 30, 사: 20, 과: 20 }, nm = { 국: '국어', 영: '영어', 수: '수학', 사: '사회', 과: '과학' };
+  return PART(S.filter(s => hasR(s) && inG(s, Object.keys(W).join(''))).map(s => { const g = s.g === '한' ? '사' : s.g; return Object.assign(s.t === 2 && inG(s, '사과') && has5(s) ? HI(s, T.g, T.a) : R(s, T.g), { grp: `${nm[g]}(${o !== 'eng' && '사과'.includes(g) ? '사회 또는 과학 ' : ''}${W[g]}%)` }); })); };
+/* 칼빈대: 계열별 반영 교과의 석차등급. 석차등급이 없는 과목은 A~E 1~5등급, A·B·C만 있는 진로선택은 2·4·5등급 */
+F.calvin = (S, T, o) => PART(S.filter(s => inG(s, o === 'nat' ? '과' : '영') && (hasR(s) || has5(s) || (s.v === 3 && s.a && s.t === 2))).map(s => Object.assign(mk(s), hasR(s) ? { p: s.r, by: 'r' } : { p: s.v === 3 ? [2, 4, 5][ix(s)] : ix(s) + 1, by: 'a' })), [], { unit: '등급', low: true });
+/* 협성대: 국어/수학, 영어, 사회(한국사)/과학 교과별 상위 과목의 조합별 배점 */
+F.hyupsung = (S, T, o) => { const ok = S.filter(s => s.t <= 2 && hasR(s) && has5(s)), n = o === 'b' ? [3, 3, 3] : [5, 4, 5];
+  return PART([['국수', '국어/수학'], ['영', '영어'], ['사과', '사회/과학']].flatMap(([g, name], k) => top(ok.filter(s => inG(s, g)).map(s => X(s, T.x)), n[k]).map(x => Object.assign(x, { grp: `${name} 상위 ${n[k]}과목` })))); };
+F.puts = (S, T) => PART(S.filter(s => inG(s, '국수영사과') && has5(s) && (hasR(s) || s.t === 4)).map(s => hasR(s) ? RA(s, T.g, T.a, 0.8, 0.2) : A(s, T.a)));
+F.hansung = (S, T, o) => PART(S.filter(s => inG(s, HS(S, o)) && s.t <= 2 && s.v !== 3 && (hasR(s) || (s.t === 2 && has5(s)))).map(s => s.t === 2 && has5(s) ? (hasR(s) ? HI(s, T.g, T.a) : A(s, T.a)) : R(s, T.g)));
+F.iccu = (S, T, o) => { const l = []; [1, 2, 3].forEach(y => { const k = top(S.filter(s => s.y === y && inG(s, '국수영사과') && s.t <= 1 && hasR(s)).map(s => R(s, T.g)), o === 'nur' ? 8 : 6); k.forEach(x => { x.grp = `${y}학년 상위 ${o === 'nur' ? 8 : 6}과목`; }); l.push(...k); }); const u = top(S.filter(s => inG(s, '국수영사과') && s.t === 2 && has5(s)).map(s => A(s, T.a)), 2); u.forEach(x => { x.grp = '진로선택 가산점(상위 2과목)'; }); return PART(l.concat(u), u.length === 2 ? [`진로선택 성취도 가산점 = (${fmt(u[0].p)} + ${fmt(u[1].p)}) ÷ 2 = ${fmt(mean(u))}점`] : ['진로선택 과목이 2과목 미만이면 가산점 없음']); };
+F.daegu = (S, T, o) => PART(topLim(S.filter(s => inG(s, '국수영사과') && (hasR(s) || (s.t === 4 && has5(s)))).map(s => hasR(s) ? R(s, T.g) : A(s, T.a)), o === 'art' ? 10 : 12, x => x.t === 4, o === 'loc' ? 4 : 3));
+const eqv = s => hasR(s) ? s.r : s.v === 3 ? [1, 3, 5][ix(s)] : ix(s) + 1;
+const EQ = (S, all) => S.filter(s => s.g !== '교' && (hasR(s) || (s.a && (all || s.t === 4 || s.v === 3)))).map(s => Object.assign(mk(s), { p: eqv(s), by: hasR(s) ? 'r' : 'a' }));
+F.suwoncath = S => PART(EQ(S, true), [], { unit: '등급', low: true });
+F.knsu = (S, T, o) => {
+  if (o !== 'perf') return PART(EQ(S), [], { unit: '등급', low: true });          // 석차등급 미산출 교과는 사회·과학 융합선택, 예체능, 탐구실험만
+  const up = l => l.slice().sort((x, y) => x.p - y.p || y.w - x.w || x.i - y.i), all = EQ(S), a = up(all.filter(x => inG(x.s, '국영'))).slice(0, 3), b = topLim(null, 7, x => x.by === 'a', 2 - a.filter(x => x.by === 'a').length, up(all.filter(x => !inG(x.s, '국영'))));
+  a.forEach(x => { x.grp = '국어·영어 상위 3과목'; }); b.forEach(x => { x.grp = '그 밖의 교과 상위 7과목'; }); return PART(a.concat(b), [], { unit: '등급', low: true });
+};
+F.mcu = (S, T) => {
+  const f = s => s.t !== 2 && hasR(s) ? R(s, T.g) : A(s, T.a), ok = S.filter(s => s.t !== 2 && hasR(s) || s.a), l = ok.filter(s => inG(s, s.y === 1 ? '국수영사과' : '국영')).map(f);
+  [2, 3].forEach(y => { const k = top(ok.filter(s => s.y === y && inG(s, '사과')).map(f), 1); k.forEach(x => { x.grp = `${y}학년 사회·과학 상위 1과목`; }); l.push(...k); });
+  return PART(l);
+};
+F.khu = (S, T, o) => {
+  const l = S.filter(s => inG(s, { hum: '국수영사', nat: '국수영과한', free: '국수영사과', art: '국영' }[o]) && s.t !== 4 && (hasR(s) || (s.t === 2 && inG(s, '사과') && has5(s)))).map(s => { const g = s.r, a = s.t === 2 && inG(s, '사과') && has5(s) ? ix(s) + 1 : null; if (!hasR(s)) return Object.assign(mk(s), { p: a, a, by: 'a' }); return Object.assign(mk(s), a != null && a < g ? { p: a, g, a, by: 'hi', pick: 'a' } : { p: g, by: a != null ? 'hi' : 'r', pick: 'r' }); });
+  return l.length ? Object.assign(PART(l), { avg: wavg(l), unit: '등급', low: true, steps: [`Σ(등급 × 이수학점) ÷ Σ이수학점 = ${fmt(sum(l, x => x.p * x.w))} ÷ ${fmt(wsum(l))} = ${fmt(wavg(l), 4)}`] }) : EMPTY();
+};
+
+/* ---------- 공통 ---------- */
+const prep = S => S.map((s, i) => Object.assign({}, s, { i, c: +s.c || 0 })).filter(s => s.c > 0);
+function run(line, S, opt) { const o = opt || (line.dflt ? line.dflt[0] : undefined); return F[line.key](prep(S), line.T, o); }
+const val = r => r.score != null ? r.score : r.avg != null ? r.avg : null;
+/* i번째 과목의 성취도만 dir(-1: 한 단계 낮게, +1: 한 단계 높게) 바꾸었을 때의 점수 변화. 바꿀 수 없거나 산출할 수 없으면 null */
+function shift(line, S, opt, i, dir) {
+  const lim = S[i].v === 3 ? 2 : 4, k = L.indexOf(S[i].a) - dir; if (!S[i].a || k < 0 || k > lim) return null;
+  const T = S.slice(); T[i] = Object.assign({}, S[i], { a: L[k] }); const a = val(run(line, S, opt)), b = val(run(line, T, opt)); return a == null || b == null ? null : b - a;
+}
+/* 성취도가 기재된 과목 전부를 한 단계씩 바꾸었을 때의 점수(A보다 높게, E·C보다 낮게는 바꾸지 않는다) */
+function shiftAll(line, S, opt, dir) {
+  const T = S.map(s => { if (!s.a) return s; const lim = s.v === 3 ? 2 : 4, k = Math.min(lim, Math.max(0, L.indexOf(s.a) - dir)); return Object.assign({}, s, { a: L[k] }); });
+  return run(line, T, opt);
+}
+/* 성취도가 점수에 쓰인 과목인가 */
+const achUsed = x => x.i >= 0 && (x.by === 'a' || x.by === 'ra' || x.by === 'x' || (x.by === 'hi' && x.pick === 'a') || x.plus > 0);
+
+const api = { run, shift, shiftAll, achUsed, val, fmt, fix, rnd, F, inG, hasR, has5 };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Calc = api;
+})(typeof window !== 'undefined' ? window : this);
+
+/* 가상 성적 — 시안과 시험에서 함께 쓴다. 실제 학생의 성적이 아니다.
+   [학년, 학기, 과목명, 교과(군), 유형, 학점, 석차등급, 성취도, {덧붙임}] */
+(function (root) {
+const FULL = [
+  [1, 1, '공통국어1', '국', 0, 4, 3, 'B'], [1, 1, '공통수학1', '수', 0, 4, 2, 'A'], [1, 1, '공통영어1', '영', 0, 4, 3, 'B'], [1, 1, '한국사1', '한', 0, 3, 2, 'A'],
+  [1, 1, '통합사회1', '사', 0, 3, 2, 'A'], [1, 1, '통합과학1', '과', 0, 3, 2, 'A'], [1, 1, '과학탐구실험1', '과', 0, 1, null, 'A', { v: 3 }],
+  [1, 2, '공통국어2', '국', 0, 4, 3, 'B'], [1, 2, '공통수학2', '수', 0, 4, 3, 'B'], [1, 2, '공통영어2', '영', 0, 4, 2, 'B'], [1, 2, '한국사2', '한', 0, 3, 3, 'B'],
+  [1, 2, '통합사회2', '사', 0, 3, 2, 'A'], [1, 2, '통합과학2', '과', 0, 3, 3, 'B'], [1, 2, '과학탐구실험2', '과', 0, 1, null, 'A', { v: 3 }],
+  [2, 1, '문학', '국', 1, 4, 3, 'B'], [2, 1, '대수', '수', 1, 4, 2, 'A'], [2, 1, '영어Ⅰ', '영', 1, 4, 3, 'C'], [2, 1, '세계시민과 지리', '사', 1, 3, 2, 'A'],
+  [2, 1, '물리학', '과', 1, 3, 3, 'B'], [2, 1, '화학', '과', 1, 3, 2, 'A'],
+  [2, 2, '독서와 작문', '국', 1, 4, 2, 'B'], [2, 2, '미적분Ⅰ', '수', 1, 4, 3, 'B'], [2, 2, '영어Ⅱ', '영', 1, 4, 2, 'B'], [2, 2, '생명과학', '과', 1, 3, 2, 'A'],
+  [2, 2, '물질과 에너지', '과', 2, 3, 3, 'A'], [2, 2, '기하', '수', 2, 3, 3, 'B'],
+  [3, 1, '화법과 언어', '국', 1, 4, 2, 'B'], [3, 1, '미적분Ⅱ', '수', 2, 4, 3, 'B'], [3, 1, '심화 영어', '영', 2, 4, 3, 'B'], [3, 1, '확률과 통계', '수', 1, 3, 2, 'A'],
+  [3, 1, '화학 반응의 세계', '과', 2, 3, 2, 'A'], [3, 1, '융합과학 탐구', '과', 4, 3, null, 'A', { d: [42.1, 28.6, 17.3, 8.2, 3.8] }],
+  [3, 1, '기후변화와 환경생태', '과', 4, 3, null, 'B', { d: [38.2, 31.5, 18.4, 8.1, 3.8] }],
+];
+const EX44 = [[1, 1, '공통국어1', '국', 0, 4, 3, 'B'], [1, 1, '공통수학1', '수', 0, 4, 2, 'A'], [1, 1, '공통영어1', '영', 0, 4, 3, 'B'], [2, 1, '대수', '수', 1, 4, 2, 'A'],
+  [3, 1, '미적분Ⅱ', '수', 2, 4, 3, 'A'], [3, 1, '융합과학 탐구', '과', 4, 3, null, 'A']];
+const mk = l => l.map(([y, s, n, g, t, c, r, a, x]) => Object.assign({ y, s, n, g, t, c, r, a, v: 5, d: null, o: null, m: null }, x));
+const api = { FULL: mk(FULL), EX44: mk(EX44), mk };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Sample = api;
+})(typeof window !== 'undefined' ? window : this);
+
+const RULES={"lines":[{"key":"hanbat","uni":"국립한밭대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재(교과) · 학석사통합 · 사회통합 · 농어촌학생 · 사회적배려자","method":"택일형","codes":["등급","유리한 쪽","유리한 쪽","미반영","미반영"],"opts":[["eng","공학"],["hum","인문·디자인"],["biz","경상"],["free","자율전공·빅데이터헬스케어"]],"dflt":["hum","eng"],"note":["국어·영어·수학·사회·과학의 이수학점 합이 100학점 이상이면 1.1을 곱하여 산출","반영 과목이 부족하면 부족한 과목을 5등급 점수로 산출","학석사통합전형은 배점이 다르고 이수학점 가중치를 적용하지 않음"],"dist":"","dot":null,"T":{"g":[10.0,9.5,8.8,5.5,2.0],"a":[10.0,9.5,8.8,5.5,2.0]},"elem":"교과 90 + 출결 10(학석사통합전형은 교과 63 + 출결 7 + 교과정성평가 30)","src":"국립한밭대학교 2028학년도 대학입학전형시행계획 20~23쪽","facts":[["반영 교과","국어·수학·영어 교과별 상위 4과목과 사회·과학 교과 상위 6과목(총 18과목). 융합선택 과목과 과학탐구실험은 반영하지 않음"],["산출 방법","과목별 등급점수에 계열별 교과 반영비율 적용(공학계열: 국어 20 · 영어 25 · 수학 35 · 사회·과학 20). 국어·영어·수학·사회·과학 교과의 총 이수학점(융합선택 과목과 과학탐구실험 포함)이 100학점 이상이면 가중치 1.1 적용(학석사통합·특성화고교졸업자전형 제외)"],["유의 사항","성취도는 사회·과학 교과의 일반선택·진로선택 과목 중 3과목에 한하여 석차등급과 비교해 유리한 지표를 반영하고, 나머지 과목은 석차등급을 반영. 성취도 A~E는 1~5등급으로 환산하여 등급점수 적용. 특성화고교졸업자전형은 국어·수학·영어 교과별 상위 2과목과 사회·과학 교과 상위 4과목(총 10과목)의 석차등급을 반영"]]},{"key":"mokwon","uni":"목원대학교","status":"ok","why":"","todo":"","adm":"교과면접","method":"성취도 중심형","codes":["성취도","성취도","성취도","성취도","성취도"],"opts":[],"dflt":null,"note":["전형별 기본점수를 제외한 100점 만점 기준"],"dist":"","dot":null,"T":{"a":[10.0,10.0,9.7,9.0,9.0]},"elem":"교과 60 + 면접 40","src":"목원대학교 2028학년도 대학입학전형시행계획 7, 9~10쪽","facts":[["반영 교과","국어·영어·수학·사회·과학 교과 중 성취도가 높은 상위 10과목(학년 구분 없음)"],["산출 방법","(과목별 성취도 환산점수의 합 ÷ 과목 수) × 10 + 전형별 기본점수. 성취도가 같으면 이수학점이 높은 과목을 우선 반영"],["유의 사항","교과Ⅰ·교과Ⅱ·지역인재·사회적배려자 등 그 밖의 학생부교과전형은 석차등급 상위 12과목(교과Ⅱ·지역인재전형은 15과목)만 반영(1~3등급 10.0점, 4등급 9.5점, 5등급 8.0점). 교과Ⅱ·지역인재전형은 1~2등급 과목 수만큼 전형총점에 1점씩 가산"]]},{"key":"paichai","uni":"배재대학교","status":"ok","why":"","todo":"사회·과학 교과 외 융합선택 과목의 반영 여부","adm":"교과 · 일반고교과 · 지역인재Ⅰ · 지역인재Ⅱ · 항공인재 · 농어촌학생 등","method":"가감형","codes":["둘 다","둘 다","둘 다","요강 대기","미반영"],"opts":[],"dflt":null,"note":["사회·과학 교과 외 융합선택 과목은 반영 여부가 모집요강에서 확정되므로 제외하고 산출","2·3학년 과목 가산점에 따라 1,000점을 넘을 수 있음","반영 과목이 부족하면 5등급, 이수단위 1로 산출","상위 과목을 선정할 때 석차등급이 같은 과목의 순서는 시행계획에 정해져 있지 않아 성취도 가산점, 이수학점이 높은 순으로 선정"],"dist":"","dot":null,"T":{"g":[100.0,91.0,82.0,73.0,60.0],"a":[0.5,0.5,0.3,0.1,0.0]},"elem":"교과 100(항공인재전형은 교과 60 + 면접 40)","src":"배재대학교 2028학년도 대학입학전형시행계획 4쪽","facts":[["반영 교과","국어·수학·영어 교과 중 우수 7과목(50%)과 국어·수학·영어·사회·과학·제2외국어·한문 교과 중 우수 7과목(50%, 앞의 7과목 제외), 총 14과목. 학점 2 이상인 과목, 3학년 1학기까지"],["산출 방법","과목별 등급점수 = (석차등급 배점 + 성취도 가산점) × 학점. 묶음별로 (등급점수 합 ÷ 학점 합) × 5를 산출하여 각 500점으로 합산. 2학년 반영 과목당 1점, 3학년 반영 과목당 2점을 총점에 가산"],["유의 사항","환산 기준은 공통과목과 선택과목(일반·진로)에 대하여 제시되어 있으며, 석차등급이 표시되지 않는 과목은 반영하지 않음"]]},{"key":"cnu","uni":"충남대학교","status":"ok","why":"","todo":"사범대학 2단계 면접 실시 학과","adm":"일반 · 지역인재 · 지역인재 저소득층 · 기회균형선발Ⅰ","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":[],"dist":"need","dot":null,"T":{"g":[50.0,40.0,30.0,10.0,0.0],"a":[50.0,45.0,35.0,15.0,0.0]},"elem":"교과 100(의예과·수의예과·약학과는 교과 80 + 학생부 정성평가 20, 국어교육과·영어교육과·기술교육과는 1단계 교과 100, 2단계 교과 80 + 면접 20이며 대교협 주요사항에는 영어교육과 대신 수학교육과로 수록)","src":"충남대학교 2028학년도 대학입학전형시행계획 28~29쪽","facts":[["반영 교과","국어·수학·영어·사회·과학·기술가정/정보·제2외국어/한문 전 과목(이수단위 가중평균). 과학탐구실험·체육·예술·교양·전문교과 제외"],["산출 방법","과목별 석차등급 점수와 성취도 점수를 합산하여 반영(과목당 50점 + 50점)"],["유의 사항","사회·과학 융합선택 과목은 석차등급 점수를 대신하여 성취도 A에 50점, B~E에 누적비율에 해당하는 석차등급 환산점수를 부여하고, 여기에 성취도 점수를 합산(누적비율은 성취도별 학생비율의 합으로 B는 B+C, C는 C+D, D는 D+E, E는 E. 100.0~90.1: 50점, 90.0~66.1: 40점, 66.0~34.1: 30점, 34.0~10.1: 10점, 10.0~0: 0점)"]]},{"key":"hannam","uni":"한남대학교","status":"ok","why":"","todo":"이수학점 가·감점의 세부 기준","adm":"일반 · 지역인재교과우수자 · 기회균형 · 사회통합 · 농어촌 · 특성화고교 등","method":"과목 분리형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[["hum","인문"],["nat","자연"],["art","예체능"]],"dflt":["hum","nat"],"note":["국어·영어·수학 이수학점 합에 따른 가·감점(세부 기준은 모집요강)은 제외","반영 과목이 부족하면 최저등급·1학점으로 산출","석차등급·성취도가 같은 과목은 학점이 높은 과목을 우선하여 선정"],"dist":"","dot":null,"T":{"g":[900.0,840.0,760.0,660.0,520.0],"a":[900.0,840.0,760.0,660.0,520.0]},"elem":"교과 90 + 출결 10(어학인재전형은 교과 50 + 면접 50)","src":"한남대학교 2028학년도 대학입학전형시행계획 10~11쪽","facts":[["반영 교과","석차등급 반영 과목: 국어·수학·영어·사회(한국사 포함)·과학 교과에서 인문계열 최대 18과목, 자연계열 수학 교과 상위 3과목(필수)과 최대 15과목, 예체능계열 최대 13과목 / 성취도 반영 과목: 공통·일반선택·진로선택·융합선택 과목 중 성취도가 5단계로 산출되고 석차등급 반영 과목과 중복되지 않는 상위 2과목"],["산출 방법","환산총점 = Σ(환산점수 × 학점) ÷ 반영 과목 학점의 합. 국어·영어·수학 교과 학점 합에 따른 가·감점 적용(특성화고교출신자·어학인재전형 제외, 세부 기준은 모집요강)"],["유의 사항","성취도 반영 과목에는 성취도 A~E를 1~5등급으로 환산하여 석차등급 환산점수를 적용. 환산점수는 교과 900점 만점 기준이며 어학인재전형 등은 배점이 다름"]]},{"key":"ksejong","uni":"고려대학교(세종)","status":"ok","why":"","todo":"","adm":"일반전형","method":"가감형","codes":["등급","등급","둘 다","등급","미반영"],"opts":[["hum","인문·체능"],["nat","자연"]],"dflt":["hum","nat"],"note":["진로선택 과목의 성취도 가산에 따라 1,000점을 넘을 수 있음"],"dist":"","dot":null,"T":{"g":[1000.0,900.0,700.0,400.0,0.0],"at":["A","석차등급 환산점수의 3% 가산","B","1% 가산","C·D·E","가산 없음"]},"elem":"교과 100","src":"고려대학교(세종) 2028학년도 대학입학전형시행계획 22쪽","facts":[["반영 교과","인문·체능계: 국어·수학·영어·사회 / 자연계: 국어·수학·영어·과학 교과(군) 전 과목, 3학년 1학기까지(학년별 가중치 없음)"],["유의 사항","성취도는 진로선택 과목의 가산점으로만 반영(인문·체능계 국어·사회, 자연계 수학·과학 교과). 사회·과학 융합선택 과목은 반영하지 않음"]]},{"key":"dcath","uni":"대전가톨릭대학교","status":"ok","why":"","todo":"","adm":"일반 · 성김대건A · 성요셉 · 농어촌","method":"성취도 중심형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":["석차등급 보정을 더하므로 과목 점수는 최고 105점","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":null,"T":{"a":[100.0,90.0,80.0,60.0,40.0],"gt":["1등급","5점 가산","2등급","3점 가산","3~5등급","가산 없음"]},"elem":"일반·성김대건전형A: 학생부 60 + 면접 20 + 교리시험 20 / 성요셉·농어촌전형: 학생부 40 + 면접 30 + 교리시험 30","src":"대전가톨릭대학교 2028학년도 대학입학전형시행계획 4항(학생부 교과성적 반영방법)","facts":[["반영 교과","국어·수학·영어 교과 중 상위 8과목과 사회·한국사·과학 교과 중 상위 4과목(총 12과목). 공통·일반선택·진로선택·융합선택 과목을 구분하지 않고 평가"],["산출 방법","성취도 환산점수를 기본으로 석차등급에 따른 보정 점수를 반영하고, 12과목 산출 점수를 이수단위로 가중평균"],["유의 사항","신학과 단일 모집단위. 성김대건전형A는 반영 12과목 중 성취도 D 이하가 4과목 이상이면 지원할 수 없음"]]},{"key":"kongju","uni":"국립공주대학교","status":"ok","why":"","todo":"","adm":"일반 · 자율전공 · 지역인재 · 기회균형일반 · 기회균형지역 · 농어촌학생","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[],"dflt":null,"note":["변환점수 평균은 소수점 아래 셋째 자리에서 반올림"],"dist":"","dot":null,"T":{"g":[8.0,6.0,4.0,2.0,0.0],"a":[8.0,6.0,4.0,2.0,0.0]},"elem":"학생부 100(교과성적 900점 + 출결성적). 일반전형 체육교육과·음악교육과·미술교육과·스포츠과학과와 농어촌학생전형 체육교육과·스포츠과학과는 학생부 70 + 실기 30","src":"국립공주대학교 2028학년도 대학입학전형시행계획 17쪽","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학·기술가정/정보·제2외국어/한문 교과(군) 전 과목, 3학년 1학기까지"],["산출 방법","교과성적(900점) = 변환점수 평균 × 50 + 500(기본점수). 변환점수 평균은 이수학점 가중평균(소수점 아래 셋째 자리에서 반올림)"],["유의 사항","성취도는 석차등급이 산출되지 않는 사회·과학 교과(군) 융합선택 과목에만 반영. 반영 교과(군)의 전체 이수학점 합계가 90학점 미만이면 산출된 학생부 성적에 0.9를 곱하여 적용"]]},{"key":"koreatech","uni":"한국기술교육대학교","status":"ok","why":"","todo":"","adm":"일반전형","method":"과목 분리형","codes":["등급","등급","성취도","미반영","미반영"],"opts":[["eng","공학·ICT융합"],["soc","사회융합"]],"dflt":["soc","eng"],"note":[],"dist":"","dot":["01","석차등급이 없는 과목은 석차백분율로 등급을 부여하도록 되어 있으나 학교생활기록부에 석차가 기재되지 않아 제외하고 산출"],"T":{"g":[100.0,95.0,80.0,50.0,20.0],"a":[100.0,92.0,80.0,50.0,20.0]},"elem":"교과 100","src":"한국기술교육대학교 2028학년도 대학입학전형시행계획 12~13쪽","facts":[["반영 교과","공학·ICT융합: 국어·수학·영어·과학 / 사회융합: 국어·수학·영어·사회 전 과목(이수단위 가중평균, 3학년 1학기까지). 융합선택 과목 제외"],["유의 사항","일반전형은 공통·일반선택 과목에 석차등급, 진로선택 과목에 성취도를 반영. 지역인재전형은 공통·일반선택·진로선택 전 과목에 성취도만 반영"]]},{"key":"koreatech2","uni":"한국기술교육대학교","status":"ok","why":"","todo":"","adm":"지역인재전형","method":"성취도 중심형","codes":["성취도","성취도","성취도","미반영","미반영"],"opts":[["eng","공학·ICT융합"],["soc","사회융합"]],"dflt":["soc","eng"],"note":["과학탐구실험의 처리 방법은 시행계획에 정해져 있지 않아 제외"],"dist":"","dot":null,"T":{"a":[100.0,92.0,80.0,50.0,20.0]},"elem":"교과 100","src":"한국기술교육대학교 2028학년도 대학입학전형시행계획 12~13쪽","facts":[["반영 교과","공학·ICT융합: 국어·수학·영어·과학 / 사회융합: 국어·수학·영어·사회 전 과목(이수단위 가중평균, 3학년 1학기까지). 융합선택 과목 제외"],["유의 사항","일반전형은 공통·일반선택 과목에 석차등급, 진로선택 과목에 성취도를 반영. 지역인재전형은 공통·일반선택·진로선택 전 과목에 성취도만 반영"]]},{"key":"glocal","uni":"건국대학교(글로컬)","status":"ok","why":"","todo":"","adm":"교과우수 · 지역인재 · 지역의사제 · 사회통합 · 농어촌학생 등","method":"합산형","codes":["둘 다","둘 다","둘 다","미반영","미반영"],"opts":[["hum","인문·예체능"],["nat","자연"],["free","KU자유전공학부"]],"dflt":["hum","nat"],"note":["1·2학년 개근 가산점(최대 20점)은 제외"],"dist":"","dot":null,"T":{"g":[5.0,4.0,3.0,1.5,0.0],"a":[5.0,4.5,4.0,2.5,0.0]},"elem":"교과 100(지역의사제·지역인재-기초생활 및 차상위·농어촌학생전형 의예과는 2단계에서 1단계 성적 70 + 면접 30, 특수교육대상자전형은 교과 60 + 면접 40)","src":"건국대학교(글로컬) 2028학년도 대학입학전형시행계획 40쪽","facts":[["반영 교과","인문·예체능계: 국어·영어·수학·사회(역사/도덕 포함) / 자연계: 국어·영어·수학·한국사·과학 교과의 전 과목 / KU자유전공학부: 두 기준 중 우수한 성적. 공통·일반선택·진로선택 과목을 구분하지 않으며 융합선택 과목은 반영하지 않음"],["산출 방법","과목 기준점수 = 석차등급 기준점수 + 성취도 기준점수(최고 10점). 교과성적 = {Σ(기준점수 × 이수학점) ÷ Σ이수학점} × 70 + 300. 반영 과목의 이수학점이 70학점 이하이면 감산"],["유의 사항","석차등급과 성취도가 모두 표기되는 과목만 반영. 1·2학년 개근 1회당 10점(최대 20점) 가산"]]},{"key":"kyotong","uni":"국립한국교통대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재 · 사회기여 및 배려자 · 고른기회 · 농어촌 등","method":"조합표형","codes":["둘 다","둘 다","둘 다","미반영","미반영"],"opts":[["hum","인문·예체능"],["nat","자연"]],"dflt":["hum","nat"],"note":["이수단위 합에 따른 가산점은 제외","산업디자인학과·음악학과·스포츠 관련 학과는 배수가 다름","상위 과목을 선정하는 기준이 석차등급인지 조합별 점수인지 시행계획에 명시되어 있지 않아 조합별 점수가 높은 순으로, 점수가 같으면 이수단위가 높은 순으로 선정"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"x":[[100.0,92.0,83.0,75.0,67.0],[98.0,90.0,82.0,73.0,65.0],[97.0,88.0,80.0,72.0,63.0],[95.0,87.0,78.0,70.0,62.0],[93.0,85.0,77.0,68.0,60.0]]},"elem":"교과 100(스포츠의학과는 교과 60 + 실기 40)","src":"한국대학교육협의회 2028학년도 대학입학전형시행계획 주요사항 677쪽","facts":[["반영 교과","공통·일반선택 12과목(인문·예체능계열: 국어·영어·수학·사회, 자연계열: 국어·영어·수학·과학 교과별 상위 3과목)과 진로선택 3과목(반영 교과 중 상위 3과목). 과학탐구실험과 사회·과학 융합선택 과목은 반영하지 않음"],["산출 방법","학생부 반영점수 = {Σ(등급점수 × 이수단위) ÷ Σ이수단위 - 학교폭력 조치사항 감점 + 가산점} × 10(일부 예체능 모집단위는 배수가 다름). 등급점수는 석차등급과 성취도의 조합별 점수"],["유의 사항","일반전형·지역인재전형은 국어·영어·수학·사회·과학 교과 이수단위 합이 100 이상이면 가산점 부여(일반전형 10%, 지역인재전형 7%)"]]},{"key":"seowon","uni":"서원대학교","status":"ok","why":"","todo":"세부 반영 과목","adm":"일반 · 인문계고 · 지역인재 · 사회기여자 · 기회균등 · 특성화고 · 농어촌 등","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["gen","일반 모집단위"],["math","수학교육과"]],"dflt":["gen","gen"],"note":["반영 과목이 부족하면 최저등급 점수로 산출","교과 100% 전형의 1,000점 만점 기준","과학탐구실험의 처리 방법은 시행계획에 정해져 있지 않아 제외"],"dist":"","dot":null,"T":{"g":[10.0,9.0,8.0,7.0,5.0],"a":[8.0,7.5,7.0,6.0,5.0]},"elem":"교과 100(일반전형 사범대학은 교과 80 + 면접 20이며 체육교육과는 교과 60 + 면접 20 + 실기 20, 음악교육과는 교과 60 + 실기 40. 창의면접전형은 교과 55 + 면접 45)","src":"서원대학교 2028학년도 대학입학전형시행계획 12~13쪽","facts":[["반영 교과","국어·수학·영어 교과 상위 6과목과 국어·수학·영어·탐구·기술가정/정보 교과 상위 6과목(총 12과목). 수학교육과는 수학 교과 상위 5과목. 세부 반영 과목은 모집요강에서 공지"],["산출 방법","평균 등급점수 × 반영비율. 평균 등급점수 = 과목별 등급점수의 합 ÷ 반영 과목 수"],["유의 사항","석차등급이 산출되는 과목은 석차등급을 우선 반영하고, 사회·과학 융합선택 과목과 같이 석차등급이 산출되지 않는 과목에는 성취도별 반영점수 적용. 과목별·학년별 가중치와 이수단위는 반영하지 않음"]]},{"key":"jungwon","uni":"중원대학교","status":"ok","why":"","todo":"일반전형2의 반영 교과 수","adm":"일반전형1·2 · 지역인재전형1·2 · 기회균형선발 · 농어촌학생 등","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["a","일반전형1 등(1,000점)"],["b","일반전형2(600점)"]],"dflt":["a","a"],"note":["일반전형2는 5개 교과의 상위 10과목으로 산출","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[100.0,88.0,74.0,58.0,40.0],"a":[100.0,88.0,74.0,58.0,40.0]},"elem":"교과 100(일반전형2는 교과 60 + 면접 40)","src":"중원대학교 2028학년도 대학입학전형시행계획, 한국대학교육협의회 2028학년도 대학입학전형시행계획 주요사항 2080~2084쪽","facts":[["반영 교과","국어·수학·영어·사회·과학 교과 상위 12과목(일반전형2는 상위 10과목). 과학탐구실험은 반영하지 않음"],["산출 방법","교과평균 × 10(일반전형2는 × 6). 교과평균은 과목별 변환점수의 이수단위 가중평균"],["유의 사항","성취도는 사회·과학 융합선택 과목에 반영하며 최대 2과목까지 반영. 일반전형2는 시행계획 29쪽 표에 반영 교과군이 '택4'로 표기되어 있으므로 반영 교과 수는 모집요강에서 확인"]]},{"key":"cheongju","uni":"청주대학교","status":"ok","why":"","todo":"","adm":"일반 · 교과인재 · 미래인재 · 교과면접 · 지역인재 · 군사학과 등","method":"가감형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["gen","일반 모집단위"],["art","예체능전형"]],"dflt":["gen","gen"],"note":["모든 반영 과목의 성취도 A 분포비율이 필요","정원내 전형의 성취도 A 가산점(진로선택·융합선택 과목당 1점)을 더하여 산출","15과목의 산정 점수를 합하여 15로 나누므로 반영 과목이 부족하면 점수가 낮아짐"],"dist":"need","dot":null,"T":{"gt":["변환 석차등급 α =","석차등급 + 성취도 A 학생비율 ÷ 100"],"at":["A","진로선택·융합선택 과목에서 취득하면 과목당 1점 가산"]},"elem":"교과 100(교과면접전형은 교과 70 + 면접 30이며 보건의료과학대학·항공서비스학과는 교과 60 + 면접 40, 군사학과전형은 2단계에서 교과 70 + 면접 20 + 체력 10)","src":"청주대학교 2028학년도 대학입학전형시행계획 11~12쪽","facts":[["반영 교과","3학년 1학기까지 상위 15과목: 공통과목 6과목(국어·수학·영어 교과별 상위 2과목)과 선택과목 상위 9과목. 3학점 이상이고 석차등급과 성취도가 모두 표기되는 과목만 반영. 예체능전형은 공통과목 4과목(수학 교과 제외)과 선택과목 11과목"],["산출 방법","과목별 산정 점수 = 1000 - 200 × (α - 1). 15과목 산정 점수의 평균을 반영"],["유의 사항","성취도 A 가산점은 정원내 전형에 한하여 적용"]]},{"key":"cbnu","uni":"충북대학교","status":"ok","why":"","todo":"","adm":"학생부교과 · 지역인재 · 지역경제배려대상자 · 지역의사 · 국가보훈대상자 · 경제배려대상자 등","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":["80점 만점(기본점수 40점 포함)"],"dist":"need","dot":null,"T":{"g":[5.0,4.0,3.0,1.0,0.0],"a":[5.0,4.5,3.5,1.5,0.0]},"elem":"교과 100","src":"충북대학교 2028학년도 대학입학전형시행계획 23~27쪽","facts":[["반영 교과","국어·영어·수학·사회(역사/도덕 포함)·과학 교과의 전 과목"],["산출 방법","과목별 점수 = 석차등급 점수 + 성취도 점수(최고 10점)"],["유의 사항","석차등급이 기재되지 않는 과목은 성취도와 성취도별 분포비율로 산출: 성취도 A는 1등급 점수, B~E는 해당 성취도 이하 학생비율을 모두 합한 누적비율에 해당하는 환산점수 부여(누적비율 100.0~90.1: 5점, 90.0~66.1: 4점, 66.0~34.1: 3점, 34.0~10.1: 1점, 10.0~0: 0점). 성취도별 분포비율이 표기되지 않으면 교과성적을 산출하지 않음"]]},{"key":"korea","uni":"고려대학교(서울)","status":"ok","why":"","todo":"","adm":"학교추천전형","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[],"dflt":null,"note":["교과 평균 점수에 0.8을 곱한 80점 만점","과학탐구실험·체육·예술은 원점수와 평균이 기재되지 않아 제외"],"dist":"","dot":null,"T":{"g":[100.0,95.0,83.0,67.0,55.0],"a":[100.0,95.0,83.0,67.0,55.0]},"elem":"교과 80 + 서류 20","src":"고려대학교(서울) 2028학년도 대학입학전형시행계획 11~12쪽","facts":[["반영 교과","5개 학기(1학년 1학기~3학년 1학기)의 전 교과. 원점수·평균과 석차등급 또는 성취도가 기재된 모든 과목"],["산출 방법","학생부(교과) 반영 점수 = 교과 평균 점수 × 0.8. 교과 평균 점수 = Σ(과목별 점수 × 이수학점) ÷ Σ이수학점"],["유의 사항","석차등급이 기재된 과목은 석차등급, 석차등급 없이 성취도가 기재된 과목은 성취도를 반영. 학년별 반영비율 없음"]]},{"key":"duksung","uni":"덕성여자대학교","status":"ok","why":"","todo":"","adm":"고교추천전형","method":"택일형","codes":["유리한 쪽","유리한 쪽","유리한 쪽","미반영","미반영"],"opts":[["glo","글로벌융합대학"],["sci","과학기술·약학대학 등"],["free","자유전공학부"]],"dflt":["glo","sci"],"note":["진로선택 과목 이수학점 가산에 따라 100점을 넘을 수 있음","과학기술·약학대학 등에는 가상현실융합학과, 데이터사이언스학과, AI신약학과가 포함됨"],"dist":"","dot":null,"T":{"g":[100.0,98.0,95.0,85.0,0.0],"a":[100.0,98.0,95.0,85.0,0.0]},"elem":"교과 90 + 출결 10","src":"덕성여자대학교 2028학년도 대학입학전형시행계획 7쪽","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕, 한국사 포함)·과학 교과의 공통과목과 일반선택·진로선택 과목 중 석차등급과 성취도가 산출되는 전 과목, 3학년 1학기까지. 융합선택 과목은 반영하지 않음"],["산출 방법","Σ(반영 과목 환산점수 × 이수학점) ÷ Σ이수학점. 과목마다 석차등급과 성취도 중 높은 성적을 반영"],["유의 사항","모집단위와 연계된 교과의 진로선택 과목 이수학점의 3%를 총점에 가산. 가산 교과: 글로벌융합대학 국어·사회, 과학기술대학·약학대학·가상현실융합학과·데이터사이언스학과·AI신약학과 수학·과학, 자유전공학부 국어·수학"]]},{"key":"dongguk","uni":"동국대학교","status":"ok","why":"","todo":"","adm":"학교장추천인재 · 기회균형통합","method":"조합표형","codes":["미반영","둘 다","둘 다","둘 다","미반영"],"opts":[],"dflt":null,"note":["상위 10과목 점수의 합(100점)을 700점으로 환산"],"dist":"","dot":null,"T":{"x":[[10.0,10.0,9.0,7.0,6.0],[10.0,9.0,8.0,6.0,5.0],[9.0,8.0,7.0,5.0,4.0],[7.0,6.0,5.0,4.0,2.0],[6.0,5.0,4.0,2.0,0.0]]},"elem":"교과 70 + 서류종합평가 30","src":"동국대학교 2028학년도 대학입학전형시행계획 36~37쪽","facts":[["반영 교과","국어·수학·영어·사회·과학 교과에서 공통과목을 제외하고 성취도와 석차등급이 함께 표기되는 과목 중 상위 10과목(이수학점 미적용), 3학년 1학기까지"],["산출 방법","성취도와 석차등급의 조합에 따라 영역(1~9영역)을 정하고 영역별 점수를 부여"]]},{"key":"sogang","uni":"서강대학교","status":"ok","why":"","todo":"","adm":"지역균형","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":["석차등급 800점과 성취도 100점을 합한 900점 만점","과학탐구실험은 성취도 점수에만 반영"],"dist":"","dot":null,"T":{"a":[100.0,90.0,70.0,40.0,0.0],"gt":["석차등급 점수 =","(5 - 등급평균) × 200"]},"elem":"교과 90(석차등급 80 + 성취도 10) + 출결 10","src":"서강대학교 2028학년도 대학입학전형시행계획 28쪽","facts":[["반영 교과","체육·예술 교과를 제외한 전 과목(석차등급과 성취도가 모두 없는 과목 제외)"],["산출 방법","석차등급 점수(800점)는 등급평균으로 산출하고, 성취도 점수(100점) = Σ(성취도별 환산점수 × 학점) ÷ Σ학점. 두 점수를 합산"]]},{"key":"seokyeong","uni":"서경대학교","status":"ok","why":"","todo":"","adm":"교과우수자(언어위주·수리위주) · 미래인재 · 사회기여자 · 기회균형 · 군사학과 · 실기우수자 등","method":"조합표형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["lang","교과우수자(언어위주)"],["math","교과우수자(수리위주)"],["etc","미래인재·기회균형 등"]],"dflt":["lang","math"],"note":["전형별 반영배점을 적용하기 전의 100점 만점 기준"],"dist":"","dot":null,"T":{"x":[[100.0,100.0,99.0,97.0,96.0],[100.0,99.0,98.0,96.0,95.0],[99.0,98.0,97.0,95.0,90.0],[97.0,96.0,95.0,90.0,80.0],[96.0,95.0,90.0,80.0,60.0]]},"elem":"교과 100(군사학과전형은 교과 60 + 면접 20 + 체력 20, 실기우수자전형 연출전공·아트앤테크놀로지학과·무대기술전공(공연기획및운영)은 교과 60 + 실기 40)","src":"서경대학교 2028학년도 대학입학전형시행계획 10, 14~15쪽","facts":[["반영 교과","반영 교과의 전 과목(공통과목, 일반선택·진로선택·융합선택 과목). 과학탐구실험과 사회·과학 교과의 융합선택 과목은 제외"],["산출 방법","석차등급과 성취도의 조합별 점수에 이수학점을 반영. 교과 영역별 반영비율: 언어위주 국어 50 · 영어 10 · 수학 10 · 사회/과학 30, 수리위주 국어 10 · 영어 10 · 수학 50 · 사회/과학 30, 그 밖의 전형 국어·영어·수학·사회/과학 각 25"],["유의 사항","반영 교과의 이수학점이 4단위 미만이면 해당 영역을 0점 처리"]]},{"key":"skhu","uni":"성공회대학교","status":"ok","why":"","todo":"","adm":"교과성적 · 사회기여자 및 배려대상자 · 국가보훈대상자 · 기회균형선발 · 농어촌학생 등","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[],"dflt":null,"note":[],"dist":"","dot":null,"T":{"g":[10.0,9.0,8.0,6.0,4.0],"a":[10.0,9.0,8.0,6.0,4.0]},"elem":"교과 100","src":"성공회대학교 2028학년도 대학입학전형시행계획 7~8쪽","facts":[["반영 교과","국어·영어·수학·사회(한국사 포함)·과학 교과에서 성적이 높은 12과목, 3학년 1학기까지"],["산출 방법","480 + 12과목 반영 점수의 합(600점 만점)"],["유의 사항","석차등급과 성취도가 함께 표기되는 과목은 석차등급을 우선 반영하고, 성취도(5단계)만 표기되는 과목은 등급으로 환산하여 반영. 성취도 3단계 표기 과목은 반영하지 않음. 특성화고교 교과성적·특성화고교 졸업자 전형은 전 교과를 반영하며 산출식이 다름"]]},{"key":"sungshin","uni":"성신여자대학교","status":"ok","why":"","todo":"","adm":"지역균형Ⅰ","method":"조합표형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["hum","인문"],["nat","자연"],["free","창의융합학부(자유전공)"]],"dflt":["hum","nat"],"note":["교과 90점 만점(기본점수 70점 포함)","분포비율을 입력하지 않은 과목은 0.1% 감점 없이 산출","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"opt","dot":null,"T":{"x":[[100.0,99.5,99.0,98.5,98.0],[97.5,97.0,96.5,96.0,95.5],[95.0,92.5,90.0,87.5,85.0],[83.0,81.0,79.0,77.0,75.0],[70.0,65.0,60.0,55.0,50.0]]},"elem":"교과 90 + 출결 10","src":"성신여자대학교 2028학년도 대학입학전형시행계획 11, 19~20쪽","facts":[["반영 교과","지정 교과영역의 공통과목 전 과목과 선택과목(일반·진로·융합) 상위 10과목. 사회·과학 융합선택 과목과 석차등급이 표기되지 않는 과목은 제외. 지정 교과영역: 인문계열 국어·영어·수학·사회, 자연계열 국어·영어·수학·과학, 창의융합학부(자유전공)는 사회 또는 과학"],["산출 방법","교과성적 = 환산점수 평균 × 0.2 + 기본점수 70. 환산점수 평균은 조합별 점수의 이수단위 가중평균"],["유의 사항","과목의 성취도 분포비율이 기준(A 40%, B 50%, C 70%, D 50%, E 40%)을 넘으면 환산점수에서 0.1% 감점. 지정 교과영역별로 1과목 이상 이수해야 지원할 수 있음"]]},{"key":"yonsei","uni":"연세대학교(서울)","status":"ok","why":"","todo":"","adm":"추천형","method":"합산형","codes":["둘 다","둘 다","둘 다","성취도","성취도"],"opts":[],"dflt":null,"note":["융합선택·체육·예술·과학탐구실험의 감점(최대 10점, 방법은 모집요강)은 제외"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[70.0,63.0,45.0,25.0,0.0],"a":[30.0,27.0,20.0,10.0,0.0]},"elem":"1단계: 학생부교과 100 / 2단계: 학생부교과 80 + 서류평가 20","src":"연세대학교(서울) 2028학년도 대학입학전형시행계획 15쪽","facts":[["반영 교과","전 과목. 반영과목 A(공통과목, 일반선택·진로선택 과목)와 반영과목 B(융합선택 과목, 체육·예술 교과, 과학탐구실험)로 구분"],["산출 방법","반영과목 A(100점)는 석차등급 점수(70%)와 성취도 점수(30%)를 이수단위로 가중평균하여 반영"],["유의 사항","반영과목 B는 성취도 E(5단계 평가) 또는 C(3단계 평가)에 대하여 이수단위 기준으로 최대 10점까지 감점"]]},{"key":"gachon","uni":"가천대학교","status":"ok","why":"","todo":"","adm":"지역균형","method":"성취도 중심형","codes":["성취도","성취도","성취도","미반영","성취도"],"opts":[],"dflt":null,"note":["과학탐구실험의 처리 방법은 시행계획에 정해져 있지 않아 제외","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":null,"T":{"a":[100.0,100.0,99.5,70.0,70.0]},"elem":"1단계: 교과 100(5배수) / 2단계: 1단계 성적 50 + 면접 50","src":"가천대학교 2028학년도 대학입학전형시행계획 7쪽","facts":[["반영 교과","사회 교과와 과학 교과 중 성적이 우수한 10과목, 3학년 1학기까지"],["산출 방법","10과목 성취도 환산점수의 평균(이수단위 적용)"],["유의 사항","학생부우수자전형·농어촌(교과)전형 등 그 밖의 학생부교과전형은 석차등급이 산출된 과목만 반영(1등급 100, 2등급 99, 3등급 98, 4등급 80, 5등급 30)"]]},{"key":"cuk","uni":"가톨릭대학교","status":"ok","why":"","todo":"","adm":"지역균형 · 농어촌학생 · 특성화고교졸업자","method":"과목 분리형","codes":["등급","등급","성취도","성취도","성취도"],"opts":[],"dflt":null,"note":["교과 반영비율 90%를 적용한 90점 만점","과학탐구실험은 성취도 A 1등급, B 2등급, C 3등급으로 환산"],"dist":"","dot":null,"T":{"g":[100.0,98.0,96.0,85.0,70.0],"eq":true},"elem":"교과 90 + 출결 10","src":"가톨릭대학교 2028학년도 대학입학전형시행계획 23~24쪽","facts":[["반영 교과","지역균형·농어촌학생전형: 국어·수학·영어·사회(역사/도덕 포함)·과학 교과 / 특성화고교졸업자전형: 전 과목. 3학년 1학기까지, 학년별 가중치 없음"],["산출 방법","과목별 석차등급 배점(성취도는 환산등급의 배점 적용)을 이수학점으로 가중평균하고 전형별 교과 반영비율을 적용"],["유의 사항","공통과목과 일반선택 과목은 석차등급, 진로선택·융합선택 과목은 성취도를 반영. 과학탐구실험, 체육·예술 교과, 석차등급이 제공되지 않는 과목도 성취도를 반영. 지역균형전형은 반영 교과별로 이수 과목이 있어야 지원할 수 있음"]]},{"key":"kyonggi","uni":"경기대학교","status":"ok","why":"","todo":"","adm":"학교장추천 · 특성화고졸업자","method":"택일형","codes":["등급","등급","유리한 쪽","유리한 쪽","성취도"],"opts":[],"dflt":null,"note":["융합선택 2과목을 선정하는 순서는 시행계획에 정해져 있지 않아 환산점수, 이수학점이 높은 순으로 선정"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[100.0,98.0,90.0,60.0,0.0],"a":[100.0,98.0,90.0,60.0,0.0]},"elem":"교과 90 + 출결 10","src":"경기대학교 2028학년도 대학입학전형시행계획 28~29쪽","facts":[["반영 교과","전 교과(체육·예술·교양 교과 제외), 3학년 1학기까지. 융합선택 과목은 최대 2과목 반영"],["유의 사항","공통·일반선택 과목은 석차등급, 진로선택·융합선택 과목은 석차등급과 성취도 중 상위 성적을 반영. 사회·과학 융합선택 과목은 성취도를 반영. 특성화고졸업자전형은 전문교과도 성취도로 반영(3단계 성취도는 A 100점, B 90점, C 0점). 교과성적우수자·농어촌학생·기초생활수급자등선발전형은 석차등급만 반영하며 융합선택 과목은 반영하지 않음"]]},{"key":"mju","uni":"명지대학교","status":"ok","why":"","todo":"","adm":"학교장추천 · 교과면접 · 기회균형 · 특성화고교 · 특수교육대상자","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["hum","인문사회"],["nat","자연공학"],["art","예체능"]],"dflt":["hum","nat"],"note":["이수학점 가산점에 따라 900점을 넘을 수 있음"],"dist":"","dot":null,"T":{"g":[100.0,96.0,89.0,68.0,0.0],"a":[100.0,96.0,89.0,68.0,0.0]},"elem":"학교장추천·기회균형·특성화고교전형: 교과 90 + 출결 10 / 교과면접·특수교육대상자전형: 1단계 교과 90 + 출결 10, 2단계 1단계 성적 60 + 면접 40","src":"명지대학교 2028학년도 대학입학전형시행계획 37~38쪽","facts":[["반영 교과","인문사회계열: 국어·수학·영어·사회 / 자연공학계열: 국어·수학·영어·과학 / 예체능계열: 국어·영어 교과의 전 과목, 3학년 1학기까지. 특성화고교전형은 전문교과를 포함한 전 과목"],["산출 방법","Σ(과목별 환산점수 × 이수학점) ÷ Σ이수학점 + 가산점(반영 교과 내 모든 이수 과목 이수학점의 합 × 0.05)"],["유의 사항","석차등급이 있는 과목은 석차등급을 반영하고, 석차등급이 없는 사회·과학 융합선택 과목 등은 성취도를 반영"]]},{"key":"sku","uni":"성결대학교","status":"ok","why":"","todo":"","adm":"교과성적우수자 · SKU창의 · 고른기회Ⅰ · 기독교 · 목회자추천자 등","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[],"dflt":null,"note":["반영 과목이 부족하면 5등급·E, 1학점으로 산출","상위 과목을 선정할 때 석차등급이 같은 과목의 순서는 시행계획에 정해져 있지 않아 성취도, 이수학점이 높은 순으로 선정"],"dist":"","dot":null,"T":{"g":[100.0,95.0,88.0,65.0,20.0],"a":[100.0,90.0,80.0,70.0,60.0]},"elem":"교과성적우수자·고른기회Ⅰ·기독교전형: 교과 100 / SKU창의전형: 1단계 교과 100, 2단계 1단계 성적 40 + 면접 60 / 미래인재·목회자추천자전형: 교과 70 + 면접 30","src":"성결대학교 2028학년도 대학입학전형시행계획 5~6쪽","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과 중 석차등급이 높은 12과목, 3학년 1학기까지"],["유의 사항","성취도만 있는 과목은 반영하지 않음. 반영 과목이 부족하면 기본점수를 부여"]]},{"key":"ajou","uni":"아주대학교","status":"ok","why":"","todo":"","adm":"고교추천전형","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":["성취도가 같은 사회·과학 융합선택 과목은 이수학점이 큰 과목을 우선하여 선정"],"dist":"","dot":null,"T":{"g":[100.0,96.0,90.0,80.0,0.0],"a":[100.0,96.0,90.0,80.0,0.0]},"elem":"교과 90 + 출결 10","src":"아주대학교 2028학년도 대학입학전형시행계획 6쪽","facts":[["반영 교과","국어·수학·영어·사회·과학 교과의 전 과목, 1학년 1학기~3학년 1학기(학년별·교과별 가중치 없음). 석차등급이 없는 과목은 반영하지 않으나 사회·과학 융합선택 과목은 성취도 상위 5과목까지 반영"],["산출 방법","과목점수 = 이수학점 × 등급점수 × 0.8 + 이수학점 × 성취도점수 × 0.2(사회·과학 융합선택 과목은 이수학점 × 성취도점수). 교과점수 = Σ과목점수 ÷ Σ이수학점"]]},{"key":"ptu","uni":"평택대학교","status":"ok","why":"","todo":"평균 석차등급의 점수 환산 기준","adm":"PTU교과 · PTU기회균형","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["soc","국어·수학·영어·사회"],["sci","국어·수학·영어·과학"],["kme","국어·수학·영어"]],"dflt":["soc","sci"],"note":["점수가 아니라 평균등급으로 산출(값이 작을수록 높은 성적)"],"dist":"","dot":["013","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"eq":true},"elem":"교과 100","src":"평택대학교 2028학년도 대학입학전형시행계획 18쪽","facts":[["반영 교과","모집단위별 반영 교과의 전 과목(글로벌자율전공학부: 국어·수학·영어 / IT공학자율전공·IT공과대학: 국어·수학·영어·과학 / 인문사회자율전공·국제비즈니스대학 등: 국어·수학·영어·사회)"],["산출 방법","반영 교과 전체 과목의 석차등급 평균(이수단위 미적용)"],["유의 사항","성취도는 사회·과학 융합선택 과목(A~E를 1~5등급으로 변환)과 과학탐구실험(A 1등급, B 2등급, C 4등급으로 변환)에 반영. 진로선택 과목은 석차등급이 있는 경우에만 반영. 특성화고교 졸업(예정)자는 전문교과를 제외한 전체 과목의 석차등급 평균을 반영. PTU자율전공·PTU지역균형전형 등 그 밖의 전형은 상위 6과목의 석차등급 평균을 반영하며 성취도 과목은 반영하지 않음"]]},{"key":"cku","uni":"가톨릭관동대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재 · 기회균형 · 농어촌학생 등","method":"조합표형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[["gen","의학·간호 외 모집단위"],["med","의학과(의예과)"],["nur","간호학과"]],"dflt":["gen","gen"],"note":["교과 반영비율 90%를 적용한 900점 만점","상위 과목을 선정할 때 석차등급이 같은 과목의 순서는 시행계획에 정해져 있지 않아 환산점수, 이수학점이 높은 순으로 선정"],"dist":"","dot":null,"T":{"a":[1000.0,962.0,925.0,887.0,850.0],"x":[[1000.0,1000.0,962.0,962.0,962.0],[962.0,925.0,925.0,887.0,887.0],[887.0,850.0,850.0,850.0,812.0],[812.0,812.0,812.0,775.0,775.0],[737.0,737.0,737.0,737.0,700.0]]},"elem":"교과 90 + 출결 10","src":"가톨릭관동대학교 2028학년도 대학입학전형시행계획 15~17쪽","facts":[["반영 교과","의학과(의예과)·간호학과: 국어·영어·수학·과학 교과 전 과목 / 그 밖의 모집단위: 국어·영어·수학·과학·사회 교과 중 석차등급이 우수한 12과목(석차등급이 기재되지 않는 사회·과학 융합선택 과목은 최대 2과목 포함). 3학년 1학기까지, 학년별 가중치 없음"],["산출 방법","석차등급과 성취도의 조합별 환산점수를 적용하고, 석차등급이 기재되지 않는 과목은 성취도별 환산점수를 적용"],["유의 사항","의학과·간호학과는 전공 연계 과목에 가중치(1.2~1.3)를 적용하고, 반영 과목의 이수학점 합이 56학점 미만이면 부족한 학점에 5등급 체계의 기본점수를 적용"]]},{"key":"kangwon","uni":"강원대학교(강릉 · 삼척 · 원주 · 춘천)","status":"ok","why":"","todo":"","adm":"일반 · 강원인재 · 저소득 · 농어촌학생 · 특성화고교졸업자 등(캠퍼스 공통)","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["gen","인문사회·자연과학·공학"],["art","예체능"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":null,"T":{"g":[500.0,470.0,430.0,380.0,100.0],"a":[500.0,481.0,461.0,441.0,400.0]},"elem":"교과 100(농어촌학생·특수교육대상자전형은 교과 80 + 정성평가 20, 춘천 교과-실기전형은 교과 60 + 실기 40, 평생학습자전형은 교과 70 + 면접 30). 미인정 출결 가감점 +3~-15점","src":"강원대학교(강릉 · 삼척 · 원주 · 춘천) 2028학년도 대학입학전형시행계획 27쪽","facts":[["반영 교과","인문사회·자연과학·공학계열: 국어·영어·수학·사회·과학 / 예체능계열: 국어·영어·사회 교과의 전체 이수 과목, 1학년 1학기~3학년 1학기. 석차등급이 있는 과목만 반영(사회·과학 융합선택 과목 제외)"],["산출 방법","교과성적(1,000점) = Σ(과목 등급별 반영점수 × 학점) ÷ Σ학점 + Σ(과목 성취도별 반영점수 × 학점) ÷ Σ학점. 석차등급 500점(최저 100점), 성취도 500점(최저 400점)"],["유의 사항","춘천캠퍼스의 정성평가전형과 사회배려자전형은 1단계 교과 100, 2단계 교과 80 + 정성평가 20. 농어촌학생·특성화고교졸업자·사회배려자전형은 수능최저학력기준을 적용하지 않음"]]},{"key":"mirae","uni":"연세대학교(미래)","status":"ok","why":"","todo":"","adm":"교과우수자(추천형) · 교과우수자(일반형) · 기회균형","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["rec","교과우수자(추천형)"],["hum","일반형 인문"],["nat","일반형 자연"],["mix","일반형 통합"],["med","의예과"]],"dflt":["hum","nat"],"note":["분포비율을 입력하지 않은 과목은 성취도를 조정하지 않고 산출","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"opt","dot":null,"T":{"g":[100.0,95.0,80.0,50.0,10.0],"a":[97.0,90.0,76.0,40.0,10.0]},"elem":"교과 90 + 출결 10(의예과는 교과 80 + 출결 10 + 면접 10)","src":"연세대학교(미래) 2028학년도 대학입학전형시행계획 10~12쪽","facts":[["반영 교과","교과우수자(추천형): 석차등급과 성취도가 모두 산출되는 국어·수학·영어·사회·과학 교과 전 과목 / 교과우수자(일반형)·기회균형: 인문 국어·수학·영어·사회, 자연 국어·수학·영어·과학 교과 상위 16과목(의예과는 전 과목)"],["산출 방법","교과성적(100점) = Σ(등급 환산점수 × 이수학점) ÷ Σ이수학점 × 0.75 + Σ(성취도 환산점수 × 이수학점) ÷ Σ이수학점 × 0.25 + 0.75"],["유의 사항","과목의 성취도 A 비율이 40%를 넘으면 A를 B로, A와 B의 비율 합이 70%를 넘으면 B를 C로 반영. 자연계열과 의예과는 미적분Ⅱ와 과학 4과목 이상 이수 필수"]]},{"key":"hallym","uni":"한림대학교","status":"ok","why":"","todo":"","adm":"교과우수자 · 지역인재 · 한림케어 · 농어촌학생 · 특성화고교출신자 등","method":"가감형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[["gen","일반학과"],["nur","간호학과"]],"dflt":["gen","gen"],"note":["석차등급 900점과 가산점 100점(성취도 60점, 이수학점 40점)을 합한 1,000점 만점"],"dist":"","dot":null,"T":{"g":[900.0,675.0,450.0,225.0,0.0],"a":[60.0,40.0,30.0,15.0,0.0]},"elem":"교과 90 + 출결 10 + 가산점(성취도 최대 60점, 이수학점 최대 40점)","src":"한림대학교 2028학년도 대학입학전형시행계획 7~8쪽","facts":[["반영 교과","국어·영어·수학과 사회 또는 과학의 4개 교과 중 상위 3개 교과의 평균 석차등급(간호학과는 수학 40 · 국어 20 · 영어 20 · 사회 또는 과학 20)"],["산출 방법","석차등급 점수 = 1,125 - 225 × 평균 석차등급. 성취도 가산점 = Σ(성취도 점수 × 이수학점) ÷ Σ이수학점"],["유의 사항","성취도 가산점은 성취도가 산출되는 국어·영어·수학·사회·과학 교과의 모든 과목이 대상(1학년 1학기~3학년 1학기). 이수학점 가산점: 90학점 이상 40점, 70학점 이상 20점, 50학점 이상 10점"]]},{"key":"gknu","uni":"국립경국대학교","status":"ok","why":"","todo":"","adm":"일반학생 · 지역인재 · 지역사회배려대상자 · 기회균형 등","method":"조합표형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[],"dflt":null,"note":["교과 800점 만점(기본점수 560점 포함)","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":null,"T":{"x":[[1.0,0.9775,0.955,0.9325,0.91],[0.835,0.8125,0.79,0.7675,0.745],[0.7325,0.71,0.6875,0.665,0.6425],[0.5675,0.545,0.5225,0.5,0.4775],[0.34,0.3175,0.295,0.2725,0.25]]},"elem":"교과 80 + 출결 20","src":"국립경국대학교 2028학년도 대학입학전형시행계획 24~27쪽","facts":[["반영 교과","석차등급과 성취도(5단계)가 모두 표기되는 과목 중 15과목(국어·수학·영어 교과 상위 10과목, 사회·과학·한국사 교과 상위 5과목), 3학년 1학기까지. 같은 과목이라도 학기가 다르면 별도 과목으로 인정"],["산출 방법","조합별 환산점수(비율값)를 이수학점으로 가중평균하여 교과 배점에 적용"]]},{"key":"gimcheon","uni":"김천대학교","status":"ok","why":"","todo":"","adm":"일반교과 · 고른기회 · 일반면접 · 지역인재 · 농어촌학생 · 기회균형","method":"과목 분리형","codes":["둘 다","둘 다","성취도","성취도","성취도"],"opts":[["a","일반교과·고른기회 등(1,000점)"],["b","지역인재(900점)"],["c","일반면접(600점)"]],"dflt":["a","a"],"note":["상위 과목은 석차등급(성취도)이 높은 순으로 선정하고, 같으면 이수단위가 큰 과목을 우선함"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[50.0,47.0,44.0,42.0,40.0],"a":[50.0,47.0,44.0,42.0,40.0]},"elem":"학생부 100(지역인재전형은 학생부 90 + 출석 10, 일반면접전형은 학생부 60 + 출석 10 + 면접 30)","src":"김천대학교 2028학년도 대학입학전형시행계획 7~8쪽","facts":[["반영 교과","공통·일반선택 과목: 국어·영어·수학·사회·과학 교과별 상위 2과목(10과목, 배점 70) / 진로·융합선택 과목: 5개 교과 중 상위 5과목(배점 30)"],["산출 방법","공통·일반선택 과목은 (석차등급 환산점수 + 성취도 환산점수)의 이수단위 가중평균 × 0.7, 진로·융합선택 과목은 성취도 배점(A 100, B 94, C 88, D 84, E 80)의 이수단위 가중평균 × 0.3"],["유의 사항","위 환산점수는 공통·일반선택 과목에 적용. 석차등급과 성취도가 산출되지 않는 과목(P 표기 등)은 제외"]]},{"key":"donga","uni":"동아대학교","status":"ok","why":"","todo":"","adm":"교과성적우수자 · 지역인재교과 · 농어촌학생 · 특성화고교졸업(동일계)","method":"과목 분리형","codes":["등급","등급","성취도","성취도","미반영"],"opts":[["a","교과성적우수자"],["b","지역인재교과·농어촌 등"]],"dflt":["a","a"],"note":["반영 과목이 부족할 때의 대체 기준은 대학이 따로 정함","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[10.0,8.0,6.0,4.0,0.0],"a":[10.0,8.0,6.0,4.0,0.0]},"elem":"교과성적우수자·지역인재교과전형 등: 교과 100 / 교과진로우수자전형과 지역인재교과전형 의예과: 교과 80 + 서류 20","src":"동아대학교 2028학년도 대학입학전형시행계획 49~50쪽","facts":[["반영 교과","교과성적우수자전형: 국어·영어·수학·사회/과학 교과별 석차등급 상위 3과목(총 12과목) / 지역인재교과전형 등: 교과 구분 없이 석차등급 상위 12과목 / 교과진로우수자전형: 교과 구분 없이 성취도 상위 12과목. 3학년 1학기까지"],["산출 방법","(Σ(등급점수 × 이수단위) ÷ Σ이수단위 × 12) + 기본점수 880 + 가산점수"],["유의 사항","교과성적우수자·지역인재교과전형 등은 공통·일반선택 과목에 석차등급, 진로선택·융합선택 과목에 성취도를 반영하며 진로선택·융합선택 과목은 최대 4과목(교과성적우수자전형은 교과별 1과목)까지 포함. 성취도는 등급으로 환산하여 등급별 점수 적용. 사회·과학 융합선택 과목은 반영하지 않음. 지역의사제전형은 석차등급만 반영. 지역인재교과전형 의예과는 국어·영어·수학·과학 교과 전 과목의 석차등급만 반영(1등급 100, 2등급 99.5, 3등급 98, 4등급 80, 5등급 60)"]]},{"key":"donga2","uni":"동아대학교","status":"ok","why":"","todo":"","adm":"교과진로우수자","method":"성취도 중심형","codes":["성취도","성취도","성취도","성취도","미반영"],"opts":[],"dflt":null,"note":["반영 과목이 부족할 때의 대체 기준은 대학이 따로 정함","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":null,"T":{"a":[10.0,8.0,6.0,4.0,0.0]},"elem":"교과성적우수자·지역인재교과전형 등: 교과 100 / 교과진로우수자전형과 지역인재교과전형 의예과: 교과 80 + 서류 20","src":"동아대학교 2028학년도 대학입학전형시행계획 49~50쪽","facts":[["반영 교과","교과성적우수자전형: 국어·영어·수학·사회/과학 교과별 석차등급 상위 3과목(총 12과목) / 지역인재교과전형 등: 교과 구분 없이 석차등급 상위 12과목 / 교과진로우수자전형: 교과 구분 없이 성취도 상위 12과목. 3학년 1학기까지"],["산출 방법","(Σ(등급점수 × 이수단위) ÷ Σ이수단위 × 12) + 기본점수 880 + 가산점수"],["유의 사항","교과성적우수자·지역인재교과전형 등은 공통·일반선택 과목에 석차등급, 진로선택·융합선택 과목에 성취도를 반영하며 진로선택·융합선택 과목은 최대 4과목(교과성적우수자전형은 교과별 1과목)까지 포함. 성취도는 등급으로 환산하여 등급별 점수 적용. 사회·과학 융합선택 과목은 반영하지 않음. 지역의사제전형은 석차등급만 반영. 지역인재교과전형 의예과는 국어·영어·수학·과학 교과 전 과목의 석차등급만 반영(1등급 100, 2등급 99.5, 3등급 98, 4등급 80, 5등급 60)"]]},{"key":"bufs","uni":"부산외국어대학교","status":"ok","why":"","todo":"","adm":"일반고교과(성취도)전형","method":"성취도 중심형","codes":["성취도","성취도","성취도","성취도","성취도"],"opts":[],"dflt":null,"note":["교과 반영비율 90%를 적용한 900점 만점, 정수로 반올림","반영 과목이 부족하면 최저등급 점수로 산출"],"dist":"","dot":null,"T":{"a":[100.0,98.0,96.0,90.0,70.0]},"elem":"교과(성취도) 90 + 출결 10","src":"부산외국어대학교 2028학년도 대학입학전형시행계획 16~17쪽","facts":[["반영 교과","국어·수학·영어·사회·과학·제2외국어 교과군에서 성취도가 제공되는 과목 중 상위 14과목, 3학년 1학기까지"],["산출 방법","(과목별 성취도 점수의 합 ÷ 반영 과목 수) × 전형별 교과 반영비율"],["유의 사항","그 밖의 학생부교과전형은 석차등급이 제공되는 과목만 반영하며 일반고교과전형은 상위 14과목, 교과면접전형은 상위 10과목(1등급 100, 2등급 98, 3등급 96, 4등급 90, 5등급 70)"]]},{"key":"silla","uni":"신라대학교","status":"ok","why":"","todo":"","adm":"성취도전형 · 지역인재전형","method":"성취도 중심형","codes":["성취도","성취도","성취도","성취도","성취도"],"opts":[],"dflt":null,"note":["평균에 반영상수 10을 곱한 800점 만점","반영 과목이 부족하면 E 점수로 산출"],"dist":"","dot":null,"T":{"a":[80.0,77.6,73.6,68.0,60.8]},"elem":"성취도 80 + 출결 20","src":"신라대학교 2028학년도 대학입학전형시행계획 3, 11~12쪽","facts":[["반영 교과","국어·수학·영어·한국사·사회·과학 교과 중 성취도 5단계가 산출되는 상위 14과목, 1학년~3학년 1학기"],["산출 방법","성취도별 환산점수의 평균에 전형별 반영상수를 곱하여 산출"],["유의 사항","일반고교과전형 등 그 밖의 전형은 석차등급이 산출되는 상위 14과목의 석차등급만 반영"]]},{"key":"ulsan","uni":"울산대학교","status":"ok","why":"","todo":"","adm":"일반교과 · 지역교과 · 학교장추천 · 기회균형 · 농어촌학생 등","method":"과목 분리형","codes":["등급","등급","등급","성취도","성취도"],"opts":[["gen","간호학과 외 모집단위"],["nur","간호학과"]],"dflt":["gen","gen"],"note":["석차등급 800점과 융합선택 100점을 합한 900점 만점","융합선택 2과목을 선정하는 순서는 시행계획에 정해져 있지 않아 환산점수가 높은 순으로 선정","융합선택 과목이 1과목이면 부족한 1과목도 반영되지 않은 과목의 석차등급으로 대신하여 산출","의예과는 배점이 다름"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"a":[50.0,50.0,49.0,49.0,48.0],"gt":["반영점수 =","800 - 700 × ((평균등급 - 1) ÷ 4)²"]},"elem":"교과 90(석차등급 80 + 융합선택 10) + 출결 10","src":"울산대학교 2028학년도 대학입학전형시행계획 21~22쪽","facts":[["반영 교과","석차등급: 공통과목과 일반선택·진로선택 과목 중 국어·수학·영어·사회/과학 교과별 상위 3과목(총 12과목, 이수학점 1학점 과목 제외, 간호학과는 전 과목)의 평균등급 / 성취도: 융합선택 과목 2과목(이수학점 미반영)"],["유의 사항","융합선택 과목을 이수하지 않은 경우 반영되지 않은 과목 중 학기별 최상위 2과목의 석차등급을 성취도로 환산하여 적용. 특성화고교졸업자 특별전형은 전 교과·전 과목을 석차등급으로 반영. 학교장추천 특별전형은 공통·일반선택·진로선택 반영 과목 평균 2등급 이내의 학생부 최저학력기준 적용"]]},{"key":"gnu","uni":"경상국립대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재 · 기초생활수급자등 · 특성화고교졸업자 등","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[["gen","인문·자연"],["art","예체능"],["med","수의예·의예·약학"]],"dflt":["gen","gen"],"note":["최소 이수학점 기준은 적용하지 않음","수의예과·의예과·약학과는 정성평가 200점을 제외한 800점 만점"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[200.0,160.0,120.0,80.0,0.0],"a":[200.0,160.0,120.0,80.0,0.0]},"elem":"학생부(교과) 100(기본점수 800 + 실질반영 200). 의예과·약학과·수의예과는 교과 80 + 정성평가 20, 체육교육과는 교과 80 + 실기 20, 스포츠헬스케어학과는 교과 70 + 실기 30","src":"경상국립대학교 2028학년도 대학입학전형시행계획 4, 9쪽","facts":[["반영 교과","국어·영어·수학·사회·과학·한국사 교과 전 과목, 3학년 1학기까지(최소 이수 학점 적용). 예체능계열은 수학 교과 미반영. 특성화고교졸업자전형은 전문교과 추가 반영"],["산출 방법","기본점수 + Σ(등급·성취도별 환산점수 × 학점) ÷ Σ학점. 석차등급 80% + 성취도 20%"],["유의 사항","사회·과학 융합선택 과목은 성취도 100% 반영"]]},{"key":"cwnu","uni":"국립창원대학교(창원)","status":"ok","why":"","todo":"","adm":"학업성적우수자 · 글로컬인재 · 지역인재(교과) · 사회통합 · 농어촌학생 · 기회균형선발 · 특성화고교졸업자 · 특수교육대상자 등","method":"과목 분리형","codes":["등급","등급","성취도","등급","성취도"],"opts":[["hum","인문사회·예체능"],["nat","자연"],["hon","사림아너스학부"]],"dflt":["hum","nat"],"note":[],"dist":"","dot":null,"T":{"g":[1000.0,977.0,925.0,848.0,750.0],"a":[1000.0,848.0,750.0,750.0,750.0],"a2":[1000.0,977.0,925.0,848.0,750.0]},"elem":"교과성적 100(기본점수 750 + 점수편차 250). 특수교육대상자전형은 교과성적 60 + 면접 40","src":"국립창원대학교(창원) 2028학년도 대학입학전형시행계획 24~25쪽","facts":[["반영 교과","1학년(사림아너스학부는 전 학년): 국어·수학·영어·사회·과학 / 2~3학년: 인문사회·예체능계열 국어·수학·영어·사회, 자연계열 국어·수학·영어·과학 교과의 전 과목(3학년 1학기까지). 진로선택 과목과 석차등급이 표기되지 않는 과목(융합선택 등)은 각각 상위 3과목 반영"],["유의 사항","진로선택 과목은 성취도 A를 1등급, B를 4등급, C 이하를 5등급으로, 석차등급이 표기되지 않는 과목은 성취도 A~E를 1~5등급으로 환산하여 석차등급 점수표 적용. 상위 과목은 성취도와 이수단위를 기준으로 선정"]]},{"key":"woosuk","uni":"우석대학교","status":"ok","why":"","todo":"","adm":"전 전형","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","미반영"],"opts":[["gen","약학·한약학·한의예 외"],["med","약학·한약학·한의예"]],"dflt":["gen","gen"],"note":["이수학점 가중평균의 100점 만점 기준","약학과·한약학과·한의예과의 이수 가산점(각 5점)은 제외","상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":null,"T":{"g":[100.0,90.0,80.0,70.0,60.0],"a":[100.0,90.0,80.0,70.0,60.0]},"elem":"교과 90 + 출결 10(교과면접전형은 2단계에서 1단계 성적 70 + 면접 30, 성인학습자전형은 교과 100)","src":"우석대학교 2028학년도 대학입학전형시행계획 7~8쪽","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과 중 상위 15과목(약학과·한약학과·한의예과는 전 과목)"],["산출 방법","과목 점수 = 석차등급 점수 × 0.8 + 성취도 점수 × 0.2(예: 1등급·성취도 B = 80점 + 18점 = 98점)"],["유의 사항","석차등급이 없는 과목은 반영하지 않음. 약학과·한약학과·한의예과는 국어·수학·영어·사회·과학 교과 학점 합 90 이상, 기하 또는 미적분 이수, 과학 교과 22학점 이상 이수에 각 5점 가산"]]},{"key":"jbnu","uni":"전북대학교","status":"ok","why":"","todo":"","adm":"일반학생 · 지역인재 · 농어촌학생 · 지역의사선발 등","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[["a","인문·사회·경상·교육"],["d","공학·농업·약학·의예 등"],["b","수학과학교육"],["c","생활과학"],["e","간호·수의예·환경생명 등"],["f","융합자율전공"]],"dflt":["a","d"],"note":["1,000점 만점(기본점수 500점 포함)","이수하지 않은 교과가 있으면 그 교과를 0점으로 산출"],"dist":"","dot":null,"T":{"g":[100.0,80.0,60.0,40.0,20.0],"a":[100.0,90.0,80.0,70.0,60.0]},"elem":"교과 100","src":"전북대학교 2028학년도 대학입학전형시행계획 49~51쪽","facts":[["반영 교과","국어·영어·수학·사회(역사/도덕 포함)·과학 5개 교과군의 전 과목, 3학년 1학기까지. 모집단위별 교과군 가중치 적용"],["산출 방법","과목별 변환점수 = (석차등급 변환점수 × 0.8 + 성취도 변환점수 × 0.2) × 이수학점. 총점 1,000점 = 기본점수 500점 + 평가반영점수 500점"],["유의 사항","석차등급 없이 성취도만 있는 과목은 성취도 변환점수를 100% 반영(3단계 성취도는 A 100점, B 80점, C 60점)"]]},{"key":"jnu","uni":"전남대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재 · 지역균형 · 사회배려대상자 · 사회다양성 등","method":"과목 분리형","codes":["등급","등급","둘 다","둘 다","성취도"],"opts":[["gen","인문대학·예능계열 외"],["hum","인문대학"],["art","예능계열"]],"dflt":["gen","gen"],"note":["900점 만점(기본점수 660점 포함)"],"dist":"","dot":null,"T":{"g":[100.0,90.0,80.0,70.0,0.0],"a":[5.0,4.0,3.0,2.0,1.0]},"elem":"교과 900(석차등급 885 + 성취도 15) + 출결 100. 예체능실기전형은 2단계에서 1단계 성적 80 + 실기 20, 특수교육대상자전형은 2단계에서 1단계 성적 80 + 면접 20","src":"전남대학교 2028학년도 대학입학전형시행계획 13~14쪽","facts":[["반영 교과","국어·영어·수학·사회·과학 교과에서 석차등급이 있는 전 과목(예능계열은 국어·영어·사회, 인문대학은 제2외국어/한문 포함), 3학년 1학기까지"],["산출 방법","석차등급 산출 과목: 660 + Σ(등급점수 × 이수학점) ÷ Σ이수학점 × 2.25(최대 885점) / 성취도: 진로선택·융합선택 과목 중 성취도 상위 3과목의 점수 합(최대 15점)"],["유의 사항","진로선택·융합선택 과목을 3과목 미만 이수한 경우 비교내신 적용"]]},{"key":"chosun","uni":"조선대학교","status":"ok","why":"","todo":"","adm":"일반 · 지역인재 · 지역기회균형 · 사회통합 · 지역의사선발 등","method":"가감형","codes":["등급","등급","둘 다","성취도","성취도"],"opts":[],"dflt":null,"note":["교과 450점(기본점수 400점 포함)과 가산점 4점"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[50.0,39.0,28.0,17.0,5.0],"a":[5.0,4.0,3.0,2.0,1.0]},"elem":"교과 90 + 출결 10(군사학과전형 2단계는 1단계 성적 700점 + 면접 200점 + 체력검정 100점)","src":"조선대학교 입학처 2028학년도 대학입학전형시행계획 수정 공고 27~28쪽, 한국대학교육협의회 2028학년도 대학입학전형시행계획 주요사항 2036쪽","facts":[["반영 교과","국어·영어·수학·사회·과학·한국사 교과 중 이수한 전 과목, 3학년 1학기까지. 공통과목과 일반선택·진로선택 과목은 석차등급을 반영"],["산출 방법","가산점(최대 4점): 진로선택·융합선택 과목 중 성취도 상위 3과목의 평균이 4.0 이상이면 4점, 3.0 이상 3점, 2.0 이상 2점, 2.0 미만 1점"],["유의 사항","가산점은 교과성적에 더하여 반영"]]},{"key":"jeju","uni":"제주국제대학교","status":"ok","why":"","todo":"사회·과학 융합선택 과목의 반영 여부","adm":"일반학생 · 대학독자 · 기회균형 · 다자녀 · 농어촌 등","method":"대체형","codes":["등급","등급","등급","등급","요강 대기"],"opts":[],"dflt":null,"note":["사회·과학 융합선택 과목은 반영 여부가 모집요강에서 확정되므로 제외하고 산출","과학탐구실험·체육·예술은 성취도 A 2등급, B 3등급, C 5등급으로 환산","3학년은 1학기 성적을 학년 성적으로 산출"],"dist":"","dot":null,"T":{"g":[900.0,859.5,819.0,778.5,738.0],"eq":true},"elem":"교과 90 + 출석 10","src":"제주국제대학교 2028학년도 대학입학전형시행계획 21~23쪽","facts":[["반영 교과","전 교과목, 학년별 반영비율 20 · 40 · 40%"],["산출 방법","학기별로 과목 반영점수를 이수단위로 가중평균하고 학년별 반영비율의 2분의 1을 적용하여 합산(900점 만점)"],["유의 사항","석차등급 대신 성취도(A~E)로 표시된 과목은 등급으로 환산하여 반영. 예술·체육 교과 등 3단계로 평가된 과목은 A 2등급, B 3등급, C 5등급으로 환산. 이수·미이수 등으로 표기되어 석차등급이 없는 과목은 반영하지 않음"]]},{"key":"jejunu","uni":"제주대학교","status":"ok","why":"","todo":"","adm":"일반학생 · 지역인재 · 지역인재 고른기회 · 지역의사 등","method":"성취도 중심형","codes":["성취도","성취도","성취도","성취도","성취도"],"opts":[],"dflt":null,"note":["공통과목과 일반선택·진로선택 과목은 원점수, 과목평균, 성취도별 분포비율로 산출","성취도는 융합선택 3과목에만 직접 반영","융합선택 3과목을 선정하는 순서는 시행계획에 정해져 있지 않아 환산점수, 이수학점이 높은 순으로 선정"],"dist":"need","dot":null,"T":{"a":[1000.0,1000.0,970.0,970.0,940.0]},"elem":"교과 100(지역인재전형 체육교육과는 교과 58 + 실기 42, 스포츠과학과는 교과 59 + 실기 41)","src":"제주대학교 2028학년도 대학입학전형시행계획 41~42쪽","facts":[["반영 교과","국어·영어·수학·사회(역사/도덕 포함)·과학 교과(군)의 공통과목과 일반선택·진로선택 과목 전 과목, 융합선택 과목 3과목. 3학년 1학기까지"],["산출 방법","공통과목과 일반선택·진로선택 과목은 상대점수 = (원점수 - 과목평균) ÷ 과목 분포점수 + 0.1을 산출하여 9개 구간 점수(1000~840점)로 환산. 과목 분포점수는 성취도별 분포비율과 성취도 구간별 계급값으로 계산"],["유의 사항","융합선택 과목은 성취도별 점수 적용. 성취도가 A~C로만 표기되는 과목과 이수 여부만 표기되는 과목은 산출에서 제외"]]},{"key":"dankookC","uni":"단국대학교(천안)","status":"part","why":"과목별 환산점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"지역균형선발 · 학생부교과우수자 · 지역메디바이오인재","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["gen","인문·자연"],["art","예능·체육"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":null,"T":{"g":[100.0,98.0,93.0,60.0,0.0],"a":[100.0,98.0,93.0,60.0,10.0]},"elem":"교과 95 + 출결 5","src":"단국대학교(천안) 2028학년도 대학입학전형시행계획 33쪽","facts":[["반영 교과","국어·영어·수학·사회·과학 교과(예능·체육 계열은 국어·영어·사회 교과)의 이수한 전 과목, 3학년 1학기까지. 한국사는 사회 교과에 포함"],["유의 사항","석차등급과 성취도가 모두 기재된 과목은 석차등급만 반영. 성취도는 석차등급이 산출되지 않는 사회·과학 융합선택 과목에 반영하며 상위 3과목까지 반영. 학년별·교과별 가중치 없음. 모집계열별 반영 교과 중 이수하지 않은 교과가 있으면 선발에서 제외"]]},{"key":"dankookJ","uni":"단국대학교(죽전)","status":"part","why":"과목별 환산점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"지역균형선발","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["gen","인문·자연"],["art","예능·체육"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":null,"T":{"g":[100.0,98.0,93.0,60.0,0.0],"a":[100.0,98.0,93.0,60.0,10.0]},"elem":"교과 95 + 출결 5(체육교육과는 교과 65 + 출결 5 + 실기 30)","src":"단국대학교(죽전) 2028학년도 대학입학전형시행계획 33쪽","facts":[["반영 교과","국어·영어·수학·사회·과학 교과(예능·체육 계열은 국어·영어·사회 교과)의 이수한 전 과목, 3학년 1학기까지. 한국사는 사회 교과에 포함"],["유의 사항","석차등급과 성취도가 모두 기재된 과목은 석차등급만 반영. 성취도는 석차등급이 산출되지 않는 사회·과학 융합선택 과목에 반영하며 상위 3과목까지 반영. 학년별·교과별 가중치 없음"]]},{"key":"puts","uni":"장로회신학대학교","status":"part","why":"과목별 환산점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"학생부우수자","method":"합산형","codes":["둘 다","둘 다","둘 다","둘 다","성취도"],"opts":[],"dflt":null,"note":[],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[100.0,90.0,80.0,70.0,60.0],"a":[100.0,90.0,80.0,70.0,60.0]},"elem":"교과 80 + 면접 20","src":"장로회신학대학교 2028학년도 대학입학전형시행계획 7~8쪽","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과의 공통과목과 일반선택·진로선택·융합선택 과목"],["산출 방법","학생부 640점 만점(석차등급 80% + 성취도 20%). 석차등급은 1등급 512점~5등급 307.2점, 성취도는 A 128점~E 76.8점으로 환산"]]},{"key":"hansung","uni":"한성대학교","status":"part","why":"과목별 환산점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"교과우수 · 지역균형 · 기회균형(농어촌학생·특성화고교졸업자)","method":"택일형","codes":["등급","등급","유리한 쪽","미반영","미반영"],"opts":[["hum","교과우수 인문"],["nat","교과우수 자연"],["img","교과우수 상상력인재학부"],["reg","지역균형·기회균형"]],"dflt":["hum","nat"],"note":[],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[1000.0,960.0,900.0,750.0,600.0],"a":[1000.0,960.0,900.0,750.0,600.0]},"elem":"교과 100","src":"한성대학교 2028학년도 대학입학전형시행계획 10~11쪽","facts":[["반영 교과","교과우수전형: 인문계 국어·영어·수학·사회, 자연계 국어·영어·수학·과학, 상상력인재학부 국어·영어·수학과 사회 또는 과학 / 지역균형·기회균형전형: 국어·영어·수학·사회·과학(예술학부·AI융합디자인학부는 국어·영어·수학·사회). 공통과목과 일반선택·진로선택 과목 전 과목, 3학년 1학기까지. 융합선택 과목은 반영하지 않음"],["유의 사항","공통·일반선택 과목은 석차등급을 반영하고, 진로선택 과목은 석차등급과 성취도(A~E를 1~5등급으로 변환) 중 상위 성적을 반영. 교과우수전형은 반영 교과별 석차등급 3과목 이상, 지역균형전형은 국어·영어·수학·사회·과학 교과 이수학점 합 80학점 이상을 이수해야 지원할 수 있음"]]},{"key":"iccu","uni":"인천가톨릭대학교(송도국제)","status":"part","why":"학년별 점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"학교생활우수자 · ICCU미래인재 · 가톨릭지도자추천 · 수도자 · 농어촌학생 · 기회균형 등","method":"가감형","codes":["등급","등급","성취도","미반영","미반영"],"opts":[["gen","간호대학 외"],["nur","간호대학"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":null,"T":{"g":[100.0,98.0,90.0,60.0,0.0],"a":[1.5,1.0,0.5,0.5,0.5]},"elem":"학교생활우수자·ICCU미래인재전형: 1단계 교과 100, 2단계 교과 70 + 면접 30 / 가톨릭지도자추천전형 등: 교과 60 + 면접 40 등 일괄합산","src":"인천가톨릭대학교(송도국제) 2028학년도 대학입학전형시행계획 3, 8~11쪽","facts":[["반영 교과","국어·수학·영어·사회·과학 교과(군)의 공통·일반선택 과목 중 학년별 등급 상위 6과목(간호학과는 8과목), 학년별 반영비율 20 · 40 · 40%"],["산출 방법","진로선택 과목은 성취도 상위 2과목의 가산점 평균을 학생부 교과 총점에 가산(2과목 미만을 이수한 경우 해당 없음)"],["유의 사항","융합선택 과목은 반영하지 않음. 신학과(대건안드레아전형)는 석차등급이 있는 과목만 반영하며 성취도를 반영하지 않음"]]},{"key":"daegu","uni":"대구대학교","status":"part","why":"과목별 환산점수를 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"일반 · 지역인재 · 면접 · 특성화교과 · 기회균형Ⅰ·Ⅱ · 농어촌학생","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["gen","인문사회·자연과학·공학"],["loc","지역인재전형"],["art","예체능"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":null,"T":{"g":[100.0,92.5,85.0,77.5,70.0],"a":[100.0,92.5,85.0,77.5,70.0]},"elem":"교과 90 + 출결 10(면접전형은 2단계에서 1단계 성적 60 + 면접 40)","src":"대구대학교 2028학년도 대학입학전형시행계획 20~21쪽","facts":[["반영 교과","국어·수학·영어·사회(한국사 포함)·과학 교과 중 석차등급 상위 12과목(예체능계열은 10과목), 3학년 1학기까지"],["유의 사항","융합선택 과목은 석차등급을 반영하되, 사회·과학 교과의 융합선택 과목은 성취도를 등급으로 환산하여 반영하며 최대 3과목(지역인재전형은 4과목)까지 반영"]]},{"key":"knsu","uni":"한국체육대학교","status":"part","why":"학년 안에서 과목을 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"교과성적우수자 · 국가보훈대상자","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["gen","공연예술학과 외"],["perf","공연예술학과"]],"dflt":["gen","gen"],"note":[],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"eq":true,"gt":["학과별 배점","1등급부터 5등급까지 균등 차감"]},"elem":"교과성적우수자전형: 1단계 학생부 100, 2단계 1단계 성적 50~85 + 실기 15~50(특수체육교육과·공연예술학과는 학생부 70 + 실기 20 + 면접 10) / 국가보훈대상자전형: 학생부 80 + 실기 20(사회체육학과는 45 + 55, 특수체육교육과는 70 + 면접 10 + 실기 20). 학생부는 교과 80 + 출결 20","src":"한국체육대학교 2028학년도 대학입학전형시행계획 4~5쪽","facts":[["반영 교과","이수한 전 교과목, 학년별 반영비율 30 · 30 · 40%(공연예술학과는 국어·영어 교과 상위 3과목과 그 밖의 교과 상위 7과목, 총 10과목이며 석차등급이 산출되지 않는 과목은 최대 2과목까지 포함)"],["유의 사항","석차등급이 산출되는 교과는 석차등급을 반영하고, 석차등급이 산출되지 않는 사회·과학 융합선택 과목은 성취도 A~E를 1~5등급으로 환산. 체육·예술 교과와 과학탐구실험은 A 1등급, B 3등급, C 5등급으로 환산"]]},{"key":"mcu","uni":"목포가톨릭대학교","status":"part","why":"과목별 점수를 90점 만점으로 환산하는 방법이 모집요강에서 정해짐","todo":"","adm":"일반학생 · 대학독자적기준 · 농어촌학생 · 성인학습자 등","method":"과목 분리형","codes":["등급","등급","성취도","등급","성취도"],"opts":[],"dflt":null,"note":[],"dist":"","dot":null,"T":{"g":[10.0,8.5,6.5,4.5,2.5],"a":[9.0,7.0,5.0,3.0,1.0]},"elem":"교과 90 + 출석 10(사회복지학과는 봉사 10)","src":"목포가톨릭대학교 2028학년도 대학입학전형시행계획 6~7쪽","facts":[["반영 교과","1학년: 국어·수학·영어·사회·과학 교과군의 이수 전 과목 / 2학년·3학년 1학기: 국어·영어 교과군 전 과목과 사회 또는 과학 교과군에서 학년별로 가장 우수한 1과목"],["유의 사항","진로선택 과목과 석차등급 없이 성취도만 있는 과목에 성취도별 점수를 적용(3단계 성취도는 A 9점, B 7점, C 5점). 교과 90점 만점으로 환산"]]},{"key":"khu","uni":"경희대학교","status":"part","why":"등급별 점수표가 모집요강에서 공개됨","todo":"석차등급별 점수","adm":"지역균형전형","method":"택일형","codes":["등급","등급","유리한 쪽","등급","미반영"],"opts":[["hum","인문"],["nat","자연"],["free","자율·자유전공"],["art","예술·체육"]],"dflt":["hum","nat"],"note":[],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"eq":true},"elem":"교과종합평가 30 + 교과 성적 56 + 비교과 성적 14(일괄합산)","src":"경희대학교 2028학년도 대학입학전형시행계획 57~58쪽","facts":[["반영 교과","계열별 반영 교과의 전 과목(자율·자유전공: 국어·수학·영어·사회·과학, 인문: 국어·수학·영어·사회, 자연: 국어·수학·영어·과학·한국사, 예술·체육: 국어·영어), 3학년 1학기까지"],["산출 방법","Σ(과목별 석차등급 점수 × 이수학점) ÷ 반영 교과 전체 과목 이수학점의 합"],["유의 사항","사회·과학 교과의 진로선택 과목은 석차등급과 성취도를 등급으로 치환한 값 중 상위 성적을 반영. 성취도만 제공되는 사회·과학 융합선택 과목은 반영하지 않음"]]},{"key":"kau","uni":"한국항공대학교","status":"part","why":"교과별로 과목 점수를 평균하는 방법이 모집요강에서 정해짐","todo":"교과별 과목 점수의 평균 방법, 사회·과학 융합선택 과목의 반영 여부","adm":"교과성적우수자 · 학교장추천","method":"과목 분리형","codes":["등급","등급","유리한 쪽","등급","요강 대기"],"opts":[["eng","공학계열·자유전공(공학적성)"],["gen","항공·경영대학, 자유전공 등"]],"dflt":["gen","eng"],"note":["사회·과학 융합선택 과목은 반영 여부가 모집요강에서 확정되므로 제외"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"g":[100.0,98.0,96.0,94.0,80.0],"a":[100.0,98.0,96.0,94.0,80.0]},"elem":"교과 100","src":"한국항공대학교 2028학년도 대학입학전형시행계획 9~10쪽","facts":[["반영 교과","공학계열·자유전공학부(공학적성): 국어·영어·수학·과학 / 항공·경영대학·자유전공학부: 국어·영어·수학과 사회 또는 과학 교과의 전 과목"],["산출 방법","교과별 반영비율: 공학계열 국어 20 · 영어 20 · 수학 30 · 과학 30, 그 밖의 모집단위 국어 20 · 영어 30 · 수학 30 · 사회(또는 과학) 20"],["유의 사항","공통과목과 선택과목(일반·진로·융합)은 석차등급을 반영하고, 사회·과학 교과의 진로선택 과목은 석차등급과 성취도 중 상위 성적을 반영"]]},{"key":"calvin","uni":"칼빈대학교","status":"part","why":"반영 과목의 석차등급을 평균하는 방법(이수학점 적용 여부)이 모집요강에서 정해짐","todo":"","adm":"일반학생 · 크리스천인재 · 농어산촌인재 · 저소득층인재 등","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[["hum","인문사회·예체능"],["nat","자연과학"]],"dflt":["hum","nat"],"note":["과학탐구실험의 처리 방법은 시행계획에 정해져 있지 않아 제외"],"dist":"","dot":null,"T":{"g":[55.0,49.8,44.5,39.3,34.1],"a":[55.0,49.8,44.5,39.3,34.1]},"elem":"교과 55 + 면접 45","src":"칼빈대학교 2028학년도 대학입학전형시행계획 5쪽","facts":[["반영 교과","계열별 반영 교과의 전 과목(인문사회·예체능계열: 영어 교과, 자연과학계열: 과학 교과), 전 학년"],["산출 방법","반영 교과목의 평균 석차등급을 구간별 점수로 환산(1.00~1.49 55점, 1.50~2.49 49.8점, 2.50~3.49 44.5점, 3.50~4.49 39.3점, 4.50~5.00 34.1점)"],["유의 사항","석차등급이 없는 과목은 성취도 A~E를 1~5등급으로, 성취도가 A·B·C로만 표기되는 진로선택 과목은 2·4·5등급으로 환산하여 반영"]]},{"key":"hyupsung","uni":"협성대학교","status":"part","why":"과목별 배점을 평균하는 방법이 모집요강에서 정해짐","todo":"","adm":"교과성적우수자 · 웨슬리 · 미래창의인재 · 기회균형 · 사회배려자 · 농어촌학생 등","method":"조합표형","codes":["둘 다","둘 다","둘 다","미반영","미반영"],"opts":[["a","교과성적우수자·기회균형 등"],["b","웨슬리·미래창의인재"]],"dflt":["a","a"],"note":["상위 과목을 선정할 때 점수가 같은 과목의 순서는 시행계획에 정해져 있지 않아 이수학점이 큰 과목부터 선정"],"dist":"","dot":["0123","석차등급이 산출되지 않은 과목의 처리 방법이 시행계획에 정해져 있지 않아 제외하고 산출"],"T":{"x":[[100.0,100.0,95.0,90.0,80.0],[100.0,95.0,90.0,85.0,75.0],[95.0,90.0,85.0,75.0,70.0],[90.0,85.0,75.0,70.0,60.0],[80.0,75.0,70.0,60.0,60.0]]},"elem":"교과성적우수자전형: 교과 100 / 미래창의인재·웨슬리전형: 1단계 교과 100, 2단계 교과 50 + 면접 50","src":"협성대학교 2028학년도 대학입학전형시행계획 15쪽","facts":[["반영 교과","교과성적우수자전형 등: 국어/수학 교과 상위 5과목, 영어 교과 상위 4과목, 사회(한국사 포함)/과학 교과 상위 5과목(총 14과목) / 웨슬리·미래창의인재전형: 각 3과목(총 9과목) / 특성화고교·학력인정 평생교육시설 출신자: 보통교과 전 과목(2단위 이상). 공통과목과 일반선택·진로선택 과목을 반영하며 융합선택 과목은 반영하지 않음. 3학년 1학기까지"],["산출 방법","과목별로 석차등급과 성취도의 조합에 해당하는 배점을 적용"]]},{"key":"suwoncath","uni":"수원가톨릭대학교","status":"part","why":"평균등급을 점수로 환산하는 구간표가 모집요강에서 확정됨","todo":"","adm":"일반학생 · 하상 바오로 등","method":"대체형","codes":["등급","등급","등급","등급","성취도"],"opts":[],"dflt":null,"note":[],"dist":"","dot":null,"T":{"eq":true,"gt":["평균등급 구간별 점수","일반학생전형 800.0~0.0점, 그 밖의 전형 480.0~0.0점"]},"elem":"일반학생전형: 1단계 학생부 100, 2단계 학생부 60 + 면접 40 / 그 밖의 전형: 학생부 60 + 면접 40. 학생부는 교과 80 + 출결 10 + 봉사 10","src":"수원가톨릭대학교 2028학년도 대학입학전형시행계획 3~5쪽","facts":[["반영 교과","전 학년 전 교과 중 석차등급 또는 성취도가 부여되는 교과, 학년별 반영비율 30 · 30 · 40%"],["산출 방법","평균등급을 구간별 점수표로 환산(일반학생전형 800점 만점, 그 밖의 전형 480점 만점)"],["유의 사항","성취도만 제공되는 과목은 등급으로 환산하여 반영(3단계 평가 과목은 A 1등급, B 3등급, C 5등급). 석차등급과 성취도가 모두 제공되지 않는 과목은 반영하지 않음"]]}],"pend":[{"uni":"대전대학교","todo":"석차등급·성취도 환산점수와 산출 방법, 사회·과학 교과 외 융합선택 과목의 반영 지표","adm":"지역인재Ⅰ·Ⅱ · 사회통합 등","groups":[["지역인재Ⅰ·Ⅱ · 사회통합 등",["등급","등급","등급","요강 대기","성취도"]],["교과중점 · 농어촌학생 등",["등급","등급","등급","미반영","미반영"]],["특성화고졸업자",["요강 대기","요강 대기","요강 대기","요강 대기","요강 대기"]]],"elem":"교과 90 + 출결 10(군사학과전형은 1단계 학생부 100, 2단계 학생부 70 + 면접 20 + 체력검정 10)","facts":[["반영 교과","지역인재Ⅰ·Ⅱ·사회통합·기회균형: 이수단위 2 이상인 국어·수학·영어·사회/과학 교과 최우수 12과목(성취도 반영 과목은 최대 2과목까지 포함 가능) / 교과중점·군사학과·농어촌학생: 같은 교과의 석차등급 산출 과목 최우수 12과목 / 특성화고교졸업자: 이수단위 1 이상인 전 과목(예·체능 제외)"],["유의 사항","교과중점·군사학과·농어촌학생전형은 공통·일반선택·진로선택 과목 중 석차등급 산출 과목만 반영. 지역인재Ⅰ·Ⅱ·사회통합·기회균형전형은 융합선택 과목을 더하여 석차등급과 성취도를 반영. 교과중점·지역인재Ⅰ·Ⅱ·농어촌학생전형은 국어·영어·수학 교과 공통·일반선택 과목의 이수학점 합계에 따른 가감산점 적용(한의예과 제외). 한의예과는 진로선택 과목(석차등급·성취도) 상위 3과목에 가산점 적용"]]},{"uni":"우송대학교","todo":"석차등급 환산점수, 이수단위 가산점 기준","adm":"전 전형","groups":[["전 전형",["등급","등급","유리한 쪽","등급","미반영"]]],"elem":"교과 90 + 출석 10(교과면접전형은 학생부 80 + 면접 20)","facts":[["반영 교과","필수 지정 12과목(국어 4, 수학/영어 4, 사회 또는 과학 4)과 자유 지정 4과목(국어·수학·영어·사회·과학·제2외국어/한문 교과 중 상위 4과목), 총 16과목. 학년 구분 없음"],["유의 사항","자유 지정 과목에서 사회 또는 과학 교과의 진로선택 과목은 석차등급 대신 성취도를 반영할 수 있음(성취도 A~E를 1~5등급으로 환산). 교과면접전형과 특성화고교졸업자전형은 8과목 반영. 16과목을 반영하는 전형에는 이수단위 가산점 부여"]]},{"uni":"홍익대학교(세종)","todo":"석차등급 환산점수, 석차등급 점수와 성취도 점수의 합산 비율","adm":"교과우수자 · 농어촌학생","groups":[["교과우수자 · 농어촌학생",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"교과 95 + 출결 5","facts":[["반영 교과","인문계열: 국어·수학·영어·사회 / 자연계열: 국어·수학·영어·과학 교과, 1학년 1학기~3학년 1학기(이수학점 가중). 융합선택 과목은 국어·수학·영어 교과만 반영"],["유의 사항","석차등급과 성취도가 모두 표기된 과목만 반영"]]},{"uni":"금강대학교","todo":"석차등급·성취도 환산점수와 반영 방법","adm":"전 전형","groups":[["전 전형",["","","","",""]]],"elem":"교과 100","facts":[["반영 교과","국어·영어·수학 교과 중 우수 6과목과 사회·과학·제2외국어·한문 교과 중 우수 6과목(총 12과목)"],["유의 사항","점수 산출 활용지표는 석차등급과 성취도"]]},{"uni":"순천향대학교","todo":"석차등급·성취도 변환점수와 두 점수의 결합 방법, 사회·과학 융합선택 과목의 반영 방법","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","둘 다","둘 다","요강 대기"]]],"elem":"교과 100(지역의사선발전형은 1단계 교과 100, 2단계 교과 60 + 면접 40)","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕, 한국사 포함)·과학 교과의 전 과목, 1학년 1학기~3학년 1학기(이수학점 반영)"],["유의 사항","석차등급과 성취도를 각각 변환점수로 산출하여 반영. 이수학점 합계가 반영 교과별 5학점 미만이거나 5개 교과 전체 36학점 미만이면 불합격 처리"]]},{"uni":"중부대학교","todo":"석차등급 환산점수","adm":"특성화고교졸업자 외 전 전형","groups":[["특성화고교졸업자 외 전 전형",["등급","등급","등급","유리한 쪽","성취도"]]],"elem":"학교생활우수자Ⅰ: 교과 70 + 면접 30 / 학교생활우수자Ⅱ: 교과 50 + 면접 50 / 그 밖의 전형: 교과 100","facts":[["반영 교과","국어·수학·영어·사회·과학 교과의 석차등급 산출 과목 상위 10과목, 3학년 1학기까지"],["유의 사항","융합선택 과목은 석차등급과 성취도 중 상위 성적을 반영하며 반영 과목 수에 제한 없음. 석차등급이 산출되지 않는 사회·과학 융합선택 과목은 성취도를 등급으로 환산하여 반영(분포비율은 학생이 취득한 성취도의 분포비율). 특성화고교졸업자전형은 석차등급 상위 10과목만 반영"]]},{"uni":"한국전통문화대학교","todo":"반영 교과와 과목 수 등 세부 기준","adm":"교과우수자전형","groups":[["교과우수자전형",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"교과 80 + 면접 20","facts":[["반영 교과","석차등급과 성취도가 모두 산출된 과목. 성취도만 산출되는 사회·과학 융합선택 과목은 반영하지 않음"],["산출 방법","석차등급 환산점수와 성취도 환산점수를 50 : 50으로 반영"]]},{"uni":"한서대학교","todo":"활용지표별 점수표와 산출 방법, 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","성취도","요강 대기","요강 대기"]]],"elem":"교과 90 + 출결 10(항공관광학과는 학생부 52 + 면접 48, 한서인재전형은 교과 60 + 면접 40)","facts":[["반영 교과","국어·영어·수학 교과 9과목, 사회·과학·외국어(영어 제외) 교과 4과목, 진로선택 과목 2과목(총 15과목). 학년·학기 구분 없음"],["유의 사항","활용지표는 석차등급과 성취도. 영역별 반영 과목이 부족하면 활용지표별 최하 등급점수 부여"]]},{"uni":"가톨릭꽃동네대학교","todo":"진로선택 과목과 사회·과학 교과 외 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","요강 대기","요강 대기","미반영"]]],"elem":"교과 100(휴먼리더면접전형·가톨릭지도자추천전형은 교과 60 + 면접 40)","facts":[["반영 교과","국어·영어·수학·한국사·사회·과학 교과 중 학년별 상위 10과목(1학년 4과목, 2학년 4과목, 3학년 2과목). 석차등급이 표시되는 과목에 한하여 반영"],["산출 방법","교과성적 = {(석차등급 점수 합 ÷ 10) + (성취도 점수 합 ÷ 10)} × 이수단위 점수(36단위 이상 50점 ~ 26단위 미만 25점)"],["유의 사항","반영 과목 수가 부족하면 부족한 과목에 반영점수 중 최저점 적용"]]},{"uni":"유원대학교","todo":"기준 점수표와 산출 방법, 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","둘 다","요강 대기","요강 대기"]]],"elem":"교과 100(학생부우수자전형은 교과 70 + 면접 30, 유원면접전형은 교과 60 + 면접 40)","facts":[["반영 교과","1학년~3학년 1학기의 보통교과·전문교과"],["유의 사항","대학이 제공하는 기준 점수표에 따라 성취도와 석차등급의 총 평균등급을 산출"]]},{"uni":"광운대학교","todo":"석차등급별·성취도별 점수","adm":"지역균형전형","groups":[["지역균형전형",["등급","등급","성취도","미반영","미반영"]]],"elem":"교과 90 + 출결 10","facts":[["반영 교과","국어·영어·수학·사회(한국사 포함)·과학 교과(군)의 이수한 모든 과목(스포츠융합과학과는 수학 제외). 공통과목과 일반선택·진로선택 과목을 반영하며 융합선택 과목은 반영하지 않음"],["유의 사항","석차등급과 성취도를 점수화하여 반영하며 이수학점을 적용"]]},{"uni":"삼육대학교","todo":"성취도 배점을 적용하는 융합선택 과목의 범위","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 100","facts":[["반영 교과","국어·영어·수학·탐구(사회·과학) 4개 교과의 전 과목(아트앤디자인학과·체육학과는 2개 교과 선택), 3학년 1학기까지"],["산출 방법","학생부 점수 = {Σ(이수학점 × 석차등급 및 성취도 배점) ÷ Σ이수학점} × 반영 교과 비율"],["유의 사항","융합선택 과목은 성취도 A~E에 1~5등급의 배점을 적용. 특성화고교전형은 국어·영어·수학 3개 교과만 반영"]]},{"uni":"서울교육대학교","todo":"과목 유형별 활용 지표와 환산점수","adm":"학교장추천전형","groups":[["학교장추천전형",["요강 대기","요강 대기","요강 대기","요강 대기","미반영"]]],"elem":"1단계: 교과성적 70 + 교과 정성평가 30 / 2단계: 1단계 성적 80 + 면접 20","facts":[["반영 교과","1학년~3학년 1학기(5개 학기)의 석차등급 또는 성취도가 표기된 전 과목. 사회·과학 융합선택 과목과 교양 교과 등 이수(P) 과목은 반영하지 않음. 학년별·학기별·교과별 가중치 없음"]]},{"uni":"세종대학교","todo":"석차등급별·성취도별 점수(1,000점 기준), 지역균형전형의 최소 이수과목 요건","adm":"지역균형 · 항공시스템공학","groups":[["지역균형 · 항공시스템공학",["등급","등급","유리한 쪽","미반영","미반영"]]],"elem":"지역균형전형: 교과 100 / 항공시스템공학특별전형: 1단계 교과 100(5배수), 2단계 1단계 성적 100 + 공군 주관 전형(합격·불합격 판정)","facts":[["반영 교과","반영 교과의 공통과목과 일반선택·진로선택 과목 전 과목, 3학년 1학기까지. P/F 과목 제외"],["산출 방법","공통·일반선택 과목 80% + 진로선택 과목 20%(진로선택 과목 이수학점이 0이면 공통·일반선택 과목 100%). 교과별 반영비율: 자유전공학부 국어 20 · 수학 30 · 영어 30 · 사회/과학 20, 인문계열 국어 35 · 수학 15 · 영어 35 · 사회 15, 자연계열 국어 15 · 수학 35 · 영어 25 · 과학 25, 예체능계열 국어 50 · 영어 50"],["유의 사항","공통·일반선택 과목은 석차등급을 반영하고, 진로선택 과목은 성취도와 석차등급 중 상위 성적을 반영. 지역균형전형은 반영 교과별로 이수 과목이 있어야 하며, 대학이 정한 최소 이수과목 요건을 충족해야 지원할 수 있음"]]},{"uni":"숙명여자대학교","todo":"석차등급 점수와 성취도 등급 변환 점수","adm":"지역균형선발전형","groups":[["지역균형선발전형",["둘 다","둘 다","둘 다","미반영","미반영"]]],"elem":"학생부(교과) 70 + 서류(교과위주) 30","facts":[["반영 교과","인문·자연계열: 국어·수학·영어·사회(역사/도덕, 한국사 포함)·과학 교과 전 과목 / 예체능계열: 국어·영어·사회 교과 전 과목. 융합선택 과목과 P/F 과목은 제외"],["산출 방법","공통·일반선택 과목: 석차등급 점수 70% + 성취도 등급 변환 점수 30% / 진로선택 과목: 석차등급 점수 30% + 성취도 등급 변환 점수 70%. 이수단위 가중평균"],["유의 사항","융합선택 과목은 서류(교과위주) 평가에서 정성적으로 평가"]]},{"uni":"숭실대학교","todo":"등급별 환산점수","adm":"교과우수자","groups":[["교과우수자",["등급","등급","성취도","정성","정성"]]],"elem":"학생부 교과(정량) 90 + 학생부(정성) 10","facts":[["반영 교과","인문·경상계열·자유전공학부(인문): 국어·수학·영어·사회(한국사 포함) / 자연계열·자유전공학부(자연): 국어·수학·영어·과학 교과의 전 과목, 3학년 1학기까지"],["산출 방법","공통·일반선택 과목 80%(석차등급) + 진로선택 과목 20%(성취도를 등급으로 변환). 교과별 가중치: 인문계열 국어 35 · 수학 15 · 영어 35 · 사회 15, 경상계열 국어 20 · 수학 30 · 영어 35 · 사회 15, 자유전공학부(인문) 국어 30 · 수학 20 · 영어 30 · 사회 20, 자연계열·자유전공학부(자연) 국어 15 · 수학 35 · 영어 25 · 과학 25"],["유의 사항","학생부(정성) 평가는 지원 전공(계열) 관련 교과의 이수 충실도 등을 평가"]]},{"uni":"총신대학교","todo":"석차등급 환산점수와 성취도 감점 기준","adm":"교과우수자","groups":[["교과우수자",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"학생부 80(교과 90% + 출결 10%) + 면접 20","facts":[["반영 교과","국어·영어·수학·사회·과학 교과. 석차등급이 있는 과목만 반영"],["산출 방법","석차등급으로 교과성적을 산출하고, 석차등급별로 차등 적용하는 성취도 감점(5~50점)을 반영"]]},{"uni":"홍익대학교(서울)","todo":"석차등급 환산점수, 석차등급 점수와 성취도 점수의 합산 비율","adm":"학교장추천자 · 농어촌학생","groups":[["학교장추천자 · 농어촌학생",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"교과 95 + 출결 5","facts":[["반영 교과","인문계열: 국어·수학·영어·사회 / 자연계열: 국어·수학·영어·과학 교과, 1학년 1학기~3학년 1학기(이수학점 가중). 융합선택 과목은 국어·수학·영어 교과만 반영"],["유의 사항","석차등급과 성취도가 모두 표기된 과목만 반영"]]},{"uni":"경인교육대학교","todo":"5등급제 석차등급 환산점수","adm":"학교장추천전형","groups":[["학교장추천전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 90 + 출결 10","facts":[["반영 교과","반영 학기(졸업예정자 5개 학기) 내 석차등급 또는 성취도가 표기된 전 과목. 학년별·교과유형별·과목별 가중치 없음"],["산출 방법","교과성적 환산점수 = 500 + (환산점수 평균 × 50). 환산점수 평균은 과목별 환산점수의 이수단위 가중평균"],["유의 사항","석차등급과 성취도가 모두 있는 과목은 석차등급을 우선 활용"]]},{"uni":"인하대학교","todo":"석차등급·성취도 환산점수","adm":"지역균형","groups":[["지역균형",["등급","등급","성취도","성취도","성취도"]]],"elem":"교과 90 + 출결 5 + 봉사 5","facts":[["반영 교과","공통·일반선택 과목은 석차등급이 표기된 과목을 반영하고, 진로선택·융합선택 과목은 성취도를 등급으로 변환하여 상위 3과목만 반영"],["산출 방법","교과 반영점수 = Σ(등급환산점수 × 이수단위) ÷ Σ이수단위 × 10. 지역균형전형의 교과성적은 교과 반영점수 × 9"],["유의 사항","석차등급 산출 반영 과목이 10과목 이하이면 교과 반영점수 0점"]]},{"uni":"루터대학교","todo":"석차등급 환산점수, 성취도 D·E의 환산 기준","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","미반영","미반영"]]],"elem":"교과 60 + 면접 40","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과에서 학년·학기 구분 없이 성적이 높은 6과목(공통·일반선택 4과목, 진로선택 2과목). 진로선택 과목이 2과목 미만이면 공통·일반선택 과목에서 6과목 반영"],["유의 사항","진로선택 과목은 성취도를 등급으로 환산하여 반영"]]},{"uni":"안양대학교","todo":"원점수와 성취도의 적용 기준, 융합선택 과목의 반영 여부","adm":"교과면접전형","groups":[["교과면접전형",["성취도","성취도","성취도","요강 대기","요강 대기"]]],"elem":"1단계: 교과 100(5배수) / 2단계: 교과 50 + 면접 50","facts":[["반영 교과","국어·수학·영어·사회(한국사 포함)·과학 교과 중 원점수 또는 성취도 상위 12과목(계열 구분 없음)"],["산출 방법","과목별 환산점수의 이수단위 가중평균"],["유의 사항","교과일반전형 등 그 밖의 학생부교과전형은 석차등급만 반영(1등급 100, 2등급 95, 3등급 92, 4등급 84, 5등급 60)"]]},{"uni":"차의과학대학교","todo":"석차등급별·성취도별 점수","adm":"CHA학생부교과 · 지역균형선발","groups":[["CHA학생부교과 · 지역균형선발",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"CHA학생부교과전형: 1단계 교과 100(4배수), 2단계 교과 80 + 면접 20 / 지역균형선발전형: 교과 100","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과(군)에서 석차등급과 성취도가 모두 산출되는 전 과목, 1학년 1학기~3학년 1학기(학년별 반영비율 없음)"],["산출 방법","Σ(과목 환산점수 × 이수학점) ÷ Σ이수학점. 과목 환산점수 = 석차등급별 점수 + 성취도별 점수"]]},{"uni":"한양대학교(ERICA)","todo":"석차등급·성취도 환산점수","adm":"지역균형선발","groups":[["지역균형선발",["등급","등급","등급","등급","성취도"]]],"elem":"교과 100","facts":[["반영 교과","국어·수학·영어·사회·과학·한국사 교과의 이수한 전 과목, 3학년 1학기까지(학점 수에 따른 가중평균)"],["유의 사항","공통과목과 일반선택·진로선택 과목, 사회·과학 교과 외 융합선택 과목은 석차등급을 반영하고, 사회·과학 교과의 융합선택 과목은 성취도를 반영"]]},{"uni":"화성의과학대학교","todo":"성취도 D·E의 환산 기준, 사회·과학 교과 외 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","요강 대기","미반영"]]],"elem":"학생부 100","facts":[["반영 교과","국어·영어·수학·사회(한국사 포함)·과학 교과목 중 상위 9과목, 3학년 1학기까지(학년별 가중치 없음). 진로선택 과목은 3과목까지 반영"],["유의 사항","석차등급이 없는 교과목은 제외. 진로선택 과목은 성취도를 등급으로 환산하여 반영"]]},{"uni":"경동대학교","todo":"등급 평균의 점수 환산 기준","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 80 + 출결 20(자기추천전형은 학생부 70 + 면접 30)","facts":[["반영 교과","1학년 1학기~3학년 1학기의 전 과목"],["산출 방법","모든 교과의 등급 평균을 반영"],["유의 사항","사회·과학 융합선택 과목의 성취도 A~E는 대학 자체 등급 2·4·6·8·9등급으로 변환하고, 체육·예술 교과 등의 성취도 A~C는 1·3·5등급으로 변환"]]},{"uni":"경운대학교","todo":"석차등급 환산점수","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 90 + 출결 10(교과2전형은 학생부 70 + 면접 30)","facts":[["반영 교과","석차등급이 표시된 보통교과·전문교과 중 11과목(국어·수학·영어 교과의 과목을 각각 1과목 이상 포함)"],["유의 사항","성취도만 표시되는 사회·과학 융합선택 과목은 성취도를 석차등급으로 변환하여 반영. 성취도가 A·B·C로만 표시되는 과목과 교양(P) 과목은 반영하지 않음"]]},{"uni":"대구한의대학교","todo":"석차등급과 성취도의 조합별 점수표","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","둘 다","미반영","미반영"]]],"elem":"교과 100(지역인재전형은 교과 80 + 출결 20, 면접전형은 교과 60 + 면접 25 + 출결 15이며 간호학과는 1단계 교과 80 + 출결 20)","facts":[["반영 교과","한의예과: 공통과목·일반선택 과목 전 과목과 진로선택 과목 상위 3과목 / 그 밖의 모집단위: 공통과목·일반선택·진로선택 과목 상위 15과목. 1학년 1학기~3학년 1학기"],["유의 사항","석차등급·성취도·이수단위를 활용. 기본점수는 배점의 90%"]]},{"uni":"동국대학교(WISE)","todo":"환산 석차등급별 점수","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","둘 다","둘 다","미반영"]]],"elem":"학생부 100(학교생활우수자전형은 학생부 70 + 서류 30, 면접전형은 학생부 70 + 면접 30)","facts":[["반영 교과","국어·수학·영어·사회·과학 교과 전 과목(학교생활우수자전형·면접전형은 상위 10과목, 한의예과·의예과·간호학과는 전 과목). 석차등급과 성취도가 모두 제공되는 과목만 반영. 3학년 2학기 미반영"],["산출 방법","석차등급과 성취도의 조합을 환산 석차등급(1~9등급)으로 변환하여 환산점수 적용. 한의예과·의예과·간호학과는 교과별 반영비율 적용(국어 25 · 수학 25 · 영어 20 · 과학 20 · 사회 10)"]]},{"uni":"동양대학교","todo":"평균 등급별 환산점수, 성취도 D·E의 환산 기준, 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","요강 대기","요강 대기"]]],"elem":"교과 90 + 비교과(출결) 10(일반전형Ⅱ는 교과 60 + 비교과 40, 면접전형은 학생부 60 + 면접 40)","facts":[["반영 교과","국어·수학·영어·사회(역사/도덕 포함)·과학 교과 중 우수 15과목, 3학년 2학기 미반영. 과학탐구실험과 체육·예술·교양 교과는 반영하지 않음"],["유의 사항","평균 등급을 환산하여 반영. 진로선택 과목은 성취도를 등급으로 환산하여 반영하며 과목 수 제한 없음. 반영 과목이 부족하면 부족한 과목을 9등급으로 반영"]]},{"uni":"한동대학교","todo":"원점수·석차등급·성취도의 환산 기준","adm":"G-Impact · G-Challenge","groups":[["G-Impact · G-Challenge",["유리한 쪽","유리한 쪽","유리한 쪽","유리한 쪽","유리한 쪽"]]],"elem":"교과 100","facts":[["반영 교과","G-Impact전형: 국어·영어·수학·사회·과학·기술가정/정보·제2외국어/한문 교과 상위 10과목(사회·과학 융합선택 과목은 최대 2과목, 과학탐구실험 제외) / G-Challenge전형: 영어·제2외국어/한문 교과 상위 5과목. 3학년 1학기까지, 이수단위 미반영"],["유의 사항","활용지표는 원점수·석차등급·성취도 중 상위 1개"]]},{"uni":"고신대학교","todo":"점수 산출 방법과 환산점수","adm":"전 전형","groups":[["전 전형",["요강 대기","요강 대기","요강 대기","요강 대기","요강 대기"]]],"elem":"교과 100(신학과·기독교교육과·유아교육과, 농어촌·사회배려자전형 태권도학과, 특수교육대상자전형은 교과 90 + 면접 10). 일반고서류면접·지역인재서류면접·일반고성장인재·지역의사선발전형 등은 1단계 교과 100, 2단계 1단계 성적 80 + 서류 10 + 면접 10","facts":[["반영 교과","국어·수학·영어·사회·과학 교과에서 10과목(간호학과는 15과목, 의예과는 국어·수학·영어와 사회 또는 과학 교과 전 과목). 사회 교과에 포함된 한국사 과목은 반영"],["유의 사항","5등급제 점수 산출 활용지표는 석차등급·원점수·과목평균·성취도 비율·이수단위. 등급이 같으면 이수단위가 많은 과목을 반영"]]},{"uni":"국립부경대학교","todo":"성취도 환산 기준","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","성취도","미반영","미반영"]]],"elem":"교과 900 + 출석 100","facts":[["반영 교과","공통과목 전 과목(석차등급이 산출되는 과목에 한함)과 계열별 일반선택·진로선택 과목 전 과목(인문·사회계 국어·영어·수학·사회, 자연계 국어·영어·수학·과학, 예체능계·공통계 국어·영어·수학·사회·과학). 융합선택 과목은 반영하지 않음"],["산출 방법","교과성적등급 = 상세석차등급(80%) + 학업성취등급(20%). 상세석차등급은 석차등급·이수학점·성취도·성취도별 분포비율로, 학업성취등급은 이수학점·원점수·성취도로 산출"],["유의 사항","진로선택 과목은 이수학점·성취도·과목별 가중치를 반영하여 교과성적 900점 이내에서 가산(평생학습자전형은 진로선택 과목을 반영하지 않음). 진로선택·융합선택 과목을 제외한 이수학점 합이 60학점 미만이면 5점 감점(특성화고교인재·평생학습자전형 제외)"]]},{"uni":"국립한국해양대학교","todo":"석차등급 환산점수","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"학생부 교과 100(기본점수 800 + 실질반영 200). 지역인재전형은 1단계 교과 100, 2단계 1단계 성적 80 + 면접 20. 예·체능계(해양스포츠과학과)는 교과 60 + 실기 40","facts":[["반영 교과","자연계: 국어·영어·수학·과학 / 인문사회계·예체능계: 국어·영어·수학·사회(역사/도덕 포함) 교과에서 석차등급이 있는 전 과목. 사회·과학 융합선택 과목은 상위 3과목 반영"],["유의 사항","사회·과학 융합선택 과목은 성취도를 등급으로 환산하여 반영. 반영 과목 총 이수학점이 40학점 미만이면 만점 대비 1.5%, 40학점 이상 60학점 미만이면 1% 감점"]]},{"uni":"예원예술대학교","todo":"5등급제 석차등급 환산점수, 성취도 D·E의 환산 기준","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 90 + 출결 10(특수교육대상자전형은 학생부 70 + 면접 30)","facts":[["반영 교과","학년별로 석차등급이 가장 높은 상위 2과목의 평균 석차등급, 학년별 반영비율 50 · 30 · 20%"],["유의 사항","성취도는 등급으로 환산하여 반영"]]},{"uni":"호원대학교","todo":"5등급제 석차등급 환산점수, 원점수와 성취도의 등급 환산 기준(시행계획의 기준은 9등급제)","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","요강 대기"]]],"elem":"교과 100(학년별 반영비율 30 · 40 · 30). 간호학과는 학생부 70 + 면접 30","facts":[["반영 교과","국어·영어·수학·사회·과학 교과의 전체 이수 과목, 3학년 1학기까지"],["유의 사항","석차등급이 표시되지 않은 과목은 원점수를 등급화하여 반영하고, 성취도만 표기된 과목은 성취도를 등급화하여 반영. 성취도와 원점수가 모두 표기된 사회·과학 융합선택 과목 등은 원점수를 등급화"]]},{"uni":"광주가톨릭대학교","todo":"석차등급 환산점수","adm":"전 전형","groups":[["전 전형",["등급","등급","등급","등급","성취도"]]],"elem":"교과 60 + 면접 20 + 기타 20(대교협 주요사항에는 교과 60 + 면접 40으로 수록)","facts":[["반영 교과","전 학년 석차등급 또는 성취도가 제공되는 전 교과"],["유의 사항","성취도만 제공되는 과목은 등급으로 환산하여 반영(3단계 평가 과목은 A 1등급, B 3등급, C 5등급). 신학과 단일 모집단위. 학생부전형과 기회균형Ⅰ~Ⅲ전형은 수능이 아닌 교과 평균등급으로 최저학력기준 적용(5등급 기준 3등급 이내)"]]},{"uni":"국립목포대학교","todo":"성취도 D·E의 부여점수, 백분위 환산 기준, 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","요강 대기","요강 대기"]]],"elem":"교과 900 + 출석 100","facts":[["반영 교과","국어·영어·수학 교과군과 사회 또는 과학 교과군 중 우수 교과군(4개 교과군)의 이수 전 과목. 진로선택 과목은 교과점수 산출에서 제외하고 가산점으로 반영"],["산출 방법","교과성적 산식의 P는 백분위 환산값. 진로선택 과목 가산점(0~5점): 상위 3과목 성취도별 부여점수의 평균을 최종점수에 가산. 3과목 미만 이수 시 이수하지 않은 과목은 0점"]]},{"uni":"세한대학교","todo":"5등급제 석차등급의 점수 환산 기준, 진로선택 과목의 반영 지표","adm":"전 전형","groups":[["전 전형",["등급","등급","요강 대기","등급","성취도"]]],"elem":"교과 100(일반학생전형 항공서비스학과·항공운항학과·기술교육과·특수교육과·유아교육과는 학생부 60 + 면접 40)","facts":[["반영 교과","국어·영어·수학·사회·과학 교과에서 1학년 우수 4과목, 2~3학년 1학기 우수 6과목(공통과목과 일반선택·진로선택·융합선택 과목)"],["산출 방법","(1학년 4과목 평균등급 × 0.4 + 2~3학년 6과목 평균등급 × 0.6)으로 등급을 산출하여 점수로 환산"],["유의 사항","성취도(A~E)로 표기되는 과목은 등급으로 환산하여 반영하고, 성취도가 A·B·C로만 표기되는 과목은 반영하지 않음"]]},{"uni":"초당대학교","todo":"석차등급 환산점수, 가산점의 반영 방법","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","성취도","성취도"]]],"elem":"교과 100(항공관광서비스학과 일반학생전형과 항공운항학과 일반고전형은 학생부 60 + 면접 40)","facts":[["반영 교과","국어·영어·수학·사회·과학·한국사 교과 중 상위 10과목(전문교과 제외)"],["산출 방법","평균 석차등급을 점수로 환산. 진로선택·융합선택 과목 중 상위 3과목은 성취도에 따라 가산점 부여"]]},{"uni":"호남대학교","todo":"가산점의 합산 방법","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","성취도","성취도"]]],"elem":"일반학생B·일반고·지역인재전형 등: 교과 80 + 출결 20 / 일반학생A전형: 교과 50 + 출결 10 + 면접 40(간호학과·물리치료학과는 1단계 학생부 100)","facts":[["반영 교과","공통과목과 일반선택 과목 중 국어·영어·수학·사회·과학 교과의 이수 전 과목(전문교과 제외)"],["산출 방법","진로선택·융합선택 과목 중 상위 3과목의 성취도에 따라 가산점 부여(전형 총점 이내). 이수단위 합이 70 이상이면 5점 가산"],["유의 사항","일반학생A전형은 일반학생B·일반고·지역인재전형 등과 석차등급 점수가 다름"]]},{"uni":"호남신학대학교","todo":"과목 유형별 반영 기준","adm":"전 전형","groups":[["전 전형",["둘 다","둘 다","미반영","둘 다","미반영"]]],"elem":"교과 400점 + 출석·봉사 100점 + 면접 500점(실질반영비율은 교과 45.71 + 출석·봉사 11.43 + 면접 42.86)","facts":[["반영 교과","국어·영어 교과에서 매 학기 성적이 가장 우수한 1과목(진로선택 과목은 반영하지 않음), 학년별 반영비율 20 · 30 · 50%"],["산출 방법","과목마다 석차등급 점수와 성취도 점수를 대학 환산 기준으로 반영"]]},{"uni":"청운대학교","todo":"석차등급 환산점수, 진로선택 과목과 사회·과학 교과 외 융합선택 과목의 반영 지표, 성취도 D·E의 환산 기준","adm":"전 전형","groups":[["전 전형",["등급","등급","요강 대기","요강 대기","성취도"]]],"elem":"교과 95 + 출결 5(청운인재전형 등 면접을 반영하는 전형은 교과 47.5 + 출결 2.5 + 면접 50)","facts":[["반영 교과","학기별로 국어·수학·영어·사회·과학 교과에서 교과별 상위 1과목을 선정하고 그중 상위 3과목을 반영(5개 학기 총 15과목, 특성화고교졸업자전형은 2학년까지 총 12과목)"],["산출 방법","석차등급을 점수로 환산하여 교과성적 산출. 학년별 반영비율 1학년 40 · 2학년 40 · 3학년 1학기 20(특성화고교졸업자전형은 1학년 50 · 2학년 50), 이수단위에 따른 가중치 없음"],["유의 사항","석차등급이 없는 진로선택·융합선택 과목은 성취도 A·B·C를 2·3·4등급(등급환산점수 8·7·6점)으로 환산하여 반영"]]},{"uni":"신경주대학교","todo":"석차등급별 득점표, 성취도 D·E의 환산 기준, 융합선택 과목의 반영 여부","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","요강 대기","요강 대기"]]],"elem":"교과 100(면접전형·지역인재전형은 교과 60 + 면접 40)","facts":[["반영 교과","국어·수학·영어·사회·과학 교과 중 학년별 상위 3개 교과의 각 1과목(총 9과목), 3학년 1학기까지. 전문교과는 제외"],["산출 방법","과목 석차등급을 이수단위로 가중평균하여 석차등급별 득점표에 따라 점수로 환산"],["유의 사항","진로선택 과목은 성취도를 등급으로 환산하여 반영. 등급이 같은 과목이 있으면 이수단위가 높은 과목을 반영"]]},{"uni":"한일장신대학교","todo":"환산 등급별 점수, 반영 과목 수, 융합선택 과목의 반영 지표","adm":"전 전형","groups":[["전 전형",["등급","등급","성취도","요강 대기","요강 대기"]]],"elem":"간호학과: 교과 100 / 신학과·사회복지학과·심리상담학과·운동처방재활학과: 학생부 80 + 면접 20","facts":[["반영 교과","국어·수학·영어·사회·과학·체육·예술·기술가정/정보·제2외국어/한문·교양 교과, 전 학년"],["유의 사항","진로선택 과목과 예체능 교과 등은 성취도를 등급으로 환산하여 반영. 3단계로 평가된 과목은 A 2등급, B 5등급, C 8등급으로 환산"]]}],"order":["대전","세종","충남","충북","서울","인천","경기","강원","대구","경북","부산","울산","경남","전북","전남광주","제주"],"names":["국립한밭대학교","대전대학교","목원대학교","배재대학교","우송대학교","충남대학교","한남대학교","고려대학교(세종)","대전가톨릭대학교","홍익대학교(세종)","국립공주대학교","금강대학교","단국대학교(천안)","순천향대학교","중부대학교","청운대학교","한국기술교육대학교","한국전통문화대학교","한서대학교","가톨릭꽃동네대학교","건국대학교(글로컬)","국립한국교통대학교","서원대학교","유원대학교","중원대학교","청주대학교","충북대학교","경희대학교","고려대학교(서울)","광운대학교","덕성여자대학교","동국대학교","삼육대학교","서강대학교","서경대학교","서울교육대학교","성공회대학교","성신여자대학교","세종대학교","숙명여자대학교","숭실대학교","연세대학교(서울)","장로회신학대학교","총신대학교","한국체육대학교","한성대학교","홍익대학교(서울)","경인교육대학교","인천가톨릭대학교(송도국제)","인하대학교","가천대학교","가톨릭대학교","경기대학교","단국대학교(죽전)","루터대학교","명지대학교","성결대학교","수원가톨릭대학교","아주대학교","안양대학교","차의과학대학교","칼빈대학교","평택대학교","한국항공대학교","한양대학교(ERICA)","협성대학교","화성의과학대학교","가톨릭관동대학교","강원대학교(강릉 · 삼척 · 원주 · 춘천)","경동대학교","연세대학교(미래)","한림대학교","경운대학교","국립경국대학교","김천대학교","대구대학교","대구한의대학교","동국대학교(WISE)","동양대학교","신경주대학교","한동대학교","고신대학교","국립부경대학교","국립한국해양대학교","동아대학교","부산외국어대학교","신라대학교","울산대학교","경상국립대학교","국립창원대학교(창원)","예원예술대학교","우석대학교","전북대학교","한일장신대학교","호원대학교","광주가톨릭대학교","국립목포대학교","목포가톨릭대학교","세한대학교","전남대학교","조선대학교","초당대학교","호남대학교","호남신학대학교","제주국제대학교","제주대학교"],"region":{"국립한밭대학교":"대전","대전대학교":"대전","목원대학교":"대전","배재대학교":"대전","우송대학교":"대전","충남대학교":"대전","한남대학교":"대전","고려대학교(세종)":"세종","대전가톨릭대학교":"세종","홍익대학교(세종)":"세종","국립공주대학교":"충남","금강대학교":"충남","단국대학교(천안)":"충남","순천향대학교":"충남","중부대학교":"충남","한국기술교육대학교":"충남","한국전통문화대학교":"충남","한서대학교":"충남","가톨릭꽃동네대학교":"충북","건국대학교(글로컬)":"충북","국립한국교통대학교":"충북","서원대학교":"충북","유원대학교":"충북","중원대학교":"충북","청주대학교":"충북","충북대학교":"충북","경희대학교":"서울","고려대학교(서울)":"서울","광운대학교":"서울","덕성여자대학교":"서울","동국대학교":"서울","삼육대학교":"서울","서강대학교":"서울","서경대학교":"서울","서울교육대학교":"서울","성공회대학교":"서울","성신여자대학교":"서울","세종대학교":"서울","숙명여자대학교":"서울","숭실대학교":"서울","연세대학교(서울)":"서울","장로회신학대학교":"서울","총신대학교":"서울","한국체육대학교":"서울","한성대학교":"서울","홍익대학교(서울)":"서울","경인교육대학교":"인천","인천가톨릭대학교(송도국제)":"인천","인하대학교":"인천","가천대학교":"경기","가톨릭대학교":"경기","경기대학교":"경기","단국대학교(죽전)":"경기","루터대학교":"경기","명지대학교":"경기","성결대학교":"경기","수원가톨릭대학교":"경기","아주대학교":"경기","안양대학교":"경기","차의과학대학교":"경기","칼빈대학교":"경기","평택대학교":"경기","한국항공대학교":"경기","한양대학교(ERICA)":"경기","협성대학교":"경기","화성의과학대학교":"경기","가톨릭관동대학교":"강원","강원대학교(강릉 · 삼척 · 원주 · 춘천)":"강원","경동대학교":"강원","연세대학교(미래)":"강원","한림대학교":"강원","경운대학교":"경북","국립경국대학교":"경북","김천대학교":"경북","대구대학교":"경북","대구한의대학교":"경북","동국대학교(WISE)":"경북","동양대학교":"경북","한동대학교":"경북","제주국제대학교":"제주","제주대학교":"제주","고신대학교":"부산","국립부경대학교":"부산","국립한국해양대학교":"부산","동아대학교":"부산","부산외국어대학교":"부산","신라대학교":"부산","울산대학교":"울산","경상국립대학교":"경남","국립창원대학교(창원)":"경남","예원예술대학교":"전북","우석대학교":"전북","전북대학교":"전북","호원대학교":"전북","광주가톨릭대학교":"전남광주","국립목포대학교":"전남광주","목포가톨릭대학교":"전남광주","세한대학교":"전남광주","전남대학교":"전남광주","조선대학교":"전남광주","초당대학교":"전남광주","호남대학교":"전남광주","호남신학대학교":"전남광주","청운대학교":"충남","신경주대학교":"경북","한일장신대학교":"전북"}};
+const SUBJECTS=[{"n":"공통국어1","g":"국","t":0,"c":4,"v":5,"rare":0},{"n":"공통국어2","g":"국","t":0,"c":4,"v":5,"rare":0},{"n":"화법과 언어","g":"국","t":1,"c":4,"v":5,"rare":0},{"n":"독서와 작문","g":"국","t":1,"c":4,"v":5,"rare":0},{"n":"문학","g":"국","t":1,"c":4,"v":5,"rare":0},{"n":"주제 탐구 독서","g":"국","t":2,"c":3,"v":5,"rare":0},{"n":"문학과 영상","g":"국","t":2,"c":4,"v":5,"rare":0},{"n":"직무 의사소통","g":"국","t":2,"c":3,"v":5,"rare":0},{"n":"독서 토론과 글쓰기","g":"국","t":3,"c":4,"v":5,"rare":0},{"n":"매체 의사소통","g":"국","t":3,"c":4,"v":5,"rare":0},{"n":"언어생활 탐구","g":"국","t":3,"c":3,"v":5,"rare":0},{"n":"공통수학1","g":"수","t":0,"c":4,"v":5,"rare":0},{"n":"공통수학2","g":"수","t":0,"c":4,"v":5,"rare":0},{"n":"대수","g":"수","t":1,"c":4,"v":5,"rare":0},{"n":"미적분Ⅰ","g":"수","t":1,"c":4,"v":5,"rare":0},{"n":"확률과 통계","g":"수","t":1,"c":4,"v":5,"rare":0},{"n":"기하","g":"수","t":2,"c":4,"v":5,"rare":0},{"n":"미적분Ⅱ","g":"수","t":2,"c":4,"v":5,"rare":0},{"n":"경제 수학","g":"수","t":2,"c":4,"v":5,"rare":0},{"n":"인공지능 수학","g":"수","t":2,"c":3,"v":5,"rare":0},{"n":"직무 수학","g":"수","t":2,"c":4,"v":5,"rare":1},{"n":"수학과 문화","g":"수","t":3,"c":4,"v":5,"rare":0},{"n":"실용 통계","g":"수","t":3,"c":3,"v":5,"rare":0},{"n":"수학과제 탐구","g":"수","t":3,"c":4,"v":5,"rare":0},{"n":"공통영어1","g":"영","t":0,"c":4,"v":5,"rare":0},{"n":"공통영어2","g":"영","t":0,"c":4,"v":5,"rare":0},{"n":"영어Ⅰ","g":"영","t":1,"c":4,"v":5,"rare":0},{"n":"영어Ⅱ","g":"영","t":1,"c":4,"v":5,"rare":0},{"n":"영어 독해와 작문","g":"영","t":1,"c":4,"v":5,"rare":0},{"n":"영미 문학 읽기","g":"영","t":2,"c":4,"v":5,"rare":0},{"n":"영어 발표와 토론","g":"영","t":2,"c":3,"v":5,"rare":0},{"n":"심화 영어","g":"영","t":2,"c":4,"v":5,"rare":0},{"n":"심화 영어 독해와 작문","g":"영","t":2,"c":4,"v":5,"rare":0},{"n":"직무 영어","g":"영","t":2,"c":4,"v":5,"rare":0},{"n":"실생활 영어 회화","g":"영","t":3,"c":4,"v":5,"rare":0},{"n":"미디어 영어","g":"영","t":3,"c":3,"v":5,"rare":0},{"n":"세계 문화와 영어","g":"영","t":3,"c":4,"v":5,"rare":0},{"n":"한국사1","g":"한","t":0,"c":3,"v":5,"rare":0},{"n":"한국사2","g":"한","t":0,"c":3,"v":5,"rare":0},{"n":"통합사회1","g":"사","t":0,"c":4,"v":5,"rare":0},{"n":"통합사회2","g":"사","t":0,"c":4,"v":5,"rare":0},{"n":"세계시민과 지리","g":"사","t":1,"c":4,"v":5,"rare":0},{"n":"세계사","g":"사","t":1,"c":4,"v":5,"rare":0},{"n":"사회와 문화","g":"사","t":1,"c":4,"v":5,"rare":0},{"n":"현대사회와 윤리","g":"사","t":1,"c":4,"v":5,"rare":0},{"n":"한국지리 탐구","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"도시의 미래 탐구","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"동아시아 역사 기행","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"정치","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"법과 사회","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"경제","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"윤리와 사상","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"인문학과 윤리","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"국제 관계의 이해","g":"사","t":2,"c":3,"v":5,"rare":0},{"n":"여행지리","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"역사로 탐구하는 현대 세계","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"사회문제 탐구","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"금융과 경제생활","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"윤리문제 탐구","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"기후변화와 지속가능한 세계","g":"사","t":4,"c":3,"v":5,"rare":0},{"n":"통합과학1","g":"과","t":0,"c":4,"v":5,"rare":0},{"n":"통합과학2","g":"과","t":0,"c":4,"v":5,"rare":0},{"n":"과학탐구실험1","g":"과","t":0,"c":1,"v":3,"rare":0},{"n":"과학탐구실험2","g":"과","t":0,"c":1,"v":3,"rare":0},{"n":"물리학","g":"과","t":1,"c":4,"v":5,"rare":0},{"n":"화학","g":"과","t":1,"c":4,"v":5,"rare":0},{"n":"생명과학","g":"과","t":1,"c":4,"v":5,"rare":0},{"n":"지구과학","g":"과","t":1,"c":4,"v":5,"rare":0},{"n":"역학과 에너지","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"전자기와 양자","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"물질과 에너지","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"화학 반응의 세계","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"세포와 물질대사","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"생물의 유전","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"지구시스템과학","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"행성우주과학","g":"과","t":2,"c":3,"v":5,"rare":0},{"n":"과학의 역사와 문화","g":"과","t":4,"c":3,"v":5,"rare":0},{"n":"기후변화와 환경생태","g":"과","t":4,"c":4,"v":5,"rare":0},{"n":"융합과학 탐구","g":"과","t":4,"c":3,"v":5,"rare":0},{"n":"기술·가정","g":"기","t":1,"c":3,"v":5,"rare":0},{"n":"정보","g":"기","t":1,"c":3,"v":5,"rare":0},{"n":"로봇과 공학세계","g":"기","t":2,"c":3,"v":5,"rare":0},{"n":"생활과학 탐구","g":"기","t":2,"c":3,"v":5,"rare":0},{"n":"인공지능 기초","g":"기","t":2,"c":3,"v":5,"rare":0},{"n":"데이터 과학","g":"기","t":2,"c":3,"v":5,"rare":0},{"n":"창의 공학 설계","g":"기","t":3,"c":3,"v":5,"rare":0},{"n":"지식 재산 일반","g":"기","t":3,"c":3,"v":5,"rare":0},{"n":"생애 설계와 자립","g":"기","t":3,"c":1,"v":5,"rare":0},{"n":"아동발달과 부모","g":"기","t":3,"c":3,"v":5,"rare":0},{"n":"소프트웨어와 생활","g":"기","t":3,"c":3,"v":5,"rare":0},{"n":"독일어","g":"외","t":1,"c":4,"v":5,"rare":1},{"n":"프랑스어","g":"외","t":1,"c":3,"v":5,"rare":0},{"n":"스페인어","g":"외","t":1,"c":4,"v":5,"rare":1},{"n":"중국어","g":"외","t":1,"c":3,"v":5,"rare":0},{"n":"일본어","g":"외","t":1,"c":3,"v":5,"rare":0},{"n":"러시아어","g":"외","t":1,"c":4,"v":5,"rare":1},{"n":"아랍어","g":"외","t":1,"c":4,"v":5,"rare":1},{"n":"베트남어","g":"외","t":1,"c":4,"v":5,"rare":1},{"n":"한문","g":"외","t":1,"c":3,"v":5,"rare":0},{"n":"독일어 회화","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"프랑스어 회화","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"스페인어 회화","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"중국어 회화","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"일본어 회화","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"러시아어 회화","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"아랍어 회화","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"베트남어 회화","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"심화 독일어","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"심화 프랑스어","g":"외","t":2,"c":3,"v":5,"rare":1},{"n":"심화 스페인어","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"심화 중국어","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"심화 일본어","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"심화 러시아어","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"심화 아랍어","g":"외","t":2,"c":4,"v":5,"rare":1},{"n":"심화 베트남어","g":"외","t":2,"c":5,"v":5,"rare":0},{"n":"한문 고전 읽기","g":"외","t":2,"c":3,"v":5,"rare":0},{"n":"독일어권 문화","g":"외","t":3,"c":4,"v":5,"rare":1},{"n":"프랑스어권 문화","g":"외","t":3,"c":3,"v":5,"rare":1},{"n":"스페인어권 문화","g":"외","t":3,"c":4,"v":5,"rare":1},{"n":"중국 문화","g":"외","t":3,"c":3,"v":5,"rare":0},{"n":"일본 문화","g":"외","t":3,"c":3,"v":5,"rare":0},{"n":"러시아 문화","g":"외","t":3,"c":4,"v":5,"rare":1},{"n":"아랍 문화","g":"외","t":3,"c":4,"v":5,"rare":1},{"n":"베트남 문화","g":"외","t":3,"c":4,"v":5,"rare":1},{"n":"언어생활과 한자","g":"외","t":3,"c":3,"v":5,"rare":0},{"n":"체육1","g":"체","t":1,"c":2,"v":3,"rare":0},{"n":"체육2","g":"체","t":1,"c":2,"v":3,"rare":0},{"n":"운동과 건강","g":"체","t":2,"c":2,"v":3,"rare":0},{"n":"스포츠 문화","g":"체","t":2,"c":1,"v":3,"rare":0},{"n":"스포츠 과학","g":"체","t":2,"c":1,"v":3,"rare":0},{"n":"스포츠 생활1","g":"체","t":3,"c":2,"v":3,"rare":0},{"n":"스포츠 생활2","g":"체","t":3,"c":2,"v":3,"rare":0},{"n":"음악","g":"예","t":1,"c":2,"v":3,"rare":0},{"n":"미술","g":"예","t":1,"c":2,"v":3,"rare":0},{"n":"연극","g":"예","t":1,"c":2,"v":3,"rare":0},{"n":"음악 연주와 창작","g":"예","t":2,"c":2,"v":3,"rare":0},{"n":"음악 감상과 비평","g":"예","t":2,"c":2,"v":3,"rare":0},{"n":"미술 창작","g":"예","t":2,"c":2,"v":3,"rare":0},{"n":"미술 감상과 비평","g":"예","t":2,"c":3,"v":3,"rare":0},{"n":"음악과 미디어","g":"예","t":3,"c":3,"v":3,"rare":0},{"n":"미술과 매체","g":"예","t":3,"c":2,"v":3,"rare":0}],NOGRADE=["진로와 직업","생태와 환경","인간과 철학","논리와 사고","인간과 심리","교육의 이해","삶과 종교","보건","인간과 경제활동","논술"];
+/* 화면: 성적표 입력, 대학 목록, 산출 결과.
+   산식은 engine.js(Calc), 대학별 자료는 RULES(rules.py), 과목 목록은 SUBJECTS(subjects.py), 예시는 sample.js(Sample).
+   입력한 성적은 st 안에만 두고 저장소·쿠키·주소 어디에도 쓰지 않는다. */
+(function () {
+'use strict';
+const C = Calc, R = RULES, $ = q => document.querySelector(q), $$ = (q, e) => [...(e || document).querySelectorAll(q)];
+const TERMS = [[1, 1], [1, 2], [2, 1], [2, 2], [3, 1]], LV = 'ABCDE';
+const TYPE = ['공통', '일반선택', '진로선택', '융합선택'], SHORT = ['공통', '일반', '진로', '융합', '융합'];
+const GROUP = [['국', '국어'], ['수', '수학'], ['영', '영어'], ['사', '사회'], ['과', '과학'], ['기', '기술·가정/정보'], ['외', '제2외국어/한문'], ['체', '체육'], ['예', '예술']];
+const GN = Object.fromEntries(GROUP); GN['한'] = '사회'; const GO = '국수영한사과기외체예';
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const tb = $('#tb');
+
+/* ---------- 상태 ---------- */
+let uid = 0;
+const book = new Map(SUBJECTS.map((x, k) => [x.n, Object.assign({ k }, x)]));
+const make = (y, s, m) => ({ id: ++uid, y, s, n: m.n, g: m.g, t: m.t, c: m.c, v: m.v, k: m.k, r: null, a: null, d: [null, null, null, null, null], o: null, m: null });
+const first = () => [1, 2].flatMap(h => ['공통국어', '공통수학', '공통영어', '한국사', '통합사회', '통합과학', '과학탐구실험'].map(n => make(1, h, book.get(n + h))));
+const st = { S: [], view: 's', sort: 'r', uni: '충남대학교', ln: {}, opt: {}, trk: 0, pick: '', dist: {}, ex: 0, undo: null };                       // ex 1 = 예시 성적, 2 = 고친 예시 성적
+const edit = () => { if (st.ex) st.ex = 2; };
+const order = () => st.S.sort((a, b) => a.y - b.y || a.s - b.s || GO.indexOf(a.g) - GO.indexOf(b.g) || a.t - b.t || a.k - b.k || a.id - b.id);
+const byId = id => st.S.find(s => s.id === +id);
+/* 석차등급 r: 1~5, 0은 '·'(수강자 수가 적어 산출하지 않은 과목), null은 입력 전 */
+const noR = s => s.v === 3 || s.t === 4, done = s => !!s.a && (noR(s) || s.r != null), begun = s => !!s.a || s.r != null;
+const tot = d => d.reduce((t, x) => t + (x || 0), 0), full = d => d.every(x => x != null) && Math.abs(tot(d) - 100) < 1.05;
+
+const U = R.names.map(n => ({ n, rg: R.region[n], lines: R.lines.filter(l => l.uni === n), pend: R.pend.find(p => p.uni === n) }));
+const uof = n => U.find(u => u.n === n), lineOf = u => u.lines[st.ln[u.n] || 0], optOf = l => st.opt[l.key] || (l.dflt ? l.dflt[st.trk] : undefined);
+const nm = n => { const m = n.match(/^(.*?)(\(.*\))$/); return m ? `${m[1]}<i>${m[2].replace(/[()]/g, '')}</i>` : n; };
+
+/* 성취도별 분포비율(원점수)을 쓰는 산출 방법: 값을 받을 과목과 칸(a = A 비율, d = A~E, o = 원점수·과목평균과 A~E) */
+const FIVE = s => s.v !== 3 && C.inG(s, '국영수사과');
+const DS = {
+  cnu: ['d', s => s.t === 4], cbnu: ['d', s => FIVE(s) && !s.r],
+  cheongju: ['a', s => s.v !== 3 && !!s.r && (s.t >= 1 || '국수영'.includes(s.g))],
+  jejunu: ['o', s => FIVE(s) && s.t <= 2],
+  sungshin: ['d', s => FIVE(s) && !!s.r], mirae: ['d', s => FIVE(s) && !!s.r],
+};
+/* 엔진에 넘기는 자료: 석차등급과 성취도를 모두 입력한 과목만 산출에 넣는다 */
+const feed = l => st.S.map(s => ({ y: s.y, s: s.s, n: s.n, g: s.g, t: s.t, v: s.v, c: done(s) ? s.c : 0, r: s.r || null, a: s.a, o: s.o, m: s.m,
+  d: l.key === 'cheongju' ? (s.d[0] == null ? null : s.d.map(x => x || 0)) : full(s.d) ? s.d : null }));
+
+function calc(l) {
+  const S = feed(l), o = optOf(l), r = C.run(l, S, o), v = C.val(r), by = {};
+  r.items.forEach(x => { if (x.i < 0) return; const id = st.S[x.i].id; by[id] = by[id] ? Object.assign({}, by[id], { add: x }) : x; });   // 석차등급과 성취도 가산점에 함께 쓰이는 과목
+  const dg = r.digits != null ? r.digits : 2, q = x => C.rnd(x, dg), df = x => x == null ? null : C.rnd(q(x) - q(v), dg);           // 변화량은 화면에 보이는 점수끼리 뺀 값
+  const best = C.run(l, S.map(s => Object.assign({}, s, { r: s.r == null ? null : 1, a: s.a ? 'A' : null })), o);
+  const lo = v == null ? null : C.val(C.shiftAll(l, S, o, -1)), hi = v == null ? null : C.val(C.shiftAll(l, S, o, 1)), L = Object.values(by);
+  const pmax = Math.max(...best.items.map(x => x.p || 0), ...r.items.map(x => x.p || 0), 1e-9);
+  return { l, o, r, v, by, dg, lo, hi, dlo: df(lo), dhi: df(hi), n: L.length, used: L.filter(x => C.achUsed(x) || (x.add && C.achUsed(x.add))).length, pmax, dec: pmax <= 2 ? 4 : 2,
+    step: (i, d) => { const x = v == null || !S[i].c ? null : C.shift(l, S, o, i, d); return x == null ? null : df(v + x); } };
+}
+const chg = (d, n) => Math.abs(d) < 1e-9 ? '<i class="no">변동 없음</i>' : `<i>${sg(d, n)}</i>`;
+const sg = (d, n) => d == null ? '' : Math.abs(d) < 1e-9 ? '0' : (d > 0 ? '+' : '') + C.fix(d, n);
+
+/* ---------- 성적표 ---------- */
+const rows = new Map();
+const marks = (s, set) => set === 'g' && noR(s) ? '<span class="none">-</span>'
+  : `<span class="mk ${set}">${(set === 'g' ? [1, 2, 3, 4, 5, 0] : [...LV].slice(0, s.v)).map(x => `<button tabindex="-1" data-${set}="${x}" aria-label="${esc(s.n)} ${set === 'g' ? '석차등급 ' + (x || '없음') : '성취도 ' + x}">${x === 0 ? '·' : x}</button>`).join('')}</span>`;
+const rowHtml = s => `<tr class="s" tabindex="0" data-id="${s.id}" aria-label="${esc(s.n)}"><td class="n"><b>${esc(s.n)}</b><i>${GN[s.g]} · ${SHORT[s.t]}</i></td><td class="c ce"><input inputmode="numeric" maxlength="1" value="${s.c}" autocomplete="off" aria-label="${esc(s.n)} 학점"></td>`
+  + `<td class="gg ce">${marks(s, 'g')}</td><td class="aa ce">${marks(s, 'a')}</td><td class="p"></td><td class="lo ri"></td><td class="hi ri"></td><td class="x ri"><button class="dl" data-del aria-label="${esc(s.n)} 삭제">×</button></td></tr>`
+  + `<tr class="ds" data-id="${s.id}" hidden><td colspan="8"><label class="o">원점수<input data-f="o" inputmode="decimal" autocomplete="off" value="${s.o ?? ''}"></label><label class="o">과목평균<input data-f="m" inputmode="decimal" autocomplete="off" value="${s.m ?? ''}"></label><span class="cap"></span> &nbsp;`
+  + s.d.map((x, k) => `<label class="${k ? 'd' : ''}">${LV[k]}<input data-d="${k}" inputmode="decimal" autocomplete="off" value="${x ?? ''}"></label>`).join('') + '<em></em></td></tr>';
+
+function skeleton() {
+  const had = pick.contains(document.activeElement) && document.activeElement.id; rows.clear();
+  tb.innerHTML = TERMS.map(([y, h]) => {
+    const k = y + '-' + h, l = st.S.filter(s => s.y === y && s.s === h);
+    return `<tr class="tm" data-k="${k}"><td colspan="8"><div>${y}학년 ${h}학기<small></small><button class="txt" data-pick="${k}" aria-expanded="${st.pick === k}">${st.pick === k ? '닫기' : '과목 추가'}</button></div></td></tr>` + (l.length ? l.map(rowHtml).join('') : '<tr class="em"><td colspan="8">입력한 과목 없음</td></tr>');
+  }).join('');
+  $$('tr.s', tb).forEach(tr => rows.set(+tr.dataset.id, { tr, ds: tr.nextElementSibling, g: $$('[data-g]', tr), a: $$('[data-a]', tr), gg: tr.querySelector('.mk.g'), aa: tr.querySelector('.mk.a'), p: tr.querySelector('.p'), lo: tr.querySelector('.lo'), hi: tr.querySelector('.hi') }));
+  if (st.pick) { tb.querySelector(`tr.tm[data-k="${st.pick}"]`).after(pick); refresh(); if (had) document.getElementById(had).focus(); }
+}
+
+/* 과목 점수에 쓰인 지표 [석차등급, 성취도] */
+const used = x => !x ? [0, 0] : [x.by === 'r' || x.by === 'ra' || x.by === 'x' || (x.by === 'hi' && x.pick === 'r') || x.rk != null, C.achUsed(x) || !!(x.add && C.achUsed(x.add))];
+function bar(x, K) {
+  const seg = (c, v) => v > 0 ? `<b class="${c}" style="width:${(v / K.pmax * 100).toFixed(2)}%"></b>` : '';
+  if (x.by === 'ra') return x.rk != null ? seg('a', x.a) : seg('g', x.g || 0) + seg('a', x.a || 0);
+  return seg(x.by === 'z' || x.by === 'x' ? 'z' : x.by === 'a' || (x.by === 'hi' && x.pick === 'a') ? 'a' : 'g', x.p);
+}
+function cell(x, K) {
+  const f = v => C.fmt(v, K.dec);
+  if (x.by === 'plus') return `<div class="pt one"><span>+${x.plus}점</span></div>`;
+  if (x.p == null || K.r.low) return `<div class="pt one"><span>${x.rk != null ? x.rk : f(x.p)}등급</span></div>`;
+  return `<div class="pt"><div class="br">${bar(x, K)}</div><span>${x.rk != null ? `<i>${x.rk}등급</i>` : ''}${f(x.p)}${x.plus ? `<i class="pl">+${x.plus}</i>` : ''}${x.add ? `<i class="pl">+${f(x.add.p)}</i>` : ''}</span></div>`;
+}
+/* 과목 점수 풀이(막대에 올렸을 때) */
+function about(s, x, K) {
+  const f = v => C.fmt(v, K.dec), G = s.r ? `석차등급 ${s.r}등급` : '석차등급', A = `성취도 ${s.a}`;
+  let t = x.by === 'ra' ? (x.rk != null ? `${G}은 평균등급에, ${A}는 ${f(x.a)}점으로 반영` : `${s.r ? G : '분포비율에 따른 석차등급 점수'} ${f(x.g)} + ${A} ${f(x.a)} = ${f(x.p)}점`)
+    : x.by === 'x' ? `${G}과 ${A}의 조합 ${f(x.p)}점` : x.by === 'hi' ? (x.g != null ? K.r.low ? `${G}과 ${A}(${f(x.a)}등급) 가운데 유리한 쪽 적용` : `${G} ${f(x.g)}점, ${A} ${f(x.a)}점 가운데 유리한 쪽 적용` : `${G} 적용`)
+    : x.by === 'a' ? (K.r.low ? `${A}를 ${f(x.p)}등급으로 환산` : `${A} ${f(x.p)}점`) : x.by === 'z' ? `원점수, 과목평균, 분포비율로 산출 ${f(x.p)}점` : x.by === 'plus' ? `${A} 가산 ${x.plus}점`
+    : x.p == null ? `${G}을 평균등급에 반영` : x.sub ? `${G}을 성취도로 환산 ${f(x.p)}점` : K.r.low ? `${G} 반영` : `${G} ${f(x.p)}점`;
+  if (x.k) t += `<br>전공 연계 과목 가중치 ${x.k} 적용`; if (x.adj) t += `<br>분포비율에 따라 성취도 ${x.adj.replace('→', '를 ')}로 반영`; else if (x.dist && K.l.key === 'sungshin') t += '<br>분포비율 초과 0.1% 감점 적용';
+  if (x.plus && x.by !== 'plus') t += `<br>성취도 A 가산 ${x.plus}점`; if (x.add) t += `<br>${esc(x.add.grp)} ${A} ${f(x.add.p)}점`;
+  return (x.grp ? `<b>${esc(x.grp)}</b><br>` : '') + t;
+}
+
+let now = { u: null, l: null, K: null };
+function paint() {
+  const { l, K } = now, ok = K && !K.r.need && !K.r.empty, m = l && DS[l.key], show = m && (l.dist === 'need' || st.dist[l.key]);
+  $('#hp').textContent = K && K.r.low ? '과목별 환산등급' : '과목별 환산점수'; $$('.hs').forEach(e => e.classList.toggle('q', !K || K.v == null));
+  st.S.forEach((s, i) => {
+    const q = rows.get(s.id), x = ok ? K.by[s.id] : null, fin = done(s), [ug, ua] = ok && fin ? used(x) : [1, 1];
+    q.tr.classList.toggle('off', !!ok && fin && !x); q.tr.classList.toggle('nil', !begun(s));                  // nil: 입력하지 않은 과목과 분포비율 줄(인쇄할 때 뺌)
+    q.g.forEach(b => { const on = s.r === +b.dataset.g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); q.a.forEach(b => { const on = s.a === b.dataset.a; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (q.gg) q.gg.classList.toggle('un', !ug); q.aa.classList.toggle('un', !ua);
+    q.p.innerHTML = !fin ? (begun(s) ? `<span class="want">${s.a ? '석차등급' : '성취도'} 입력 필요</span>` : '')
+      : K && K.r.need ? (K.r.need.includes(i) ? `<span class="want">${l.key === 'jejunu' ? '원점수 등' : '분포비율'} 입력 필요</span>` : '') : !ok ? '' : x ? cell(x, K) : '<span class="none">미반영</span>';
+    [[q.lo, -1], [q.hi, 1]].forEach(([e, d]) => { const v = K && fin ? K.step(i, d) : null, z = v != null && Math.abs(v) < 1e-9; e.textContent = !x && !v ? '' : sg(v, K.dg); e.classList.toggle('z', z); });
+    const on = !!(show && fin && m[1](s)); q.ds.hidden = !on; q.tr.classList.toggle('has', on);
+    if (on) { q.ds.className = 'ds f' + m[0] + (s.o == null && s.m == null && s.d.every(y => y == null) ? ' nil' : ''); q.ds.querySelector('.cap').textContent = m[0] === 'a' ? '성취도 분포비율(%)' : '성취도별 분포비율(%)'; const n = s.d.filter(y => y != null).length;
+      q.ds.querySelector('em').textContent = m[0] === 'a' || !n || full(s.d) ? '' : n < 5 ? 'A~E의 값을 모두 입력하면 적용' : `합계 ${C.fmt(tot(s.d), 1)}%. 합계가 100%인지 확인 필요`; }
+  });
+  tb.style.setProperty('--pw', 'auto');                                    // 숫자 칸 폭을 모두 같게 하여 같은 점수의 막대 길이가 같아지게 함
+  tb.style.setProperty('--pw', Math.ceil(Math.max(0, ...$$('.pt:not(.one)>span', tb).map(e => e.getBoundingClientRect().width))) + 'px');
+  $$('tr.tm', tb).forEach(tr => { const l = st.S.filter(s => s.y + '-' + s.s === tr.dataset.k); tr.querySelector('small').textContent = l.length ? `${l.length}과목 ${l.reduce((t, s) => t + s.c, 0)}학점` : ''; });
+}
+/* 과목 수 요약과 계열 단추(두 화면에 함께 쓰임) */
+function total() {
+  const f = st.S.filter(done), h = st.S.filter(s => begun(s) && !done(s)).length, ex = ['', '예시 성적', '수정한 예시 성적'][st.ex];
+  $('#sum').innerHTML = f.length || h ? `${ex ? `<b>${ex}</b> ` : ''}${f.length}과목 · ${f.reduce((t, s) => t + s.c, 0)}학점${h ? ` · 입력 중 ${h}과목` : ''}` : '';
+  $('#clear').hidden = !(st.S.some(begun) || st.S.length !== 14); $$('.trk button').forEach(b => { b.classList.toggle('on', +b.dataset.t === st.trk); b.setAttribute('aria-pressed', +b.dataset.t === st.trk); });
+}
+
+/* ---------- 산출 결과 ---------- */
+const DG = '<u class="g"></u>석차등급', DA = '<u class="a"></u>성취도', wide = x => `<td colspan="2">${x}</td>`;
+const CODE = { 등급: `<td>${DG}</td><td></td>`, 성취도: `<td></td><td>${DA}</td>`, '둘 다': `<td>${DG}</td><td>${DA}</td>`, '유리한 쪽': wide('<u class="g"></u><u class="a"></u>둘 중 유리한 지표'), 미반영: wide('<i>미반영</i>'), 정성: wide('정성평가') };
+const index = (codes, adm) => codes.some(Boolean) ? `<h4>과목 유형별 반영 지표${adm ? `(${esc(adm)})` : ''}</h4><table class="ix"><tbody>${codes.map((c, i) => `<tr><th>${['공통', '일반선택', '진로선택', '융합선택(사회·과학 외)', '융합선택(사회·과학)'][i]}</th>${CODE[c] || wide('<i>모집요강에서 확정</i>')}</tr>`).join('')}</tbody></table>` : '';
+function scoreTable(l) {
+  const T = l.T, n = x => C.fmt(x, 4), G = [1, 2, 3, 4, 5].map(x => x + '등급'), A = [...LV]; let h = '', t = [];
+  const row = (c, name, hd, v) => `<tr><th><u class="${c}"></u>${name}</th>${v.map((x, i) => `<td><small>${hd[i]}</small>${x}</td>`).join('')}</tr>`;
+  const say = (name, v) => { const p = []; for (let i = 0; i < v.length; i += 2) p.push(`${v[i]}${/=$/.test(v[i]) ? '' : ':'} ${v[i + 1]}`); t.push(name + p.join(' / ')); };
+  const dec = T.x ? Math.max(...T.x.flat().map(x => (String(+x.toFixed(4)).split('.')[1] || '').length)) : 0;                                   // 조합표는 소수 자릿수를 맞춤
+  if (T.x) h += `<table class="tb${dec > 2 ? ' sm' : ''}"><thead><tr><th rowspan="2"><u class="g"></u>석차등급</th><td colspan="5"><u class="a"></u>성취도</td></tr><tr>${A.map(x => `<td>${x}</td>`).join('')}</tr></thead><tbody>${T.x.map((v, i) => `<tr><th>${G[i]}</th>${v.map(x => `<td>${C.fix(x, dec)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const r = (T.g ? row('g', '석차등급', G, T.g.map(n)) : '') + (T.a ? row('a', '성취도', A, T.a.map(n)) : '') + (T.a2 ? row('a', '석차등급<br>미표기', A, T.a2.map(n)) : '') + (T.eq ? row('a', '성취도', A, G) : '');
+  if (r) h += `<table class="tb"><tbody>${r}</tbody></table>`;
+  if (T.gt) say(/^\d/.test(T.gt[0]) ? '석차등급 ' : '', T.gt); if (T.at) say('성취도 ', T.at);
+  return h || t.length ? `<h4>${T.eq && !T.g ? '환산등급' : '환산점수'}</h4>${h}${t.map((x, i) => `<p class="tx"${h && !i ? ' style="margin-top:8px"' : ''}>${esc(x)}</p>`).join('')}` : '';
+}
+const TODO = '2027년 5월 수시 모집요강에서 확정될 항목';
+const fact = (l, k) => (l.facts.find(f => f[0] === k) || [])[1];
+const split = t => t ? t.replace(/([가-힣)])\. (?=\S)/g, '$1\n').split('\n') : [];          // 자료집 글은 문장마다 줄을 바꾼다
+const para = (name, l) => l.length ? `<h4>${name}</h4>${l.map(x => `<p class="tx">${esc(x)}</p>`).join('')}` : '';
+/* 석차등급이 '·'인데 시행계획에 처리 방법이 없어 제외한 과목 */
+function dotted(l, K) {
+  if (!l.dot || K.r.need) return []; const S = feed(l);
+  const out = st.S.filter((s, i) => s.r === 0 && done(s) && !K.by[s.id] && l.dot[0].includes(s.t) && C.run(l, S.map((x, k) => k === i ? Object.assign({}, x, { r: 1 }) : x), K.o).items.some(x => x.i === i));
+  return out.length ? [`${out.map(s => s.n).join(', ')}: ${l.dot[1]}`] : [];
+}
+function side() {
+  const { u, l, K } = now, act = document.activeElement, key = act && act.closest('#side') ? JSON.stringify(act.dataset) : '';
+  let h = `<h2>${nm(u.n)}</h2>`;
+  if (u.pend) {
+    h += `<p class="adm">${esc(u.pend.groups.length > 1 ? u.pend.groups.map(x => x[0]).join(' / ') : u.pend.adm)}</p><p class="say">모집요강 확정 전</p>` + para(TODO, [u.pend.todo]) + u.pend.groups.map(([adm, codes]) => index(codes, u.pend.groups.length > 1 && adm)).join('') + u.pend.facts.map(([k, t]) => para(k, split(t))).join('') + para('전형 요소', [u.pend.elem]);
+    $('#side').innerHTML = h + `<p class="src">${esc(u.n)} 2028학년도 대학입학전형시행계획</p>`; $('#bs').textContent = '모집요강 확정 전'; return;
+  }
+  const r = K.r, any = st.S.some(done); h += u.lines.length > 1 ? '' : `<p class="adm">${esc(l.adm)}</p>`;
+  if (u.lines.length > 1) h += `<div class="opt">${u.lines.map((x, k) => `<button data-ln="${k}" class="${x === l ? 'on' : ''}" aria-pressed="${x === l}">${esc(x.adm)}</button>`).join('')}</div>`;
+  if (l.opts.length) h += `<div class="opt">${l.opts.map(([k, n]) => `<button data-o="${k}" class="${k === K.o ? 'on' : ''}" aria-pressed="${k === K.o}">${esc(n)}</button>`).join('')}</div>`;
+  if (K.v == null) {
+    const [a, b] = !any ? ['성적 입력 전', '표에 석차등급과 성취도를 입력하면 교과 환산점수를 산출합니다.'] : r.need ? [l.key === 'jejunu' ? '원점수 등 입력 필요' : '분포비율 입력 필요', `${r.need.length}과목의 ${r.needWhat.replace(/·/g, ', ')}을 표에 입력하면 교과 환산점수를 산출합니다.`]
+      : r.empty ? ['반영 과목 부족', r.why] : ['과목별 점수까지 산출', l.why];
+    h += `<p class="say">${esc(a)}</p><p class="tx" style="margin-top:13px">${esc(b)}</p>` + (any ? '' : '<button class="go" data-ex>예시 성적 보기</button>');
+    $('#bs').textContent = a;
+  } else {
+    const t = C.fix(K.v, K.dg), max = r.low ? '등급' : `/ ${C.fmt(r.max, 2)}점`;
+    h += `<div class="score${t.length > 6 ? ' xs' : t.length > 5 ? ' sm' : ''}"><b>${t}</b><span>${max}</span></div>`; $('#bs').innerHTML = `<b>${t}</b>${max}`;
+    if (K.lo != null && K.hi != null) { const a = K.lo, b = K.hi, X = v => Math.abs(b - a) < 1e-9 ? 50 : Math.max(4, Math.min(96, 4 + (v - a) / (b - a) * 92));
+      h += `<div class="rg${Math.max(C.fix(a, K.dg).length, C.fix(b, K.dg).length) > 6 ? ' xs' : ''}"><p>모든 과목의 성취도가 한 단계씩 다를 때</p><div class="ax"><u style="left:${X(a)}%;width:${X(b) - X(a)}%"></u><em style="left:${X(a)}%"></em><em style="left:${X(b)}%"></em><s style="left:${X(K.v)}%"></s></div><div class="ends"><div><b>${C.fix(a, K.dg)}${chg(K.dlo, K.dg)}</b>한 단계 낮을 때</div><div><b>${chg(K.dhi, K.dg)}${C.fix(b, K.dg)}</b>한 단계 높을 때</div></div></div>`;
+    } else if (K.hi != null) h += `<div class="rg"><p>모든 과목의 성취도가 한 단계씩 다를 때</p><div class="ends one"><div><b>${C.fix(K.hi, K.dg)}${chg(K.dhi, K.dg)}</b>한 단계 높을 때</div></div><p class="tx">한 단계 낮을 때의 점수는 성취도 A 과목의 분포비율까지 입력하면 산출합니다.</p></div>`;
+  }
+  if (K.n) h += `<h4>성취도 반영</h4><p class="tx">반영 과목 ${K.n}과목 가운데 ${K.used ? `${K.used}과목에 성취도 반영` : '성취도가 반영된 과목 없음'}(${esc(l.method)})</p>`;
+  h += index(l.codes) + scoreTable(l) + (r.steps.length ? para('산출 과정', r.steps) : para('산출 방법', split(fact(l, '산출 방법'))));
+  h += para('산출 기준', l.note.concat(r.notes, dotted(l, K), r.few ? [`반영 기준 ${r.few[2] ? r.few[2] + ' ' : ''}${r.few[1]}과목 가운데 ${r.few[0]}과목으로 산출`] : [], r.short ? [`부족한 ${r.short}과목은 최저 점수로 산출`] : [])) + (l.todo ? para(TODO, [l.todo]) : '');
+  if (l.dist === 'opt') h += `<p class="tx"><button class="txt" data-ds aria-pressed="${!!st.dist[l.key]}">${st.dist[l.key] ? '분포비율 입력 칸 닫기' : '분포비율 입력'}</button></p>`;
+  h += para('반영 교과', split(fact(l, '반영 교과'))) + para('유의 사항', split(fact(l, '유의 사항'))) + para('전형 요소', [l.elem]); $('#side').innerHTML = h + `<p class="src">${esc(l.src)}</p>`;
+  if (key) { const b = $$('#side button').find(x => JSON.stringify(x.dataset) === key); if (b) b.focus({ preventScroll: true }); }
+}
+
+/* ---------- 대학별 산출 결과 ----------
+   입력한 성적으로 산출한 대학별 결과를 한 화면에 적는다. 만점과 산출 방법이 달라 점수끼리는 비교할 수 없으므로 점수순으로 늘어놓지 않고,
+   성취도가 모두 한 단계 다를 때의 변화만 만점에 대한 비율로 나타낸다 */
+const pc = (d, m) => { const x = C.rnd(d / m * 100, 1); return x === 0 ? '0.1% 미만' : `${x > 0 ? '+' : ''}${C.fix(x, 1)}%`; };
+const optName = (l, o) => (l.opts.find(x => x[0] === o) || [])[1] || '';
+function overview() {
+  const on = st.view === 'u'; document.body.classList.toggle('ovw', on); $('#all').hidden = !on;
+  $$('.vw button').forEach(b => { const q = b.dataset.v === st.view; b.classList.toggle('on', q); b.setAttribute('aria-pressed', q); });
+  if (!on) return;
+  if (!st.S.some(done)) { $('#all').innerHTML = '<p class="how">과목별 성적을 입력하면 산출 가능한 대학의 결과를 한 화면에 표시합니다.</p><button class="go" data-ex>예시 성적 보기</button>'; return; }
+  const all = U.filter(u => !u.pend).flatMap(u => u.lines.map((l, k) => ({ u, l, k, K: calc(l) })));
+  all.forEach(x => { const K = x.K, m = K.r.max; x.ok = K.v != null && !K.r.low; x.a = x.ok && K.dlo != null ? K.dlo / m : 0; x.b = x.ok && K.dhi != null ? K.dhi / m : 0; x.span = x.ok ? x.b - x.a : -1; });
+  const M = Math.max(0.01, ...all.map(x => Math.max(-x.a, x.b))), W = v => Math.min(50, Math.abs(v) / M * 50);
+  const dv = (d, x) => {
+    if (d == null) return '<td class="ri"></td>';
+    if (Math.abs(d) < 1e-9) return '<td class="ri z">변동 없음</td>';
+    return `<td class="ri"><b${x.K.r.low ? '' : ' class="d"'}>${sg(d, x.K.dg)}</b><i>${x.K.r.low ? '등급' : pc(d, x.K.r.max)}</i></td>`;
+  };
+  const row = x => {
+    const { u, l, k, K } = x, r = K.r, sel = u.n === st.uni && k === (st.ln[u.n] || 0), at = `data-ov="${esc(u.n)}" data-k="${k}"`;
+    const by = [u.lines.length > 1 ? l.adm : '', optName(l, K.o)].filter(Boolean).join(' · ');
+    const why = r.need ? `${l.key === 'jejunu' ? '원점수 등' : '분포비율'} 입력 필요(${r.need.length}과목)` : r.empty ? '반영 과목 부족' : '과목별 점수까지 산출';
+    const val = K.v == null ? `<td colspan="5" class="no">${why}</td>`
+      : `<td class="ri v"><b>${C.fix(K.v, K.dg)}</b><i>${r.low ? '등급' : '/ ' + C.fmt(r.max, 2)}</i></td><td class="ri u">${K.used}<i>/ ${K.n}</i></td>${dv(K.dlo, x)}`
+        + `<td class="sw">${x.ok ? `<span><u style="left:${50 - W(x.a)}%;width:${W(x.a) + W(x.b)}%"></u></span>` : ''}</td>${dv(K.dhi, x)}`;
+    return `<tr ${at} class="s2${sel ? ' on' : ''}"><td class="n"><button ${at}${sel ? ' aria-current="true"' : ''}>${nm(u.n)}</button>${by ? `<small>${esc(by)}</small>` : ''}</td>${val}</tr>`;
+  };
+  const body = st.sort === 'r'
+    ? R.order.map(g => { const l = all.filter(x => x.u.rg === g); return l.length ? `<tr class="rg2"><th colspan="6">${g}</th></tr>` + l.map(row).join('') : ''; }).join('')
+    : all.slice().sort((a, b) => b.span - a.span).map(row).join('');
+  $('#all').innerHTML = '<p class="how">입력한 성적으로 산출한 결과이며, 대학 이름을 누르면 상세 내용을 표시합니다. 만점과 산출 방법이 달라 대학 간 점수는 서로 비교할 수 없습니다. 비율은 만점을 기준으로 합니다.</p>'
+    + `<div class="srt" role="group" aria-label="정렬">${[['r', '지역순'], ['a', '성취도 영향순']].map(([k, n]) => `<button data-sort="${k}" class="${st.sort === k ? 'on' : ''}" aria-pressed="${st.sort === k}">${n}</button>`).join('')}</div>`
+    + '<table class="ov"><colgroup><col><col class="v"><col class="u"><col class="w"><col class="sw"><col class="w"></colgroup><thead><tr><th rowspan="2">대학</th><th rowspan="2" class="ri">환산점수</th><th rowspan="2" class="ri">성취도<br>반영 과목</th><th colspan="3" class="ce">모든 과목의 성취도가 한 단계씩 다를 때</th></tr><tr><th class="ri">낮을 때</th><th></th><th class="ri">높을 때</th></tr></thead>'
+    + `<tbody>${body}</tbody></table><p class="how pn">모집요강 확정 전 대학 ${U.filter(u => u.pend).length}곳은 대학 목록에서 확정될 항목을 확인할 수 있습니다.</p>`;
+}
+
+/* ---------- 대학 목록 ---------- */
+function list() {
+  const f = x => x.replace(/\s/g, ''), q = f($('#q').value), on = U.filter(u => !q || f(u.n).includes(q));
+  $('#list').innerHTML = on.length ? R.order.map(g => { const l = on.filter(u => u.rg === g); return l.length ? `<h3>${g}</h3>` + l.map(u => `<button data-u="${esc(u.n)}" class="${u.pend ? 'pend' : ''}${u.n === st.uni ? ' on' : ''}"${u.n === st.uni ? ' aria-current="true"' : ''}>${nm(u.n)}${u.pend ? '<span class="sr"> 모집요강 확정 전</span>' : ''}</button>`).join('') : ''; }).join('') : '<p class="no">성취도를 반영하는 대학 가운데 해당하는 이름이 없습니다.</p>';
+}
+function go(n) { st.uni = n; $$('#list button').forEach(b => { const on = b.dataset.u === n; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); }); drawer(false); draw(); $('#side').scrollTop = 0; }
+function drawer(on) { document.body.classList.toggle('nav', on); $('#veil').hidden = !on; $('#menu').setAttribute('aria-expanded', on); if (on && matchMedia('(hover:hover)').matches) $('#q').focus(); }
+
+function draw(build) {
+  if (build) skeleton();
+  const u = uof(st.uni), l = u.pend ? null : lineOf(u); now = { u, l, K: l ? calc(l) : null }; hideTip();
+  $('#bu').textContent = u.n; if (st.view === 's') paint(); total(); overview(); side();
+}
+
+/* ---------- 과목 추가 ---------- */
+const flat = s => s.toLowerCase().replace(/[\s·ㆍ・.]/g, '').replace(/ⅱ|ii$/g, '2').replace(/ⅰ|i$/g, '1');
+const pick = document.createElement('tr'); pick.className = 'pk';
+pick.innerHTML = `<td colspan="8"><div class="pick"><div class="ph"><input id="pq" placeholder="과목명 입력" autocomplete="off" spellcheck="false" aria-label="추가할 과목명"><p>과목을 누르거나 과목명을 입력하고 Enter 키로 추가합니다.</p></div><div class="pg"><div class="hd"></div>${TYPE.map(t => `<div class="hd">${t}</div>`).join('')}`
+  + GROUP.map(([g, n]) => `<div class="gr" data-gr="${g}">${n.replace('/', '/<wbr>')}</div>` + TYPE.map((t, i) => { const l = SUBJECTS.filter(x => GN[x.g] === n && (x.t === i || (i === 3 && x.t === 4))); return `<div data-gr="${g}" data-ty="${SHORT[i]}" class="${l.length ? '' : 'nil'}">${l.map(x => `<button data-add="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`; }).join('')).join('')
+  + `</div><div class="own" hidden><b></b><label>교과(군) <select id="og">${GROUP.map(([g, n]) => `<option value="${g}">${n}</option>`).join('')}</select></label><label>과목 유형 <select id="ot">${TYPE.map((t, i) => `<option value="${i}"${i === 2 ? ' selected' : ''}>${t}</option>`).join('')}</select></label><button class="go" data-own>추가</button><p></p></div></div></td>`;
+const names = $$('[data-add]', pick).map(b => ({ b, n: b.dataset.add, f: flat(b.dataset.add), rare: book.get(b.dataset.add).rare }));
+let hit = null;
+function refresh() {
+  const raw = $('#pq').value.trim(), q = flat(raw), inn = new Set(st.S.filter(s => s.y + '-' + s.s === st.pick).map(s => s.n)), rk = x => x.f === q ? 0 : x.f.startsWith(q) ? 1 : 2;
+  names.forEach(x => { x.on = q ? x.f.includes(q) : !x.rare || inn.has(x.n); x.b.hidden = !x.on; x.b.classList.toggle('in', inn.has(x.n)); x.b.setAttribute('aria-pressed', inn.has(x.n)); x.b.classList.remove('hit'); });
+  hit = q ? names.filter(x => x.on && !inn.has(x.n)).sort((a, b) => rk(a) - rk(b))[0] || null : null; if (hit) hit.b.classList.add('hit');
+  GROUP.forEach(([g]) => { const l = $$(`[data-gr="${g}"]`, pick), on = l.some(e => $$('button', e).some(b => !b.hidden)); l.forEach(e => { e.hidden = !on; }); });
+  $$('.pg .hd', pick).forEach(e => { e.hidden = !names.some(x => x.on); });
+  const own = pick.querySelector('.own'), same = names.some(x => x.f === q) || inn.has(raw), edu = NOGRADE.find(n => q.length > 1 && flat(n).includes(q)); own.hidden = !q || same || names.some(x => x.on);
+  if (!own.hidden) { $$('label,.go,b', own).forEach(e => { e.hidden = !!edu; }); own.querySelector('b').textContent = `'${raw}' 직접 추가`;
+    own.querySelector('p').textContent = edu ? `교양 교과(${edu} 등)는 석차등급과 성취도가 산출되지 않아 입력 대상이 아닙니다.` : '목록에 없는 보통교과 과목만 추가합니다. 전문교과는 산출 대상에서 제외합니다.'; }
+}
+function add(meta) { const [y, s] = st.pick.split('-').map(Number); st.S.push(make(y, s, meta)); order(); edit(); $('#pq').value = ''; draw(true); $('#pq').focus({ preventScroll: true }); }
+function open(k) { const was = st.pick; st.pick = k; $('#pq') || document.body.append(pick); $('#pq').value = ''; draw(true); if (k) $('#pq').focus({ preventScroll: true }); else { const s = st.S.find(x => x.y + '-' + x.s === was && !done(x)); if (s) focus(s.id); } }
+
+/* ---------- 지우기와 되돌리기 ---------- */
+let timer = 0;
+function toast(msg) { const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span><button data-undo>되돌리기</button>`; t.hidden = false; clearTimeout(timer); timer = setTimeout(() => { t.hidden = true; }, 9000); }
+const keep = () => { st.undo = { S: st.S.map(s => Object.assign({}, s, { d: s.d.slice() })), ex: st.ex, trk: st.trk }; };
+function remove(s) { keep(); st.S = st.S.filter(x => x !== s); edit(); draw(true); toast(`${s.n} 삭제`); }
+
+/* ---------- 입력 ---------- */
+const focus = id => { const q = rows.get(id); if (q) q.tr.focus(); };
+const move = (s, d) => { const t = st.S[st.S.indexOf(s) + d]; if (t) { focus(t.id); return true; } return false; };
+const num = t => { const v = t.trim().replace(',', '.').replace(/%$/, ''); return /^\d+(\.\d*)?$|^\.\d+$/.test(v) && +v <= 100 ? +v : null; };
+function trackTo(t) { st.trk = t; U.forEach(u => u.lines.forEach(l => { if (l.dflt && l.dflt[0] !== l.dflt[1]) delete st.opt[l.key]; })); }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,tr[data-ov]'); if (!b) { if (e.target.id === 'veil') drawer(false); return; }
+  const d = b.dataset, tr = b.closest('tr.s'), s = tr && byId(tr.dataset.id);
+  if (d.u) go(d.u);
+  else if (d.ov) {
+    const y = scrollY; st.ln[d.ov] = +d.k; go(d.ov);
+    if (innerWidth < 1180) { $('#side').scrollIntoView(); return; }
+    scrollTo(0, y); const t = $$('#all button[data-ov]').find(x => x.dataset.ov === d.ov && x.dataset.k === d.k); if (t) t.focus({ preventScroll: true });
+  }
+  else if (d.v) { st.view = d.v; st.pick = ''; draw(true); scrollTo(0, 0); }
+  else if (d.sort) { st.sort = d.sort; draw(); $(`[data-sort=${d.sort}]`).focus({ preventScroll: true }); }
+  else if (s && d.g) { s.r = s.r === +d.g ? null : +d.g; edit(); draw(); tr.focus({ preventScroll: true }); }
+  else if (s && d.a) { s.a = s.a === d.a ? null : d.a; edit(); draw(); tr.focus({ preventScroll: true }); }
+  else if (s && 'del' in d) remove(s);
+  else if (d.t) { trackTo(+d.t); draw(); } else if (d.o) { st.opt[now.l.key] = d.o; draw(); } else if (d.ln) { st.ln[st.uni] = +d.ln; draw(); }
+  else if ('ds' in d) { st.dist[now.l.key] = !st.dist[now.l.key]; draw(); }
+  else if (d.pick) open(st.pick === d.pick ? '' : d.pick);
+  else if (d.add) { const x = st.S.find(y => y.y + '-' + y.s === st.pick && y.n === d.add); x ? remove(x) : add(book.get(d.add)); }
+  else if ('own' in d) { const n = $('#pq').value.trim().replace(/\s+/g, ' ').slice(0, 24), g = $('#og').value, t = +$('#ot').value; if (n) add({ n, g, t: t === 3 && (g === '사' || g === '과') ? 4 : t, c: '체예'.includes(g) ? 2 : 3, v: '체예'.includes(g) ? 3 : 5, k: 900 }); }
+  else if ('ex' in d) { st.S = Sample.FULL.map(x => Object.assign(make(x.y, x.s, book.get(x.n)), { c: x.c, r: x.r, a: x.a, d: x.d ? x.d.slice() : [null, null, null, null, null] })); order(); st.ex = 1; st.pick = ''; trackTo(1); draw(true); if (innerWidth < 1180 && st.view === 's') $('#side').scrollIntoView(); }
+  else if (b.id === 'clear') { keep(); st.S = first(); st.ex = 0; st.pick = ''; draw(true); focus(st.S[0].id); toast('입력한 성적을 모두 지움'); }
+  else if ('undo' in d) { if (st.undo) { st.S = st.undo.S; st.ex = st.undo.ex; trackTo(st.undo.trk); st.undo = null; draw(true); } $('#toast').hidden = true; }
+  else if (b.id === 'menu') drawer(!document.body.classList.contains('nav'));
+  else if (b.id === 'bs' && innerWidth < 1180) { const a = $('#side'); a.getBoundingClientRect().top < 90 ? scrollTo(0, 0) : a.scrollIntoView(); }   // 한 단 화면: 성적표와 산출 결과를 오감
+});
+
+tb.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const inp = e.target.closest('input'), tr = e.target.closest('tr.s');
+  if (inp && inp.id === 'pq') { if (e.isComposing || e.keyCode === 229) return; if (e.key === 'Enter') { e.preventDefault(); if (hit) add(book.get(hit.n)); } return; }
+  if (inp) {                                                             // 학점·분포비율 칸: 위아래로 같은 칸 이동
+    const d = e.key === 'ArrowDown' || e.key === 'Enter' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault();
+    const q = tr ? 'tr.s .c input' : inp.dataset.d != null ? `tr.ds:not([hidden]) [data-d="${inp.dataset.d}"]` : `tr.ds:not([hidden]) [data-f="${inp.dataset.f}"]`, l = $$(q, tb), t = l[l.indexOf(inp) + d]; if (t) t.focus(); return;
+  }
+  if (!tr) return;
+  const s = byId(tr.dataset.id), was = done(s), k = e.key, dg = (/^[0-5]$/.exec(k) || /^(?:Digit|Numpad)([0-5])$/.exec(e.code) || []), lt = /^[a-e]$/i.test(k) ? k.toUpperCase() : (/^Key([A-E])$/.exec(e.code) || [])[1];   // 한글 입력 상태에서도 글쇠 자리로 읽음
+  if (dg.length && !e.shiftKey) { if (!noR(s)) s.r = +(dg[1] != null ? dg[1] : dg[0]); }
+  else if (k === '.' || k === '·' || e.code === 'NumpadDecimal') { if (!noR(s)) s.r = 0; }
+  else if (lt) { if (LV.indexOf(lt) < s.v) s.a = lt; }
+  else if (k === 'Backspace' || k === 'Delete') { if (e.target !== tr) return; s.r = null; s.a = null; }
+  else if (k === 'ArrowDown' || k === 'ArrowUp' || (k === 'Enter' && e.target === tr)) { e.preventDefault(); move(s, k === 'ArrowUp' ? -1 : 1); return; }
+  else return;
+  e.preventDefault(); edit(); draw(); if (!was && done(s)) move(s, 1);
+});
+tb.addEventListener('input', e => {
+  const i = e.target, tr = i.closest('tr'), s = tr && tr.dataset.id && byId(tr.dataset.id);
+  if (i.id === 'pq') { refresh(); return; } if (!s) return;
+  if (i.closest('.c')) { if (/^[1-9]$/.test(i.value)) { s.c = +i.value; edit(); draw(); } return; }
+  if (i.dataset.d != null) s.d[i.dataset.d] = num(i.value); else if (i.dataset.f) s[i.dataset.f] = num(i.value);
+  edit(); draw();
+});
+tb.addEventListener('paste', e => {                                      // 'A(42.1) B(28.6) …'처럼 이어진 값을 붙여 넣으면 A~E에 나누어 넣음
+  const i = e.target, tr = i.closest('tr.ds'); if (!tr || i.dataset.d == null) return;
+  const v = (e.clipboardData.getData('text').match(/\d+(?:\.\d+)?/g) || []).slice(0, 5 - i.dataset.d); if (v.length < 2) return;
+  e.preventDefault(); const s = byId(tr.dataset.id); v.forEach((x, k) => { const j = +i.dataset.d + k; s.d[j] = num(x); tr.querySelector(`[data-d="${j}"]`).value = x; }); edit(); draw();
+});
+tb.addEventListener('focusin', e => { if (e.target.matches('.c input,.ds input')) e.target.select(); });
+tb.addEventListener('focusout', e => { const tr = e.target.closest('tr.s'); if (tr && e.target.matches('.c input')) { const s = byId(tr.dataset.id); if (s) e.target.value = s.c; } });
+$('#q').addEventListener('input', list);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { const b = $('#list button'); if (b) go(b.dataset.u); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.isComposing) return; if (document.body.classList.contains('nav')) { drawer(false); $('#menu').focus(); } else if (st.pick) open(''); });
+
+/* ---------- 과목 점수 풀이 ---------- */
+const hideTip = () => { $('#tip').hidden = true; };
+tb.addEventListener('mouseover', e => {
+  const p = e.target.closest('td.p'), tr = p && p.closest('tr.s'), s = tr && byId(tr.dataset.id), x = s && now.K && done(s) && !now.K.r.need && now.K.by[s.id]; if (!x) return hideTip();
+  const t = $('#tip'), r = p.getBoundingClientRect(); t.innerHTML = about(s, x, now.K); t.hidden = false;
+  t.style.left = Math.max(8, Math.min(r.left + 10, innerWidth - t.offsetWidth - 8)) + 'px'; t.style.top = (r.top - t.offsetHeight - 4 > 8 ? r.top - t.offsetHeight - 4 : r.bottom + 4) + 'px';
+});
+tb.addEventListener('mouseleave', hideTip); addEventListener('scroll', hideTip, { passive: true });
+addEventListener('beforeunload', e => { if (st.ex !== 1 && st.S.some(begun)) { e.preventDefault(); e.returnValue = ''; } });
+
+st.S = first(); list(); draw(true); if (matchMedia('(hover:hover)').matches) rows.get(st.S[0].id).tr.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>
