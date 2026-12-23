@@ -2833,7 +2833,8 @@
         calc: '계산·생성', map: '지도·캘린더', video: '영상'
       };
       var SORT_LABELS = { 'default': '기본', updated: '최신순', name: '가나다' };
-      var FRESH_DAYS = 14;      // NEW·UPDATE 표시와 '최근 추가·갱신' 기준
+      var NEW_DAYS = 14;        // NEW 표시: 추가한 지 14일까지
+      var UPDATE_DAYS = 30;     // UPDATE 표시: 갱신한 지 30일까지. '최근 추가·갱신'은 둘 중 하나가 붙은 자료
 
       // 동의어 묶음 — 검색어가 한 낱말과 같으면 묶음 전체로 넓혀 찾는다
       var SYNONYMS = [
@@ -2934,7 +2935,9 @@
           favBtn: el.querySelector('.fav-btn'),
           marked: false
         };
-        e.fresh = daysSince(e.added) <= FRESH_DAYS ? 'new' : (daysSince(e.updated) <= FRESH_DAYS ? 'upd' : '');
+        // UPDATE는 추가한 날보다 뒤에 고친 자료에만 붙인다(새로 넣은 자료가 15일째부터 UPDATE로 바뀌어 보이지 않게)
+        e.fresh = daysSince(e.added) <= NEW_DAYS ? 'new'
+                : (e.updated > e.added && daysSince(e.updated) <= UPDATE_DAYS ? 'upd' : '');
         e.badgeHTML = e.fresh === 'new' ? '<span class="badge badge-new">NEW</span>'
                     : e.fresh === 'upd' ? '<span class="badge badge-upd">UPDATE</span>' : '';
         e.hay = (e.title + ' ' + e.desc + ' ' + e.keywords).toLowerCase();
