@@ -496,29 +496,32 @@ footer .draft{display:inline-block;margin-bottom:8px;padding:1px 9px;border:1px 
 <div class="print" id="print" aria-hidden="true"></div>
 
 <script>window.CUT70_KIND="g";</script>
-<script src="cut70-data.js?v=08030a6397"></script>
+<script src="cut70-data.js?v=057928e70b"></script>
 <script>
 (function (root) {
 "use strict";
 
 /* ════════════════ 계산(화면 없이도 도는 부분 — test_min.js 가 시험한다) ════════════════ */
-const MIN_RE = /^(?:(국어·수학 중 1개 포함|수학 포함|영어 포함|국어 포함) )?(\d)개 합 (\d+)(?:\((\d)\))?((?:, (?:영|한)\d)*)$/;
+const MIN_RE = /^(?:(국어·수학 중 1개 포함|국어 또는 수학 포함|수학 포함|영어 포함|국어 포함) )?(\d)개 합 (\d+)(?:\((\d)\))?((?:, (?:영|한)\d)*)$/;
 
 /* 수능최저 충족 여부. cs = {raw, pool, inq, soc, ok}, G = {k,m,e,s,c,h}(국어·수학·영어·통합사회·통합과학·한국사 등급)
-   'ok' 충족 · 'no' 미충족 · 'edge' 탐구 두 과목 평균의 소수점 처리에 따라 갈림 · 'need' 등급 입력 필요 · null 이 화면에서 판정하지 않는 기준 */
+   'ok' 충족 · 'no' 미충족 · 'edge' 탐구 두 과목 평균의 소수점 처리나 영어 2등급 비율에 따라 갈림 · 'need' 등급 입력 필요 · null 이 화면에서 판정하지 않는 기준
+   비고의 조건(prep.py 의 cs_of): av 탐구 평균 소수점(f 절사 · c 올림 · x 그대로) · en 영어를 쓸 때의 등급 상한 · cap 영역별 등급 상한 · up 수학 1등급 상향
+   e2 조건부로 영어 2등급을 1등급으로 봄 · s2 과학탐구 2등급을 1등급으로 봄 · alt 제2외국어/한문을 쓸 수 있어 미충족은 판정하지 않음 */
 function evalMin(cs, G) {
   if (!cs || !cs.ok) return null;
   const m = MIN_RE.exec(cs.raw);
   if (!m) return null;
   const inc = m[1] || "", N = +m[2], M = +m[3], inq = m[4] ? +m[4] : (cs.inq ? +cs.inq : 0), extra = m[5] || "";
   const pool = cs.pool || "", soc = cs.soc || "";
-  if (!pool || /[^국수영탐사과]/.test(pool)) return null;
+  if (!pool || /[^국수영탐사과한]/.test(pool)) return null;
   const has = c => pool.indexOf(c) >= 0;
   const areas = [];
   const needKeys = [];
   if (has("국")) { areas.push({ id: "국", key: "k" }); needKeys.push("k"); }
   if (has("수")) { areas.push({ id: "수", key: "m" }); needKeys.push("m"); }
   if (has("영")) { areas.push({ id: "영", key: "e" }); needKeys.push("e"); }
+  if (has("한")) { areas.push({ id: "한", key: "h" }); needKeys.push("h"); }   // 한국사도 반영 영역인 기준(건국대)
   let tam = null;
   if (has("탐") || (has("사") && has("과") && inq)) {
     if (!inq) return null;                       // 탐구 반영 과목 수가 적혀 있지 않은 기준
@@ -532,17 +535,23 @@ function evalMin(cs, G) {
   const ex = [];
   extra.replace(/(영|한)(\d)/g, (_, a, n) => { ex.push([a === "영" ? "e" : "h", +n]); needKeys.push(a === "영" ? "e" : "h"); return ""; });
   for (const k of needKeys) if (!(G && G[k] >= 1 && G[k] <= 9)) return "need";
-  const vals = areas.map(a => ({ id: a.id, v: G[a.key], alt: G[a.key] }));
+  const gr = k => k === "m" && cs.up ? Math.max(1, G.m - 1) : k === "c" && cs.s2 && G.c === 2 ? 1 : G[k];
+  let vals = areas.map(a => ({ id: a.id, v: gr(a.key), alt: a.key === "e" && cs.e2 && G.e === 2 ? 1 : gr(a.key) }));
   if (tam) {
     let v, alt;
     if (tam.s && tam.c) {
-      if (tam.mode >= 2) { v = (G.s + G.c) / 2; alt = Math.floor(v); } else { v = alt = Math.min(G.s, G.c); }
-    } else { v = alt = tam.s ? G.s : G.c; }
+      if (tam.mode >= 2) {
+        v = (G.s + G.c) / 2;
+        if (cs.av) v = alt = cs.av === "f" ? Math.floor(v) : cs.av === "c" ? Math.ceil(v) : v; else alt = Math.floor(v);
+      } else { v = alt = Math.min(G.s, gr("c")); }
+    } else { v = alt = tam.s ? G.s : gr("c"); }
     vals.push({ id: "탐", v, alt });
   }
   if (vals.length < N) return null;
+  if (cs.en && G.e > cs.en) vals = vals.filter(a => a.id !== "영");
+  if (cs.cap) vals = vals.filter(a => a.v <= cs.cap);
   for (const [k, n] of ex) if (G[k] > n) return "no";
-  const okInc = ids => inc === "수학 포함" ? ids.includes("수") : inc === "국어·수학 중 1개 포함" ? (ids.includes("국") || ids.includes("수"))
+  const okInc = ids => inc === "수학 포함" ? ids.includes("수") : inc === "국어·수학 중 1개 포함" || inc === "국어 또는 수학 포함" ? (ids.includes("국") || ids.includes("수"))
     : inc === "영어 포함" ? ids.includes("영") : inc === "국어 포함" ? ids.includes("국") : true;
   const best = f => {
     let b = Infinity; const n = vals.length;
@@ -555,7 +564,7 @@ function evalMin(cs, G) {
   };
   if (best("v") <= M) return "ok";
   if (best("alt") <= M) return "edge";
-  return "no";
+  return cs.alt ? null : "no";
 }
 
 /* 5등급 → 9등급: 입력값 이하의 가장 가까운 기준값(지금까지의 화면과 같은 규칙) */
@@ -870,12 +879,14 @@ function spark(r) {
   const pts = ys.map((y, i) => y == null ? null : [X(i), Y(y)]).filter(Boolean);
   return `<div class="spark"><svg viewBox="0 0 260 58" preserveAspectRatio="none" role="img" aria-label="70%컷 추이"><line x1="0" x2="260" y1="${Y(cut).toFixed(1)}" y2="${Y(cut).toFixed(1)}" stroke="#a2392f" stroke-width="1" stroke-dasharray="3 3"/><polyline fill="none" stroke="#101a33" stroke-width="1.6" points="${pts.map(p => p.map(n => n.toFixed(1)).join(",")).join(" ")}"/>${ys.map((y, i) => y == null ? "" : `<circle cx="${X(i)}" cy="${Y(y).toFixed(1)}" r="${i === 2 ? 4 : 3}" fill="${i === 2 ? "#101a33" : "#fff"}" stroke="#101a33" stroke-width="1.4"/>`).join("")}</svg></div>`;
 }
+/* '경계'인 까닭 */
+const edgeWhy = cs => [cs && cs.e2 ? "영어 2등급 누적 비율" : "", !cs || (cs.inq === "2" && !cs.av) ? "탐구 평균의 소수점 처리" : ""].filter(Boolean).join(" · ") + "에 따라 다름";
 /* 상세의 수능최저 칸 */
 function minFullHtml(o) {
-  const v = vOf(o), vl = V_LAB[v] ? `<small>입력한 예상 등급 기준 <b class="${V_LAB[v][0]}">${v === "edge" ? "탐구 평균의 소수점 처리에 따라 다름" : V_LAB[v][1]}</b></small>` : "";
+  const v = vOf(o), vl = V_LAB[v] ? `<small>입력한 예상 등급 기준 <b class="${V_LAB[v][0]}">${v === "edge" ? edgeWhy(o.cs) : V_LAB[v][1]}</b></small>` : "";
   const tab = (i, cap) => `<small>${cap}</small><ul class="mtab">${MTS[i].map(x => `<li><span>${esc(x[0])}</span><b>${esc(minText(x[1], true))}</b></li>`).join("")}</ul>`;
   if (o.min === "none") return "없음" + (o.mt != null ? tab(o.mt, "이 전형은 아래 모집단위에만 수능최저를 적용합니다.") : "");
-  if (o.min === "has") return esc(minText(o.cs.raw, true, o.cs.inq)) + (poolText(o.cs) ? `<small>${esc(poolText(o.cs))}</small>` : "") + (vl || (csatOn() && v === "need" ? `<small>예상 등급을 모두 입력하면 충족 여부를 표시합니다.</small>` : ""));
+  if (o.min === "has") return esc(minText(o.cs.raw, true, o.cs.inq)) + (poolText(o.cs) ? `<small>${esc(poolText(o.cs))}</small>` : "") + (o.cs.nt ? `<small>${esc(o.cs.nt)}</small>` : "") + (vl || (csatOn() && v === "need" ? `<small>예상 등급을 모두 입력하면 충족 여부를 표시합니다.</small>` : ""));
   if (o.min === "var") return "있음" + (o.mt != null ? tab(o.mt, "모집단위에 따라 기준이 다릅니다.") : `<small>기준은 2028 수능최저 빠른보기에서 확인</small>`) + vl;
   return `<small style="margin:0">2028 수능최저 빠른보기에서 확인</small>`;
 }
