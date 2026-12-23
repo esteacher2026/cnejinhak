@@ -1582,7 +1582,7 @@ window.ADMISSION_PLANS_2028 = [
   },
   {
     "region": "이공계·특수목적",
-    "university": "GIST",
+    "university": "DGIST",
     "campus": "",
     "docType": "기타자료",
     "fileType": "PDF",
