@@ -515,6 +515,7 @@ select {
   border-left: 4px solid var(--amber);
   border-radius: var(--radius);
   background: linear-gradient(180deg, #fffdf7, #fef8ea);
+  word-break: keep-all;
 }
 
 .notice-band::before {
@@ -541,6 +542,16 @@ select {
   color: #6a5526;
   font-size: 14px;
   line-height: 1.65;
+}
+
+.notice-band p + h2 {
+  margin-top: 16px;
+}
+
+.notice-band .notice-source {
+  margin-top: 5px;
+  color: #7a6433;
+  font-size: 12.5px;
 }
 
 /* ---------- Content grid ---------- */

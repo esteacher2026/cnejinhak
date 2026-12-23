@@ -541,11 +541,11 @@ window.SUNEUNG_DATA = {
         { u: "고려대", j: "모든전형(교과우수 제외)", unit: "인문·자연(의학과 제외)", m: "수능100", note: "" },
         { u: "고려대", j: "모든전형(교과우수 제외)", unit: "의학과", m: "수능100+적성·인성 면접", note: "" },
         { u: "고려대", j: "모든전형(교과우수 제외)", unit: "사이버국방학과", m: "수능80+기타20(신원조회, 인성검사, 신체검사, 체력검정, 군 면접 평가)", note: "" },
-        { u: "고려대", j: "교과우수", unit: "인문·자연(의학과 제외)", m: "수능80+교과20", note: "" },
-        { u: "고려대", j: "교과우수", unit: "의학과", m: "수능80+교과20+적성·인성 면접", note: "" },
+        { u: "고려대", j: "교과우수", unit: "인문·자연(의학과 제외)", m: "수능80+교과20", lim: "2028년 2월 졸업예정자만", note: "학생부 6학기 교과 성적 필요 · 특성화고·마이스터고·예술고·체육고·영재학교 등 제외" },
+        { u: "고려대", j: "교과우수", unit: "의학과", m: "수능80+교과20+적성·인성 면접", lim: "2028년 2월 졸업예정자만", note: "학생부 6학기 교과 성적 필요 · 특성화고·마이스터고·예술고·체육고·영재학교 등 제외" },
         { u: "동국대", j: "일반", unit: "전 모집단위(체육교육과, 조소 전공 제외)", m: "수능80+학생부평가20", note: "" },
         { u: "서강대", j: "일반", unit: "전 모집단위", m: "수능100", note: "" },
-        { u: "서강대", j: "지역균형", unit: "전 모집단위", m: "수능80+교과10+출결10", note: "졸업예정자" },
+        { u: "서강대", j: "지역균형", unit: "전 모집단위", m: "수능80+교과10+출결10", lim: "학교장 추천 받은 졸업예정자만", note: "고교별 추천 인원 제한 없음" },
         { u: "서울대", j: "일반", unit: "전 모집단위(미술/사범(체육교육과)/음악/수의과/의과대학 제외)", m: "[1단계(3배수)] 수능(등급)100 → [2단계] 수능60(백분위)+교과역량평가40", note: "1단계: 국어·수학·영어·한국사·탐구(평균) 등급 환산" },
         { u: "서울대", j: "일반", unit: "수의과/의과대학", m: "[1단계(3배수)] 수능(등급)100 → [2단계] 수능60(백분위)+교과역량평가20+면접적성인성20", note: "" },
         { u: "서울시립대", j: "일반(수능)", unit: "전 모집단위(스포츠과학과 제외)", m: "수능80+교과18+출결2", note: "" },
@@ -918,7 +918,7 @@ function renderMethodsTable(u){
       const r=rows[k];
       h+='<tr>';
       if(!u && k===i) h+=`<th class="l" rowspan="${j-i}"><button class="ulink" data-u="${esc(u0)}" style="all:unset;cursor:pointer;color:var(--brand2);font-weight:700;border-bottom:1px dotted">${esc(u0)}</button></th>`;
-      h+=`<td class="l">${esc(r.j)}</td><td class="l">${esc(r.unit)}</td><td class="l"><b style="color:var(--brand2)">${esc(r.m)}</b></td><td class="l note-cell">${esc(r.note)||'·'}</td></tr>`;
+      h+=`<td class="l">${esc(r.j)}${r.lim?`<br><span class="typetag t-amber" style="margin-top:4px">${esc(r.lim)}</span>`:''}</td><td class="l">${esc(r.unit)}</td><td class="l"><b style="color:var(--brand2)">${esc(r.m)}</b></td><td class="l note-cell" style="min-width:170px;max-width:180px">${esc(r.note)||'·'}</td></tr>`;
     }
     i=j;
   }

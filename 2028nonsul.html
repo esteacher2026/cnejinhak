@@ -544,7 +544,8 @@ const UNIS=[
       {unit:'모두의 논술 다빈치캠퍼스, 재학생 논술',area:'',rule:'미적용',math:false,note:''}
     ],
     type:{인문:'언어논술, 경영경제 언어+수리논술',자연:'수리논술'},
-    form:'서술형',base:'27',tn:'2028학년도부터 일반형은 모두의 논술, 창의형은 재학생 논술로 명칭 변경. 출제 유형과 시험 시간은 모집요강에서 안내'},
+    form:'서술형',base:'27',tn:'2028학년도부터 일반형은 모두의 논술, 창의형은 재학생 논술로 명칭 변경. 출제 유형과 시험 시간은 모집요강에서 안내',
+    elig:{s:'재학생 논술(87명)은 2028년 졸업예정자만 지원 가능',rows:[['모두의 논술','395명','고등학교 졸업(예정)자, 검정고시 합격자 등 고등학교 졸업 학력 인정자'],['재학생 논술','87명','2025년 3월 이후 국내 고등학교에 입학한 2028년 졸업예정자. 검정고시 출신자와 외국고교 졸업(예정)자는 지원 불가']]}},
   {name:'한국공학대',region:'경기·인천',track:['인문','자연'],jeon:'논술우수자',quota:[200,200,280],medi:false,
     sb:{ratio:'논술80',parts:[['논술',80],['교과',20]]},
     csat:null,
@@ -741,7 +742,7 @@ function csatLine(u){if(!u.csat)return '<span class="no">미적용</span>';const
 function card(u){return `<article class="uc" data-u="${esc(u.name)}" tabindex="0" role="button" aria-label="${esc(u.name)} 상세 보기"><div class="uc-t"><div><h3>${esc(u.name)}</h3><div class="tags"><span class="tag">${esc(u.region)}</span>${u.track.map(t=>`<span class="tag">${t}</span>`).join('')}${u.medi?'<span class="tag md">의약학</span>':''}${u.forms.includes('약술형')?'<span class="tag sh">약술형</span>':''}${u.sci?'<span class="tag sc">과학논술</span>':''}${u.jeon!=='논술'?`<span class="tag">${esc(u.jeon)}</span>`:''}</div></div><div class="qt"><b>${u.quota[0].toLocaleString()}</b><span>2028 모집 ${dHtml(u)}</span>${spark(u)}</div></div>
   <div class="uc-r"><span class="k">수능최저</span><div>${csatLine(u)}</div></div>
   <div class="uc-r"><span class="k">전형방법</span><div>${mbar(u)}</div></div>
-  <div class="uc-r"><span class="k">논술 유형</span><div>${u.track.includes('인문')?`<div><b style="font-size:12px;color:var(--muted)">인문</b> ${esc(u.type&&u.type.인문||'–')}</div>`:''}${u.track.includes('자연')?`<div><b style="font-size:12px;color:var(--muted)">자연</b> ${esc(u.type&&u.type.자연||'–')}</div>`:''}</div></div></article>`}
+  <div class="uc-r"><span class="k">논술 유형</span><div>${u.track.includes('인문')?`<div><b style="font-size:12px;color:var(--muted)">인문</b> ${esc(u.type&&u.type.인문||'–')}</div>`:''}${u.track.includes('자연')?`<div><b style="font-size:12px;color:var(--muted)">자연</b> ${esc(u.type&&u.type.자연||'–')}</div>`:''}</div></div>${u.elig?`<div class="uc-r"><span class="k">지원자격</span><div>${esc(u.elig.s)}</div></div>`:''}</article>`}
 function sorted(a){const by=st.sort;const nm=(x,y)=>x.name.localeCompare(y.name,'ko');if(by==='q')return a.sort((x,y)=>y.quota[0]-x.quota[0]||nm(x,y));if(by==='up')return a.sort((x,y)=>(y.d??9999)-(x.d??9999)||nm(x,y));if(by==='down')return a.sort((x,y)=>(x.d??-9999)-(y.d??-9999)||nm(x,y));return a.sort(nm)}
 let lastRows=[];
 function renderFind(){facets();const rows=sorted(L.filter(u=>pass(u)));lastRows=rows;
@@ -751,6 +752,7 @@ function openU(name){const u=L.find(x=>x.name===name);if(!u)return;
   const v=[['2026',u.quota[2]],['2027',u.quota[1]],['2028',u.quota[0]]],mx=Math.max(...v.map(x=>x[1]||0))||1;
   $('mTitle').textContent=u.name;$('mSub').textContent=`${u.region} · ${u.jeon} · ${u.track.join('/')}${u.medi?' · 의약학 실시':''}`;
   $('mBody').innerHTML=`<h4>모집인원 추이</h4><div class="trend">${v.map(([y,n],i)=>`<div><div class="bar${i===2?' cur':''}" style="height:80px"><i style="height:${n?Math.max(6,n/mx*80):0}px"></i></div><b>${n==null?'–':n.toLocaleString()}</b><span>${y}</span></div>`).join('')}<div style="max-width:none;text-align:left;padding-left:6px">${dHtml(u)} <span style="font-size:12.5px;color:var(--muted)">2027 대비</span></div></div>
+  ${u.elig?`<h4>지원자격</h4><div class="twrap" style="box-shadow:none"><table><thead><tr><th>전형</th><th class="c">모집인원</th><th>지원자격</th></tr></thead><tbody>${u.elig.rows.map(r=>`<tr><td class="u">${esc(r[0])}</td><td class="c">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`:''}
   <h4>전형방법</h4>${mbar(u)}<div style="font-size:13px;color:var(--muted);margin-top:4px">${u.sb.parts.map(p=>p[0]+' '+p[1]+'%').join(' + ')}</div>
   ${u.hwan.length?`<h4>학생부 교과 등급별 환산</h4><div class="twrap" style="box-shadow:none"><table><thead><tr><th>반영</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr></thead><tbody>${u.hwan.map(([r,a])=>`<tr><td>${r}</td>${a.map(x=>`<td class="c">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
   <h4>수능최저학력기준</h4>${u.csat?`<div class="twrap" style="box-shadow:none"><table><thead><tr><th>모집단위</th><th>반영</th><th>기준</th><th>비고</th></tr></thead><tbody>${u.csat.map(c=>`<tr><td>${esc(c.unit)}</td><td>${esc(c.area)}</td><td><b>${esc(c.rule)}</b>${c.math?' <span class="tag sh">수학</span>':''}</td><td style="color:var(--muted)">${esc(c.note||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p style="margin:0" class="no">수능최저 미적용</p>'}
