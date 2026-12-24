@@ -1,31 +1,532 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VB6E0J6MB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0VB6E0J6MB');
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="대학이 발표한 2024·2025·2026 수시 입결 70%컷·50%컷을 모집단위별로 3개년 비교 조회" />
-    <meta name="theme-color" content="#0d6e74" />
-    <title>대학발표 입시결과 조회</title>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="./styles.css?v=4" />
-  </head>
-  <body>
-    <div id="app" class="app-shell">
-      <div class="boot-panel" role="status" aria-live="polite">
-        <div class="boot-spinner" aria-hidden="true"></div>
-        <strong>대학발표 입시결과 조회</strong>
-        <span>입결 데이터를 불러오는 중입니다…</span>
-      </div>
-    </div>
-    <script src="./app.js?v=4" defer></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대학발표 입시결과 조회 - 2024~2026학년도 수시 50%컷·70%컷</title>
+<meta name="description" content="대학이 발표한 2024~2026학년도 수시 학생부교과전형·학생부종합전형 입시결과를 모집단위별로 조회합니다. 50%컷·70%컷, 모집인원, 경쟁률, 충원인원과 2028학년도 전형 정보를 함께 보여 줍니다.">
+<link rel="canonical" href="https://jinhak.esteacher.kr/adiga/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EST 진학정보실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대학발표 입시결과 조회">
+<meta property="og:description" content="대학이 발표한 2024~2026학년도 수시 50%컷·70%컷을 모집단위별로 3개년 비교">
+<meta property="og:url" content="https://jinhak.esteacher.kr/adiga/">
+<meta property="og:image" content="https://jinhak.esteacher.kr/adiga/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#02181b">
+<link rel="icon" href="../favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<script>if(location.hostname==='jinhak.esteacher.kr'){(function(d){var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-0VB6E0J6MB';d.head.appendChild(g);})(document);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-0VB6E0J6MB');}</script>
+<style>
+/* 「지층」 : 세 해의 기록이 층으로 쌓이고, 합격선이 빛줄기로 층을 지난다. 색은 깊은 청록 하나, 빛은 따뜻한 한 가지. */
+:root{
+  --sky:#031a1d;--bed:#052527;--bed2:#073033;
+  --tx:#eaf5f0;--mu:#93b9b4;--fa:#78a6a1;--dim:#3f6b69;--ln:rgba(178,226,214,.13);--vein:#ffe3a6;--vein2:#fff7e2;--ink:#06282a;
+  --pad:44px;--nw:186px;--gw:104px;--lw:clamp(500px,42vw,860px)
+}
+*{box-sizing:border-box}
+html{background:var(--bed);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#1d5f60 #052527}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--tx);line-height:1.5;letter-spacing:-.014em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0}
+button{cursor:pointer;text-align:left}
+a{color:inherit;text-decoration:none}
+:focus{outline:none}:focus-visible{outline:2px solid var(--vein);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;z-index:60;left:12px;top:-60px;padding:10px 16px;background:var(--vein);color:var(--ink);font-weight:700}.skip:focus{top:10px}
+
+/* 땅 위 */
+.sky{position:relative;z-index:25;background:linear-gradient(180deg,#021214 0,var(--sky) 40%,#06292c 100%)}
+.sky>svg{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block;pointer-events:none}
+.top{position:relative;z-index:3;display:flex;align-items:baseline;gap:12px;padding:22px var(--pad) 0;font-size:15px}
+.top a{font-weight:800}.top a:hover{color:var(--vein)}.top h1{margin:0;font-size:15px;font-weight:500;color:var(--mu)}
+.ask{position:relative;z-index:3;padding:38px var(--pad) 0;width:calc(100% - var(--lw) - var(--nw) - var(--pad) - 26px);min-width:min(100%,440px)}
+.q{display:flex;align-items:center;border-bottom:2px solid rgba(255,227,166,.75)}
+.q input{flex:1;min-width:0;height:66px;font-size:42px;font-weight:800;letter-spacing:-.035em;-webkit-appearance:none;appearance:none}
+.q input:focus-visible,.me input:focus-visible{outline:none}.q:focus-within{border-color:var(--vein2);box-shadow:0 1px 0 var(--vein2),0 14px 26px -16px rgba(255,227,166,.5)}.me input:focus{border-color:var(--vein)}
+.q input::placeholder{color:#6b9b96;font-weight:700;opacity:1}
+.q input::-webkit-search-cancel-button,.q input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.q svg{display:block;width:26px;height:26px;stroke:var(--vein);fill:none;stroke-width:2.2;stroke-linecap:round}
+.q .x{display:none;padding:10px;margin-right:-10px}.q.has .x{display:block}.q.has .m{display:none}
+.sel{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px;font-size:15.5px}
+.sel button{display:inline-flex;align-items:baseline;gap:7px;height:34px;line-height:34px;color:var(--mu);white-space:nowrap}
+.sel button b{font-weight:700;color:var(--tx)}.sel button.on b{color:var(--vein)}
+.sel button[data-p]::after{content:"";width:6px;height:6px;border:solid var(--fa);border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:1px}
+.sel button[data-p]:hover b,.sel .rs:hover{color:var(--vein)}
+.me{display:flex;align-items:center;gap:14px;margin-top:4px;font-size:15.5px;color:var(--mu);height:42px;white-space:nowrap}
+.me .sys{display:flex;gap:12px}.me .sys button{color:var(--fa);padding:4px 0}.me .sys button[aria-pressed=true]{color:var(--tx);font-weight:700;background:linear-gradient(var(--vein),var(--vein)) 0 100%/100% 2px no-repeat}
+.me input{width:74px;height:38px;border-bottom:1.5px solid var(--fa);font-size:22px;font-weight:800;text-align:center;color:var(--vein)}
+.me input::placeholder{color:var(--fa);font-weight:600;opacity:1}
+.me em{font-style:normal;color:var(--vein);font-weight:700}
+.gap{height:126px}
+.pop{position:absolute;z-index:30;left:var(--pad);margin-top:6px;width:min(620px,calc(100vw - var(--pad)*2));padding:20px 24px 22px;background:#e9f3ea;color:var(--ink);border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.5);display:none}
+.pop.on{display:block}
+.pop button{display:inline-block;padding:7px 0;margin-right:22px;font-size:16px;font-weight:500;color:#2f5a58}
+.pop button:hover{color:var(--ink)}.pop button[aria-pressed=true]{font-weight:800;color:var(--ink);background:linear-gradient(#d79a2b,#d79a2b) 0 100%/100% 3px no-repeat}.pop :focus-visible{outline-color:#0b5a58}
+.found{position:absolute;z-index:3;right:var(--pad);top:20px;text-align:right;font-size:15px;line-height:1.4;color:var(--mu)}
+.found b{display:block;color:var(--vein2);font-weight:800;font-size:58px;line-height:1;letter-spacing:-.05em;margin-bottom:6px}
+
+/* 표 머리: 눈금 */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) var(--gw) var(--lw) var(--nw);column-gap:0;padding:0 var(--pad)}
+.hd{position:sticky;top:0;z-index:20;background:var(--bed);height:44px;align-items:end;font-size:13px;color:var(--mu);border-bottom:1px solid var(--ln)}
+.hd>*{padding-bottom:9px}
+.hd .srt{display:flex;gap:18px}.hd .srt select{field-sizing:content;background-color:var(--bed);color:var(--tx);font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:16px;background-image:linear-gradient(45deg,transparent 50%,#93b9b4 50%),linear-gradient(-45deg,transparent 50%,#93b9b4 50%);background-size:5px 5px;background-position:calc(100% - 5px) 8px,100% 8px;background-repeat:no-repeat}
+.ax{position:relative;height:35px;padding:0!important}
+.ax i{position:absolute;bottom:8px;transform:translateX(-50%);font-style:normal;font-weight:600;color:var(--mu)}
+.ax i::after{content:"";position:absolute;left:50%;bottom:-8px;width:1px;height:6px;background:var(--fa)}
+.nh{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:right}
+.how{margin:0;padding:11px var(--pad);font-size:13px;line-height:1.55;color:var(--mu);border-bottom:1px solid var(--ln)}
+.how i{display:inline-block;position:relative;width:34px;height:12px;margin-right:8px;vertical-align:-1px;background:linear-gradient(90deg,#165a5b 7px,#d9b973 7px,#d9b973 24px,#fffdf4 24px,#fffdf4 27px,#165a5b 27px)}
+.how span+span{margin-left:14px}.how b{display:inline-block;font-weight:inherit}.w,.how b.w{display:inline;white-space:nowrap;font-weight:inherit}
+
+/* 모집단위 한 줄 */
+.r{position:relative;border-bottom:1px solid var(--ln);padding-top:12px;padding-bottom:12px;cursor:pointer}
+.r:hover{background:var(--bed2)}
+.nm{align-self:center;min-width:0;padding-right:18px}
+.nm h2{margin:0;font-size:17px;font-weight:700;line-height:1.32;letter-spacing:-.025em}
+.nm h2 button{max-width:100%}.nm h2 span{font-weight:500;color:var(--mu);margin-right:2px}
+.nm p{margin:3px 0 0;font-size:13.5px;color:var(--mu);line-height:1.4}
+.nm p b{font-weight:600;color:#c4dfd7;margin-right:5px}
+.big{align-self:center;font-size:31px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--vein2)}
+.big small{display:block;margin-top:5px;padding-right:12px;font-size:12px;font-weight:500;letter-spacing:-.02em;color:var(--mu);line-height:1.3}
+.big.no{color:var(--dim)}
+.ln{position:relative}.ln svg{display:block;width:100%;height:54px;overflow:visible}
+.ln .b0{fill:#165a5b}.ln .b1{fill:#0e4546}.ln .b2{fill:#0a3537}.ln .t0{fill:#fffdf4}.ln .t1{fill:#ffeec6}.ln .t2{fill:#ecd3a0}.ln .rb{fill:url(#rb)}
+.ln text{font-size:12px;font-weight:600;fill:#b9d8d1;letter-spacing:-.02em}.ln text.y0{fill:var(--vein2);font-weight:800}.ln text.wy{font-weight:500;fill:#bfe3d8}.ln text.yr{font-size:11.5px;font-weight:500;fill:#bfe3d8;opacity:.72}
+.nu{display:grid;grid-template-rows:18px 18px 18px;font-size:12.5px;line-height:18px;color:#8ab1ac}
+.nu div{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:right}.nu div:first-child{color:var(--tx);font-weight:600}
+#list{position:relative;min-height:60vh}
+#list.lit .ln::after{content:"";position:absolute;top:-12px;bottom:-13px;left:var(--bx);width:var(--bw);mix-blend-mode:screen;pointer-events:none;background:linear-gradient(90deg,rgba(255,227,166,0),rgba(255,227,166,.15) 28%,rgba(255,227,166,.15) 72%,rgba(255,227,166,0))}
+#list.lit .r.on .ln::after{bottom:0}
+.m1{display:none}
+
+/* 펼친 단면 */
+.det{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0 56px;padding:20px 0 24px;cursor:auto}
+.det h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--vein)}
+.t3{width:100%;border-collapse:collapse;font-size:14.5px}.t3 th{font-weight:500;color:var(--mu);font-size:12.5px;text-align:right;padding:5px 0;line-height:1.25;vertical-align:bottom}.t3 th:first-child{text-align:left}
+.t3 tbody th{vertical-align:middle;border-top:1px solid var(--ln);font-size:14px}.t3 td{text-align:right;padding:8px 0;border-top:1px solid var(--ln)}.t3 td.m{font-weight:800}.t3 .y0 td,.t3 .y0 th{color:var(--vein2)}.t3 .y0 td.m{color:var(--vein)}
+.note{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--mu)}.note li{margin-top:3px}
+.sb{margin:18px 0 0}.sb button{display:flex;width:100%;gap:10px;padding:6px 0;font-size:14.5px;border-top:1px solid var(--ln)}.sb button b{margin-left:auto;font-weight:700}.sb button:hover{color:var(--vein)}.sb span{color:var(--mu);flex:none}
+.d28{margin:0}.d28>div{display:grid;grid-template-columns:122px 1fr;padding:8px 0;border-top:1px solid var(--ln);font-size:14.5px}.d28>div:first-child{border-top:0;padding-top:2px}
+.d28 dt{color:var(--mu)}.d28 dd{margin:0}.d28 dd small,.a28 small{display:block;font-size:13px;color:var(--mu)}.d28 dd b{font-size:19px;font-weight:800}
+
+.n28{margin:0 0 6px;font-size:14px;color:var(--mu)}.a28{margin:0;padding:0;list-style:none}.a28 li{padding:7px 0;border-top:1px solid var(--ln);font-size:14.5px}.a28 span{margin-left:6px;color:var(--vein)}
+.pr{display:none}
+.none{margin:0;padding:60px var(--pad);color:var(--mu);font-size:17px}
+.sep{margin:0;padding:34px var(--pad) 10px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--vein);border-bottom:1px solid var(--ln)}
+footer{padding:44px var(--pad) 60px;font-size:13.5px;color:var(--mu);line-height:1.75}
+footer h2{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--tx)}footer p{margin:0 0 6px;max-width:860px}footer a{color:var(--tx);border-bottom:1px solid var(--fa)}footer a:hover{color:var(--vein);border-color:var(--vein)}
+footer .src{margin-top:22px;color:var(--fa)}
+
+@media (min-width:1800px){:root{--pad:calc((100vw - 1712px)/2)}}
+@media (max-width:1240px){:root{--nw:0px;--lw:42vw}.nu,.nh{display:none!important}.m1{display:block;grid-column:3;margin:7px 0 0;font-size:13px;color:var(--mu)}}
+@media (max-width:760px){
+  :root{--pad:18px;--lw:calc(100vw - 36px)}
+  .top{padding:16px 92px 0 var(--pad);font-size:14px;white-space:nowrap}.top h1{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}.top h1 span{display:none}
+  .ask{padding-top:14px;width:auto;min-width:0}
+  .q input{height:48px;font-size:26px}.q svg{width:22px;height:22px}
+  .sel{margin-top:8px;gap:0 18px;font-size:15px}.me{gap:11px;font-size:15px;height:38px}.me input{width:62px;height:32px;font-size:19px}
+  .gap{height:146px}
+  .found{top:14px}.found span{display:none}.found b{display:inline;font-size:20px;letter-spacing:-.03em}.found b::after{content:"개";font-size:14px;font-weight:500;color:var(--mu);margin-left:1px}
+  .grid{display:block}.hd{height:62px;display:block!important;padding-top:6px}.hd .srt{padding-bottom:0;height:24px;align-items:center;justify-content:space-between;font-size:14px}.hd .big70{display:none}
+  .ax{height:30px}
+  .how{padding-top:9px;padding-bottom:9px;font-size:12.5px}.how span{display:block}.how span+span{margin-left:0}
+  .r{padding-top:13px;padding-bottom:13px}
+  .nm{padding-right:92px;min-height:44px}.r:has(.big small) .nm{padding-right:146px;min-height:54px}.nm h2{font-size:16.5px}
+  .big{position:absolute;right:var(--pad);top:13px;font-size:28px;text-align:right}.big small{padding-right:0;font-size:11.5px;white-space:nowrap}
+  .ln{margin-top:9px}#list.lit .ln::after{top:-5px;bottom:-5px}
+  .m1{display:block;margin:7px 0 0;font-size:13px;color:var(--mu)}
+  .det{display:block;padding:14px 0 8px}.det>div+div{margin-top:22px}.t3{font-size:14px}
+  .pop{padding:14px 18px 18px}
+  footer{padding-top:34px}
+}
+@media (max-width:350px){.me{gap:8px;font-size:14px}.me .sys{gap:9px}.sel{gap:0 13px;font-size:14px}.t3{font-size:13px}.t3 th{font-size:11.5px}}
+@media (hover:none){.r:hover{background:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  :root{--bed:#fff;--bed2:#fff;--tx:#000;--mu:#444;--fa:#555;--dim:#888;--ln:#ccc;--vein:#000;--vein2:#000;--pad:6px;--nw:128px;--gw:66px;--lw:330px}
+  html,body{background:#fff}.sky{background:none}.sky>svg,.gap,.sel,.me,.pop,.skip,.how i,.q .x,.q .m,.q:not(.has),#list>div:empty,#list.lit .ln::after{display:none!important}
+  .ask{padding-top:6px;width:auto;min-width:0}.q{border-color:#000}.q input{height:auto;font-size:20pt}.found b{font-size:20px}
+  .grid{display:grid!important}.hd{position:static;height:42px;padding-top:0;padding-bottom:0}.hd .srt{height:auto;padding-bottom:9px}.hd .srt select{background-image:none}.hd .big70{display:block;font-size:11.5px;letter-spacing:-.04em;white-space:nowrap}.nu,.nh{display:grid!important}.m1{display:none!important}
+  .r{break-inside:avoid;padding-top:6px;padding-bottom:6px}.r.on{break-inside:auto}.nm,.r:has(.big small) .nm{padding-right:12px;min-height:0}.nm h2{font-size:14px}.nm p{margin-top:1px;font-size:12px}.nm p b{color:#222}
+  .big{position:static;font-size:21px;text-align:left}.big small{padding-right:8px;font-size:10px;white-space:normal}.ln{margin-top:0}.nu,.nu div:first-child{color:#000}
+  .ln .b0{fill:#e3ece9}.ln .b1{fill:#edf3f1}.ln .b2{fill:#f5f8f7}.ln .rb{fill:#b9c7c3}.ln .t0,.ln .t1,.ln .t2{fill:#000}.ln text,.ln text.y0,.ln text.yr,.ln text.wy{fill:#000;opacity:1}
+  .det{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:10px 0 12px}.det>div+div{margin-top:0}.t3{font-size:12.5px}.d28>div{grid-template-columns:92px 1fr;font-size:12.5px;padding:5px 0}.sb button{font-size:12.5px;padding:4px 0}.sep{padding-top:18px}
+  .pr{display:block;margin:0;padding:12px var(--pad);font-size:12.5px;color:#444}footer{padding-top:18px;padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">검색 결과로 이동</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="54"><stop offset="0" stop-color="#f0d596"/><stop offset=".33" stop-color="#d9b973"/><stop offset=".36" stop-color="#b99a5b"/><stop offset=".66" stop-color="#a08752"/><stop offset=".7" stop-color="#7f7048"/><stop offset="1" stop-color="#6d6442"/></linearGradient></defs></svg>
+<header class="sky" id="sky">
+  <svg id="st" aria-hidden="true"></svg>
+  <div class="top"><a href="../">EST 진학정보실</a><h1><span>2026학년도 수시 </span>대학발표 입시결과</h1></div>
+  <div class="found" id="found" role="status"></div>
+  <div class="ask" role="search">
+    <div class="q" id="qb"><label class="sr" for="q">대학, 모집단위, 전형 검색</label><input id="q" type="search" placeholder="대학, 모집단위, 전형" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><button class="x" id="qx" type="button" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>
+    <div class="sel" id="sel"></div>
+    <div class="me"><span>내신</span><span class="sys" id="sys"><button type="button" data-v="9" aria-pressed="true">9등급제</button><button type="button" data-v="5" aria-pressed="false">5등급제</button></span><input id="gr" inputmode="decimal" placeholder="등급" aria-label="내신 등급" autocomplete="off" maxlength="5"><span id="grn" role="status">70%컷 ±0.2</span></div>
+  </div>
+  <div class="pop" id="pop"></div>
+  <div class="gap"></div>
+</header>
+<div class="hd grid" id="hd"><div class="srt"><select id="sort" aria-label="정렬"></select></div><div class="big70">2026 70%컷</div><div class="ax" id="ax" aria-hidden="true"></div><div class="nh"><span>모집</span><span>경쟁률</span><span>충원</span></div></div>
+<p class="how"><span><i></i>띠는 <b class="w">50%컷부터</b> <b class="w">70%컷까지,</b> 밝은 선은 <b class="w">70%컷</b></span><span><b>등급은 대학별 산출방법을 적용한 값으로,</b> <b>전 과목 평균등급과 다를 수 있음</b></span></p>
+<main id="list" tabindex="-1"><p class="none" id="wait">입시결과를 불러오는 중</p></main>
+<p class="pr" id="pr"></p>
+<noscript><p class="none">이 자료는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
+<footer>
+  <h2>2024~2026학년도 수시 입시결과</h2>
+  <p>전국 180개 대학이 발표한 수시모집 학생부교과전형과 학생부종합전형의 입시결과를 모집단위별로 비교합니다. <span class="w">50%컷·70%컷,</span> 모집인원, 경쟁률, 충원인원을 3개년으로 확인할 수 있습니다.</p>
+  <p><span class="w">50%컷·70%컷은</span> 최종등록자 가운데 상위 50%, 70% 순위에 해당하는 학생의 학생부 등급입니다. 실질 경쟁률은 지원자 수를 모집인원과 충원인원의 합으로 나눈 값입니다.</p>
+  <p>관련 자료: <a href="../gyogwa70cut.html">교과전형 <span class="w">70%컷으로</span> 대학 찾기</a> · <a href="../jonghap70cut.html">종합전형 <span class="w">70%컷으로</span> 대학 찾기</a> · <a href="../jeongsi/">정시 입시결과 조회</a></p>
+  <p class="src">출처 대입정보포털 어디가 대학별 수시 입시결과(2024~2026학년도, 2026학년도는 2026년 12월 23일 공시 기준), 대학별 2028학년도 대학입학전형시행계획<br>5등급제 환산은 대진대 연구자료 환산표를 따름<br>제작 충청남도교육청진로융합교육원 교육연구사 정재연</p>
+</footer>
+<script>
+/* 자료가 오기 전에도 그릴 수 있는 부분: 상태와 땅 위 그림 */
+const $ = id => document.getElementById(id), isM = () => innerWidth <= 760;
+const YS = ["2026", "2025", "2024"], RANGE = 20;                      /* 내신 ±0.20 */
+const st = { q: "", t: "", reg: new Set(), f: new Set(), sys: 9, gr: null, sort: "g70" };
+const f2 = v => v == null ? "–" : (v / 100).toFixed(2);
+let LW = 520, X0 = 0;
+const X = v => (v - 100) / 800 * LW;                                   /* 등급×100 → 눈금 위 자리 */
+const still = matchMedia("(prefers-reduced-motion:reduce)");
+
+/* ── 땅 위 그림: 해마다 한 층, 언덕은 70%컷 분포, 빛줄기는 중앙값 ── */
+const BN = 161, flat = () => ({ d: new Float64Array(BN), m: null, n0: null, a: 0 });
+let cur = [flat(), flat(), flat()], raf = 0, S = null, beamAt = null;
+const wob = (x, k) => (Math.sin(x / 97 + k * 2.1) + Math.sin(x / 41 + k * 1.3) * .5 + Math.sin(x / 263 + k) * 1.6) * 2.6;
+function axis() {
+  const a = $("ax"); if (!a.firstChild) a.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(v => `<i style="left:${(v - 1) / 8 * 100}%">${v}</i>`).join("");
+  const r = a.getBoundingClientRect(); LW = r.width; X0 = r.left - $("sky").getBoundingClientRect().left;
+}
+/* 바뀌지 않는 틀은 크기가 달라질 때만 다시 만들고, 움직일 때는 선의 자리만 고친다 */
+function frame() {
+  const sky = $("sky"), W = sky.clientWidth, H = sky.clientHeight, m = isM(), s = $("st"), pad = parseFloat(getComputedStyle(sky.querySelector(".top")).paddingLeft);
+  const base = (m ? [82, 54, 27] : [122, 80, 38]).map(v => H - v), amp = m ? [56, 40, 30] : [172, 114, 78], step = m ? 4 : 6, NL = 9;
+  const XS = []; for (let x = 0; x <= W + step; x += step) XS.push(x);
+  const taper = XS.map(x => Math.max(Math.min(1, Math.max(0, (X0 - x) / 90)), Math.min(1, Math.max(0, (x - X0 - LW) / 90))));
+  const w = [0, 1, 2].map(k => XS.map((x, i) => wob(x, k) * taper[i])), at = XS.map(x => (x - X0) / LW * (BN - 1));
+  let g = `<defs>${["#2a8a86,#155d5c", "#14615f,#0c4445", "#0c4648,#052527"].map((c, i) => `<linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.split(",")[0]}"/><stop offset="1" stop-color="${c.split(",")[1]}"/></linearGradient>`).join("")}<filter id="bl" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H + 40}"><feGaussianBlur stdDeviation="${m ? 7 : 13}"/></filter><filter id="b2" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H + 40}"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="gl"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".5"/><stop offset=".45" stop-color="#ffd98a" stop-opacity=".14"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a6" stop-opacity="0"/><stop offset="${m ? .3 : .16}" stop-color="#ffe3a6" stop-opacity=".22"/><stop offset="1" stop-color="#ffe3a6" stop-opacity=".2"/></linearGradient></defs><ellipse class="gw" rx="${m ? 120 : 330}" ry="${m ? 70 : 210}" fill="url(#gl)"/>`;
+  for (let k = 0; k < 3; k++) {
+    g += `<path class="l${k}" fill="url(#g${k})"/>`;
+    for (let j = 1; j < NL; j++) g += `<path class="l${k}" fill="none" stroke="#c9f0e2" stroke-opacity="${(.17 - j * .014).toFixed(3)}" stroke-width="1"/>`;
+    g += `<path class="l${k}" fill="none" stroke="#d6f5ea" stroke-opacity="${[.5, .3, .22][k]}" stroke-width="1.2"/>`;
+  }
+  g += `<g class="bmg"><path fill="none" stroke="#ffd98a" stroke-opacity=".55" stroke-width="${m ? 12 : 20}" filter="url(#bl)"/><path fill="none" stroke="#ffe9ba" stroke-opacity=".8" stroke-width="7" filter="url(#b2)"/><path fill="none" stroke="#fff6de" stroke-width="3"/></g>`;
+  for (let k = 0; k < 3; k++) {
+    const y = base[k] + (m ? 19 : 28);
+    if (!m) g += `<text x="${pad}" y="${y + 2}" fill="#dff3ea" fill-opacity="${[.95, .8, .7][k]}" font-size="17" font-weight="700">${YS[k]}학년도</text><text class="n" x="${pad + 92}" y="${y + 2}" fill="#dff3ea" fill-opacity="${[.8, .66, .58][k]}" font-size="14"></text>`;
+    g += `<text class="v" y="${y + 1}" fill="#fff3d0" fill-opacity="${[1, .9, .82][k]}" font-size="${m ? 13 : 17}" font-weight="800"></text>`;
+  }
+  if (!m) g += `<text class="c" y="${base[0] + 29}" fill="#fff3d0" fill-opacity=".72" font-size="13">70%컷 중앙값</text>`;
+  g += `<rect class="bx" y="${m ? H - 156 : 0}" height="${m ? 156 : H}" fill="url(#bm)"/>`;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.innerHTML = g;
+  const q = c => [...s.querySelectorAll(c)];
+  S = { W, H, m, base, amp, XS, w, at, NL, L: [0, 1, 2].map(k => q(".l" + k)), gw: q(".gw")[0], bmg: q(".bmg")[0], v: q(".v"), n: q(".n"), c: q(".c")[0], bx: q(".bx")[0] };
+}
+const stale = () => !S || S.H !== $("sky").clientHeight || S.W !== $("sky").clientWidth;        /* 글꼴이 늦게 와 높이가 달라질 때도 다시 짠다 */
+function strata(moving) {
+  if (!S || !moving && stale()) frame();
+  const { W, H, m, base, amp, XS, w, at, NL } = S;
+  const dens = (k, p) => {
+    const d = cur[k].d; if (p < 0 || p > BN - 1) { const q = Math.min(1, (p < 0 ? -p : p - BN + 1) / 9); return d[p < 0 ? 0 : BN - 1] * (1 - q) ** 2 * (1 + 2 * q); }      /* 눈금 밖은 절벽이 되지 않게 부드럽게 내린다 */
+    const i = Math.min(BN - 2, Math.floor(p)); return d[i] * (1 - p + i) + d[i + 1] * (p - i);
+  };
+  for (let k = 0; k < 3; k++) {
+    const h = at.map(p => amp[k] * dens(k, p)), path = (dy, f) => { let s = ""; for (let i = 0; i < XS.length; i++) s += (i ? "L" : "M") + XS[i] + " " + (base[k] - h[i] * f + w[k][i] + dy).toFixed(1); return s; };
+    const top = path(0, 1), L = S.L[k];
+    L[0].setAttribute("d", top + `L${W} ${H}L0 ${H}Z`); L[NL].setAttribute("d", top);
+    for (let j = 1; j < NL; j++) L[j].setAttribute("d", path(j * (m ? 5 : 8), 1 - j * .035));
+  }
+  const px = cur.map(c => c.m == null ? null : X0 + X(c.m)), py = cur.map((c, k) => px[k] == null ? null : base[k] - amp[k] * dens(k, (px[k] - X0) / LW * (BN - 1)));
+  const V = [0, 1, 2].filter(k => px[k] != null), al = V.length ? cur[V[0]].a : 0;
+  if (px[0] != null) { S.gw.setAttribute("cx", px[0]); S.gw.setAttribute("cy", py[0]); }
+  S.gw.setAttribute("opacity", px[0] == null ? 0 : al); S.bmg.setAttribute("opacity", al);
+  if (V.length) {
+    const p = [[px[V[0]], py[V[0]]]]; for (const k of V) p.push([px[k], base[k] + (m ? 14 : 22)]); p.push([p[p.length - 1][0], H + 4]);
+    let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`; for (let i = 1; i < p.length; i++) { const my = ((p[i][1] + p[i - 1][1]) / 2).toFixed(1); d += `C${p[i - 1][0].toFixed(1)} ${my} ${p[i][0].toFixed(1)} ${my} ${p[i][0].toFixed(1)} ${p[i][1].toFixed(1)}`; }
+    for (const e of S.bmg.children) e.setAttribute("d", d);
+  }
+  for (let k = 0; k < 3; k++) {
+    const e = S.v[k], over = px[k] != null && px[k] + (m ? 52 : k ? 70 : 150) > W; e.textContent = px[k] == null ? "" : f2(cur[k].m); e.setAttribute("opacity", cur[k].a);
+    if (px[k] != null) { e.setAttribute("x", px[k] + (over ? -1 : 1) * (m ? 12 : 15)); e.setAttribute("text-anchor", over ? "end" : "start"); }
+    if (S.n[k]) S.n[k].textContent = cur[k].n0 == null ? "" : cur[k].n0.toLocaleString("ko-KR") + "개 모집단위";
+    if (!k && S.c) { S.c.setAttribute("opacity", px[0] == null || over ? 0 : cur[0].a); if (px[0] != null) S.c.setAttribute("x", px[0] + 60); }
+  }
+  S.bx.setAttribute("opacity", beamAt == null ? 0 : 1);
+  if (beamAt != null) { S.bx.setAttribute("x", X0 + X(beamAt - RANGE)); S.bx.setAttribute("width", X(100 + RANGE * 2)); }
+}
+axis(); strata();
+</script>
+<script src="data.js?v=15f9fc24"></script>
+<script>
+if (!window.D) $("wait").textContent = "자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주십시오.";
+else (() => {
+/* ───────── 자료 풀기 ───────── */
+const TN = { g: "교과", j: "종합" };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cm = v => v == null ? "–" : Number(v).toLocaleString("ko-KR");
+const sg = v => (v > 0 ? "+" : v < 0 ? "-" : "") + (Math.abs(v) / 100).toFixed(2);
+const nz = v => String(v == null ? "" : v).toLowerCase().replace(/[\s·ㆍ・‧･.,()\[\]{}:_\-\/&＆]/g, "").replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "");
+/* 줄: [대학, 전형, 모집단위, 계열, 50, 70, 모집, 경쟁률, 충원, 표시, 사유, 기준, 2025, 2024, 전형의 변화, 2028(이어진 전형에 이 모집단위가 없으면 그 전형의 이름만), 2028 다른 전형(교과·종합이 다른 전형이면 맨 앞에 1, 모집단위를 나누어 선발하면 2), 전 과목 평균] */
+const ROWS = D.R.map((a, i) => {
+  const U = D.U[a[0]], P = D.P[a[1]], h = [a[12], a[13]].map(x => x ? { g50: x[0], g70: x[1], n: x[2], c: x[3], w: x[4], o: x[5] ? D.ON[x[5] - 1] : "" } : {});
+  const r = { i, ui: a[0], u: U[0], rg: U[1], reg: D.REG[U[1]], t: P[0], e: P[1], d: D.DP[a[2]], f: a[3], q: a[9] || 0, why: a[10] ? D.WHY[a[10] - 1] : "", sc: a[11] || 0, mv: a[14] ? D.MV[a[14] - 1] : null, y28: Array.isArray(a[15]) ? a[15] : null, e28: typeof a[15] === "string" ? a[15] : "", alt: a[16] ? a[16].filter(Array.isArray) : null, x: a[16] && a[16][0] === 1, pt: a[16] && a[16][0] === 2, av: a[17] || null };
+  r.y = [{ g50: a[4], g70: a[5], n: a[6], c: a[7], w: a[8] }, h[0], h[1]];
+  if (r.q === 2) r.y[0].g50 = r.y[0].g70 = null;
+  if (r.q === 3) r.y[0].g70 = null;
+  r.g = r.y[0].g70; r.dx = !r.sc && r.g != null && r.y[1].g70 != null ? r.g - r.y[1].g70 : null;
+  r.k = nz(r.u) + "|" + nz(r.d) + "|" + nz(r.e) + "|" + nz(r.reg) + "|" + TN[r.t] + "|학생부" + TN[r.t] + "|" + (/^(의약학|예체능|무전공)$/.test(D.FLD[r.f] || "") ? D.FLD[r.f] : "");
+  return r;
+});
+/* 같은 대학·같은 모집단위를 뽑는 다른 전형 */
+const SIB = new Map(); for (const r of ROWS) { const k = r.sk = r.ui + "|" + nz(r.d); (SIB.get(k) || SIB.set(k, []).get(k)).push(r); }
+const sibs = r => SIB.get(r.sk).filter(x => x !== r).sort((a, b) => (a.g == null) - (b.g == null) || a.g - b.g);
+
+/* ───────── 찾기 ───────── */
+/* 대학 이름을 한 꼴로: 서울과학기술대학교 → 서울과기대 */
+const un = s => nz(s).replace(/대학교/g, "대").replace(/여자대/g, "여대").replace(/외국어대/g, "외대").replace(/과학기술대/g, "과기대").replace(/공과대/g, "공대").replace(/교육대/g, "교대").replace(/체육대/g, "체대").replace(/예술대/g, "예대").replace(/카톨릭/g, "가톨릭").replace(/감리교신학대/g, "감신대").replace(/아세아연합신학대/g, "아신대").replace(/한국산업기술대/g, "한국공학대").replace(/에리카/g, "erica").replace(/코리아텍|^한기대$/g, "한국기술교대");
+const UK = D.U.map(u => un(u[0])), UB = D.U.map(u => un(u[0].replace(/\(.*/, ""))), same = b => { const f = K => new Set(K.flatMap((u, i) => u === b || u === "국립" + b ? [i] : [])), a = f(UK), c = f(UB); return c.size ? c : a; };
+/* 널리 쓰는 줄임말과, 다른 이름 속에 들어 있어 섞이기 쉬운 이름(의예과 ⊂ 한의예과) */
+const MED1 = /\|(의예과|의학과|의학부)/, DEN = /치의(예|학)/, ORI = /\|[^|]*한의(예|학)/, VET = /수의(예|학)/, PHA = /\|(약학|미래산업약학)/, NUR = /간호/, uni = s => new RegExp("^(" + s + ")");
+const NICK = { 의대: MED1, 의예: MED1, 의예과: MED1, 의학과: MED1, 치대: DEN, 치의예: DEN, 한의대: ORI, 한의예: ORI, 수의대: VET, 수의예: VET, 약대: PHA, 약학과: PHA, 약학부: PHA, 약학: /(^|[^의])약학/, 간호대: NUR,
+  교대: /^(?!한국기술)[^|]*교대[^|]*\||초등교육/, 컴공: /컴퓨터(?!교육)/, 전전: /전자|전기/, 기공: /기계/, 화공: /화학공|화공/, 산공: /산업공/, 물치: /물리치료/, 작치: /작업치료/, 임병: /임상병리/, 사복: /사회복지/, 유교: /유아교육/, 초교: /초등교육/, 국교: /국어교육/, 영교: /영어교육/, 수교: /수학교육/, 특교: /특수교육/, 무전공: /자유전공|자율전공|열린전공|전공자율|광역|무전공|전모집단위/,
+  고대: uni("고려대"), 연대: uni("연세대"), 성대: uni("성균관대"), 이대: uni("이화여대"), 숙대: uni("숙명여대"), 건대: uni("건국대"), 홍대: uni("홍익대"), 중대: uni("중앙대"), 경희대: uni("경희대"), 외대: uni("[^|]*외대"), 한체대: uni("한국체대"), 한외대: uni("한국외대") };
+const STEM = /(학과|학부|전공|계열|과|부)$/;
+function token(t) {
+  const a = nz(t); if (!a) return null; if (NICK[a]) { const n = NICK[a]; return r => n.test(r.k); }
+  const b = un(t), us = same(b); if (us.size) return r => us.has(r.ui);                       /* 대학 이름을 그대로 적으면 그 대학(캠퍼스 포함)만 */
+  const has = (x, y) => { const us = new Set(); UK.forEach((u, i) => { if (y && u.includes(y)) us.add(i); }); return r => us.has(r.ui) || r.k.includes(x); }, f = has(a, b); if (ROWS.some(f)) return f;
+  for (let n = b.length - 1; n > 2; n--) {                          /* 대학 이름에 붙여 쓴 말: 충남대간호 */
+    const us = same(b.slice(0, n));
+    if (us.size) { const g = token(b.slice(n)); return r => us.has(r.ui) && (!g || g(r)); }
+  }
+  const s = a.replace(STEM, ""); if (s.length > 1 && s !== a) { const g = r => r.k.includes(s); if (ROWS.some(g)) return g; }      /* 컴퓨터공학과 ↔ 컴퓨터공학부 */
+  return f;
+}
+function matcher(q) { const ts = String(q || "").trim().split(/[\s,]+/).map(token).filter(Boolean); return ts.length ? r => ts.every(t => t(r)) : () => true; }
+/* 내신 → 9등급 평균. 5등급제는 대진대 연구자료 환산표 */
+const to9 = (v, sys) => sys === 5 ? (v >= 1 && v <= 5 ? D.CONV[Math.round((v - 1) * 100)] : null) : (v >= 1 && v <= 9 ? Math.round(v * 100) : null);
+const neg = v => v == null ? null : -v;
+const SORTS = { g70: [r => r.g, "70%컷 순"], g50: [r => r.y[0].g50, "50%컷 순"], up: [r => r.dx, "70%컷 감소 폭 순"], dn: [r => neg(r.dx), "70%컷 증가 폭 순"], c: [r => neg(r.y[0].c), "경쟁률 높은 순"], n: [r => neg(r.y[0].n), "모집인원 많은 순"], u: [r => r.u, "대학 이름 순"] };
+/* 등급으로 줄 세울 때 뒤로 모이는 줄의 묶음 제목: [기준이 다른 줄, 값이 없는 줄] */
+const NOG = "2026학년도 등급이 없는 모집단위", NOD = "전년도와 비교할 수 없는 모집단위", GRADE = { g70: ["등급 기준이 다른 전형", NOG], g50: ["등급 기준이 다른 전형", NOG], up: [NOD, NOD], dn: [NOD, NOD] };
+const rank = r => SORTS[st.sort][0](r) == null ? 2 : GRADE[st.sort] && r.sc ? 1 : 0;
+const gnine = () => st.gr == null ? null : to9(st.gr, st.sys);
+function find() {
+  const m = matcher(st.q), g9 = gnine(), key = SORTS[st.sort][0], out = [];
+  for (const r of ROWS) {
+    if (st.t && r.t !== st.t || st.reg.size && !st.reg.has(r.rg) || st.f.size && !st.f.has(r.f)) continue;
+    if (g9 != null && (r.g == null || r.sc || Math.abs(r.g - g9) > RANGE)) continue;
+    if (m(r)) out.push([rank(r), key(r), r]);                          /* 값이 없는 줄은 끝에, 등급 기준이 다른 줄은 그 앞에 */
+  }
+  const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  return out.sort((a, b) => a[0] - b[0] || cmp(a[1], b[1]) || (a[2].g == null) - (b[2].g == null) || a[2].g - b[2].g || cmp(a[2].u, b[2].u) || a[2].i - b[2].i).map(x => x[2]);
+}
+const med = a => { if (!a.length) return null; const s = Float64Array.from(a).sort(), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const pc = v => v == null ? "–" : Math.round(v * 100) + "%", rt = v => v == null ? "–" : v < 1000 ? (v / 100).toFixed(2) : (v / 100).toFixed(1);
+/* 충원이 지원자 수로는 나올 수 없을 만큼 많게 공시된 해는 충원율과 실질 경쟁률을 내지 않는다 */
+const over = y => y.w > 0 && y.c != null && y.c / (1 + y.w / y.n) < 95, fill = y => y.n > 0 && y.w != null && !over(y) ? y.w / y.n : null, real = y => y.c != null && fill(y) != null ? y.c / (1 + fill(y)) : null;
+
+/* ───────── 2028학년도 전형 글 ───────── */
+/* 수능최저 D.CS: [기준, 조건까지 붙인 한 줄 글(조건이 없으면 0), 반영 영역과 조건 …]. 번호가 없으면 이 모집단위에는 적용되지 않는다 */
+const minHtml = o => { const c = o[3] ? D.CS[o[3] - 1] : null; return c ? esc(c[0]) + c.slice(2).map(x => `<small>${esc(x)}</small>`).join("") : "없음"; };
+const minLine = o => { const c = o[3] ? D.CS[o[3] - 1] : null; return c ? c[1] || c[0] : "없음"; };
+const TY = t => t === "g" ? "학생부교과 " : "학생부종합 ";
+function html28(r) {
+  if (r.y28) {
+    const o = r.y28, n26 = r.y[0].n, tot = o[1] < 0 ? -o[1] - 1 : null, d = tot == null && o[1] != null && n26 != null && !(o[6] & 2) ? o[1] - n26 : null, fl = o[6] & 4, nm = (fl ? TY(r.t === "g" ? "j" : "g") : "") + (o[0] || r.e);
+    return `<dl class="d28"><div><dt>전형</dt><dd>${esc(nm)}${o[0] || fl ? `<small>2026학년도 ${fl ? TY(r.t) : ""}${esc(r.e)}</small>` : ""}${o[4] ? `<small>${esc(o[4])}</small>` : ""}</dd></div>`
+      + (o[5] ? `<div><dt>모집단위</dt><dd>${esc(o[5])}<small>${o[6] & 1 ? "공시에 적힌 이름" : "2026학년도"} ${esc(r.d)}</small></dd></div>` : "")
+      + `<div><dt>모집인원</dt><dd>${tot == null ? `<b>${cm(o[1])}</b>명` : (tot ? `전형 전체 <b>${cm(tot)}</b>명` : "전형 전체 인원도 정하지 않음") + "<small>모집단위별 인원은 정하지 않음</small>"}${d ? `<small>2026학년도보다 ${d > 0 ? "+" : "-"}${Math.abs(d)}명</small>` : d === 0 ? "<small>2026학년도와 같음</small>" : ""}</dd></div>`
+      + `<div><dt>전형방법</dt><dd>${esc(D.M[o[2]] || "–")}</dd></div><div><dt>수능최저<wbr>학력기준</dt><dd>${minHtml(o)}</dd></div></dl>`;
+  }
+  const s0 = r.alt && (r.alt.find(o => !(o[6] & 8)) || [])[5], e0 = r.e28 && ` ${esc(r.e28)}${/전형|[)\]]$/.test(r.e28) ? "" : " 전형"}`;
+  if (r.alt) return `<p class="n28">2028학년도${r.pt ? `${e0}에서는 이 모집단위를 구분하여 선발함` : `${e0 ? `${e0}에는 이 모집단위가 없음` : `에는 같은 이름의 ${r.t === "g" ? "교과" : "종합"}전형이 없음`}. 이 모집단위${s0 ? `(2028학년도 ${esc(s0)})` : ""}를 선발하는 주요 ${r.t === "g" !== r.x ? "교과" : "종합"}전형`}</p><ul class="a28">${r.alt.map(o => `<li><b>${esc(r.pt ? o[5] : o[0] || "")}</b>${!r.pt && o[6] & 8 ? ` ${esc(o[5])}` : ""}${o[4] ? ` (${esc(o[4])})` : ""} <span>${cm(o[1])}명</span><small>${esc(D.M[o[2]] || "")} · 수능최저 ${esc(minLine(o))}</small></li>`).join("")}</ul>`;
+  return "";
+}
+
+/* ───────── 한 줄과 펼친 단면 ───────── */
+const table3 = r => `<table class="t3"><thead><tr><th scope="col">학년도</th><th scope="col">50%컷</th><th scope="col">70%컷</th><th scope="col">모집</th><th scope="col">경쟁률</th><th scope="col">실질<br>경쟁률</th><th scope="col">충원율</th></tr></thead><tbody>${r.y.map((y, k) =>
+  `<tr class="y${k}"><th scope="row">${YS[k]}</th><td>${f2(y.g50)}</td><td class="m">${f2(y.g70)}</td><td>${cm(y.n)}</td><td>${f2(y.c)}</td><td>${f2(real(y))}</td><td>${pc(fill(y))}</td></tr>`).join("")}</tbody></table>`;
+function notes(r) {
+  const o = [], s = r.sc ? D.SC[r.sc - 1] : null;
+  if (s) o.push(`${s.y} 등급은 ${s.lab}으로, 다른 전형${s.x ? `이나 ${s.x} 등급` : "의 등급"}과 직접 견줄 수 없음${r.av ? `. 전 과목 평균은 2025학년도 ${f2(r.av[0])}, 2026학년도 ${f2(r.av[1])}` : ""}`);
+  if (r.q === 1) o.push("50%컷의 등급 숫자가 70%컷보다 크게 공시됨");
+  if (r.q === 2) o.push("50%컷과 70%컷이 모두 1.00으로 공시되어 표시하지 않음");
+  if (r.q === 3) o.push("70%컷이 1.00으로 공시되어 표시하지 않음");
+  const od = [1, 2].filter(k => r.y[k].o); if (od.length) o.push(od.length === 2 && r.y[1].o === r.y[2].o ? `2024·2025학년도 공시 당시 전형 이름은 ${r.y[1].o}` : od.map(k => `${YS[k]}학년도 공시 당시 전형 이름은 ${r.y[k].o}`).join(", "));
+  if (r.mv && r.dx != null) o.push(`이 모집단위의 70%컷은 전년도 대비 ${sg(r.dx)}. 같은 전형 ${r.mv[1]}개 모집단위의 변화 중앙값은 ${sg(r.mv[0])}`);
+  return o;
+}
+const BH = 17, GP = 1.5;
+function lane(r) {
+  const H = BH * 3 + GP * 2, w = +LW.toFixed(1); let s = "", rib = "", tick = "", tx = "";
+  const seg = r.y.map(y => y.g70 == null ? null : [X(Math.min(y.g50 == null ? y.g70 : y.g50, y.g70)), X(Math.max(y.g50 == null ? y.g70 : y.g50, y.g70)), X(y.g70)]);
+  for (let k = 0; k < 3; k++) {
+    s += `<rect class="b${k}" y="${k * (BH + GP)}" width="${w}" height="${BH}"/>`; const g = seg[k]; if (!g) continue;
+    const a = g[0] - 1.2, b = g[1] + 1.2, y0 = k * (BH + GP), y1 = y0 + BH, n = seg[k + 1];
+    rib += `M${a.toFixed(1)} ${y0}L${b.toFixed(1)} ${y0}L${b.toFixed(1)} ${y1 - 4}`;
+    if (n) { const c = n[0] - 1.2, d = n[1] + 1.2, y2 = y1 + GP + 4; rib += `C${b.toFixed(1)} ${y1 + 1} ${d.toFixed(1)} ${y1 - 1} ${d.toFixed(1)} ${y2}L${c.toFixed(1)} ${y2}C${c.toFixed(1)} ${y1 - 1} ${a.toFixed(1)} ${y1 + 1} ${a.toFixed(1)} ${y1 - 4}Z`; }
+    else rib += `L${b.toFixed(1)} ${y1}L${a.toFixed(1)} ${y1}Z`;
+    tick += `<rect class="t${k}" x="${(g[2] - 1.4).toFixed(1)}" y="${y0 + .5}" width="2.8" height="${BH - 1}" rx="1"/>`;
+    const right = g[1] + 8, over = (g[1] - g[2] > 5 && g[0] > 42) || right + 32 > LW;
+    tx += `<text class="y${k}" x="${(over ? g[0] - 8 : right).toFixed(1)}" y="${y0 + 13}"${over ? ` text-anchor="end"` : ""}>${f2(r.y[k].g70)}</text>`;
+  }
+  if (r.why) tx += `<text class="wy" x="10" y="13">${esc(r.why)}</text>`;
+  if (!seg.some(g => g && g[1] > LW - 78)) for (let k = 0; k < 3; k++) tx += `<text class="yr" x="${w - 8}" y="${k * (BH + GP) + 13}" text-anchor="end">${YS[k]}</text>`;
+  return `<svg viewBox="0 0 ${w} ${H}" preserveAspectRatio="none" style="height:${H}px" role="img" aria-label="70%컷 ${YS.map((y, k) => y + "학년도 " + f2(r.y[k].g70)).join(", ")}">${s}<path class="rb" d="${rib}"/>${tick}${tx}</svg>`;
+}
+const flag = r => r.why ? "등급 미공시" : r.sc ? D.SC[r.sc - 1].lab : r.q === 1 ? "50%컷 " + f2(r.y[0].g50) : r.q > 1 ? "1.00으로 공시" : "";
+let open = new Set();
+const det = r => {
+  const n = notes(r), sb = sibs(r), h = html28(r);
+  return `<div class="det"><div><h3>3개년 입시결과</h3>${table3(r)}${n.length ? `<ul class="note">${n.map(x => `<li>${esc(x).replace(/\S*%컷\S*/g, '<span class="w">$&</span>')}</li>`).join("")}</ul>` : ""}</div><div>${h ? `<h3>2028학년도 전형</h3>${h}` : ""}${sb.length ? `<div class="sb"${h ? "" : ` style="margin:0"`}><h3>이 모집단위의 다른 전형 <span class="w">(2026학년도 70%컷)</span></h3>${sb.map(s => `<button type="button" data-go="${s.i}"><span>${TN[s.t]}</span>${esc(s.e)}<b>${f2(s.g)}</b></button>`).join("")}</div>` : ""}</div></div>`;
+};
+function row(r) {
+  const y = r.y[0], fl = flag(r), on = open.has(r.i);
+  return `<article class="r grid${on ? " on" : ""}" data-i="${r.i}"><div class="nm"><h2><button class="tg" type="button" aria-expanded="${on}"><span>${esc(r.u)}</span> ${esc(r.d)}</button></h2><p><b>${TN[r.t]}</b>${esc(r.e)}</p></div>`
+    + `<div class="big${r.g == null ? " no" : ""}">${f2(r.g)}${fl ? `<small>${esc(fl)}</small>` : ""}</div><div class="ln">${lane(r)}</div>`
+    + `<div class="nu">${r.y.map(v => `<div><span>${cm(v.n)}</span><span>${rt(v.c)}</span><span>${cm(v.w)}</span></div>`).join("")}</div><p class="m1">모집 ${cm(y.n)} · 경쟁률 ${rt(y.c)} · 충원 ${cm(y.w)}</p>${on ? det(r) : ""}</article>`;
+}
+
+/* ───────── 목록: 30줄씩 묶어 높이만 먼저 잡고, 보이는 곳 둘레만 그린다 ───────── */
+const CH = 30, L = $("list"); let res = [], ck = [], done = new Set();
+function paint() {
+  const est = isM() ? 141 : innerWidth <= 1240 ? 106 : 79; let h = "";
+  for (let i = 0; i < res.length; i += CH) h += `<div style="height:${est * Math.min(CH, res.length - i)}px"></div>`;
+  L.innerHTML = h || `<p class="none">조건에 맞는 모집단위가 없습니다.</p>`; ck = h ? [...L.children] : []; done.clear(); fillUp();
+}
+function put(i) {
+  let h = ""; const gs = GRADE[st.sort], title = r => { const k = r ? rank(r) : 0; return gs && k ? gs[k - 1] : ""; };
+  for (let j = i * CH; j < Math.min(res.length, i * CH + CH); j++) { const t = title(res[j]); if (t && t !== title(res[j - 1])) h += `<h2 class="sep">${t}</h2>`; h += row(res[j]); }
+  ck[i].innerHTML = h; ck[i].style.height = ""; done.add(i);
+}
+function fillUp() {
+  if (!ck.length) return; const hi = innerHeight + 1100; let a = 0, b = ck.length - 1;
+  while (a < b) { const m = (a + b) >> 1; if (ck[m].getBoundingClientRect().bottom < -900) a = m + 1; else b = m; }
+  for (let i = a; i < ck.length && ck[i].getBoundingClientRect().top < hi; i++) if (!done.has(i)) put(i);
+  if (done.size > 20) for (const i of done) { const q = ck[i].getBoundingClientRect(); if (q.bottom < -7000 || q.top > innerHeight + 7000) { ck[i].style.height = q.height + "px"; ck[i].innerHTML = ""; done.delete(i); } }
+}
+let moved = false; for (const k of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(k, () => { moved = true; }, { once: true, passive: true });
+let tick = 0; addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; fillUp(); }); keep(); }, { passive: true });
+/* 줄 하나를 화면의 정한 높이(보통은 표 머리 바로 아래)에 오게 */
+function reach(i, y = $("hd").offsetHeight + 4) {
+  const j = res.findIndex(r => r.i === i); if (j < 0) return; const c = Math.floor(j / CH);
+  for (let n = 0; n < 5; n++) { if (!done.has(c)) put(c); const d = L.querySelector(`[data-i="${i}"]`).getBoundingClientRect().top - y; if (Math.abs(d) < 1) break; scrollBy(0, d); fillUp(); }
+}
+/* 지금 표 머리 아래에 보이는 첫 줄과 그 높이. 줄 높이는 그려 보아야 정해지므로 내려온 길이만으로는 같은 자리에 돌아올 수 없다 */
+const spot = () => {
+  const h = $("hd").getBoundingClientRect().bottom, c = ck.find(x => x.getBoundingClientRect().bottom > h), a = c && [...c.querySelectorAll(".r")].find(x => x.getBoundingClientRect().bottom > h);
+  return a && scrollY > 0 ? [+a.dataset.i, Math.round(a.getBoundingClientRect().top)] : null;
+};
+const back = (p, y) => { scrollTo(0, y || 0); fillUp(); if (p && y) reach(p[0], p[1]); };
+
+/* ───────── 땅 위 그림 움직이기 ───────── */
+const kde = vals => {
+  const h = new Float64Array(BN), o = new Float64Array(BN); if (!vals.length) return o;
+  for (const v of vals) h[Math.max(0, Math.min(BN - 1, Math.floor((v - 100) / 5)))]++;
+  const s = Math.max(2.6, Math.min(8, 24 * Math.pow(vals.length, -.22))), R = Math.ceil(s * 3), m = vals.length * s;
+  for (let i = 0; i < BN; i++) if (h[i]) for (let j = Math.max(0, i - R); j <= Math.min(BN - 1, i + R); j++) o[j] += h[i] * Math.exp(-((j - i) ** 2) / 2 / s / s) / m;
+  return o;
+};
+function morph() {
+  const a = cur.map(c => ({ d: c.d, m: c.m, a: c.a }));
+  const to = [0, 1, 2].map(k => { const v = []; for (const r of res) if (!r.sc && r.y[k].g70 != null) v.push(r.y[k].g70); return { d: kde(v), m: med(v), n0: v.length }; });
+  const mx = Math.max(1e-9, ...to.map(x => Math.max(...x.d))); to.forEach(x => { x.d = x.d.map(v => v / mx); });
+  cancelAnimationFrame(raf); const set = e => { cur = to.map((t, k) => ({ d: t.d.map((v, i) => a[k].d[i] + (v - a[k].d[i]) * e), m: t.m == null ? null : a[k].m == null ? t.m : a[k].m + (t.m - a[k].m) * e, n0: t.n0, a: t.m == null ? 0 : a[k].a + (1 - a[k].a) * e })); strata(e > 0 && e < 1); };
+  if (still.matches || document.hidden) { set(1); return; }
+  const first = !a.some(x => x.a), T = first ? 900 : 480, t0 = performance.now(), go = now => { const p = Math.min(1, Math.max(0, (now - t0) / T)); set(1 - (1 - p) ** 3); if (p < 1) raf = requestAnimationFrame(go); };
+  raf = requestAnimationFrame(go);
+}
+
+/* ───────── 조건 ───────── */
+const words = (id, items, on) => items.map(([v, l]) => `<button type="button" data-k="${id}" data-v="${v}" aria-pressed="${on(v)}">${esc(l)}</button>`).join("");
+const any = () => st.t || st.reg.size || st.f.size || $("gr").value;
+let popk = "";
+function selbar() {
+  const rg = [...st.reg].map(i => D.REG[i]), fl = [...st.f].map(i => D.FLD[i]), two = a => a.length > 2 ? a[0] + " 외 " + (a.length - 1) : a.join(", ");
+  const b = (k, l, v, none) => `<button type="button" data-p="${k}" class="${v ? "on" : ""}" aria-expanded="${popk === k}" aria-controls="pop">${l} <b>${esc(v || none)}</b></button>`;
+  $("sel").innerHTML = b("t", "전형", st.t ? "학생부" + TN[st.t] : "", "전체") + b("reg", "지역", two(rg), "전국") + b("f", "계열", two(fl), "전체") + (any() ? `<button type="button" class="rs" data-rs="1">조건 지우기</button>` : "");
+}
+function pop(k, stay) {
+  if (!stay) popk = popk === k ? "" : k; const p = $("pop"); p.classList.toggle("on", !!popk); for (const b of $("sel").querySelectorAll("[data-p]")) b.setAttribute("aria-expanded", b.dataset.p === popk); if (!popk) return;
+  p.innerHTML = popk === "t" ? words("t", [["", "전체"], ["g", "학생부교과"], ["j", "학생부종합"]], v => v === st.t) : popk === "reg" ? words("reg", [["", "전국"], ...D.REG.map((x, i) => [i, x])], v => v === "" ? !st.reg.size : st.reg.has(v)) : words("f", [["", "전체"], ...D.FLD.map((x, i) => [i, x])], v => v === "" ? !st.f.size : st.f.has(v));
+  p.style.top = ($("sel").getBoundingClientRect().bottom - $("sky").getBoundingClientRect().top) + "px";
+}
+function grade() {                                                   /* 입력한 내신을 읽고 옆의 글을 고친다 */
+  const raw = $("gr").value.trim().replace(",", "."), v = parseFloat(raw); st.gr = /^\d(\.\d*)?$/.test(raw) && v >= 1 && v <= st.sys ? v : null; const g9 = gnine();
+  $("grn").innerHTML = g9 == null ? (raw && !/^\d\.?$/.test(raw) || +raw > st.sys || raw === "0" ? `1.00~${st.sys}.00 입력` : st.sys === 5 ? "9등급제로 환산" : "70%컷 ±0.2") : st.sys === 5 ? `환산 <em>${f2(g9)}</em> ±0.2` : `${isM() ? "" : "70%컷 "}<em>${f2(Math.max(100, g9 - RANGE))}~${f2(Math.min(900, g9 + RANGE))}</em>`;
+}
+function render() {
+  grade(); res = find(); beamAt = gnine(); L.classList.toggle("lit", beamAt != null);
+  if (beamAt != null) { L.style.setProperty("--bx", X(beamAt - RANGE * 1.5) + "px"); L.style.setProperty("--bw", X(100 + RANGE * 3) + "px"); }
+  $("found").innerHTML = `<b>${res.length.toLocaleString("ko-KR")}</b><span>모집단위 · ${new Set(res.map(r => UB[r.ui])).size}개 대학</span>`;
+  $("qb").classList.toggle("has", !!$("q").value); selbar(); paint(); morph();
+}
+const search = () => { open.clear(); render(); keep(); };
+
+/* ───────── 뒤로 가기·새로 고침에도 보던 자리로 (주소에는 아무것도 적지 않는다) ───────── */
+const snap = () => ({ v: 1, q: st.q, t: st.t, reg: [...st.reg], f: [...st.f], sys: st.sys, gr: $("gr").value, sort: st.sort, open: [...open], y: Math.round(scrollY), at: spot() });
+let tk = 0; const save = () => { clearTimeout(tk); tk = 0; try { history.replaceState(snap(), ""); } catch (e) { /* 잦은 저장을 막는 브라우저가 있다 */ } }, keep = () => { clearTimeout(tk); tk = setTimeout(save, 500); };
+function controls() { $("q").value = st.q; $("sort").value = st.sort; for (const b of $("sys").children) b.setAttribute("aria-pressed", +b.dataset.v === st.sys); }
+function restore(s) {
+  Object.assign(st, { q: String(s.q || ""), t: s.t === "g" || s.t === "j" ? s.t : "", reg: new Set(s.reg || []), f: new Set(s.f || []), sys: s.sys === 5 ? 5 : 9, sort: SORTS[s.sort] ? s.sort : "g70" }); $("gr").value = s.gr || ""; open = new Set((s.open || []).filter(i => ROWS[i]));
+  controls(); render(); back(s.at, s.y);
+}
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("popstate", e => { if (e.state && e.state.v === 1) restore(e.state); });
+addEventListener("pagehide", () => { if (tk) save(); });
+function go(i) {                                                     /* 같은 모집단위의 다른 전형으로 */
+  const r = ROWS[i]; save(); st.q = r.u + " " + r.d; st.t = ""; st.reg.clear(); st.f.clear(); $("gr").value = ""; st.sort = "g70"; open = new Set([i]); controls(); try { history.pushState(snap(), ""); } catch (e) { /* 위와 같음 */ } render(); scrollTo(0, 0); reach(i); const b = L.querySelector(`[data-i="${i}"] .tg`); if (b) b.focus({ preventScroll: true });
+}
+
+/* ───────── 누르기와 입력 ───────── */
+$("sort").innerHTML = Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v[1]}</option>`).join("");
+let tm, tg; const typed = () => { clearTimeout(tm); if (st.q !== $("q").value) { st.q = $("q").value; search(); } };
+$("q").addEventListener("input", () => { $("qb").classList.toggle("has", !!$("q").value); clearTimeout(tm); tm = setTimeout(typed, 140); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { typed(); if (isM()) $("q").blur(); } });
+$("qx").addEventListener("click", () => { $("q").value = ""; typed(); $("q").focus(); });
+$("gr").addEventListener("input", () => { clearTimeout(tg); tg = setTimeout(search, 220); });
+$("gr").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(tg); search(); if (isM()) $("gr").blur(); } });
+$("sys").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; typed(); st.sys = +b.dataset.v; controls(); search(); });        /* 방금 친 검색어부터 받아 둔다 */
+$("sort").addEventListener("change", e => { st.sort = e.target.value; const at = $("hd").getBoundingClientRect().top <= 0; search(); if (at) scrollTo(0, $("sky").offsetHeight); });
+$("sel").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; if (b.dataset.p) return pop(b.dataset.p);
+  st.t = ""; st.reg.clear(); st.f.clear(); $("gr").value = ""; if (popk) pop(popk); search(); $("sel").firstChild.focus();
+});
+$("pop").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const { k, v } = b.dataset, i = [...$("pop").children].indexOf(b);
+  if (k === "t") st.t = v; else if (v === "") st[k].clear(); else if (st[k].has(+v)) st[k].delete(+v); else st[k].add(+v);
+  search(); if (k === "t") { pop(k); $("sel").querySelector('[data-p="t"]').focus(); } else { pop(k, true); $("pop").children[i].focus(); }
+});
+document.addEventListener("click", e => { if (popk && e.target.isConnected && !e.target.closest("#pop,#sel")) pop(popk); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && popk) { const k = popk; pop(k); $("sel").querySelector(`[data-p="${k}"]`).focus(); } });
+L.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) return go(+g.dataset.go);
+  const a = e.target.closest(".r"); if (!a || e.target.closest(".det") || String(getSelection()).length > 1) return;
+  const i = +a.dataset.i, d = a.querySelector(".det"), was = open.has(i); if (was) { open.delete(i); if (d) d.remove(); } else { open.add(i); a.insertAdjacentHTML("beforeend", det(ROWS[i])); }
+  a.classList.toggle("on", !was); a.querySelector(".tg").setAttribute("aria-expanded", !was); fillUp(); keep();
+});
+const old = history.state; let w0 = innerWidth; const fit = () => { S = null; axis(); render(); };
+addEventListener("resize", () => { if (innerWidth !== w0) { w0 = innerWidth; const y = scrollY, p = spot(); if (popk) pop(popk); fit(); back(p, y); } else fillUp(); });
+/* 인쇄: 종이의 눈금 너비(330px)에 맞춰 앞의 420줄을 다시 그리고, 끝나면 화면 너비로 돌린다 */
+addEventListener("beforeprint", () => { LW = 330; for (let i = 0; i < Math.min(ck.length, 14); i++) put(i); $("pr").textContent = res.length > CH * 14 ? `조건에 맞는 ${cm(res.length)}개 모집단위 가운데 앞의 ${CH * 14}개를 인쇄함` : ""; });
+addEventListener("afterprint", () => { axis(); for (const i of [...done]) put(i); });
+document.fonts && document.fonts.ready.then(() => { const w = LW, y = scrollY, p = old && old.v === 1 && old.at && !moved ? old.at : spot(); axis(); if (Math.abs(w - LW) > .5) fit(); else if (stale()) strata(); back(p, y); });
+
+/* ───────── 시작 ───────── */
+window.PAGE = { spot, ROWS, st, row, det, table3, notes, find, go, reach, get res() { return res; }, token, matcher };       /* 점검용 */
+const u = new URLSearchParams(location.search).get("q");
+if (old && old.v === 1) { if (old.q === "" && $("q").value) old.q = $("q").value; restore(old); }
+else { if (u) $("q").value = u; st.q = $("q").value; controls(); render(); }
+})();
+</script>
+</body>
 </html>
