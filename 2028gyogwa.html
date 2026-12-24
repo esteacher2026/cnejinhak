@@ -657,7 +657,7 @@ button.lk{font-size:13.5px}
   <p>배점 비율은 환산표의 점수만으로 계산한 값이며 이수학점 가중, 교과별 반영비율, 성취도 합산 방식은 포함하지 않습니다.</p>
 </div></footer>
 
-<script src="gyogwa2028-data.js?v=aa83a0bd57"></script>
+<script src="gyogwa2028-data.js?v=045153a82e"></script>
 <script>
 const ART = {"w":1280,"h":896,"n":106,"order":[177,139,71,30,148,145,175,16,167,163,0,143,3,192,4,108,130,158,154,160,114,49,153,39,82,132,94,104,97,74,60,5,133,55,90,166,141,67,181,10,42,110,32,186,172,165,47,59,113,35,128,81,120,109,187,107,115,116,117,118,91,1,25,28,21,168,36,156,7,100,101,121,179,180,53,152,45,96,124,50,20,44,178,190,48,17,125,86,18,84,78,66,57,70,11,159,149,65,29,174,14,185,150,123,8,37],"axis":{"g1":[0.70952,0.07],"g5":[0.87315,0.16947],"near":[0.20867,0.88027],"far":[0.79133,0.11973]},"src":"assets/gyogwa2028/terrain.webp?v=f28fb0bb82","id":"assets/gyogwa2028/terrain-id.png?v=a77b8d2baf"};
 (function () {
@@ -857,7 +857,7 @@ function renderSheet() {
   else fig = '<div class="uh-fig"><p class="none">5등급 배점은 모집요강에서 확정</p></div>';
   const go = [];
   if (u.ach && u.ach.some(e => e.st !== 'pend')) go.push('<a href="' + SITE + '2028gyogwa-calc.html">교과 환산점수 산출</a>');
-  go.push('<a href="' + SITE + 'gyogwa70cut.html?q=' + encodeURIComponent(u.n) + '">2026 교과전형 70%컷</a>');
+  if (u.cut) go.push('<a href="' + SITE + 'gyogwa70cut.html?' + esc(new URLSearchParams(Object.assign({ g: '1.00' }, u.cut))) + '">2026 교과전형 70%컷</a>');      // 받는 화면은 처음 성적(3.00)의 안쪽만 보이므로 1.00으로 연다. 검색어와 조건은 prep.py에서 정한다
   if (ks.some(a => a.min && a.min.length)) go.push('<a href="' + SITE + '2028castrow.html?q=' + encodeURIComponent(u.n) + '">수능최저 빠른보기</a>');
   go.push(u.pl ? '<a href="' + esc(u.pl) + '" target="_blank" rel="noopener">시행계획 원문</a>' : '<a href="' + SITE + '2028admission-plan-download.html">시행계획 원문</a>');
   let h = '<header class="uh"><div><p class="uh-reg">' + esc(u.rs.join(' · ')) + '</p><h2>' + esc(u.n) + '</h2>' +
