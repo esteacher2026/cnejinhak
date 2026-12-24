@@ -23,7 +23,7 @@
   --line:#e7e0d2;--line-2:#d6ccb9;--bg:#f7f4ed;--surface:#fff;--tile:#f3eee3;--tile-2:#e8e1d2;
   --navy:#0c1634;--navy-2:#16224a;--accent:#1c3373;
   --gold:#b08a47;--gold-ink:#7a5b1f;--champagne:#e6c98c;
-  --near:#b08a47;--fit:#5571b8;--safe:#1c3373;--up:#9aa1b0;--etc:#b9b09b;--alert:#a2392f;
+  --near:#b08a47;--fit:#5571b8;--safe:#1c3373;--up:#9aa1b0;--etc:#b9b09b;--over:#c08e87;--alert:#a2392f;
   --serif:"Noto Serif KR","Pretendard Variable",Pretendard,"Nanum Myeongjo",serif;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --sh-1:0 1px 2px rgba(16,26,51,.05);
@@ -107,6 +107,7 @@ a{color:inherit}
 .sum b{font-family:var(--serif);font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
 .gain{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:16px;border:1px solid rgba(230,201,140,.45);color:var(--champagne);font-size:12.5px;font-weight:600;white-space:nowrap}
 .gain:hover,.gain[aria-pressed=true]{background:var(--champagne);color:var(--navy)}
+.gain[hidden]{display:none}
 @media(min-width:900px){
   .desk{padding:34px 0 64px}
   .desk-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:end}
@@ -207,9 +208,9 @@ a{color:inherit}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;grid-template-areas:"who nm st" "y28 nm st" "det det det";gap:2px 10px;padding:12px 8px 12px 14px;border-top:1px solid var(--line);cursor:pointer;position:relative}
 .row:first-child,.hd+.row{border-top:0}
 .row::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
-.row.up::before{background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 7px)}
+.row.up::before,.row.over::before{background:repeating-linear-gradient(180deg,var(--c) 0 4px,transparent 4px 7px)}
 .row.etc .cut,.fav.etc .cut{color:var(--faint)}
-.list.etc{margin-top:16px}.list.etc:first-child{margin-top:0}
+.list.etc,.list.over{margin-top:16px}.list.etc:first-child,.list.over:first-child{margin-top:0}
 .etc-h{margin:0;padding:12px 14px;background:var(--tile);border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
 .etc-h b{display:block;font-size:14.5px;color:var(--ink)}
 .row+.etc-h{border-top:1px solid var(--line)}.etc-h+.row{border-top:0}
@@ -501,7 +502,7 @@ footer .draft{display:inline-block;margin-bottom:8px;padding:1px 9px;border:1px 
 <div class="print" id="print" aria-hidden="true"></div>
 
 <script>window.CUT70_KIND="j";</script>
-<script src="cut70-data.js?v=83a92bb1a6"></script>
+<script src="cut70-data.js?v=5a0534fa1d"></script>
 <script>
 (function (root) {
 "use strict";
@@ -663,7 +664,11 @@ const refOf = (r, S) => {                                                       
 const RENAMED = [["|명지대|", "|명지대(자연)|"], ["|명지대2캠|", "|명지대(인문)|"], ["|을지대|", "|을지대(대전)|"], ["|한국외대|", "|한국외대(글)|"], ["|웹툰학과(야)", "|웹툰학과"]];
 const newKey = (id, has) => has(id) ? id : RENAMED.map(([x, y]) => id.replace(x, y)).find(has);
 
-if (typeof module !== "undefined" && module.exports) { module.exports = { evalMin, makeConv, bandOf, expand, type28, nAlt, cutsOf, refOf, newKey, MIN_RE }; }
+/* 2026학년도 70%컷이 5등급제 1.00의 환산값(top, 환산표의 끝)보다 높은 등급인 줄. 어떤 성적을 입력해도 안쪽에 들지 않는다.
+   등급 기준이 다른 줄(sc)과 1.00으로 자리만 채운 줄(q 가 p)은 넣지 않는다 */
+const beyond = (r, top) => !r.sc && r.q !== "p" && r.g < top - 1e-9;
+
+if (typeof module !== "undefined" && module.exports) { module.exports = { evalMin, makeConv, bandOf, expand, type28, nAlt, cutsOf, refOf, newKey, beyond, MIN_RE }; }
 if (typeof document === "undefined") return;
 
 /* ════════════════ 화면 ════════════════ */
@@ -688,6 +693,9 @@ const HAKJONG13 = ["서울대", "연세대", "고려대", "성균관대", "서�
 const Q_NOTE = { d: "대학이 50%컷과 70%컷을 같은 값으로 공시했습니다. 모집인원이 적으면 두 값이 같아질 수 있습니다.", i: "원자료에서 50%컷이 70%컷보다 크게 표기되어 있습니다. 대학 공시자료를 확인해야 합니다.", p: "50%컷·70%컷이 모두 1.00입니다. 실제 공시값이 아닐 수 있습니다." };
 const KNAME = { g: "학생부교과", j: "학생부종합" };
 const ETC = "등급 기준이 다른 모집단위", ETC_NOTE = "2026학년도 70%컷이 일부 과목만 반영한 등급이어서 여유를 계산하지 않습니다. 전 과목을 기준으로 한 최근 값을 함께 표시합니다.";
+const TOP = CONV[0][1], OUT = "70%컷 밖";      /* 5등급제 1.00의 환산값: 환산할 수 있는 가장 높은 등급 */
+const OVER = `5등급제 1.00으로도 ${OUT}인 모집단위`, OVER_NOTE = `2026학년도 70%컷이 5등급제 1.00의 환산값(${fmt(TOP)})보다 높은 등급이어서 어떤 성적을 입력해도 70%컷 안쪽으로 계산되지 않습니다. 안쪽 건수와 구간에는 넣지 않고 참고 자료로만 표시합니다.`;
+const labOf = r => beyond(r, TOP) ? OUT : BLAB[bandOf(r._m)];
 const scOf = r => r.sc ? SC[r.sc - 1] : null;
 const cutTxt = (v, s, i) => fmt(v) + (v != null && s && s.off[i] ? "※" : "");      /* 기준이 다른 해의 값에는 ※ */
 const refTxt = r => { const f = refOf(r, SC); return `${f.y} ${f.lab} ${fmt(f.v)}`; };
@@ -738,10 +746,11 @@ if (!["list", "univ"].includes(st.view)) st.view = "list";
 if (!"gja".includes(st.kind)) st.kind = KIND0;
 if (!(st.grade >= 1 && st.grade <= 5)) st.grade = 3;
 
-let lk = null, cut = 0, loUp = 0, rows = [], etc = [], shown = 30, open = new Set(), dragging = false, listTimer = 0;
+let lk = null, cut = 0, loUp = 0, rows = [], over = [], etc = [], shown = 30, open = new Set(), dragging = false, listTimer = 0;
 
 const hay = r => r._h || (r._h = (r.u + " " + r.d + " " + r.e + " " + r.k + " " + r.r + " " + (r.s || "") + " " + (r.e28 || "") + " " + (r.s28 || (r.alts || []).map(a => a.s28 || "").join(" "))).toLowerCase());
 const csatOn = () => CSAT.some(([k]) => csat[k] >= 1);
+const atTop = () => lk && cut <= TOP + 1e-9;      /* 5등급제 1.00을 입력한 때: 더 오를 성적이 없다 */
 /* 입력한 예상 등급으로 본 충족 여부. 모집단위별 기준표만 있는 전형은 모든 기준을 충족(또는 모두 미충족)할 때만 판정한다. */
 function vOf(o) {
   if (!csatOn()) return null;
@@ -902,10 +911,10 @@ function pips(r) {
   return `<span class="pips" title="2024·2025·2026 70%컷 ${[r.h ? r.h[0] : null, r.h ? r.h[1] : null, r.g].map((v, i) => cutTxt(v, s, i)).join(" → ")}">${ys.map(v => `<i class="${v == null ? "na" : v >= cut - 1e-9 ? "in" : ""}"></i>`).join("")}</span>`;
 }
 function rowHtml(r, showU) {
-  const s = scOf(r), b = s ? "etc" : bandOf(r._m), isOpen = open.has(r.id), fav = favs.includes(r.id);
-  const cc = b === "up" || s ? "var(--muted)" : b === "near" ? "var(--gold-ink)" : `var(--${b})`;
+  const s = scOf(r), b = s ? "etc" : beyond(r, TOP) ? "over" : bandOf(r._m), isOpen = open.has(r.id), fav = favs.includes(r.id);
+  const cc = b === "up" || s ? "var(--muted)" : b === "over" ? "var(--alert)" : b === "near" ? "var(--gold-ink)" : `var(--${b})`;
   const mk = (s ? `<span class="mk b">${esc(s.lab)}</span>` : "") + (r.n > 0 && r.n <= 5 ? `<span class="mk">모집 ${r.n}명</span>` : "") + (r.q ? `<span class="mk q">컷 표기 주의</span>` : "") + (r.sp ? `<span class="mk">특별전형</span>` : "");
-  const mg = s ? refHtml(r) : b === "up" ? `<div class="mg">${sgn(r._m)}</div><div class="need">내신 ${fmt(need5(r.g))}이면 안쪽</div>` : `<div class="mg">${sgn(r._m)} ${BLAB[b]}</div>`;
+  const mg = s ? refHtml(r) : b === "up" ? `<div class="mg">${sgn(r._m)}</div><div class="need">내신 ${fmt(need5(r.g))}이면 안쪽</div>` : `<div class="mg">${sgn(r._m)} ${labOf(r)}</div>`;
   const pos = v => Math.max(2, Math.min(98, 32 + v / 1.5 * 68)).toFixed(1);
   const pp = pips(r), gz = `<div class="gz">${s ? "" : `<div class="gauge" aria-hidden="true">${r.g50 != null ? `<i class="c50" style="left:${pos(r.g50 - cut)}%" title="50%컷 ${fmt(r.g50)}"></i>` : ""}<i class="c70" style="left:${pos(r._m)}%" title="70%컷 ${fmt(r.g)}"></i><i class="me" title="나의 환산값 ${fmt(cut)}"></i></div>`}${mg}${pp}${pp ? `<span class="pl">24·25·26</span>` : ""}</div>`;
   return `<article class="row ${b}${isOpen ? " open" : ""}" style="--c:var(--${b});--cc:${cc}" data-id="${esc(r.id)}">`
@@ -993,13 +1002,13 @@ function render(listLater) {
   $("conv").textContent = lk ? fmt(cut) : "–";
   $("miniG").textContent = lk ? st.grade.toFixed(2) : "–"; $("miniC").textContent = lk ? fmt(cut) : "–";
   _terms = st.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const hist = new Array(80).fill(0), all = [], oth = [];
+  const hist = new Array(80).fill(0), all = [], oth = [], out = [];
   let gain = 0;
   for (const r of R) {
     if (!pass(r)) continue;
     if (r.sc) { oth.push(r); continue; }      /* 등급 기준이 다른 줄은 분포·여유·구간에 넣지 않고 목록 끝에 따로 둔다 */
     const bi = Math.floor((r.g - 1) * 10 + 1e-9); if (bi >= 0 && bi < 80) hist[bi]++; else if (bi === 80) hist[79]++;
-    if (!lk || r.g < loUp - 1e-9) continue;
+    if (!lk || r.g < loUp - 1e-9) { if (lk && beyond(r, TOP)) out.push(r); continue; }
     r._m = +(r.g - cut).toFixed(2);
     if (r.g < cut - 1e-9 && r._m >= 0) r._m = -0.01;
     if (r._m < 0 && g1 && r.g >= g1.avg - 1e-9) gain++;
@@ -1007,13 +1016,14 @@ function render(listLater) {
   }
   drawRule(hist);
   const bc = { up: 0, near: 0, fit: 0, safe: 0 }; all.forEach(r => bc[bandOf(r._m)]++);
+  if (atTop()) bc.up = out.length;      /* 1.00에서는 '성적이 오르면' 구간이 비므로 그 자리에서 70%컷 밖의 줄을 고르게 한다 */
   const inside = all.filter(r => r._m >= 0);
   const kl = st.kind === "g" ? "교과전형" : st.kind === "j" ? "종합전형" : "교과·종합전형";
   $("sum").innerHTML = lk ? `${kl} 70%컷 안쪽 <b>${inside.length.toLocaleString()}</b>개 모집단위 · <b>${new Set(inside.map(r => r.u)).size}</b>개 대학` : "내신을 입력하세요.";
   const gb = $("gainBtn"); gb.hidden = !(lk && gain && st.grade > 1.1);
   gb.textContent = `내신 0.1 오르면 +${gain.toLocaleString()}`; gb.setAttribute("aria-pressed", st.bands.length === 1 && st.bands[0] === "up");
   document.querySelectorAll("#kindSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === st.kind));
-  $("bands").innerHTML = BANDS.map(([id, lab, sub]) => `<button type="button" class="band ${id}${st.bands.length && !st.bands.includes(id) ? " dim" : ""}" style="--c:var(--${id})" aria-pressed="${st.bands.includes(id)}" data-band="${id}"><span>${lab}</span><b>${bc[id].toLocaleString()}</b><em>${sub}</em></button>`).join("");
+  $("bands").innerHTML = BANDS.map(b => atTop() && b[0] === "up" ? ["up", OUT, `70%컷 ${fmt(TOP)} 미만`] : b).map(([id, lab, sub]) => `<button type="button" class="band ${id}${st.bands.length && !st.bands.includes(id) ? " dim" : ""}" style="--c:var(--${id})" aria-pressed="${st.bands.includes(id)}" data-band="${id}"><span>${lab}</span><b>${bc[id].toLocaleString()}</b><em>${sub}</em></button>`).join("");
   /* 조건 칩의 건수: 그 조건만 뺀 나머지 조건으로 70%컷 안쪽을 센다 */
   const cnt = (ig, key) => { const m = new Map(); for (const r of R) if (lk && !r.sc && r.g >= cut - 1e-9 && pass(r, ig)) { const k = key(r); m.set(k, (m.get(k) || 0) + 1); } return m; };
   const ct = cnt("track", r => r.k), cr = cnt("region", r => REG_OF[r.r]);
@@ -1036,6 +1046,7 @@ function render(listLater) {
   $("act").innerHTML = act.map(([k, lab]) => `<button type="button" class="tag-x" data-rm="${esc(k)}">${esc(lab)}<svg class="ico"><use href="#i-x"/></svg></button>`).join("");
   $("condN").hidden = !act.length; $("condN").textContent = act.length;
   rows = sortRows(st.bands.length ? all.filter(r => st.bands.includes(bandOf(r._m))) : inside);
+  over = lk && (st.bands.includes("up") ? loUp <= TOP + 1e-9 : atTop() && !st.bands.length) ? sortRows(out.map(r => { r._m = +(r.g - cut).toFixed(2); return r; })) : [];      /* 성적이 오르는 범위가 1.00에 닿을 때만 따로 묶어 보인다 */
   etc = lk && !st.bands.length ? sortRows(oth.map(r => { const f = refOf(r, SC); r._m = f.v == null ? -99 : +(f.v - cut).toFixed(2); return r; })) : [];      /* 여기서 _m 은 차례를 정하는 데만 쓴다 */
   $("warnJ").hidden = st.kind === "g";
   clearTimeout(listTimer);
@@ -1044,27 +1055,28 @@ function render(listLater) {
 }
 function renderList() {
   const res = $("results"), pg = $("pager");
-  const nu = new Set(rows.map(r => r.u)).size;
+  const lst = rows.length || !st.bands.length ? rows : over, nu = new Set(lst.map(r => r.u)).size;      /* '70%컷 밖'만 고르면 그 줄을 센다 */
   /* 검색어나 지역으로 좁혔는데 등급 기준이 다른 줄이 첫 묶음 뒤로 밀리면 그 자리를 알린다 */
   const far = lk && st.view === "list" && etc.length && rows.length >= 30 && (st.q || st.regions.length);
   $("rmeta").classList.toggle("far", !!far);
-  $("rmeta").innerHTML = lk ? `<span><b>${rows.length.toLocaleString()}</b>개 · 대학 <b>${nu}</b>곳</span>${far ? `<em>${ETC} ${etc.length}개는 목록 끝에 표시</em>` : ""}` : "";
+  $("rmeta").innerHTML = lk ? `<span><b>${lst.length.toLocaleString()}</b>개 · 대학 <b>${nu}</b>곳</span>${far ? `<em>${ETC} ${etc.length}개는 목록 끝에 표시</em>` : ""}` : "";
   if (!lk) { res.innerHTML = `<div class="list"><div class="empty">5등급제 내신 평균을 입력하세요.</div></div>`; pg.innerHTML = ""; return; }
-  if (!rows.length && !etc.length) { res.innerHTML = `<div class="list"><div class="empty">조건에 맞는 모집단위가 없습니다. 조건을 줄이거나 ‘성적이 오르면’ 구간을 선택해 보세요.</div></div>`; pg.innerHTML = ""; return; }
+  if (!rows.length && !over.length && !etc.length) { res.innerHTML = `<div class="list"><div class="empty">조건에 맞는 모집단위가 없습니다. ${atTop() ? "조건을 줄여 보세요." : "조건을 줄이거나 ‘성적이 오르면’ 구간을 선택해 보세요."}</div></div>`; pg.innerHTML = ""; return; }
   const HD = t => `<div class="hd"><span>모집단위 · 2026 전형</span><span>70%컷</span><span>${t} · 3개년</span><span>2028 전형 정보</span><span></span></div>`;
   if (st.view === "univ") {
-    const g = new Map(); rows.concat(etc).forEach(r => { if (!g.has(r.u)) g.set(r.u, [[], []]); g.get(r.u)[r.sc ? 1 : 0].push(r); });      /* [여유를 계산한 줄, 등급 기준이 다른 줄] */
+    const g = new Map(); rows.concat(over, etc).forEach(r => { if (!g.has(r.u)) g.set(r.u, [[], [], []]); g.get(r.u)[r.sc ? 2 : beyond(r, TOP) ? 1 : 0].push(r); });      /* [구간에 드는 줄, 1.00의 환산값으로도 70%컷 밖인 줄, 등급 기준이 다른 줄] */
     let arr = [...g.entries()];
-    if (st.sort === "univ") arr.sort((a, b) => a[0].localeCompare(b[0], "ko")); else arr.sort((a, b) => b[1][0].length - a[1][0].length || a[0].localeCompare(b[0], "ko"));
+    if (st.sort === "univ") arr.sort((a, b) => a[0].localeCompare(b[0], "ko")); else arr.sort((a, b) => b[1][0].length - a[1][0].length || (rows.length ? 0 : b[1][1].length - a[1][1].length) || a[0].localeCompare(b[0], "ko"));
     const lim = Math.max(4, Math.ceil(shown / 6));
-    res.innerHTML = arr.slice(0, lim).map(([u, [rs, es]]) => { const c = { up: 0, near: 0, fit: 0, safe: 0 }; rs.forEach(r => c[bandOf(r._m)]++);
-      return `<section class="list ug"><div class="ug-h"><h3>${esc(u)}</h3><span class="rg">${esc((rs[0] || es[0]).r)}</span><span class="cn">${BANDS.filter(b => c[b[0]]).map(b => `<i>${b[1]} <b>${c[b[0]]}</b></i>`).join("")}${es.length ? `<i>기준 다름 <b>${es.length}</b></i>` : ""}</span></div>${rs.map(r => rowHtml(r, false)).join("")}${es.length ? `<p class="etc-h"><b>${ETC}</b> ${ETC_NOTE}</p>${es.map(r => rowHtml(r, false)).join("")}` : ""}</section>`; }).join("");
+    res.innerHTML = arr.slice(0, lim).map(([u, [rs, os, es]]) => { const c = { up: 0, near: 0, fit: 0, safe: 0 }; rs.forEach(r => c[bandOf(r._m)]++);
+      return `<section class="list ug"><div class="ug-h"><h3>${esc(u)}</h3><span class="rg">${esc((rs[0] || os[0] || es[0]).r)}</span><span class="cn">${BANDS.filter(b => c[b[0]]).map(b => `<i>${b[1]} <b>${c[b[0]]}</b></i>`).join("")}${os.length ? `<i>${OUT} <b>${os.length}</b></i>` : ""}${es.length ? `<i>기준 다름 <b>${es.length}</b></i>` : ""}</span></div>${rs.map(r => rowHtml(r, false)).join("")}${os.length ? `<p class="etc-h"><b>${OVER}</b></p>${os.map(r => rowHtml(r, false)).join("")}` : ""}${es.length ? `<p class="etc-h"><b>${ETC}</b> ${ETC_NOTE}</p>${es.map(r => rowHtml(r, false)).join("")}` : ""}</section>`; }).join("");
     pg.innerHTML = arr.length > lim ? `<button type="button" class="btn" id="more">대학 더 보기 (${lim} / ${arr.length}곳)</button>` : "";
   } else {
-    const es = etc.slice(0, Math.max(0, shown - rows.length)), tot = rows.length + (shown < rows.length ? 0 : etc.length);
+    const os = over.slice(0, Math.max(0, shown - rows.length)), es = etc.slice(0, Math.max(0, shown - rows.length - over.length)), tot = rows.length + (shown < rows.length ? 0 : over.length + etc.length);
     res.innerHTML = (rows.length ? `<div class="list">${HD("여유")}${rows.slice(0, shown).map(r => rowHtml(r, true)).join("")}</div>` : "")
+      + (os.length ? `<section class="list over"><p class="etc-h"><b>${OVER} ${over.length}개</b> ${OVER_NOTE}</p>${HD("여유")}${os.map(r => rowHtml(r, true)).join("")}</section>` : "")
       + (es.length ? `<section class="list etc"><p class="etc-h"><b>${ETC} ${etc.length}개</b> ${ETC_NOTE}</p>${HD("참고 값")}${es.map(r => rowHtml(r, true)).join("")}</section>` : "");
-    pg.innerHTML = rows.length + etc.length > shown ? `<button type="button" class="btn" id="more">더 보기 (${shown.toLocaleString()} / ${tot.toLocaleString()})</button>` : "";
+    pg.innerHTML = rows.length + over.length + etc.length > shown ? `<button type="button" class="btn" id="more">더 보기 (${shown.toLocaleString()} / ${tot.toLocaleString()})</button>` : "";
   }
   if (io && $("more")) io.observe($("more"));
 }
@@ -1175,16 +1187,16 @@ const uniq = a => [...new Set(a)].join(" / ");
 const y28plain = r => linked(r) ? [r.e28 || r.e, r.s28 || r.d, r.n28 != null ? r.n28 : n28Txt(r), r.m28 || "", minPlain(r)] : r.alts ? [...[r.alts.map(x => x.e), r.alts.map(x => x.s28 || r.d)].map(r.alts.some(x => x.p) ? a => a.join(" / ") : uniq), r.alts.map(x => x.n28 != null ? x.n28 : n28Txt(x)).join(" / "), "", ""] : ["", "", "", "", ""];
 $("copyBtn").onclick = () => {
   if (!lk) return;
-  const all = rows.concat(etc);
-  const L = all.slice(0, 100).map((r, i) => `${i + 1}. ${r.u} | ${r.d} | ${r.e} | 70%컷 ${fmt(r.g)}${r.sc ? `(${scOf(r).lab}) | ${refTxt(r)}` : ` | 여유 ${sgn(r._m)} (${BLAB[bandOf(r._m)]})`} | 경쟁률 ${r.c != null ? num(r.c) + ":1" : "–"}` + (linked(r) ? ` | 2028 ${r.tf ? r.e28 + " " : ""}${r.s28 ? r.s28 + " " : ""}모집 ${n28Txt(r)} · 수능최저 ${minPlain(r)}` : ""));
+  const all = rows.concat(over, etc);
+  const L = all.slice(0, 100).map((r, i) => `${i + 1}. ${r.u} | ${r.d} | ${r.e} | 70%컷 ${fmt(r.g)}${r.sc ? `(${scOf(r).lab}) | ${refTxt(r)}` : ` | 여유 ${sgn(r._m)} (${labOf(r)})`} | 경쟁률 ${r.c != null ? num(r.c) + ":1" : "–"}` + (linked(r) ? ` | 2028 ${r.tf ? r.e28 + " " : ""}${r.s28 ? r.s28 + " " : ""}모집 ${n28Txt(r)} · 수능최저 ${minPlain(r)}` : ""));
   copy([`2026 수시 70%컷 비교 (2028 대입 대비)`, `5등급제 내신 ${st.grade.toFixed(2)} → 9등급제 환산 ${fmt(cut)}`, `표시: ${L.length}개 (전체 ${all.length}개)`, "", ...L, "", "※ 상담 참고용. 2028 정보는 시행계획 기준이며 모집요강에서 변경될 수 있음", "자료: 2026 어디가 입시결과 · 2028학년도 대학입학전형 시행계획 · 환산: 대진대 연구자료"].join("\n"), "목록을 복사했습니다");
   $("menu").classList.remove("open");
 };
 $("csvBtn").onclick = () => {
   if (!lk) return;
-  const H = ["전형유형", "대학", "지역", "계열", "2026 전형", "모집단위", "2026 모집인원", "경쟁률", "추가합격", "50%컷", "70%컷", "2025 70%컷", "2024 70%컷", "나의 환산값", "여유", "구간", "2028 전형", "2028 모집단위", "2028 모집인원", "2028 전형방법", "2028 수능최저", "비고"], all = rows.concat(etc);
+  const H = ["전형유형", "대학", "지역", "계열", "2026 전형", "모집단위", "2026 모집인원", "경쟁률", "추가합격", "50%컷", "70%컷", "2025 70%컷", "2024 70%컷", "나의 환산값", "여유", "구간", "2028 전형", "2028 모집단위", "2028 모집인원", "2028 전형방법", "2028 수능최저", "비고"], all = rows.concat(over, etc);
   const q = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const L = [H.join(",")].concat(all.map(r => [r.t === "g" ? "교과" : "종합", r.u, r.r, r.k, r.e, r.d, r.n, r.c, r.a, r.g50, r.g, r.h ? r.h[1] : "", r.h ? r.h[0] : "", cut, r.sc ? "" : r._m, r.sc ? "" : BLAB[bandOf(r._m)]].concat(y28plain(r), r.sc ? `70%컷은 ${scOf(r).lab}(여유를 계산하지 않음) · ${refTxt(r)}` : "").map(q).join(",")));
+  const L = [H.join(",")].concat(all.map(r => [r.t === "g" ? "교과" : "종합", r.u, r.r, r.k, r.e, r.d, r.n, r.c, r.a, r.g50, r.g, r.h ? r.h[1] : "", r.h ? r.h[0] : "", cut, r.sc ? "" : r._m, r.sc ? "" : labOf(r)].concat(y28plain(r), r.sc ? `70%컷은 ${scOf(r).lab}(여유를 계산하지 않음) · ${refTxt(r)}` : "").map(q).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + L.join("\r\n")], { type: "text/csv;charset=utf-8" })); a.download = `70컷_${st.grade.toFixed(2)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(`${all.length.toLocaleString()}개 모집단위를 저장했습니다`); $("menu").classList.remove("open");
 };
