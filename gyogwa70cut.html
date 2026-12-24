@@ -231,10 +231,10 @@ a{color:inherit}
 .ok{color:#17695a;font-weight:700}.no{color:var(--alert);font-weight:700}.edge{color:var(--gold-ink);font-weight:700}
 .y28 .f.x{color:var(--muted);font-weight:500}
 .altlab{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--ink)}
+.altwhy{margin:2px 0 6px;font-size:12px;color:var(--muted);line-height:1.5}
 .alt{list-style:none;margin:4px 0 0;padding:0}
 .alt li{padding:8px 0;border-top:1px dashed var(--line-2)}
 .alt li>b{font-size:13.5px;color:var(--ink)}
-.alt li>small{font-size:11.5px;color:var(--faint)}
 .alt .y28{margin-top:2px}
 .alt .y28 .fs{flex-direction:row;flex-wrap:wrap;gap:0 12px}
 .mk{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;border-radius:4px;background:var(--tile-2);color:var(--muted);margin-left:5px;vertical-align:1px;white-space:nowrap}
@@ -487,7 +487,7 @@ footer .draft{display:inline-block;margin-bottom:8px;padding:1px 9px;border:1px 
 
 <footer><div class="wrap">
   <p>제작 <b>충청남도교육청진로융합교육원</b> 교육연구사 <b>정재연</b></p>
-  <p>자료 2026 어디가 수시 입시결과(2026. 6. 11.), 2024·2025 입시결과 · 2028학년도 대학입학전형 시행계획(한국대학교육협의회 주요사항, 2026. 10. 20. 기준) · 5등급→9등급 환산은 대진대 연구자료 환산표</p>
+  <p>자료 2026 어디가 수시 입시결과(2026. 12. 23. 공시 기준), 2024·2025 입시결과 · 2028학년도 대학입학전형 시행계획(한국대학교육협의회 주요사항, 2026. 10. 20. 기준) · 5등급→9등급 환산은 대진대 연구자료 환산표</p>
 </div></footer>
 
 <button class="favbar" id="favBar" type="button"><span>지원 후보 <b id="favBarN">0</b></span><span class="go2">보기</span></button>
@@ -501,7 +501,7 @@ footer .draft{display:inline-block;margin-bottom:8px;padding:1px 9px;border:1px 
 <div class="print" id="print" aria-hidden="true"></div>
 
 <script>window.CUT70_KIND="g";</script>
-<script src="cut70-data.js?v=f74e938422"></script>
+<script src="cut70-data.js?v=f4fde6f646"></script>
 <script>
 (function (root) {
 "use strict";
@@ -631,13 +631,24 @@ function expand(X) {
     if (w[16] != null && w[16] >= 0) r.e28 = T.E8[w[16]];
     if (w[17] != null && w[17] >= 0) r.n28 = w[17];
     inf(r, w[18]);
-    if (w[19]) r.alts = w[19].map(a => { const o = { e: T.E8[a[0]] }; if (a[1] >= 0) o.n28 = a[1]; inf(o, a[2]); if (a[3]) o.c = a[3]; return o; });
+    if (w[19]) r.alts = w[19].map(a => { const o = { e: T.E8[a[0]] }; if (a[1] >= 0) o.n28 = a[1]; inf(o, a[2]); if (a.length > 3) o.s28 = T.D8[a[3]]; if (a.length > 4) o.p = 1; return o; });
     if (w[20]) r.u28 = w[20];
     if (w[21]) { r.sc = w[21][0]; if (w[21].length > 1) r.av = w[21].slice(1); }
+    if (w[22]) r.t28 = w[22];
+    if (w[23] != null && w[23] >= 0) r.s28 = T.D8[w[23]];
+    const g = w[24] || 0; if (g & 1) r.g28 = 1; if (g & 2) r.tf = 1; if (g & 4) r.altt = r.t === "g" ? "j" : "g"; if (g & 8) r.ld = 1; if (g & 16) r.pt = 1;
+    if (w[25]) r.mg28 = w[25];
     return r;
   });
   return { conv: X.conv, recs, links: X.links, mts: X.mts, scales: X.scales, meta: X.meta };
 }
+
+/* 2028 정보를 가리키는 칸: s28 바뀐 모집단위 이름(g28 이면 공시의 이름만 다름) · tf 유형(교과 ↔ 종합)이 바뀐 전형 · mg28 합쳐진 모집단위 [[이름, 2026 인원]]
+   alts 는 이 모집단위를 선발하는 2028 전형들. altt 면 다른 유형의 전형, pt 면 이 전형에서 구분하여 선발하는 모집단위들, ld 면 지역의사선발로 전환한 모집단위.
+   목록의 한 칸에 p 가 있으면 그 전형에서 모집단위를 나누어 선발하는 곳이라 나뉜 이름(s28)마다 한 칸이다 */
+const type28 = r => r.tf || r.altt ? (r.t === "g" ? "j" : "g") : r.t;
+/* 목록의 전형 수: 모집단위를 나누어 선발하는 전형은 한 번만 센다 */
+const nAlt = r => r.alts.filter((x, i) => !x.p || r.alts.findIndex(y => y.p && y.e === x.e) === i).length;
 
 /* 등급 기준이 다른 전형: 일부 과목만 반영한 등급을 공시해 내신 평균과 견줄 수 없다(scales.json).
    r.sc 는 기준표 S 의 번호(1부터), S[n].off 는 2024·2025·2026 가운데 기준이 다른 해, r.av 는 대학이 발표한 2025·2026 전 과목 평균 */
@@ -648,7 +659,11 @@ const refOf = (r, S) => {                                                       
   return { y: 2024 + i, lab: "70%컷", v: c[i] };
 };
 
-if (typeof module !== "undefined" && module.exports) { module.exports = { evalMin, makeConv, bandOf, expand, cutsOf, refOf, MIN_RE }; }
+/* 지원 후보로 담아 둔 줄의 열쇠(유형|대학|전형|모집단위): 이름을 바로잡은 대학과 모집단위는 예전 열쇠를 새 열쇠로 바꾼다 */
+const RENAMED = [["|명지대|", "|명지대(자연)|"], ["|명지대2캠|", "|명지대(인문)|"], ["|을지대|", "|을지대(대전)|"], ["|한국외대|", "|한국외대(글)|"], ["|웹툰학과(야)", "|웹툰학과"]];
+const newKey = (id, has) => has(id) ? id : RENAMED.map(([x, y]) => id.replace(x, y)).find(has);
+
+if (typeof module !== "undefined" && module.exports) { module.exports = { evalMin, makeConv, bandOf, expand, type28, nAlt, cutsOf, refOf, newKey, MIN_RE }; }
 if (typeof document === "undefined") return;
 
 /* ════════════════ 화면 ════════════════ */
@@ -690,7 +705,8 @@ const save = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v));
 /* 주소에 조건이 담겨 있으면(공유받은 링크) 그 조건대로 연다. 없을 때만 이 기기에 저장된 조건을 쓴다. */
 const hasUrlState = /[?&](g|k|track|region|q|min|iv|band|type|up|sort|view)=/.test(location.search);
 if (!hasUrlState) Object.assign(st, load("state." + KIND0, {}));
-let favs = load("favs", []).filter(id => byId.has(id));
+const keepFavs = a => [...new Set(a.map(id => newKey(id, k => byId.has(k))).filter(Boolean))];
+let favs = keepFavs(load("favs", []));
 let csat = load("csat", {});
 (function () {
   const p = new URLSearchParams(location.search);
@@ -724,7 +740,7 @@ if (!(st.grade >= 1 && st.grade <= 5)) st.grade = 3;
 
 let lk = null, cut = 0, loUp = 0, rows = [], etc = [], shown = 30, open = new Set(), dragging = false, listTimer = 0;
 
-const hay = r => r._h || (r._h = (r.u + " " + r.d + " " + r.e + " " + r.k + " " + r.r + " " + (r.s || "") + " " + (r.e28 || "")).toLowerCase());
+const hay = r => r._h || (r._h = (r.u + " " + r.d + " " + r.e + " " + r.k + " " + r.r + " " + (r.s || "") + " " + (r.e28 || "") + " " + (r.s28 || (r.alts || []).map(a => a.s28 || "").join(" "))).toLowerCase());
 const csatOn = () => CSAT.some(([k]) => csat[k] >= 1);
 /* 입력한 예상 등급으로 본 충족 여부. 모집단위별 기준표만 있는 전형은 모든 기준을 충족(또는 모두 미충족)할 때만 판정한다. */
 function vOf(o) {
@@ -851,11 +867,15 @@ const AREA = { 국: "국어", 수: "수학", 영: "영어", 탐: "탐구", 사: 
 const poolText = cs => cs.pool ? "반영 영역 " + cs.pool.split("").map(c => AREA[c] || c).join("·") + (cs.soc === "과학" && cs.pool.includes("탐") ? " (탐구는 과학)" : cs.soc === "사회" && cs.pool.includes("탐") ? " (탐구는 사회)" : "") : "";
 const V_LAB = { ok: ["ok", "충족"], no: ["no", "미충족"], edge: ["edge", "경계"] };
 const shortName = e => e.replace(/^\[?학생부(교과|종합)\]?[\(\[:]?/, "").replace(/[\)\]]$/, "") || e;
-const shortMethod = o => /→/.test(o.m28) ? (o.iv === 1 ? "단계별 · 면접" : "단계별 전형") : (/[,\/]/.test(o.m28) || o.m28.length > 18) ? "모집단위별 방법" : o.m28;
+/* 전형방법의 짧은 표시. "교과100(5), 1단계80+서류20"처럼 쉼표로 이은 글도 단계별 전형이다(괄호 속은 1단계 선발 배수) */
+const shortMethod = o => /→|\(\d+\),/.test(o.m28) ? (o.iv === 1 ? "단계별 · 면접" : "단계별 전형") : /[,\/]/.test(o.m28) ? "모집단위별 방법" : o.m28;
+/* 2028 모집인원. 모집단위마다 인원을 정하지 않고 전형 전체 인원만 적은 정원외 전형(t28)은 그 인원을 적는다 */
+const n28Txt = o => o.n28 != null ? o.n28 + "명" : o.t28 ? "전형 전체 " + o.t28 + "명" : "";
 /* 2028 정보 한 묶음(모집인원 · 전형방법 · 수능최저)을 짧은 조각들로. base 는 2026과 인원을 비교할 때만 준다. */
 function facts(o, base) {
   const f = [];
-  if (o.n28 != null) { const d = base && base.n ? o.n28 - base.n : 0; f.push(`<span class="f"><i>모집</i> ${o.n28}명${d ? ` <em class="dv ${d > 0 ? "up" : "dn"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</em>` : ""}</span>`); }
+  if (o.n28 != null) { const d = base && base.n && !base.mg28 ? o.n28 - base.n : 0; f.push(`<span class="f"><i>모집</i> ${o.n28}명${d ? ` <em class="dv ${d > 0 ? "up" : "dn"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</em>` : ""}</span>`); }
+  else if (o.t28) f.push(`<span class="f"><i>모집</i> ${n28Txt(o)}</span>`);
   if (o.m28) f.push(`<span class="f">${esc(shortMethod(o))}</span>`);
   const v = V_LAB[vOf(o)], vh = v ? ` <b class="${v[0]}">${v[1]}</b>` : "";
   if (o.min === "none") f.push(`<span class="f"><i>수능최저</i> 없음</span>`);
@@ -867,10 +887,12 @@ function y28(r) {
   let inner = "";
   if (linked(r)) {
     const f = facts(r, r);
-    if (r.L === "r" && r.e28) f.unshift(`<span class="f w"><i>전형명</i> ${esc(shortName(r.e28))}</span>`);
+    if (r.s28) f.unshift(`<span class="f w"><i>모집단위명</i> ${esc(r.s28)}</span>`);
+    if (r.L === "r" && r.e28) f.unshift(`<span class="f w"><i>${r.tf ? "유형 변경" : "전형명"}</i> ${esc(r.tf ? r.e28 : shortName(r.e28))}</span>`);
     inner = f.join("");
-  } else if (r.alts) inner = `<span class="f x">${r.L === "c" ? "이 전형의 2028 모집단위에 없음" : "전형명 다름"}</span><span class="f x">2028 선발 전형 ${r.alts.length}개</span>`;
-  else if (r.L === "c") inner = `<span class="f w x">같은 이름의 모집단위 없음</span>`;
+  } else if (r.pt) inner = `<span class="f x">모집단위 ${r.alts.length}개로 구분 선발</span>`;
+  else if (r.alts) inner = `<span class="f x">${r.L === "c" ? "이 전형에 같은 이름의 모집단위 없음" : r.ld ? "지역의사선발로 전환" : r.altt ? "같은 이름의 전형 없음" : "전형명 다름"}</span><span class="f x">2028 ${r.altt ? KNAME[r.altt] + " " : ""}선발 전형 ${nAlt(r)}개</span>`;
+  else if (r.L === "c") inner = `<span class="f w x">이 전형에 같은 이름의 모집단위 없음</span>`;
   else if (!r.sp) inner = `<span class="f w x">같은 이름의 전형 없음</span>`;
   return inner ? `<div class="y28"><span class="yl">2028</span><span class="fs">${inner}</span></div>` : "";
 }
@@ -928,26 +950,29 @@ function detHtml(r) {
     + `</tbody></table>${spark(r)}${s ? `<p class="qnote s">${esc(s.note)}</p>` : ""}${r.q ? `<p class="qnote">${Q_NOTE[r.q]}</p>` : ""}</div>`;
   let t2 = `<div class="blk"><h4>2028 전형 <small>시행계획 기준</small></h4>`;
   if (linked(r)) {
-    const d = r.n28 != null && r.n ? r.n28 - r.n : null;
-    t2 += `<dl class="dl"><dt>전형</dt><dd>${esc(r.e28 || r.e)}<small>${r.L === "r" ? `2026 ${esc(r.e)}에서 이름 변경` : "2026과 같은 이름"}${r.u28 ? ` · ${esc(r.u28)}` : ""}</small></dd>`
-      + `<dt>모집인원</dt><dd>${r.n28}명<small>2026 ${num(r.n)}명${d ? ` → ${d > 0 ? "+" : "−"}${Math.abs(d)}명` : d === 0 ? " · 변동 없음" : ""}</small></dd>`
+    const d = r.n28 != null && r.n && !r.mg28 ? r.n28 - r.n : null;
+    t2 += `<dl class="dl"><dt>전형</dt><dd>${esc(r.e28 || r.e)}<small>${r.L === "r" ? `2026 ${esc(r.e)}에서 ${r.tf ? "유형" : "이름"} 변경` : "2026과 같은 이름"}${r.u28 ? ` · ${esc(r.u28)}` : ""}</small></dd>`
+      + (r.s28 ? `<dt>모집단위</dt><dd>${esc(r.s28)}<small>${r.g28 ? `2026 입시결과 공시의 이름은 ${esc(r.d)}` : `2026 ${esc(r.d)}에서 이름 변경`}</small></dd>` : "")
+      + `<dt>모집인원</dt><dd>${n28Txt(r)}${r.mg28 ? `<small>2026학년도에는 ${[[r.d, r.n]].concat(r.mg28).map(([k, v]) => `${esc(k)} ${v}명`).join(", ")}으로 구분하여 선발</small>` : r.n != null ? `<small>2026 ${num(r.n)}명${d ? ` → ${d > 0 ? "+" : "−"}${Math.abs(d)}명` : d === 0 ? " · 변동 없음" : ""}</small>` : ""}</dd>`
       + (r.m28 ? `<dt>전형방법</dt><dd>${esc(r.m28)}</dd>` : "")
       + `<dt>수능최저</dt><dd>${minFullHtml(r)}</dd>`
       + (r.sub ? `<dt>반영 교과</dt><dd>${esc(r.sub)}${r.ind ? `<small>활용지표 ${esc(r.ind)}</small>` : ""}</dd>` : "")
       + `</dl>`;
   } else {
+    const nm = r.alts && !r.pt && (r.alts.find(x => !x.p) || {}).s28, nmHtml = nm ? `<dt>모집단위</dt><dd>${esc(nm)}<small>2026 입시결과 공시의 이름은 ${esc(r.d)}</small></dd>` : "";      /* 목록의 전형들이 쓰는 2028 모집단위 이름(전형마다 다르지 않다. test_min.js 에서 확인) */
     t2 += `<dl class="dl">` + (r.L === "c"
-      ? `<dt>전형</dt><dd>${esc(r.e28 || r.e)}<small>2026과 같은 이름${r.u28 ? ` · ${esc(r.u28)}` : ""}</small></dd><dt>모집인원</dt><dd><small style="margin:0">이 전형의 2028 모집단위에 같은 이름이 없습니다.</small></dd>`
-      : `<dt>전형</dt><dd><small style="margin:0">2028학년도 시행계획에 같은 이름의 전형이 없습니다.${r.u28 ? ` 2028학년도 시행계획에는 ${esc(r.u28)}로 실려 있습니다.` : ""}</small></dd>`) + `</dl>`;
+      ? `<dt>전형</dt><dd>${esc(r.e28 || r.e)}<small>${r.e28 ? `2026 ${esc(r.e)}에서 이름 변경` : "2026과 같은 이름"}${r.u28 ? ` · ${esc(r.u28)}` : ""}</small></dd>${nmHtml}<dt>${r.pt ? "모집단위" : "모집인원"}</dt><dd><small style="margin:0">${r.pt ? "2028학년도에는 모집단위를 아래와 같이 구분하여 선발합니다." : "이 전형의 2028 모집단위에 같은 이름이 없습니다."}</small></dd>`
+      : `<dt>전형</dt><dd><small style="margin:0">2028학년도 시행계획에 같은 이름의 ${KNAME[r.t]}전형이 없습니다.${r.u28 ? ` 2028학년도 시행계획에는 ${esc(r.u28)}로 실려 있습니다.` : ""}</small></dd>${nmHtml}`) + `</dl>`;
     t2 += r.alts
-      ? `<p class="altlab">같은 이름의 모집단위를 선발하는 2028 ${KNAME[r.t]}전형</p><ul class="alt">${r.alts.map(x => `<li><b>${esc(x.e)}</b>${x.c ? ` <small>${esc(x.c)}캠퍼스</small>` : ""}<div class="y28"><span class="fs">${facts(x).join("")}</span></div></li>`).join("")}</ul>`
-      : `<p class="src">같은 이름의 모집단위를 선발하는 2028 ${KNAME[r.t]}전형이 없습니다. 전형과 모집단위의 변경 사항은 모집요강에서 확인해야 합니다.</p>`;
+      ? `<p class="altlab">${r.pt ? "이 전형의 2028 모집단위" : r.ld ? "지역의사선발로 전환하여 선발하는 2028 전형" : `이 모집단위를 선발하는 2028 ${KNAME[type28(r)]}전형`}</p>${r.altt ? `<p class="altwhy">특별전형을 제외하면 2028 ${KNAME[r.t]}전형에는 같은 이름의 모집단위가 없습니다.</p>` : ""}<ul class="alt">${r.alts.map(x => `<li><b>${esc(r.pt ? x.s28 : x.e)}</b><div class="y28"><span class="fs">${x.p ? `<span class="f w"><i>모집단위</i> ${esc(x.s28)}</span>` : ""}${facts(x).join("")}</span></div></li>`).join("")}</ul>`
+      : `<p class="src">농어촌학생·지역의사선발 등 특별전형을 제외하면 같은 이름의 모집단위를 선발하는 2028 학생부교과·학생부종합전형이 없습니다. 전형과 모집단위의 변경 사항은 모집요강에서 확인해야 합니다.</p>`;
   }
   t2 += `<p class="src">2027년 5월 수시 모집요강에서 변경될 수 있습니다.</p></div>`;
-  const L = LINKS[r.u] || {}, bu = r.u.replace(/[\(\[].*$/, "").replace(/\d캠$/, ""), go = [];
+  const L = LINKS[r.u] || {}, bu = (r.u28 ? r.u28.replace(/학교 .*$/, "") : r.u).replace(/[\(\[].*$/, "").replace(/\d캠$/, ""), go = [];      /* u28: 2028학년도에 합친 대학의 이름. 2028 자료에는 그 이름(강원대)으로 실려 있다 */
   const li = (href, lab, sub) => `<li><a href="${esc(href)}" target="_blank" rel="noopener"><span>${lab}${sub ? ` <small>${sub}</small>` : ""}</span><svg class="ico"><use href="#i-out"/></svg></a></li>`;
-  if (r.t === "g") { go.push(li(SITE + "2028gyogwa.html?q=" + encodeURIComponent(bu), "2028 교과 반영방법", esc(bu))); go.push(li(SITE + "2028gyogwa-calc.html", "2028 교과 환산점수 산출")); }
-  if (r.t === "j" && HAKJONG13.includes(bu)) go.push(li(SITE + "hakjong2028.html#" + encodeURIComponent(bu), "2028 학생부종합전형 안내", esc(bu)));
+  const ks = r.t + type28(r);      /* 유형이 바뀐 곳은 두 유형의 자료를 함께 안내한다 */
+  if (ks.includes("g")) { go.push(li(SITE + "2028gyogwa.html?q=" + encodeURIComponent(bu), "2028 교과 반영방법", esc(bu))); go.push(li(SITE + "2028gyogwa-calc.html", "2028 교과 환산점수 산출")); }
+  if (ks.includes("j") && HAKJONG13.includes(bu)) go.push(li(SITE + "hakjong2028.html#" + encodeURIComponent(bu), "2028 학생부종합전형 안내", esc(bu)));
   if (r.min !== "none" || r.mt != null) go.push(li(SITE + "2028castrow.html?q=" + encodeURIComponent(bu), "2028 수능최저 빠른보기", esc(bu)));
   const ad = L["adiga_" + r.t]; if (ad) go.push(li(ad, "어디가 결과공개"));
   if (L.result) go.push(li(L.result, "대학 입결발표"));
@@ -1087,11 +1112,11 @@ function closeAll() { $("favModal").classList.remove("open"); $("cond").classLis
 const minPlain = o => o.min === "none" ? "없음" : o.min === "has" ? minText(o.cs.raw, true, o.cs.inq) : o.min === "var" ? "있음(모집단위별 기준)" : "–";
 function printFavs() {
   const fr = favRows(); if (!fr.length) return;
-  const y28p = r => linked(r) ? `<td class="n">${r.n28 != null ? r.n28 + "명" : "–"}</td><td>${esc(r.m28 || "–")}</td><td>${esc(minPlain(r))}</td>`
-    : r.alts ? `<td colspan="3">${r.alts.map(x => `${esc(shortName(x.e))}: ${x.n28 != null ? x.n28 + "명" : ""}${x.m28 ? " · " + esc(shortMethod(x)) : ""} · 수능최저 ${esc(minPlain(x))}`).join("<br>")}</td>`
-    : `<td colspan="3">2028 시행계획에 같은 이름의 ${r.L === "c" ? "모집단위" : "전형"} 없음</td>`;
+  const y28p = r => linked(r) ? `<td class="n">${n28Txt(r) || "–"}</td><td>${esc(r.m28 || "–")}</td><td>${esc(minPlain(r))}</td>`
+    : r.alts ? `<td colspan="3">${r.altt ? `2028 ${KNAME[r.altt]}전형으로 선발<br>` : ""}${r.alts.map(x => `${esc(r.pt ? x.s28 : shortName(x.e) + (x.s28 ? ` ${x.s28}` : ""))}: ${n28Txt(x)}${x.m28 ? " · " + esc(shortMethod(x)) : ""} · 수능최저 ${esc(minPlain(x))}`).join("<br>")}</td>`
+    : `<td colspan="3">2028 시행계획${r.L === "c" ? "의 이 전형에 같은 이름의 모집단위" : "에 같은 이름의 전형"} 없음</td>`;
   $("print").innerHTML = `<h1>수시 지원 후보</h1><p class="p-sub">5등급제 내신 평균 ${st.grade.toFixed(2)} → 9등급제 환산 ${fmt(cut)} · 2026 어디가 수시 입시결과 70%컷 기준</p><table><thead><tr><th>#</th><th>대학 · 모집단위 · 2026 전형</th><th>70%컷<br>(24→25→26)</th><th>여유</th><th>경쟁률</th><th>2028 모집</th><th>2028 전형방법</th><th>2028 수능최저</th></tr></thead><tbody>`
-    + fr.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(r.u)}</b> ${esc(r.d)}<br>${esc(r.e)}${r.e28 && r.L === "r" ? `<br>→ 2028 ${esc(r.e28)}` : ""}</td><td class="n">${[r.h ? r.h[0] : null, r.h ? r.h[1] : null, r.g].map((v, i) => cutTxt(v, scOf(r), i)).join(" → ")}</td><td class="n">${r.sc ? `–<br>${refTxt(r)}` : `${sgn(r._m)}<br>${r._m < 0 ? "70%컷 밖" : BLAB[bandOf(r._m)]}`}</td><td class="n">${num(r.c)}</td>${y28p(r)}</tr>`).join("")
+    + fr.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${esc(r.u)}</b> ${esc(r.d)}<br>${esc(r.e)}${r.e28 && r.L === "r" ? `<br>→ 2028 ${esc(r.e28)}` : ""}${r.s28 ? `<br>→ 2028 모집단위 ${esc(r.s28)}` : ""}</td><td class="n">${[r.h ? r.h[0] : null, r.h ? r.h[1] : null, r.g].map((v, i) => cutTxt(v, scOf(r), i)).join(" → ")}</td><td class="n">${r.sc ? `–<br>${refTxt(r)}` : `${sgn(r._m)}<br>${r._m < 0 ? "70%컷 밖" : BLAB[bandOf(r._m)]}`}</td><td class="n">${num(r.c)}</td>${y28p(r)}</tr>`).join("")
     + `</tbody></table><p class="p-note">${fr.some(r => r.sc) ? "※ 표시는 일부 과목만 반영한 등급입니다. 전 과목을 반영한 내신 평균과 기준이 달라 여유를 계산하지 않고, 전 과목을 기준으로 한 최근 값을 적었습니다.<br>" : ""}여유는 70%컷에서 나의 환산값을 뺀 값입니다(근접 0~0.3 · 적정 0.3~0.8 · 안정 0.8 이상). 합격 가능성이 아니라 70%컷과의 거리입니다. 2028 정보는 2028학년도 대학입학전형 시행계획 기준이며 수시 모집요강에서 변경될 수 있습니다. 5등급→9등급 환산은 대진대 연구자료 환산표를 따랐습니다.<br>충청남도교육청진로융합교육원</p>`;
   window.print();
 }
@@ -1145,17 +1170,18 @@ $("miniBtn").onclick = () => window.scrollTo({ top: 0 });
 $("moreBtn").onclick = e => { e.stopPropagation(); const m = $("menu"); m.classList.toggle("open"); $("moreBtn").setAttribute("aria-expanded", m.classList.contains("open")); };
 function copy(t, m) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(m)).catch(() => { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(m); } catch (e) { toast("복사할 수 없는 환경입니다"); } ta.remove(); }); }
 $("shareBtn").onclick = () => { persistNow(); copy(location.href, "지금 조건이 담긴 링크를 복사했습니다"); $("menu").classList.remove("open"); };
-const y28plain = r => linked(r) ? [r.e28 || r.e, r.n28, r.m28 || "", minPlain(r)] : r.alts ? [r.alts.map(x => x.e).join(" / "), r.alts.map(x => x.n28).join(" / "), "", ""] : ["", "", "", ""];
+const uniq = a => [...new Set(a)].join(" / ");
+const y28plain = r => linked(r) ? [r.e28 || r.e, r.s28 || r.d, r.n28 != null ? r.n28 : n28Txt(r), r.m28 || "", minPlain(r)] : r.alts ? [...[r.alts.map(x => x.e), r.alts.map(x => x.s28 || r.d)].map(r.alts.some(x => x.p) ? a => a.join(" / ") : uniq), r.alts.map(x => x.n28 != null ? x.n28 : n28Txt(x)).join(" / "), "", ""] : ["", "", "", "", ""];
 $("copyBtn").onclick = () => {
   if (!lk) return;
   const all = rows.concat(etc);
-  const L = all.slice(0, 100).map((r, i) => `${i + 1}. ${r.u} | ${r.d} | ${r.e} | 70%컷 ${fmt(r.g)}${r.sc ? `(${scOf(r).lab}) | ${refTxt(r)}` : ` | 여유 ${sgn(r._m)} (${BLAB[bandOf(r._m)]})`} | 경쟁률 ${num(r.c)}:1` + (linked(r) ? ` | 2028 모집 ${r.n28}명 · 수능최저 ${minPlain(r)}` : ""));
+  const L = all.slice(0, 100).map((r, i) => `${i + 1}. ${r.u} | ${r.d} | ${r.e} | 70%컷 ${fmt(r.g)}${r.sc ? `(${scOf(r).lab}) | ${refTxt(r)}` : ` | 여유 ${sgn(r._m)} (${BLAB[bandOf(r._m)]})`} | 경쟁률 ${r.c != null ? num(r.c) + ":1" : "–"}` + (linked(r) ? ` | 2028 ${r.tf ? r.e28 + " " : ""}${r.s28 ? r.s28 + " " : ""}모집 ${n28Txt(r)} · 수능최저 ${minPlain(r)}` : ""));
   copy([`2026 수시 70%컷 비교 (2028 대입 대비)`, `5등급제 내신 ${st.grade.toFixed(2)} → 9등급제 환산 ${fmt(cut)}`, `표시: ${L.length}개 (전체 ${all.length}개)`, "", ...L, "", "※ 상담 참고용. 2028 정보는 시행계획 기준이며 모집요강에서 변경될 수 있음", "자료: 2026 어디가 입시결과 · 2028학년도 대학입학전형 시행계획 · 환산: 대진대 연구자료"].join("\n"), "목록을 복사했습니다");
   $("menu").classList.remove("open");
 };
 $("csvBtn").onclick = () => {
   if (!lk) return;
-  const H = ["전형유형", "대학", "지역", "계열", "2026 전형", "모집단위", "2026 모집인원", "경쟁률", "추가합격", "50%컷", "70%컷", "2025 70%컷", "2024 70%컷", "나의 환산값", "여유", "구간", "2028 전형", "2028 모집인원", "2028 전형방법", "2028 수능최저", "비고"], all = rows.concat(etc);
+  const H = ["전형유형", "대학", "지역", "계열", "2026 전형", "모집단위", "2026 모집인원", "경쟁률", "추가합격", "50%컷", "70%컷", "2025 70%컷", "2024 70%컷", "나의 환산값", "여유", "구간", "2028 전형", "2028 모집단위", "2028 모집인원", "2028 전형방법", "2028 수능최저", "비고"], all = rows.concat(etc);
   const q = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   const L = [H.join(",")].concat(all.map(r => [r.t === "g" ? "교과" : "종합", r.u, r.r, r.k, r.e, r.d, r.n, r.c, r.a, r.g50, r.g, r.h ? r.h[1] : "", r.h ? r.h[0] : "", cut, r.sc ? "" : r._m, r.sc ? "" : BLAB[bandOf(r._m)]].concat(y28plain(r), r.sc ? `70%컷은 ${scOf(r).lab}(여유를 계산하지 않음) · ${refTxt(r)}` : "").map(q).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + L.join("\r\n")], { type: "text/csv;charset=utf-8" })); a.download = `70컷_${st.grade.toFixed(2)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -1184,7 +1210,7 @@ const boot = () => { sync(); render(); favUi(); onScroll(); };
 /* 미리보기 틀이 화면을 새로 고칠 때 고르던 조건을 잃지 않게 한다(그런 틀이 없으면 바로 시작) */
 const hot = root.claude && root.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ st, csat, favs }));
-if (hot && hot.ready) hot.ready(d => { if (d && d.st) { Object.assign(st, d.st); csat = d.csat || csat; favs = (d.favs || favs).filter(id => byId.has(id)); } boot(); });
+if (hot && hot.ready) hot.ready(d => { if (d && d.st) { Object.assign(st, d.st); csat = d.csat || csat; favs = keepFavs(d.favs || favs); } boot(); });
 else boot();
 })(typeof window !== "undefined" ? window : globalThis);
 
