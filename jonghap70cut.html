@@ -501,7 +501,7 @@ footer .draft{display:inline-block;margin-bottom:8px;padding:1px 9px;border:1px 
 <div class="print" id="print" aria-hidden="true"></div>
 
 <script>window.CUT70_KIND="j";</script>
-<script src="cut70-data.js?v=f4fde6f646"></script>
+<script src="cut70-data.js?v=83a92bb1a6"></script>
 <script>
 (function (root) {
 "use strict";
@@ -971,9 +971,10 @@ function detHtml(r) {
   const L = LINKS[r.u] || {}, bu = (r.u28 ? r.u28.replace(/학교 .*$/, "") : r.u).replace(/[\(\[].*$/, "").replace(/\d캠$/, ""), go = [];      /* u28: 2028학년도에 합친 대학의 이름. 2028 자료에는 그 이름(강원대)으로 실려 있다 */
   const li = (href, lab, sub) => `<li><a href="${esc(href)}" target="_blank" rel="noopener"><span>${lab}${sub ? ` <small>${sub}</small>` : ""}</span><svg class="ico"><use href="#i-out"/></svg></a></li>`;
   const ks = r.t + type28(r);      /* 유형이 바뀐 곳은 두 유형의 자료를 함께 안내한다 */
-  if (ks.includes("g")) { go.push(li(SITE + "2028gyogwa.html?q=" + encodeURIComponent(bu), "2028 교과 반영방법", esc(bu))); go.push(li(SITE + "2028gyogwa-calc.html", "2028 교과 환산점수 산출")); }
+  const to = (k, page, lab) => { const m = (D.meta.qn || {})[k] || {}, q = bu in m ? m[bu] : bu; if (q) go.push(li(SITE + page + "?q=" + encodeURIComponent(q), lab, esc(bu))); };      /* 그 화면이 쓰는 이름으로 넘기고, 실린 전형이 없는 대학이면 두지 않는다 */
+  if (ks.includes("g")) { to("g", "2028gyogwa.html", "2028 교과 반영방법"); go.push(li(SITE + "2028gyogwa-calc.html", "2028 교과 환산점수 산출")); }
   if (ks.includes("j") && HAKJONG13.includes(bu)) go.push(li(SITE + "hakjong2028.html#" + encodeURIComponent(bu), "2028 학생부종합전형 안내", esc(bu)));
-  if (r.min !== "none" || r.mt != null) go.push(li(SITE + "2028castrow.html?q=" + encodeURIComponent(bu), "2028 수능최저 빠른보기", esc(bu)));
+  if (r.min !== "none" || r.mt != null) to("c", "2028castrow.html", "2028 수능최저 빠른보기");
   const ad = L["adiga_" + r.t]; if (ad) go.push(li(ad, "어디가 결과공개"));
   if (L.result) go.push(li(L.result, "대학 입결발표"));
   if (L.home) go.push(li(L.home, "입학처"));
