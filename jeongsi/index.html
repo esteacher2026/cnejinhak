@@ -46,7 +46,8 @@ button{cursor:pointer;text-align:left}a{color:inherit;text-decoration:none}
 .ttl h1{margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.05em;line-height:1.28}
 .me{position:absolute;z-index:2;left:var(--pad);top:5.53rem;height:2.6rem;display:flex;align-items:baseline;gap:.65rem;color:var(--mu);font-size:1rem;white-space:nowrap}
 .me input{width:5.2rem;height:2.6rem;text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:-.05em;color:var(--gold);border-bottom:2px solid var(--ln2)}.me input:focus{border-color:var(--plum);outline:none}.me input::placeholder{color:#8f7c7f;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;opacity:1}
-.pick{display:inline-flex;align-items:baseline;gap:.42rem}.pick select{color:var(--ink);font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content}.pick option{background:#fff}
+/* 고르기 칸은 글자(b) 위에 투명하게 덮는다: 너비가 고른 글자에 맞고, 아이폰이 16px보다 작은 칸을 누를 때 화면을 확대하지 않는다 */
+.pick{position:relative;display:inline-flex;align-items:baseline;gap:.42rem}.pick b{font-weight:700;color:var(--ink)}.pick select{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}.me .pick select{top:-.55rem;height:calc(100% + 1.1rem)}.pick option{color:var(--ink);background:#fff}.pick select:focus-visible+b{outline:2px solid var(--plum);outline-offset:3px;border-radius:3px}
 .sel button[data-p]::after,.pick::after{content:"";width:.38rem;height:.38rem;border:solid var(--fa);border-width:0 1.5px 1.5px 0;transform:translateY(-.2rem) rotate(45deg);margin-left:.1rem;pointer-events:none}
 .gh button{position:absolute;z-index:2;transform:translateY(-100%);padding:0 0 .5rem .1rem;font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}.gh b{font-size:1.1rem;font-weight:700;color:var(--mu);margin-left:.4rem;letter-spacing:-.02em}.gh button:hover,.gh [aria-pressed=true],.gh [aria-pressed=true] b{color:var(--plum)}.gh [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:2px;background:var(--plum)}
 .ay button{position:absolute;z-index:2;transform:translateY(-50%);text-align:right;font-size:.88rem;color:var(--mu);white-space:nowrap;line-height:1;padding:.15rem 0;transition:color .2s}.ay button small{font-size:.94em;color:var(--fa)}.ay button:hover,.ay button:hover small{color:var(--plum)}.ay .on,.ay .on small{color:var(--ink);font-weight:800}.ay .my,.ay .my small{color:var(--gold);font-weight:800}
@@ -112,7 +113,7 @@ footer{padding:3rem 0 4rem;font-size:.95rem;color:var(--mu);line-height:1.7}foot
   .book{padding:0}.bar{position:static;padding:0;background:none}.ln1{position:absolute;z-index:5;left:18px;right:18px;top:calc(var(--dh,520px)*-1 + 40px);display:block}
   .q input{height:50px;font-size:27px}.fd{position:absolute;right:0;top:-28px;font-size:13px;min-width:0}.fd b{display:inline;font-size:17px;letter-spacing:-.03em}.fd span{display:none}.fd b::after{content:"개";font-size:13px;font-weight:500;letter-spacing:0;color:var(--mu);margin-left:1px}
   .sel{position:absolute;z-index:5;left:0;right:0;padding:0 18px;top:calc(var(--dh,520px)*-1 + 98px);margin:0;gap:0 18px;font-size:15px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sel::-webkit-scrollbar{display:none}.sel>button,.sel>label{height:34px;line-height:34px;flex:none}
-  .me{top:133px;height:40px;font-size:15px;gap:9px}.me input{width:64px;height:40px;font-size:24px}.me input::placeholder{font-size:16px}
+  .pick select{font-size:16px}.me{top:133px;height:40px;font-size:15px;gap:9px}.me input{width:64px;height:40px;font-size:24px}.me input::placeholder{font-size:16px}
   .gh button{font-size:17px;padding-bottom:5px}.gh b{font-size:15px;margin-left:4px}.ay button{font-size:12px}.un{font-size:13px;gap:4px}.un svg{width:7px;height:17px}.t .u{font-size:12px;letter-spacing:-.06em}
   .pop{left:18px;width:calc(100vw - 36px);max-height:66vh;padding:14px 18px 18px}.th .c2{display:none}.th{padding:.35rem 18px .4rem;margin:0}
   .r{padding-left:18px;padding-right:18px}.r::before{inset:0}.mk,.sep{padding-left:18px;padding-right:18px}.none{padding:40px 18px}.dt{margin:0;padding:2px 18px 22px}footer{padding:32px 18px 44px}
@@ -146,7 +147,7 @@ footer{padding:3rem 0 4rem;font-size:.95rem;color:var(--mu);line-height:1.7}foot
 <section class="desk" id="desk" aria-label="모집군별 평균백분위 분포">
   <div class="cvw" id="cvw"><canvas id="cv" aria-hidden="true"></canvas></div>
   <div class="ttl" id="ttl"><a href="../">EST 진학정보실</a><h1>정시(수능위주) 입시결과</h1></div>
-  <div class="me"><label for="me">내 평균백분위</label><input id="me" inputmode="decimal" placeholder="0~100" autocomplete="off" maxlength="5"><label class="pick"><span class="sr">범위</span><select id="wd"><option value="1">±1</option><option value="2">±2</option><option value="3" selected>±3</option><option value="5">±5</option></select></label></div>
+  <div class="me"><label for="me">내 평균백분위</label><input id="me" inputmode="decimal" placeholder="0~100" autocomplete="off" maxlength="5"><label class="pick"><span class="sr">범위</span><select id="wd"><option value="1">±1</option><option value="2">±2</option><option value="3" selected>±3</option><option value="5">±5</option></select><b id="wv">±3</b></label></div>
   <div class="gh" id="gh"></div><div class="ay" id="ay"></div><div class="un" id="un"></div><div class="tip" id="tip" aria-hidden="true"></div>
 </section>
 <div class="book" id="book">
@@ -507,10 +508,10 @@ const pack = (s, gs, name) => { const left = new Set(s), o = []; for (const [h, 
 const picked = { reg: () => [...pack(st.reg, RG, D.REG), ...Object.keys(UG).filter(k => st.ug.has(k)).map(k => UG[k])], fd: () => pack(st.fd, FG, D.FD), kd: () => [...st.kd].sort().map(i => D.KD[i]) }, some = () => st.reg.size || st.ug.size || st.fd.size || st.kd.size || st.g != null || st.me != null;
 const words = () => [["지역", picked.reg()], ["계열", picked.fd()], ["전형", picked.kd()], ["모집군", st.g == null ? [] : [GN[st.g] + "군"]], ["내 평균백분위", st.me == null ? [] : [`${pf(st.me)}(±${st.w})`]], ["검색어", st.q.trim() ? [st.q.trim()] : []]].filter(x => x[1].length).map(x => x[0] + " " + x[1].join(", "));
 let popk = "";
-const opts = () => SORTS.flatMap(([k, l]) => k === "u" && st.me != null ? [["me", "내 평균백분위와 가까운 순"], [k, l]] : [[k, l]]), sortName = () => opts().find(x => x[0] === st.sort)[1];
+const opts = () => SORTS.flatMap(([k, l]) => k === "u" && st.me != null ? [["me", "내 평균백분위와 가까운 순"], [k, l]] : [[k, l]]), sortName = () => (opts().find(x => x[0] === st.sort) || SORTS[0])[1];
 function selbar() {
   const b = (k, l, none) => { const a = picked[k](), v = a.length > 1 ? `${a[0]} 외 ${a.length - 1}` : a[0]; return `<button type="button" data-p="${k}" class="${v ? "on" : ""}" aria-expanded="${popk === k}" aria-controls="pop"><i>${l}</i> <b>${esc(v || none)}</b></button>`; };
-  $("sel").innerHTML = b("reg", "지역", "전국") + b("fd", "계열", "전체") + b("kd", "전형", "전체") + `<label class="pick"><span class="sr">정렬</span><select id="sort">${opts().map(([k, l]) => `<option value="${k}"${k === st.sort ? " selected" : ""}>${l}</option>`).join("")}</select></label>` + (some() ? `<button type="button" class="rs" data-rs="1">조건 지우기</button>` : "") + `<button type="button" class="xl" id="xl">엑셀 저장</button>`;
+  $("sel").innerHTML = b("reg", "지역", "전국") + b("fd", "계열", "전체") + b("kd", "전형", "전체") + `<label class="pick"><span class="sr">정렬</span><select id="sort">${opts().map(([k, l]) => `<option value="${k}"${k === st.sort ? " selected" : ""}>${l}</option>`).join("")}</select><b>${sortName()}</b></label>` + (some() ? `<button type="button" class="rs" data-rs="1">조건 지우기</button>` : "") + `<button type="button" class="xl" id="xl">엑셀 저장</button>`;
 }
 function pop(k, stay) {
   if (!stay) popk = popk === k ? "" : k; const p = $("pop"); p.classList.toggle("on", !!popk); for (const b of $("sel").querySelectorAll("[data-p]")) b.setAttribute("aria-expanded", b.dataset.p === popk); if (!popk) { p.innerHTML = ""; return; }
@@ -524,7 +525,7 @@ function head() {
   $("th").innerHTML = `<div class="cap">국어·수학·탐구 평균백분위 70%컷</div>${isW() ? `<div class="cap c2">2026학년도 영역별 70%컷</div>` : ""}<div>${b("2026", "v", "v-", "70%컷 순으로 정렬")}</div><div>2025</div><div>2024</div>${chg() ? `<div>${b("변화", "up", "dn", "전년도와의 차 순으로 정렬")}</div>` : ""}<div>군</div><div class="rs1">지역</div><div>${b("모집단위", "u", "", "대학 이름 순으로 정렬")}</div><div class="e">전형</div><div class="x">${b("모집", "n", "", "모집인원 많은 순으로 정렬")}</div><div class="x">${b("경쟁률", "c", "c-", "경쟁률 순으로 정렬")}</div><div class="x c3">충원</div>${isW() ? `<div></div><div class="x">국어</div><div class="x">수학</div><div class="x">탐구</div><div class="x">영어</div>${isX() ? `<div class="x">환산점수</div>` : ""}` : ""}`;
 }
 function render() {
-  const raw = $("me").value.trim().replace(",", "."), v = parseFloat(raw); st.me = /^\d{1,3}(\.\d*)?$/.test(raw) && v >= 0 && v <= 100 ? v : null; st.w = +$("wd").value; if (st.me == null && st.sort === "me") st.sort = "v"; hov = null; hot = -1;
+  const raw = $("me").value.trim().replace(",", "."), v = parseFloat(raw); st.me = /^\d{1,3}(\.\d*)?$/.test(raw) && v >= 0 && v <= 100 ? v : null; st.w = +$("wd").value; $("wv").textContent = "±" + st.w; if (st.me == null && st.sort === "me") st.sort = "v"; hov = null; hot = -1;
   const both = r => !chg() || r.dx != null; res = find().filter(both); pool = st.me == null ? res : find(true).filter(both);      /* 전년도와 견주는 순에서는 두 해 값이 모두 있는 모집단위만 */
   count(); $("qb").classList.toggle("has", !!$("q").value); selbar(); head(); lay(); build(); roll(); keep();
 }
