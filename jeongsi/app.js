@@ -6,7 +6,7 @@
  * 다른 해와 다른 기준으로 적힌 것으로 보이는 값(bf)에는 ※ 와 이유를 붙인다(값은 그대로).
  */
 let DATA = { metadata: {}, records: [] };
-const DATA_VERSION = "23";
+const DATA_VERSION = "24";
 const DATA_URL = `./data/jeongsi-data.json?v=${DATA_VERSION}`;
 const DEFAULT_HIDDEN_UNV_CDS = new Set(["0000053", "0000065"]);
 // 대학발표 정시 입시결과 3개년. 반영 과목수는 일부 모집단위만 배지 표기.
@@ -658,7 +658,7 @@ function noCutField() {
     <div class="field">
       <span class="label">그 밖</span>
       <label class="check-item"><input type="checkbox" id="showNoCut" ${state.showNoCut ? "checked" : ""} /><span>컷 미공개 모집단위도 보기</span><span class="count">${FACETS.nc}</span></label>
-      <span class="field-hint">대학이 백분위·환산점수 컷을 내지 않은 모집단위입니다. 모집인원·경쟁률·충원만 볼 수 있습니다.</span>
+      <span class="field-hint">세 해 모두 백분위·환산점수 컷을 내지 않은 모집단위입니다. 모집인원·경쟁률·충원만 볼 수 있습니다.</span>
     </div>`;
 }
 
@@ -976,7 +976,7 @@ function renderSummary(records) {
       </div>`
     : "";
   const ncLine = !state.showNoCut && lastHiddenNoCut
-    ? `<div class="nc-line">대학이 컷을 내지 않은 모집단위 ${lastHiddenNoCut.toLocaleString("ko-KR")}개는 숨겼습니다. <button type="button" class="link-btn" data-action="show-nc">함께 보기</button></div>`
+    ? `<div class="nc-line">세 해 모두 컷을 내지 않은 모집단위 ${lastHiddenNoCut.toLocaleString("ko-KR")}개는 숨겼습니다. <button type="button" class="link-btn" data-action="show-nc">함께 보기</button></div>`
     : "";
   document.querySelector("#resultSummary").innerHTML = `
     <div class="stat-strip">
@@ -1184,7 +1184,7 @@ function scaleTag(record) {
 }
 
 function ncTag(record) {
-  return record.nc ? ` <span class="year-tag" title="대학이 백분위·환산점수 컷을 내지 않았습니다. 모집인원·경쟁률·충원만 있습니다.">컷 미공개</span>` : "";
+  return record.nc ? ` <span class="year-tag" title="대학이 세 해 모두 백분위·환산점수 컷을 내지 않았습니다. 모집인원·경쟁률·충원만 있습니다.">컷 미공개</span>` : "";
 }
 
 function missingYearTag(record) {
@@ -1720,14 +1720,21 @@ function showBootError(title, detail) {
   const app = document.querySelector("#app");
   if (app) app.innerHTML = `<div class="boot-panel error"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(detail)}</span></div>`;
 }
+// 줄여 쓴 대학 이름으로도 찾아지게: 숙명여자대학교 → 숙명여대, 한국외국어대학교 → 한국외대, 서울과학기술대학교 → 서울과기대
+const UNI_SHORT = [["대학교", "대"], ["여자대", "여대"], ["외국어대", "외대"], ["과학기술대", "과기대"], ["공과대", "공대"], ["체육대", "체대"], ["예술대", "예대"], ["교육대", "교대"]];
+const UNI_NICK = { "한국기술교육대학교": "한기대", "한국체육대학교": "한체대", "한국외국어대학교": "한외대" };
+function shortUni(name) {
+  if (UNI_NICK[name]) return `${UNI_NICK[name]}|${name.replace("대학교", "대").replace("외국어대", "외대").replace("체육대", "체대")}`;
+  return UNI_SHORT.reduce((s, [a, b]) => s.replace(a, b), name);
+}
 // 검색용 문자열·결과 유무를 한 번만 계산
 function prepareRecords() {
   for (const r of DATA.records) {
     const oldNames = YEARS.map((y) => yearData(r, y)?.dn || "").filter(Boolean);
     const gun = GUN_NAMES.includes(r.gun) ? `${r.gun}군` : "";
-    r._u = normalize(`${r.university}|${r.uniBase}`);
+    r._u = normalize(`${r.university}|${r.uniBase}|${shortUni(r.university)}`);
     r._m = normalize([r.dept, r.jname, r.variant || "", ...oldNames].join("|"));
-    r._s = normalize([r.university, r.uniBase, r.region, gun, r.jname, r.dept, r.tr, r.fd, r.kd, r.variant || "", ...oldNames].join("|"));
+    r._s = normalize([r.university, r.uniBase, shortUni(r.university), r.region, gun, r.jname, r.dept, r.tr, r.fd, r.kd, r.variant || "", ...oldNames].join("|"));
     r._ok = hasMeaningfulResult(r);
   }
 }
