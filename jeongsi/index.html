@@ -1,31 +1,605 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VB6E0J6MB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-0VB6E0J6MB');
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="대학발표 2024·2025·2026 정시(수능위주) 입시결과 — 수능 백분위·환산점수·경쟁률 3개년 비교 조회" />
-    <meta name="theme-color" content="#0d6e74" />
-    <title>정시(수능위주) 입시결과 조회</title>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link rel="stylesheet" href="./styles.css?v=24" />
-  </head>
-  <body>
-    <div id="app" class="app-shell">
-      <div class="boot-panel" role="status" aria-live="polite">
-        <div class="boot-spinner" aria-hidden="true"></div>
-        <strong>정시(수능위주) 입시결과 조회</strong>
-        <span>입결 데이터를 불러오는 중입니다…</span>
-      </div>
-    </div>
-    <script src="./app.js?v=24" defer></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정시(수능위주) 입시결과 조회 - 2024~2026학년도 평균백분위 70%컷</title>
+<meta name="description" content="대학이 발표한 2024~2026학년도 정시(수능위주전형) 입시결과를 모집단위별로 조회합니다. 국어·수학·탐구 평균백분위 70%컷·50%컷, 환산점수, 모집인원, 경쟁률, 충원인원을 3개년으로 비교하고 내 평균백분위와 견줄 수 있습니다.">
+<link rel="canonical" href="https://jinhak.esteacher.kr/jeongsi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EST 진학정보실">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="정시(수능위주) 입시결과 조회">
+<meta property="og:description" content="대학이 발표한 2024~2026학년도 정시 평균백분위 70%컷을 모집단위별로 3개년 비교">
+<meta property="og:url" content="https://jinhak.esteacher.kr/jeongsi/">
+<meta property="og:image" content="https://jinhak.esteacher.kr/jeongsi/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#f5eee6">
+<link rel="icon" href="../favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<script>if(location.hostname==='jinhak.esteacher.kr'){(function(d){var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-0VB6E0J6MB';d.head.appendChild(g);})(document);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-0VB6E0J6MB');}</script>
+<style>
+/* 「주판」 : 햇살이 드는 책상. 왼쪽은 옻칠 주판(줄 = 백분위 구간, 칸 = 가·나·다군, 알 = 모집단위), 오른쪽은 한 줄로 이어지는 장부.
+   글자색은 바탕(#f5eee6) 위 명암비 4.5 이상만 쓴다: ink 15.3 · mu 7.3 · fa 5.5 · plum 9.0 · gold 5.3 */
+:root{
+  --bg:#f5eee6;--card:#fffdf9;--ink:#24141a;--mu:#5c484e;--fa:#6e5a60;--ln:rgba(74,20,38,.15);--ln2:rgba(74,20,38,.55);--plum:#7c1731;--gold:#8f5504;
+  --L:41vw;--pad:clamp(20px,2.4vw,64px);--c:3.9rem 3.3rem 3.4rem 1.6rem 2.3rem minmax(0,1.9fr) minmax(0,1fr) 2.7rem 3.5rem 2.8rem
+}
+*{box-sizing:border-box}
+html{overflow-y:scroll;font-size:clamp(15px,calc(10.6px + .3vw),21px);background:var(--bg);color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#b3a29f #e6ddd4}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.5;letter-spacing:-.014em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums;display:grid;grid-template-columns:var(--L) minmax(0,1fr)}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0}
+button{cursor:pointer;text-align:left}a{color:inherit;text-decoration:none}
+:focus{outline:none}:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;z-index:60;left:12px;top:-60px;padding:10px 16px;background:var(--plum);color:#fff;font-weight:700}.skip:focus{top:10px}
+.w{white-space:nowrap}
+
+/* 왼쪽: 주판 */
+.desk{position:sticky;top:0;height:100vh;min-height:560px;z-index:1}
+.cvw,.cvw canvas{position:absolute;left:0;top:0;width:var(--L);height:100%;display:block}
+.ttl{position:absolute;z-index:2;left:var(--pad);top:.95rem;white-space:nowrap}.ttl a{display:block;font-size:.95rem;font-weight:700;line-height:1.3;color:var(--mu)}.ttl a:hover{color:var(--plum)}
+.ttl h1{margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.05em;line-height:1.28}
+.me{position:absolute;z-index:2;left:var(--pad);top:5.53rem;height:2.6rem;display:flex;align-items:baseline;gap:.65rem;color:var(--mu);font-size:1rem;white-space:nowrap}
+.me input{width:5.2rem;height:2.6rem;text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:-.05em;color:var(--gold);border-bottom:2px solid var(--ln2)}.me input:focus{border-color:var(--plum);outline:none}.me input::placeholder{color:#8f7c7f;font-size:1.15rem;font-weight:500;letter-spacing:-.02em;opacity:1}
+.pick{display:inline-flex;align-items:baseline;gap:.42rem}.pick select{color:var(--ink);font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;field-sizing:content}.pick option{background:#fff}
+.sel button[data-p]::after,.pick::after{content:"";width:.38rem;height:.38rem;border:solid var(--fa);border-width:0 1.5px 1.5px 0;transform:translateY(-.2rem) rotate(45deg);margin-left:.1rem;pointer-events:none}
+.gh button{position:absolute;z-index:2;transform:translateY(-100%);padding:0 0 .5rem .1rem;font-size:1.35rem;font-weight:800;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}.gh b{font-size:1.1rem;font-weight:700;color:var(--mu);margin-left:.4rem;letter-spacing:-.02em}.gh button:hover,.gh [aria-pressed=true],.gh [aria-pressed=true] b{color:var(--plum)}.gh [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:.25rem;height:2px;background:var(--plum)}
+.ay button{position:absolute;z-index:2;transform:translateY(-50%);text-align:right;font-size:.88rem;color:var(--mu);white-space:nowrap;line-height:1;padding:.15rem 0;transition:color .2s}.ay button small{font-size:.94em;color:var(--fa)}.ay button:hover,.ay button:hover small{color:var(--plum)}.ay .on,.ay .on small{color:var(--ink);font-weight:800}.ay .my,.ay .my small{color:var(--gold);font-weight:800}
+.un{position:absolute;z-index:2;display:flex;align-items:baseline;gap:.35rem;font-size:.92rem;color:var(--mu);white-space:nowrap}.un i{font-style:normal}.un svg{width:.5rem;height:1.2rem;align-self:center;overflow:visible}
+.tip{position:absolute;z-index:5;pointer-events:none;display:none;background:var(--ink);color:#fbf3ea;padding:.5rem .8rem .55rem;font-size:.95rem;line-height:1.35;white-space:nowrap;box-shadow:0 14px 30px rgba(50,10,24,.35)}.tip.on{display:block}.tip b{display:inline-block;font-size:1.4rem;font-weight:800;letter-spacing:-.04em;color:#f3bb5c;margin-right:.55rem;vertical-align:-.06rem}.tip i{display:block;font-style:normal;font-size:.88rem;color:#d3c1be}
+
+/* 오른쪽: 장부 */
+.book{position:relative;z-index:2;min-width:0;padding-right:var(--pad)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:1.2rem;border-bottom:1.5px solid var(--ln2)}
+.ln1{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:end}
+.q{display:flex;align-items:center;border-bottom:2px solid var(--ink)}.q:focus-within{border-color:var(--plum)}
+.q input{flex:1;min-width:0;height:3.7rem;font-size:2.4rem;font-weight:800;letter-spacing:-.055em;-webkit-appearance:none;appearance:none}.q input:focus-visible{outline:none}.q input::placeholder{color:#a08f8f;font-weight:700;opacity:1}.q input::-webkit-search-cancel-button,.q input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.q svg{display:block;width:1.65rem;height:1.65rem;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round}.q .x{display:none;padding:.6rem;margin-right:-.6rem}.q.has .x{display:block}.q.has .m{display:none}
+.fd{text-align:right;color:var(--mu);font-size:.95rem;line-height:1.3;padding-bottom:.1rem;min-width:9.4rem}.fd b{display:block;font-size:2.5rem;line-height:1.2;margin-bottom:.05rem;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.sel{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.5rem;font-size:1rem}.sel>button,.sel>label{display:inline-flex;align-items:baseline;gap:.42rem;height:2.1rem;line-height:2.1rem;color:var(--mu);white-space:nowrap}.sel i{font-style:normal}.sel b{font-weight:700;color:var(--ink)}.sel .on b,.sel button:hover b,.sel .rs:hover,.sel .xl:hover{color:var(--plum)}.sel .rs,.sel .xl{font-weight:600}.sel .xl{margin-left:auto}
+.pop{position:absolute;z-index:40;left:0;width:min(47rem,100%);padding:1.15rem 1.5rem 1.3rem;background:var(--card);box-shadow:0 30px 70px rgba(60,14,30,.32);display:none;max-height:calc(100vh - 11rem);overflow:auto;overscroll-behavior:contain}.pop.on{display:block}
+.pop button{display:inline-block;padding:.34rem 0;margin-right:1.35rem;font-size:1.02rem;font-weight:500;color:var(--mu)}.pop button:hover{color:var(--plum)}.pop button[aria-pressed=true]{font-weight:800;color:var(--ink);background:linear-gradient(var(--plum),var(--plum)) 0 100%/100% 2px no-repeat}
+.g0{padding-bottom:.55rem}.gr{display:grid;grid-template-columns:8.4rem minmax(0,1fr);border-top:1px solid var(--ln);padding:.3rem 0}.gr .gn{justify-self:start;align-self:start;margin-right:0;font-weight:700;color:var(--ink)}.pop .cx{position:absolute;right:.7rem;top:.75rem;margin:0;padding:.5rem}.cx svg{display:block;width:1.3rem;height:1.3rem;stroke:var(--mu);fill:none;stroke-width:1.9;stroke-linecap:round}
+
+.r,.th{display:grid;grid-template-columns:var(--c);column-gap:.5rem;align-items:baseline}
+body.dx{--c:3.9rem 3.3rem 3.4rem 3.5rem 1.6rem 2.3rem minmax(0,1.9fr) minmax(0,1fr) 2.7rem 3.5rem 2.8rem}
+.th{font-size:.88rem;color:var(--mu);padding:.5rem 0 .42rem;margin-top:.15rem;line-height:1.4;row-gap:0;white-space:nowrap}.th .cap{grid-column:1/7}.th .cap+div:not(.cap){grid-column:1}.th .c2{grid-column:12/-1;text-align:right}.th button{font-weight:600;white-space:nowrap}.th button:hover{color:var(--plum)}.th .on{color:var(--ink);font-weight:800}.th i{font-style:normal;font-weight:700;margin-left:.12rem;color:var(--plum)}.th .x,.th .e,.th .rs1{font-size:inherit;color:inherit}
+.r{position:relative;padding:.5rem 0 .55rem;border-bottom:1px solid var(--ln);cursor:pointer}
+.r::before{content:"";position:absolute;inset:0 -.8rem;z-index:-1}.r:hover::before,.r.on::before{background:var(--card)}.r.on{border-color:transparent}
+.v{font-size:1.55rem;font-weight:800;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}.v.o{color:#a08f8f;font-weight:500}.v.h{font-size:1.12rem;font-weight:700;letter-spacing:-.04em}.v.h small{display:block;font-size:.8rem;font-weight:500;letter-spacing:-.045em;color:var(--fa)}
+sup{font-size:.72rem;font-weight:700;color:var(--gold);vertical-align:.45rem;line-height:0;margin-left:.06rem;letter-spacing:0}.v sup{vertical-align:.6rem}
+.p{font-size:1.04rem;font-weight:600;letter-spacing:-.03em;color:var(--mu);white-space:nowrap}.p.b{font-weight:500;color:var(--fa)}.p.k{color:var(--ink);font-weight:800}.p.h{font-size:.98rem;line-height:1.25}.p.h small{display:block;font-size:.8rem;font-weight:500;letter-spacing:-.045em;color:var(--fa)}.d{font-size:1.04rem;font-weight:800;letter-spacing:-.03em;color:var(--plum);white-space:nowrap}
+.g{font-size:1.02rem;font-weight:700;color:var(--plum);white-space:nowrap}.rs1{font-size:.95rem;color:var(--mu);white-space:nowrap}
+.n{min-width:0}.n h3{margin:0;font-size:1.08rem;font-weight:700;line-height:1.35;letter-spacing:-.03em}.n h3 button{display:block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}.n h3 span{font-weight:500;color:var(--mu)}.n p{margin:.1rem 0 0;font-size:.9rem;color:var(--mu);line-height:1.4}.n p b{color:var(--plum)}
+.e{font-size:.92rem;color:var(--mu);line-height:1.35;overflow-wrap:anywhere;text-wrap:balance}.x{font-size:.98rem;color:#47333a;text-align:right;white-space:nowrap}.x.w2{color:var(--mu)}
+.mk{display:flex;align-items:center;gap:.6rem;height:2.1rem;font-size:.95rem;font-weight:700;color:var(--gold);white-space:nowrap}.mk b{font-size:1.25rem;font-weight:800;letter-spacing:-.04em}.mk::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#c98a26,rgba(201,138,38,.25))}
+.sep{margin:0;padding:2.4rem 0 .6rem;font-size:1.1rem;font-weight:800;letter-spacing:-.03em;border-bottom:1.5px solid var(--ln2)}.sep b{color:var(--plum);margin-left:.4rem}
+.none{margin:0;padding:3rem 0;font-size:1.1rem;color:var(--mu)}.none button{margin-left:1rem;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--plum)}.none button:hover{color:var(--plum)}
+/* 펼친 줄 */
+.dt{position:relative;background:var(--card);margin:0 -.8rem;padding:.2rem .8rem 1.4rem;border-bottom:1px solid var(--ln);box-shadow:0 18px 30px -18px rgba(60,14,30,.28)}
+.dt .tw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6rem;align-items:start}
+.t{width:100%;border-collapse:collapse;font-size:.98rem;table-layout:fixed}.t col:first-child{width:34%}
+.t th{font-weight:500;color:var(--mu);text-align:left;padding:.32rem 0;font-size:.95rem}.t td{text-align:right;padding:.32rem 0;color:var(--mu)}.t tr>*{border-top:1px solid var(--ln)}.t thead th{border-top:0;text-align:right;font-weight:600}.t thead th:nth-child(2),.t td:nth-child(2){color:var(--ink);font-weight:700}
+.t .hh th{color:var(--ink);font-weight:800}.t .hh>*{border-top:1.5px solid var(--ln2)}.t .big td{font-size:1.2rem;font-weight:700;letter-spacing:-.04em}.t .big td:nth-child(2){font-size:1.6rem;font-weight:800;line-height:1.15}.t .mi>*,.t .mi td:nth-child(2){color:var(--gold);font-weight:700;white-space:nowrap}.t i{font-style:normal;font-size:.84rem;font-weight:500;color:var(--fa);margin-left:.1rem}.t small{font-size:.86rem;color:var(--fa);font-weight:500;letter-spacing:-.02em}.t .u{display:block;line-height:1.3}
+.nt{margin:.9rem 0 0;padding:0;list-style:none;font-size:.94rem;color:var(--mu);line-height:1.55}.nt li{padding:.38rem 0;border-top:1px solid var(--ln)}.nt b{color:var(--ink)}
+.rl h4{margin:1.3rem 0 .3rem;font-size:1rem;font-weight:800}.rl button{display:inline-flex;gap:.45rem;align-items:baseline;margin:0 1.6rem .3rem 0;font-size:.98rem}.rl button:hover{color:var(--plum)}.rl b{font-weight:800}.rl span:first-child,.rl .je{color:var(--mu)}
+.lk{display:inline-block;margin-top:1.1rem;font-weight:700;font-size:1rem;border-bottom:1.5px solid var(--plum)}.lk:hover{color:var(--plum)}
+footer{padding:3rem 0 4rem;font-size:.95rem;color:var(--mu);line-height:1.7}footer h2{margin:0 0 .5rem;font-size:1.05rem;font-weight:800;color:var(--ink)}footer p{margin:0 0 .5rem;max-width:60rem}footer a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ln2)}footer a:hover{color:var(--plum)}.xl2,.ph,.pr,.fb{display:none}
+
+@media screen and (min-width:1900px){
+  :root{--L:37vw;--c:4rem 3.6rem 3.6rem 1.7rem 2.4rem minmax(0,1.75fr) minmax(0,1fr) 2.6rem 3.6rem 2.8rem .3rem 2.4rem 2.4rem 4.6rem 2.3rem}
+  body.dx{--c:4rem 3.6rem 3.6rem 3.6rem 1.7rem 2.4rem minmax(0,1.75fr) minmax(0,1fr) 2.6rem 3.6rem 2.8rem .3rem 2.4rem 2.4rem 4.6rem 2.3rem}body.dx .th .c2{grid-column:13/-1}
+}
+@media screen and (min-width:2300px){
+  :root{--L:39vw;--c:4rem 3.6rem 3.6rem 2rem 2.6rem minmax(0,1.75fr) minmax(0,1fr) 2.6rem 3.7rem 2.9rem .6rem 2.5rem 2.5rem 5rem 2.4rem 4.4rem}
+  body.dx{--c:4rem 3.6rem 3.6rem 3.6rem 2rem 2.6rem minmax(0,1.75fr) minmax(0,1fr) 2.6rem 3.7rem 2.9rem .6rem 2.5rem 2.5rem 5rem 2.4rem 4.4rem}
+}
+@media screen and (min-width:3000px){:root{--sd:calc((100vw - 3100px)/2);--L:calc(max(var(--sd),0px) + 1180px);--pad:calc(max(var(--sd),0px) + 64px)}}
+@media screen and (max-width:1340px) and (min-width:1241px){.e{font-size:.86rem;letter-spacing:-.045em}body.dx{--c:3.7rem 3.4rem 3.4rem 3.4rem 1.6rem 2.2rem minmax(0,1.8fr) minmax(0,1fr) 2.3rem 3.2rem 2.4rem}}
+@media screen and (max-width:1240px) and (min-width:1001px){
+  :root{--L:37vw;--c:3.5rem 3.4rem 3.4rem 1.55rem 2.1rem minmax(0,2.3fr) minmax(0,1fr) 2.3rem 3.1rem}body.dx{--c:3.5rem 3.4rem 3.4rem 3.55rem 1.55rem 2.1rem minmax(0,1.6fr) minmax(0,1fr) 2.3rem 3.1rem}
+  .c3{display:none}.e{font-size:.86rem;letter-spacing:-.045em}.me{gap:.5rem}.me input{width:4.4rem}.un i{display:none}.dt .tw{grid-template-columns:1fr}.dt .tw>*+*{margin-top:.6rem}.gh button{font-size:1.15rem}.gh b{font-size:.95rem;margin-left:.25rem}.ttl h1{font-size:1.8rem;line-height:1.46}.sel{gap:0 1.1rem}.fd{min-width:0}
+}
+@media screen and (max-width:1000px){
+  :root{--pad:18px;--L:100vw}body{display:block}
+  .desk{position:relative;height:var(--dh,520px);min-height:0}.cvw,.cvw canvas{width:100%}
+  .ttl{top:14px;display:flex;align-items:baseline;gap:9px}.ttl a{font-size:14px;color:var(--ink);font-weight:800}.ttl h1{font-size:14px;font-weight:600;letter-spacing:-.03em;line-height:1.3;color:var(--mu)}
+  .book{padding:0}.bar{position:static;padding:0;background:none}.ln1{position:absolute;z-index:5;left:18px;right:18px;top:calc(var(--dh,520px)*-1 + 40px);display:block}
+  .q input{height:50px;font-size:27px}.fd{position:absolute;right:0;top:-28px;font-size:13px;min-width:0}.fd b{display:inline;font-size:17px;letter-spacing:-.03em}.fd span{display:none}.fd b::after{content:"개";font-size:13px;font-weight:500;letter-spacing:0;color:var(--mu);margin-left:1px}
+  .sel{position:absolute;z-index:5;left:0;right:0;padding:0 18px;top:calc(var(--dh,520px)*-1 + 98px);margin:0;gap:0 18px;font-size:15px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sel::-webkit-scrollbar{display:none}.sel>button,.sel>label{height:34px;line-height:34px;flex:none}
+  .me{top:133px;height:40px;font-size:15px;gap:9px}.me input{width:64px;height:40px;font-size:24px}.me input::placeholder{font-size:16px}
+  .gh button{font-size:17px;padding-bottom:5px}.gh b{font-size:15px;margin-left:4px}.ay button{font-size:12px}.un{font-size:13px;gap:4px}.un svg{width:7px;height:17px}.t .u{font-size:12px;letter-spacing:-.06em}
+  .pop{left:18px;width:calc(100vw - 36px);max-height:66vh;padding:14px 18px 18px}.th .c2{display:none}.th{padding:.35rem 18px .4rem;margin:0}
+  .r{padding-left:18px;padding-right:18px}.r::before{inset:0}.mk,.sep{padding-left:18px;padding-right:18px}.none{padding:40px 18px}.dt{margin:0;padding:2px 18px 22px}footer{padding:32px 18px 44px}
+  .fb{display:block;position:fixed;z-index:30;right:16px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--plum);box-shadow:0 10px 24px rgba(60,14,30,.4);opacity:0;pointer-events:none;transition:opacity .2s}.fb.on{opacity:1;pointer-events:auto}.fb svg{display:block;width:24px;height:24px;margin:0 auto;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+}
+@media screen and (max-width:700px){
+  .th{display:none}.sel .xl{display:none}.sel button:not(.on) b,.sel .on i{display:none}.sel button[data-p]:not(.on) i{color:var(--ink);font-weight:700}
+  .r{display:grid;grid-template-columns:78px minmax(0,1fr);column-gap:10px;padding:11px 34px 11px 18px}.r::after{content:"";position:absolute;right:19px;top:21px;width:7px;height:7px;border:solid var(--fa);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}.r.on::after{transform:translateY(4px) rotate(225deg)}
+  .v{font-size:24px}.v.h{font-size:17px}.v.h small{font-size:12.5px}.v .ys{display:block;font-size:12.5px;font-weight:500;letter-spacing:-.02em;color:var(--fa);line-height:1.45;margin-top:2px}.v .ys.k{color:var(--ink);font-weight:700}.v .ys sup{vertical-align:4px}sup{font-size:11px}.v sup{vertical-align:9px}
+  .n h3{font-size:16.5px}.n p{font-size:14px;margin-top:2px}.d{font-size:14px}.gr{grid-template-columns:84px minmax(0,1fr)}.pop button{margin-right:18px;font-size:16px;padding:6px 0}.pop .gn{font-size:15px}
+  .sep{padding-top:32px;padding-bottom:10px;font-size:17px}.dt .tw{grid-template-columns:1fr}.dt .tw>*+*{margin-top:12px}.t{font-size:15px}.t th{font-size:14.5px}.nt{font-size:14px}.rl button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;width:100%;margin:0;padding:8px 0;border-top:1px solid var(--ln);font-size:15px}
+  .xl2{display:inline-block;margin:26px 18px 0;font-weight:700;border-bottom:1.5px solid var(--plum)}footer{font-size:14px}
+}
+@media screen and (max-width:420px){.sel{gap:0 14px}}
+@media screen and (max-width:380px){.sel{gap:0 13px;font-size:14.5px}.me{gap:7px;font-size:14px}.me input{width:58px}.t col:first-child{width:31%}}
+@media screen and (max-width:345px){.t .mi th{white-space:normal}.ttl{gap:6px}.ttl a,.ttl h1{font-size:13px;letter-spacing:-.05em}.fd b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 인쇄: 주판과 조건은 빼고 장부만 */
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  :root{--bg:#fff;--card:#fff;--c:3.5rem 3.2rem 3.2rem 1.6rem 2.2rem minmax(0,1.9fr) minmax(0,1fr) 2.5rem 3.3rem 2.7rem}body.dx{--c:3.5rem 3.2rem 3.2rem 3.3rem 1.6rem 2.2rem minmax(0,1.9fr) minmax(0,1fr) 2.5rem 3.3rem 2.7rem}
+  html{font-size:12px;background:#fff}body{display:block;color:#000}.desk,.ln1,.sel,.pop,.skip,.fb,.xl2,.cx,#list>div:empty,.lk{display:none!important}
+  .ph{display:block;margin:0 0 .4rem}.ph b{display:block;font-size:1.75rem;font-weight:800;letter-spacing:-.05em;line-height:1.3}.ph span{display:block;color:#444}.book{padding:0}.bar{position:static;padding:0}.th button{color:inherit}
+  .r{break-inside:avoid;padding:.3rem 0 .34rem}.r.on{break-inside:auto}.dt{margin:0;padding:.2rem 0 1rem;box-shadow:none;break-inside:avoid}.pr{display:block;margin:.8rem 0 0;color:#444}footer{padding:1.4rem 0 0}footer a{border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">검색 결과로 이동</a>
+<section class="desk" id="desk" aria-label="모집군별 평균백분위 분포">
+  <div class="cvw" id="cvw"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="ttl" id="ttl"><a href="../">EST 진학정보실</a><h1>정시(수능위주) 입시결과</h1></div>
+  <div class="me"><label for="me">내 평균백분위</label><input id="me" inputmode="decimal" placeholder="0~100" autocomplete="off" maxlength="5"><label class="pick"><span class="sr">범위</span><select id="wd"><option value="1">±1</option><option value="2">±2</option><option value="3" selected>±3</option><option value="5">±5</option></select></label></div>
+  <div class="gh" id="gh"></div><div class="ay" id="ay"></div><div class="un" id="un"></div><div class="tip" id="tip" aria-hidden="true"></div>
+</section>
+<div class="book" id="book">
+  <div class="ph" id="ph"></div>
+  <div class="bar" id="bar">
+    <div class="ln1"><div class="q" id="qb" role="search"><label class="sr" for="q">대학, 모집단위, 전형 검색</label><input id="q" type="search" placeholder="대학, 모집단위, 전형" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><svg class="m" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><button class="x" id="qx" type="button" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div><div class="fd" id="fd" role="status"></div></div>
+    <div class="sel" id="sel"></div><div class="pop" id="pop"></div>
+    <div class="th" id="th"></div>
+  </div>
+  <main id="list" tabindex="-1"><p class="none">입시결과를 불러오는 중</p></main>
+  <p class="pr" id="pr"></p>
+  <button class="xl2" id="xl2" type="button">엑셀 저장</button>
+  <noscript><p class="none">이 자료는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
+  <footer>
+    <h2>2024~2026학년도 정시(수능위주) 입시결과</h2>
+    <p>전국 170개 대학이 발표한 정시모집 수능위주전형의 입시결과를 모집단위별로 비교합니다. <span class="w">70%컷·50%컷은</span> 최종등록자 가운데 상위 70%, 50% 순위에 해당하는 학생의 성적이며, 평균백분위는 국어·수학·탐구 영역의 평균입니다. 2026학년도 값이 없는 모집단위는 가장 최근 학년도 값으로 정렬합니다.</p>
+    <p><span class="w">※ 표시는</span> 다른 학년도와 산출 기준이 다른 값이며, 까닭은 모집단위를 펼치면 볼 수 있습니다. 대학마다 반영 영역과 비율이 다르므로 지원 전 대학별 모집요강을 확인하시기 바랍니다.</p>
+    <p>관련 자료: <a href="../2027jeongsi-summary.html">2027학년도 정시 대학별 요약</a> · <a href="../adiga/">대학발표 수시 입시결과 조회</a> · <a href="../2026results-download.html">대학별 입시결과 원문 다운로드</a></p>
+    <p>출처 대입정보포털 어디가 대학별 정시 입시결과(2024~2026학년도, 2026년 12월 25일 공시 기준)<br>제작 충청남도교육청진로융합교육원 교육연구사 정재연</p>
+  </footer>
+</div>
+<button class="fb" id="fb" type="button" aria-label="검색으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+<script src="data.js?v=7128aaea"></script>
+<script>
+if (!window.D) document.getElementById("list").innerHTML = '<p class="none">자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주십시오.</p>';
+else (() => {
+"use strict";
+/* 자료 풀기, 찾기, 거르기, 상세 표 */
+const $ = id => document.getElementById(id), YS = ["2026", "2025", "2024"], GN = ["가", "나", "다"];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cm = v => v == null ? "–" : Number(v).toLocaleString("ko-KR"), rt = v => v == null ? "–" : v === 0 ? "0" : typeof v === "number" ? v.toFixed(v < 100 ? 2 : 1).replace(/(\.\d)0$/, "$1") : v;
+const r2 = v => Math.round(v * 100) / 100, pf = v => v == null ? "–" : String(r2(v)), sg = v => v > 0 ? "+" + r2(v) : v < 0 ? "-" + r2(-v) : "0";
+const nz = v => String(v == null ? "" : v).toLowerCase().replace(/[\s·ㆍ・‧･.,()\[\]{}:_\-\/&＆]/g, "").replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "");
+/* 해마다: m 모집[최초, 이월, 최종], c 경쟁률, w 충원, hs 환산[50, 70, 만점], a 견줄 평균백분위 70%컷, af·ac 그 값의 갈래(c 다시 계산, s 합계, g 등급), p70·p50 영역별, bt ※ 까닭, g 그해 군, dn 그해 이름, nt 미제출 사유 */
+const SUB = ["kor", "math", "ta", "t1", "t2", "avg", "eng", "hist", "k1", "k2", "x1", "x2"], sub = a => a ? Object.fromEntries(SUB.map((k, i) => [k, a[i] == null || a[i] === "" ? null : a[i]])) : null, nl = v => v == null ? null : v;
+const yr = a => a ? { m: [nl(a[0]), nl(a[1]), nl(a[2])], c: nl(a[3]), w: nl(a[4]), hs: [nl(a[5]), nl(a[6]), nl(a[7])], a: nl(a[8]), af: a[9] || "", ac: a[10] || "", p70: sub(a[11]), p50: sub(a[12]), bt: a[13] ? D.NT[a[13] - 1] : "", g: a[14] || "", dn: a[15] || "", nt: a[16] ? D.NT[a[16] - 1] : "" } : null;
+const ALSO = { "중앙대(다빈치)": "안성", "한양대(ERICA)": "안산에리카", "동국대(WISE)": "경주", "연세대(미래)": "원주", "건국대(글로컬)": "충주", "한국외대(글로벌)": "용인", "명지대(자연)": "용인", "명지대(인문)": "서울" };   /* 캠퍼스를 소재지로도 찾게 */
+const ROWS = D.R.map((a, i) => {
+  const U = D.U[a[0]], P = D.P[a[3]], y = [yr(a[8]), yr(a[9]), yr(a[10])], r = { i, ui: a[0], u: U[0], rg: U[1], hid: U[2], lk: U[3], ug: U[4] || "", rs: U[5] || D.REG[U[1]], g: a[1], d: D.DP[a[2]], e: P[0], e0: P[1], kd: a[4], tr: a[5], fd: a[6], ar: a[7] || "", y };
+  for (const z of y) if (z && z.m[0] === 0 && z.m[2] === 0 && z.c == null && (z.a != null || z.hs[1] != null)) z.m = [null, null, null];      /* 성적은 있는데 모집인원만 0·0·0으로 낸 곳은 빈칸으로 */
+  r.v = r.h = null; r.vk = r.hk = 0; for (let k = 2; k >= 0; k--) if (y[k]) { if (y[k].a != null) { r.v = y[k].a; r.vk = k; } if (typeof y[k].hs[1] === "number") { r.h = y[k].hs[1]; r.hk = k; } }
+  r.nc = y.every(z => !z || z.a == null && z.hs[0] == null && z.hs[1] == null && ![z.p70, z.p50].some(p => p && SUB.slice(0, 8).some(k => p[k] != null))) ? 1 : 0;      /* 세 해 모두 공시된 컷이 없음 */
+  r.dx = y[0] && y[1] && y[0].a != null && y[1].a != null ? r2(y[0].a - y[1].a) : null;
+  r.k = nz(r.u) + "|" + nz(r.d) + "|" + nz(P[1]) + "|" + nz(r.rs) + "|" + (GN[r.g] ? GN[r.g] + "군" : "군외") + "|" + nz(D.KD[r.kd]) + "|" + (ALSO[r.u] || "") + "|" + y.map(z => z && z.dn ? nz(z.dn) : "").join("|");
+  return r;
+});
+
+/* ── 찾기: 대학 이름은 한 꼴로 줄여 견준다(서울과학기술대학교 → 서울과기대) ── */
+const un = s => nz(s).replace(/대학교/g, "대").replace(/여자대/g, "여대").replace(/외국어대/g, "외대").replace(/과학기술대/g, "과기대").replace(/공과대/g, "공대").replace(/교육대/g, "교대").replace(/체육대/g, "체대").replace(/예술대/g, "예대").replace(/카톨릭/g, "가톨릭").replace(/감리교신학대/g, "감신대").replace(/한국산업기술대/g, "한국공학대").replace(/에리카/g, "erica").replace(/코리아텍|^한기대$/g, "한국기술교대");
+const UK = D.U.map(u => un(u[0])), UB = D.U.map(u => un(u[0].replace(/\(.*/, ""))), same = b => { const f = K => new Set(K.flatMap((u, i) => u === b || u === "국립" + b ? [i] : [])), a = f(UK), c = f(UB); return c.size ? c : a; };
+const MED1 = /\|(의예과|의학과|의학부|의학계열|의예)/, DEN = /치의(예|학)/, ORI = /\|[^|]*한의(예|학)/, VET = /수의(예|학)/, PHA = /\|(약학|미래산업약학)/, NUR = /간호/, uni = s => new RegExp("^(" + s + ")"), area = s => new RegExp("\\|(" + s + ")\\|"), CC = area("대전|세종|충남|충북"), HN = area("광주|전남|전북"), YN = area("대구|경북|부산|울산|경남");
+const NICK = { 의대: MED1, 의예: MED1, 의예과: MED1, 의학과: MED1, 치대: DEN, 치의예: DEN, 한의대: ORI, 한의예: ORI, 수의대: VET, 수의예: VET, 약대: PHA, 약학과: PHA, 약학부: PHA, 약학: /(^|[^의])약학/, 간호대: NUR,
+  교대: /^(?!한국기술)[^|]*교대[^|]*\||초등교육/, 컴공: /컴퓨터(?!교육)/, 전전: /전자|전기/, 기공: /기계/, 화공: /화학공|화공/, 산공: /산업공/, 물치: /물리치료/, 작치: /작업치료/, 임병: /임상병리/, 사복: /사회복지/, 유교: /유아교육/, 초교: /초등교육/, 국교: /국어교육/, 영교: /영어교육/, 수교: /수학교육/,
+  고대: uni("고려대"), 연대: uni("연세대"), 성대: uni("성균관대"), 이대: uni("이화여대"), 숙대: uni("숙명여대"), 건대: uni("건국대"), 홍대: uni("홍익대"), 중대: uni("중앙대"), 경희대: uni("경희대"), 외대: uni("[^|]*외대"), 한체대: uni("한국체대"), 한외대: uni("한국외대"),
+  수도권: area("서울|경기|인천"), 충청권: CC, 충청: CC, 강원권: area("강원"), 호남권: HN, 호남: HN, 영남권: YN, 영남: YN, 전남광주: area("광주|전남"), 광주전남: area("광주|전남") };
+const STEM = /(학과|학부|전공|계열|과|부)$/;
+function token(t) {
+  const a = nz(t); if (!a) return null; if (Object.prototype.hasOwnProperty.call(NICK, a)) { const n = NICK[a]; return r => n.test(r.k); }
+  const b = un(t), us = same(b); if (us.size) return r => us.has(r.ui);
+  if (area(a).test("|" + D.U.map(u => nz(u[5] || D.REG[u[1]])).join("|") + "|")) { const n = area(a), o = uni(a + "대"); return r => n.test(r.k) || o.test(r.k); }      /* 충남, 부산처럼 지역 이름이면 그 지역의 대학과 그 이름의 대학(대전에 있는 충남대) */
+  const has = (x, y) => { const us = new Set(); UK.forEach((u, i) => { if (y && u.includes(y)) us.add(i); }); return r => us.has(r.ui) || r.k.includes(x); }, f = has(a, b); if (ROWS.some(f)) return f;
+  for (let n = b.length - 1; n > 2; n--) { const us = same(b.slice(0, n)); if (us.size) { const g = token(b.slice(n)); return r => us.has(r.ui) && (!g || g(r)); } }      /* 충남대간호 → 충남대 + 간호 */
+  const s = a.replace(STEM, ""); if (s.length > 1 && s !== a) { const g = r => r.k.includes(s); if (ROWS.some(g)) return g; }
+  return f;
+}
+const cut3 = q => String(q || "").trim().split(/[\s,]+/), matcher = q => { const ts = cut3(q).map(token).filter(Boolean); return ts.length ? r => ts.every(t => t(r)) : () => true; };
+const HID = D.U.flatMap((u, i) => u[2] ? [[i, new RegExp(u[2])]] : []), named = q => { const s = nz(q); return new Set(HID.filter(h => h[1].test(s)).map(h => h[0])); };      /* 공시 값이 백분위가 아닌 두 대학은 이름을 적어 찾을 때만 */
+
+/* ── 거르기와 차례 ── */
+const st = { q: "", reg: new Set(), ug: new Set(), fd: new Set(), kd: new Set(), g: null, me: null, w: 3, sort: "v" };
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0, inMe = r => st.me != null && r.v != null && Math.abs(r.v - st.me) <= st.w + 1e-9;
+function find(all) {                                 /* all: 내 평균백분위로 거르기 전 */
+  const m = matcher(st.q), nm = named(st.q), out = [];
+  for (const r of ROWS) if ((!r.hid || nm.has(r.ui)) && (!st.reg.size || st.reg.has(r.rg)) && (!st.ug.size || [...st.ug].some(k => r.ug.includes(k))) && (!st.fd.size || st.fd.has(r.fd)) && (!st.kd.size || st.kd.has(r.kd)) && (all || st.me == null || inMe(r)) && m(r)) out.push(r);
+  return out;
+}
+const howmany = a => { const z = a.filter(r => r.nc).length; return `모집단위 ${cm(a.length - z)}개${z ? `(3개년 모두 70%컷이 공시되지 않은 ${cm(z)}개 별도)` : ""}`; };      /* 엑셀과 인쇄물의 머리에 적는 수 */
+const byName = (a, b) => cmp(a.u, b.u) || cmp(a.d, b.d) || a.i - b.i, byCut = (a, b) => (a.v == null) - (b.v == null) || b.v - a.v || (a.h == null) - (b.h == null) || byName(a, b);
+const last = f => (a, b, s) => { const x = f(a), y = f(b); return (x == null) - (y == null) || (x == null ? 0 : (y - x) * s) || byName(a, b); }, comp = last(r => r.y[0] ? r.y[0].c : null), quota = last(r => r.y[0] ? r.y[0].m[2] : null), delta = last(r => r.dx), low = last(r => r.v);
+const SORTS = [["v", "70%컷 높은 순", byCut], ["v-", "70%컷 낮은 순", (a, b) => low(a, b, -1)], ["u", "대학 이름 순", byName], ["c", "경쟁률 높은 순", (a, b) => comp(a, b, 1)], ["c-", "경쟁률 낮은 순", (a, b) => comp(a, b, -1)], ["n", "모집인원 많은 순", (a, b) => quota(a, b, 1)], ["up", "전년도보다 오른 순", (a, b) => delta(a, b, 1)], ["dn", "전년도보다 내린 순", (a, b) => delta(a, b, -1)]], KEY = Object.fromEntries(SORTS.map(s => [s[0], s[2]]));
+
+/* ── 상세 ── */
+const TK = { 사: "사회탐구", 과: "과학탐구", 직: "직업탐구" };
+const tam = p => p.ta != null ? pf(p.ta) : [[p.t1, p.k1], [p.t2, p.k2]].filter(x => x[0] != null).map(x => `${pf(x[0])}${x[1] ? `<i title="${TK[x[1]] || ""}">${x[1]}</i>` : ""}`).join(" · ") || "–";
+const long = t => t.split("·").map(a => ({ 국: "국어", 수: "수학", 탐: "탐구", 영: "영어" }[a] || a)).join("·");
+function rel(r) { const b = nz(r.d), n = x => { const c = nz(x.d); return c === b || Math.min(b.length, c.length) >= 5 && (c.includes(b) || b.includes(c)); }; return ROWS.filter(x => x !== r && x.ui === r.ui && n(x)).sort((a, b) => (a.kd !== r.kd) - (b.kd !== r.kd) || a.g - b.g || byCut(a, b)); }
+function notes(r) {                                   /* 설명 글: 반영 영역, ※ 까닭, 다시 계산한 값, 그해의 군과 이름, 미제출 사유 */
+  const nt = r.ar ? [`수능 ${esc(long(r.ar))} 영역만 반영함. 반영 영역이 다른 대학과 직접 비교하기 어려움`] : [];
+  r.y.forEach((z, k) => { if (!z) return; const y = `<b>${YS[k]}</b> `; if (z.bt) nt.push(`<b>※ ${YS[k]}</b> ${esc(z.bt)}`); if (z.af === "c") nt.push(`${y}${z.ac ? esc(long(z.ac)) + " 두 영역" : "국어·수학·탐구 세 영역"}의 평균으로 다시 계산한 값임(대학 공시 값 ${z.p70 && z.p70.avg != null ? pf(z.p70.avg) : "없음"})`); if (z.af === "s" || z.af === "g") nt.push(`${y}공시 값이 백분위가 아닌 ${z.af === "s" ? "합계 점수" : "등급"}이므로 다른 학년도와 비교하지 않음`); if (z.g && z.g !== GN[r.g]) nt.push(`${y}${esc(z.g)}군에서 모집`); if (z.dn) nt.push(`${y}당시 모집단위 이름 ${esc(z.dn)}`); if (z.nt) nt.push(y + esc(z.nt)); });
+  return nt;
+}
+function tables(r) {
+  const Y = r.y, row = (l, f, c = "") => { const v = Y.map(z => z ? f(z) : null); return v.every(x => x == null || x === "–") ? "" : `<tr class="${c}"><th scope="row">${l}</th>${v.map(x => `<td>${x == null ? "–" : x}</td>`).join("")}</tr>`; };
+  const blk = (k, l) => { const s = f => z => z[k] ? f(z[k]) : null, t70 = k === "p70", H = Y.filter(z => z && z.hs[t70 ? 1 : 0] != null), full = t70 && H.length && H.every(z => z.hs[2] === H[0].hs[2]) ? H[0].hs[2] : null;      /* 만점이 해마다 같으면 머리글에 한 번만 적는다 */
+    const hd = row(l + " 평균백분위", z => { const p = z[k] && z[k].avg, a = t70 ? z.a : null; if (p == null && a == null) return null; const m = t70 && z.bt ? "<sup>※</sup>" : ""; return a != null && z.af === "c" ? pf(a) + m : a == null && p != null && t70 ? `<small>${pf(p)}</small>` : pf(p != null ? p : a) + m; }, "hh big")
+    + (t70 && st.me != null ? row("내 평균백분위와의 차", z => z.a == null ? null : sg(st.me - z.a), "mi") : ""), ls = [row("국어", s(p => pf(p.kor))), row("수학", s(p => pf(p.math))), row("탐구", s(tam)), row("영어 등급", s(p => pf(p.eng))), row("한국사 등급", s(p => pf(p.hist))), row("환산점수" + (full ? `<small>(${cm(full)}점 만점)</small>` : ""), z => { const v = z.hs[t70 ? 1 : 0]; return v == null ? null : rt(v) + (t70 && !full && z.hs[2] ? `<small class="u">만점 ${cm(z.hs[2])}</small>` : ""); })].filter(Boolean);
+    return hd + (hd ? ls : ls.map((x, i) => x.replace('<tr class=""><th scope="row">', `<tr class="${i ? "" : "hh"}"><th scope="row">${l} `))).join(""); };      /* 평균백분위 줄이 없으면 70%컷인지 50%컷인지 줄마다 적는다 */
+  const nt = notes(r), rl = rel(r).slice(0, 12), head = `<colgroup><col><col><col><col></colgroup><thead><tr><th scope="col"><span class="sr">구분</span></th>${YS.map(y => `<th scope="col">${y}</th>`).join("")}</tr></thead>`, tb = b => b ? `<table class="t">${head}<tbody>${b}</tbody></table>` : "";
+  return { cut: tb(blk("p70", "70%컷")), rest: tb(row("모집인원", z => z.m[2] == null ? null : cm(z.m[2]) + (z.m[1] ? `<small class="u">이월 ${cm(z.m[1])}</small>` : ""), "hh") + row("경쟁률", z => rt(z.c)) + row("충원인원", z => cm(z.w)) + blk("p50", "50%컷")),
+    nt: nt.length ? `<ul class="nt">${nt.map(x => `<li>${x}</li>`).join("")}</ul>` : "",
+    rl: rl.length ? `<div class="rl"><h4>${esc(r.u)}의 관련 모집단위</h4>${rl.map(x => `<button type="button" data-go="${x.i}"><span>${GN[x.g] ? GN[x.g] + "군" : "군외"}</span><span>${esc(x.d)} <span class="je">${esc(x.e)}</span></span><b>${x.v == null ? "–" : pf(x.v)}</b></button>`).join("")}</div>` : "",
+    lk: `<a class="lk" href="https://jinhak.esteacher.kr/2027jeongsi-summary.html#u=${encodeURIComponent(r.lk)}" target="_blank" rel="noopener">${esc(r.lk)} 2027학년도 정시 반영방법</a>` };
+}
+/* 「주판」: 햇살이 드는 책상 위의 옻칠 주판. 줄 = 백분위 구간, 칸 = 가·나·다군, 알 = 모집단위
+   Soroban(canvas) → { draw(S) }  S = { w, h, dpr, fade, F:[x, y, w, h, 두께], holes:[[x, w]×n], rods:[y…], rr, inst: Float32Array(알마다 8개: x, y, 반지름, 반두께, 금빛, 들림, 투명도, 왼쪽 막대와의 거리) , n, hot: 밝힐 줄 y(-1이면 없음), pitch } */
+function Soroban(cv) {
+  const gl = cv.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" }); if (!gl) return null;
+  const COM = `#version 300 es
+precision highp float;
+uniform vec2 uV; uniform float uDpr, uFade, uRr, uPitch, uHot; uniform vec4 uF; uniform float uFt; uniform vec2 uHole[3]; uniform int uNh, uNr; uniform float uRod[24];
+float sdBox(vec2 p, vec2 c, vec2 b, float r) { vec2 q = abs(p - c) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+float frame(vec2 p) {
+  float o = sdBox(p, uF.xy + uF.zw * .5, uF.zw * .5, uFt * .34), h = 1e5;
+  for (int i = 0; i < 3; i++) { if (i >= uNh) break; h = min(h, sdBox(p, vec2(uHole[i].x + uHole[i].y * .5, uF.y + uF.w * .5), vec2(uHole[i].y * .5, uF.w * .5 - uFt), 2.5)); }
+  return max(o, -h);
+}
+/* 창으로 드는 햇살: 1이면 볕, 0이면 그늘. 창살 그림자가 비스듬히 지나간다 */
+float sun(vec2 p) {
+  vec2 q = p / max(uV.y, uV.x * .95); float a = q.x + q.y * .52, b = q.y - q.x * .20, e = .030;
+  float w = smoothstep(.10 - e, .10 + e, a) * (1. - smoothstep(1.24 - e * 1.6, 1.24 + e * 1.6, a)) * smoothstep(-.10 - e, -.10 + e, b);
+  float m = max(1. - smoothstep(.010, .010 + e, abs(a - .70)), 1. - smoothstep(.008, .008 + e, abs(b - .47)));
+  return w * (1. - .55 * m);
+}
+vec3 tone(vec3 c) { c *= 1.05; c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }
+/* 알과 틀에 비치는 방: 왼쪽 위의 창, 어두운 천장, 가장자리에 비치는 밝은 책상 */
+vec3 room(vec3 r) {
+  vec3 W = normalize(vec3(-.52, -.60, .61)), X = normalize(cross(vec3(0., 1., 0.), W)), Y = cross(W, X); float f = dot(r, W); vec2 k = vec2(dot(r, X), dot(r, Y)) / max(f, .05);
+  float win = f > 0. ? smoothstep(.36, .28, abs(k.x)) * smoothstep(.46, .38, abs(k.y)) : 0.; win *= 1. - .85 * max(smoothstep(.035, .015, abs(k.x)), smoothstep(.035, .015, abs(k.y + .06)));
+  vec3 c = mix(vec3(.50, .45, .40), vec3(.10, .085, .09), smoothstep(-.15, .45, r.z)); return c + vec3(1.0, .95, .86) * win * 11.;
+}
+const vec3 LD = vec3(-.537, -.620, .572);
+vec3 lacquer(vec3 n, vec3 base, float lit, float ao, float gold, float top) {
+  vec3 r = vec3(2. * n.z * n.xy, 2. * n.z * n.z - 1.), e = min(room(r), vec3(top)); float d = max(dot(n, LD), 0.), fr = pow(1. - max(n.z, 0.), 5.);
+  vec3 a = base * (vec3(.42, .40, .44) * ao + vec3(2.1, 1.9, 1.6) * d * lit) + (.040 + .55 * fr) * e * vec3(ao) * mix(.30, 1., lit);
+  vec3 F0 = vec3(.93, .44, .072), g = F0 * (min(e, vec3(2.6)) * .42 * mix(.45, 1., lit) + vec3(.20) * ao + vec3(1.0, .92, .80) * d * lit * .85);
+  return mix(a, g, gold);
+}`;
+  const QV = `#version 300 es
+in vec2 aP; void main() { gl_Position = vec4(aP * 2. - 1., 0., 1.); }`;
+  /* 그림자 판: 겹쳐도 진해지지 않게 가장 진한 값만 남긴다 */
+  const SV = `#version 300 es
+precision highp float; in vec2 aP; in vec4 aA, aB; uniform vec2 uV; out vec2 q; flat out vec3 K;
+void main() { float bl = aA.z * (.34 + aB.y * .5); vec2 hs = vec2(aA.w, aA.z) + bl * 2., c = aA.xy + vec2(.80, .92) * aA.z * (.95 + aB.y * 1.3); q = (aP * 2. - 1.) * hs; K = vec3(aA.w, aA.z, bl); vec2 p = c + q; gl_Position = vec4(p.x / uV.x * 2. - 1., 1. - p.y / uV.y * 2., 0., 1.); if (aB.z < .02) gl_Position = vec4(2.); }`;
+  const SF = `#version 300 es
+precision highp float; in vec2 q; flat in vec3 K; out vec4 o;
+void main() { float r = K.y * (1. - .5 * min(abs(q.x) / max(K.x, 1.), 1.)); vec2 d = vec2(abs(q.x) - K.x, abs(q.y) - r); float s = length(max(d, 0.)) + min(max(d.x, d.y), 0.); o = vec4(1. - smoothstep(-K.z, K.z * 1.5, s)); }`;
+  /* 바탕: 볕과 그늘, 그림자, 틀, 놋쇠 살 */
+  const BF = COM + `
+uniform sampler2D uSh; out vec4 o;
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uV.y * uDpr - gl_FragCoord.y) / uDpr; float L = sun(p), T = uFt, s = 0.;
+  for (int i = 1; i <= 14; i++) { float k = float(i) / 14.; s = max(s, (1. - smoothstep(-1.5 - 6. * k, 2. + 10. * k, frame(p - vec2(1.35, 1.55) * T * k))) * (1. - .16 * k)); }
+  vec2 uv = gl_FragCoord.xy / (uV * uDpr); float b = 0.; for (int i = 0; i < 5; i++) { vec2 f = vec2(i == 1 ? 1. : i == 2 ? -1. : 0., i == 3 ? 1. : i == 4 ? -1. : 0.) * 1.6 / uV; b += texture(uSh, uv + f).r * .2; }
+  float inx = step(uF.x + 2., p.x) * step(p.x, uF.x + uF.z - 2.), rs = 0., rb = 1e5; for (int i = 0; i < uNr; i++) { float d = p.y - uRod[i]; rb = min(rb, abs(d)); rs = max(rs, 1. - smoothstep(uRr * .4, uRr * 2.6, abs(d - uPitch * .40))); }
+  s = max(s, max(b * .97, rs * .55 * step(uF.x + T, p.x) * step(p.x, uF.x + uF.z + T * .4)));
+  float in1 = 1. - smoothstep(-2., 14., sdBox(p, uF.xy + uF.zw * .5, uF.zw * .5, 4.));                       /* 틀 안은 하늘빛이 덜 든다 */
+  float gr = fract(sin(dot(floor(p * uDpr), vec2(12.9898, 78.233))) * 43758.5453) - .5, mo = sin(p.x * .021 + sin(p.y * .017) * 2.) * sin(p.y * .026 + sin(p.x * .013) * 2.); float dark = (1. - L) * .185 + s * mix(.17, .56, L) + gr * .012 + mo * .006 + in1 * .055, hot = uHot < 0. ? 0. : (1. - smoothstep(uPitch * .42, uPitch * .56, abs(p.y - uHot))) * step(uF.x + T, p.x) * step(p.x, uF.x + uF.z - T);
+  dark *= 1. - hot * .62; float glow = hot * .75 * (1. - s * .7);
+  float fx = 1. - smoothstep(uFade - 110., uFade - 4., p.x); dark *= fx; glow *= fx;
+  vec4 c = vec4(vec3(.13, .06, .09) * dark, dark); c = vec4(vec3(1., .985, .95) * glow, glow) + c * (1. - glow);
+  float px = 1. / uDpr, ca = (1. - smoothstep(uRr - px, uRr + px * .3, rb)) * inx;
+  if (ca > 0.) { float t = 0.; for (int i = 0; i < uNr; i++) { float d = (p.y - uRod[i]) / uRr; if (abs(d) <= 1.2) t = clamp(d, -1., 1.); } vec3 n = vec3(0., t, sqrt(max(1. - t * t, 0.))); float sh = texture(uSh, uv).r; vec3 m = tone(vec3(.60, .36, .125) * (.22 + 1.5 * max(dot(n, LD), 0.) * (.25 + .75 * L) + 1.6 * pow(max(dot(n, normalize(LD + vec3(0., 0., 1.))), 0.), 40.))); c = mix(c, vec4(m, 1.), ca); }
+  float f = frame(p), cf = 1. - smoothstep(-px * .5, px * .7, f);
+  if (cf > 0.) { vec2 e = vec2(.6, 0.); vec2 g = vec2(frame(p + e.xy) - frame(p - e.xy), frame(p + e.yx) - frame(p - e.yx)); float gl = length(g); g *= smoothstep(.35, .95, gl / 1.2) / max(gl, .05); float k = clamp(1. + f / (T * .42), 0., 1.); k = k * k; vec3 n = normalize(vec3(g * k * 1.05, 1.));
+    vec3 m = tone(lacquer(n, vec3(.024, .0042, .0088), .22 + .78 * L, 1., 0., 1.2) + vec3(.30, .235, .215) * pow(max(dot(normalize(g + 1e-4), normalize(LD.xy)), 0.), 2.5) * k * k * (.12 + .88 * L) + vec3(.036, .024, .026) * (.25 + .75 * L) * smoothstep(.0, 1., .5 + .5 * sin((p.x - p.y * 1.3) / uV.y * 6.2 + 1.2)) * (1. - k)); c = mix(c, vec4(m, 1.), cf); }
+  o = c;
+}`;
+  /* 주판알: 살을 축으로 돌린 두 겹 원뿔 */
+  const PV = `#version 300 es
+precision highp float; in vec2 aP; in vec4 aA, aB; uniform vec2 uV; out vec2 q, w; flat out vec4 K; flat out vec2 G;
+void main() { float z = 1. + aB.y * .16; vec2 hs = vec2(aA.w, aA.z) * z + 1.5; q = (aP * 2. - 1.) * hs; K = vec4(aA.w * z, aA.z * z, aB.x, aB.w); G = vec2(aB.z, fract(sin(aA.y * 12.99 + aB.w * 78.2) * 437.5)); w = aA.xy + q; gl_Position = vec4(w.x / uV.x * 2. - 1., 1. - w.y / uV.y * 2., 0., 1.); if (aB.z < .02) gl_Position = vec4(2.); }`;
+  const PF = COM + `
+in vec2 q, w; flat in vec4 K; flat in vec2 G; out vec4 o;
+void main() {
+  float h = K.x, R = K.y, px = 1. / uDpr, L = sun(w), al = 0.; vec3 c = vec3(0.); float bs = smoothstep(-2., R * 1.5, K.w + q.x + h - (q.y + R) * .16);
+  for (int i = 0; i < 3; i++) {
+    float x = q.x + (float(i) - 1.) * px * .333, u = clamp(x / h, -1., 1.), s = sqrt(u * u + .010), a = (s - .1) / .905, rho = R * (1. - .54 * a), sl = -R / h * .54 / .905 * u / s;
+    float cv = smoothstep(-px * .4, px * .6, h - abs(x)) * smoothstep(-px * .5, px * .5, rho - abs(q.y)); if (cv <= 0.) continue;
+    float y = clamp(q.y / rho, -1., 1.), z = sqrt(max(1. - y * y, 0.)); vec3 n = normalize(vec3(-sl * min(.36, .36 * 1.8 * h / R), y, z + .02));
+    float ao = mix(.42, 1., smoothstep(1., .30, abs(u))) * mix(.72, 1., smoothstep(.95, .1, y)), lit = (.16 + .84 * L) * mix(.25, 1., bs) * mix(.35, 1., smoothstep(-1.0, -.35, u));
+    c += tone(lacquer(n, vec3(.098, .0085, .021) * (.72 + .56 * G.y), lit, ao, K.z, 20.)) * cv; al += cv;
+  }
+  if (al <= 0.) discard; c /= al; al *= .3333 * G.x; o = vec4(c * al, al);
+}`;
+  const mk = (v, f) => { const P = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const S = gl.createShader(t); gl.shaderSource(S, s); gl.compileShader(S); if (!gl.getShaderParameter(S, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(S)); gl.attachShader(P, S); } gl.bindAttribLocation(P, 0, "aP"); gl.bindAttribLocation(P, 1, "aA"); gl.bindAttribLocation(P, 2, "aB"); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(P)); const U = {}; for (let i = 0, n = gl.getProgramParameter(P, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(P, i).name; U[a.replace("[0]", "")] = gl.getUniformLocation(P, a); } return { P, U }; };
+  const A = mk(SV, SF), B = mk(QV, BF), C = mk(PV, PF), va = gl.createVertexArray(), qb = gl.createBuffer(), ib = gl.createBuffer(), tx = gl.createTexture(), fb = gl.createFramebuffer(); let tw = 0, th = 0;
+  gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, ib); for (const [i, o] of [[1, 0], [2, 16]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, o); gl.vertexAttribDivisor(i, 1); }
+  const rod = new Float32Array(24), hole = new Float32Array(6);
+  const uni = (M, S) => { const U = M.U; gl.useProgram(M.P); gl.uniform2f(U.uV, S.w, S.h); gl.uniform1f(U.uDpr, cv.width / S.w); gl.uniform1f(U.uFade, S.fade); gl.uniform1f(U.uRr, S.rr); gl.uniform1f(U.uPitch, S.pitch); gl.uniform1f(U.uHot, S.hot == null ? -1 : S.hot); gl.uniform4f(U.uF, S.F[0], S.F[1], S.F[2], S.F[3]); gl.uniform1f(U.uFt, S.F[4]); gl.uniform2fv(U.uHole, hole); gl.uniform1i(U.uNh, S.holes.length); gl.uniform1i(U.uNr, S.rods.length); gl.uniform1fv(U.uRod, rod); };
+  return { gl, draw(S) {
+    const W = Math.round(S.w * S.dpr), H = Math.round(S.h * S.dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const w = Math.ceil(S.w * Math.min(S.dpr, 1)), h = Math.ceil(S.h * Math.min(S.dpr, 1)); if (w !== tw || h !== th) { tw = w; th = h; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); }
+    rod.fill(0); rod.set(S.rods); hole.fill(0); S.holes.forEach((a, i) => hole.set(a, i * 2)); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, S.inst.subarray(0, Math.max(S.n, 1) * 8), gl.DYNAMIC_DRAW); gl.enable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.blendEquation(gl.MAX); gl.useProgram(A.P); gl.uniform2f(A.U.uV, S.w, S.h); if (S.n) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, S.n);
+    gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx);
+    uni(B, S); gl.uniform1i(B.U.uSh, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1); if (S.n) { uni(C, S); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, S.n); }
+  } };
+}
+/* 엑셀 저장: 시트 하나. 위 네 줄에 제목·기관·출처·조건을 적고 그 아래 표를 둔다 */
+const XN = v => typeof v === "number" ? v : v == null ? null : String(v), pv = (r, i, k, p = "p70") => r.y[i] && r.y[i][p] ? XN(r.y[i][p][k]) : null, hv = (r, i, k) => r.y[i] ? XN(r.y[i].hs[k]) : null, yk = (r, f) => [0, 1, 2].map(i => r.y[i] ? XN(f(r.y[i])) : null);
+const plainText = s => s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const remark = r => notes(r).map(plainText).join(" / ");
+/* [묶음 이름, [[머리글, 폭, 값, 꼴]]] 꼴: l 왼쪽, c 가운데, n 숫자, d 부호 있는 숫자, b 굵은 숫자 */
+const XC = [
+  ["모집단위", [["대학", 17, r => r.u, "l"], ["지역", 6, r => r.rs, "c"], ["군", 6, r => GN[r.g] || "군외", "c"], ["모집단위", 32, r => r.d, "l"], ["전형", 29, r => r.e0, "l"], ["전형 구분", 11, r => D.KD[r.kd], "c"], ["계열", 8, r => D.TR[r.tr], "c"], ["분야", 22, r => D.FD[r.fd], "l"]]],
+  ["평균백분위 70%컷", [["2026", 8, r => yk(r, z => z.a)[0], "b"], ["2025", 8, r => yk(r, z => z.a)[1], "n"], ["2024", 8, r => yk(r, z => z.a)[2], "n"], ["2025와의 차", 10.8, r => r.dx, "d"], ["산출 기준이 다른 학년도(※)", 15.5, r => YS.filter((y, i) => r.y[i] && r.y[i].bt).join("·"), "c"]]],
+  ["모집인원", YS.map((y, i) => [y, 7, r => yk(r, z => z.m[2])[i], "n"])], ["경쟁률", YS.map((y, i) => [y, 7.5, r => yk(r, z => z.c)[i], "n"])], ["충원인원", YS.map((y, i) => [y, 7, r => yk(r, z => z.w)[i], "n"])],
+  ["2026학년도 70%컷", [["국어", 7, r => pv(r, 0, "kor"), "n"], ["수학", 7, r => pv(r, 0, "math"), "n"], ["탐구1", 7, r => pv(r, 0, "t1") ?? pv(r, 0, "ta"), "n"], ["탐구2", 7, r => pv(r, 0, "t2"), "n"], ["탐구 영역", 17, r => { const p = r.y[0] && r.y[0].p70; return p ? [...new Set([p.k1, p.k2].filter(Boolean))].map(k => TK[k] || k).join("·") : ""; }, "c"], ["영어 등급", 8.8, r => pv(r, 0, "eng"), "n"], ["환산점수", 10, r => hv(r, 0, 1), "n"], ["환산점수 만점", 9, r => hv(r, 0, 2), "n"]]],
+  ["2026학년도 50%컷", [["평균백분위", 10.5, r => pv(r, 0, "avg", "p50"), "n"], ["환산점수", 10, r => hv(r, 0, 0), "n"]]],
+  ["2025학년도 70%컷", [["국어", 7, r => pv(r, 1, "kor"), "n"], ["수학", 7, r => pv(r, 1, "math"), "n"], ["탐구", 7, r => pv(r, 1, "ta"), "n"], ["영어 등급", 8.8, r => pv(r, 1, "eng"), "n"], ["공시 평균백분위", 10.5, r => pv(r, 1, "avg"), "n"], ["환산점수", 10, r => hv(r, 1, 1), "n"], ["환산점수 만점", 9, r => hv(r, 1, 2), "n"]]],
+  ["", [["비고", 100, remark, "l"]]]
+];
+const XS = { l: 6, c: 7, n: 8, d: 9, b: 10 }, xe = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), xc = i => { let s = ""; for (let n = i + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+const cell = (c, r, v, s) => v == null || v === "" ? `<c r="${xc(c)}${r}" s="${s}"/>` : typeof v === "number" ? `<c r="${xc(c)}${r}" s="${s}"><v>${v}</v></c>` : `<c r="${xc(c)}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1; t[n] = c >>> 0; } return t; })(), crc = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ c >>> 8; return (c ^ 0xffffffff) >>> 0; };
+const press = async b => { try { return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); } catch (e) { return null; } };      /* 압축을 못 하는 브라우저에서는 그대로 저장 */
+async function zip(files, type, d) {
+  const E = new TextEncoder(), tm = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, dt = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(), out = [], cen = []; let off = 0;
+  const rec = (n, f) => { const u = new Uint8Array(n), v = new DataView(u.buffer); let p = 0; for (const [s, x] of f) { s === 4 ? v.setUint32(p, x, true) : v.setUint16(p, x, true); p += s; } return u; };
+  for (const [name, text] of files) {
+    const n = E.encode(name), a = E.encode(text), p = await press(a), z = p && p.length < a.length ? p : a, m = z === a ? 0 : 8, h = [[2, 20], [2, 2048], [2, m], [2, tm], [2, dt], [4, crc(a)], [4, z.length], [4, a.length], [2, n.length], [2, 0]];
+    out.push(rec(30, [[4, 0x04034b50], ...h]), n, z); cen.push(rec(46, [[4, 0x02014b50], [2, 20], ...h, [2, 0], [2, 0], [2, 0], [4, 0], [4, off]]), n); off += 30 + n.length + z.length;
+  }
+  const s = cen.reduce((a, x) => a + x.length, 0); return new Blob([...out, ...cen, rec(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, s], [4, off], [2, 0]])], { type });
+}
+function workbook(rows, cond, sort, d) {
+  const C = XC.flatMap(g => g[1]), HR = 6, last = xc(C.length - 1), n = rows.length + HR, day = x => x.replace(/-/g, ". ") + ".", p2 = x => String(x).padStart(2, "0"), today = `${d.getFullYear()}. ${p2(d.getMonth() + 1)}. ${p2(d.getDate())}.`, one = (r, v, s, h) => `<row r="${r}" ht="${h}" customHeight="1">${cell(0, r, v, s)}</row>`, mg = [];
+  let c0 = 0; const gh = XC.map(([t, l]) => { const a = c0; c0 += l.length; if (l.length > 1) mg.push(`${xc(a)}5:${xc(c0 - 1)}5`); return l.map((_, i) => cell(a + i, 5, i ? "" : t, 4)).join(""); }).join("");
+  const body = rows.map((r, i) => `<row r="${i + HR + 1}">${C.map(([, , f, s], c) => { let v = f(r); if (typeof v === "string" && (s === "n" || s === "b" || s === "d") && v !== "") return cell(c, i + HR + 1, v, 7); return cell(c, i + HR + 1, v, XS[s]); }).join("")}</row>`).join("");
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${last}${n}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="4" ySplit="${HR}" topLeftCell="E${HR + 1}" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="E${HR + 1}" sqref="E${HR + 1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${C.map(([, w], i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>`
+    + one(1, "정시(수능위주) 입시결과 2024~2026학년도", 1, 30) + one(2, `충청남도교육청진로융합교육원 EST 진학정보실 | 출처 대입정보포털 어디가 대학별 정시 입시결과(${day(D.DAY)} 공시 기준)`, 2, 18) + one(3, `${cond.length ? cond.join(" · ") : "전체"} | ${sort} | ${howmany(rows)} | 저장한 날 ${today}`, 2, 18) + one(4, "평균백분위는 국어·수학·탐구 영역의 평균. ※ 학년도는 다른 학년도와 산출 기준이 다른 값이며 까닭은 비고에 있음. 환산점수는 대학마다 만점과 산출방법이 달라 대학 간 비교에 쓸 수 없음", 2, 18)
+    + `<row r="5" ht="20" customHeight="1">${gh}</row><row r="6" ht="33" customHeight="1">${C.map(([h], c) => cell(c, HR, h, 5)).join("")}</row>` + body + `</sheetData><autoFilter ref="A${HR}:${last}${n}"/><mergeCells count="${mg.length}">${mg.map(m => `<mergeCell ref="${m}"/>`).join("")}</mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="8" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const F = (z, c, b) => `<font>${b ? "<b/>" : ""}<sz val="${z}"/><color rgb="FF${c}"/><name val="맑은 고딕"/><family val="3"/></font>`, B = c => `<border><left/><right/><top/><bottom style="thin"><color rgb="FF${c}"/></bottom><diagonal/></border>`, X = (nf, f, l, b, al) => `<xf numFmtId="${nf}" fontId="${f}" fillId="${l}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al} vertical="center"/></xf>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="+General;\\-General;0"/></numFmts><fonts count="6">${F(10, "24141A")}${F(17, "24141A", 1)}${F(10, "5C484E")}${F(10, "FFFFFF", 1)}${F(10, "24141A", 1)}${F(10, "5C484E", 1)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF5A1226"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEFE4DC"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>${B("E4D8D0")}${B("5A1226")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`
+    + X(0, 1, 0, 0, 'horizontal="left"') + X(0, 2, 0, 0, 'horizontal="left"') + X(0, 0, 0, 0, 'horizontal="left"') + X(0, 3, 2, 0, 'horizontal="center"') + X(0, 5, 3, 2, 'horizontal="center" wrapText="1"') + X(0, 0, 0, 1, 'horizontal="left"') + X(0, 0, 0, 1, 'horizontal="center"') + X(0, 0, 0, 1, 'horizontal="right"') + X(164, 0, 0, 1, 'horizontal="right"') + X(0, 4, 0, 1, 'horizontal="right"') + `</cellXfs><cellStyles count="1"><cellStyle name="표준" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", T = "application/vnd.openxmlformats-officedocument.spreadsheetml", H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  return zip([
+    ["[Content_Types].xml", `${H}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${T}.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}.styles+xml"/></Types>`],
+    ["_rels/.rels", `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", `${H}<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets><sheet name="정시 입시결과" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'정시 입시결과'!$A$${HR}:$${last}$${n}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="0">'정시 입시결과'!$5:$6</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", `${H}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", styles], ["xl/worksheets/sheet1.xml", sheet]
+  ], T + ".sheet", d);
+}
+/* 화면: 왼쪽 주판과 오른쪽 장부 */
+let prt = false, res = [], pool = [], cur = null, slow = false;                 /* prt 인쇄 중, res 찾은 줄, pool 주판에 올릴 줄, cur 펼친 줄, slow 그림이 느린 컴퓨터 */
+const L = $("list"), still = matchMedia("(prefers-reduced-motion:reduce)"), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+const isM = () => innerWidth <= 1000, isP = () => !prt && innerWidth <= 700, isW = () => !prt && innerWidth >= 1900, isX = () => !prt && innerWidth >= 2300;      /* 위아래로 쌓음, 휴대전화, 넓은 창, 아주 넓은 창 */
+
+/* ───── 주판 ───── */
+let cv = $("cv"), K = null, c2 = null, tries = 0;
+const swap = () => { const n = cv.cloneNode(); cv.replaceWith(n); cv = n; };
+function boot(gl) {                                    /* WebGL2로 그리고, 안 되면 2D로 */
+  K = c2 = null; if (gl) try { K = Soroban(cv); } catch (e) { swap(); }
+  if (!K) { c2 = cv.getContext("2d"); return; }
+  cv.addEventListener("webglcontextlost", e => { e.preventDefault(); swap(); setTimeout(() => { boot(++tries < 3); quick(); }, 300); }, { once: true });
+}
+let G = null, SC = null, BK = new Map(), hov = null, hot = -1, raf = 0, t0 = 0, buf = new Float32Array(8 * 256);
+const bin = v => SC.w === 1 ? Math.floor(v + 1e-9) : Math.min(Math.floor(v / SC.w + 1e-9), Math.ceil(100 / SC.w) - 1), rodOf = v => clamp(SC.top - bin(v), 0, SC.n - 1), from = i => (SC.top - i) * SC.w, upto = i => from(i) + SC.w >= 100 ? 100 : from(i) + SC.w - 1;
+function scale(v) {                                    /* 구간 폭: 살 20개(좁은 화면 11개) 안에 거의 다 들어오는 가장 좁은 폭 */
+  const N = isM() ? 11 : 20, lo0 = isM() ? 7 : 14; if (!v.length) return { w: 5, top: 19, n: isM() ? lo0 : N, cut: false };
+  const s = Float64Array.from(v).sort(), hi = s[s.length - 1], lo = s[0], p = s[Math.floor((s.length - 1) * .03)];
+  for (const w of [1, 2, 5, 10]) { SC = { w }; const a = bin(hi), b = bin(lo), c = bin(p); if (a - b + 1 <= N || a - c + 2 <= N || w === 10) { const n = Math.min(clamp(Math.min(a - b + 1, Math.max(a - c + 2, lo0)), lo0, N), a + 1); return { w, top: a, n, cut: a - b + 1 > n }; } }
+}
+function geo() {                                       /* 틀의 윗변은 장부 머리 아래 선에 맞춘다 */
+  const d = $("desk"), m = isM(), u = rem(), W = d.clientWidth, H = d.clientHeight, x = (m ? 8 : $("ttl").offsetLeft) + (m ? 42 : u * 3.9), w = W - x - (m ? 16 : u * 2.4), T = clamp(W * .026, m ? 9 : 13, 24), y = m ? 214 : $("bar").offsetHeight, room = H - y - (m ? 34 : u * 2.6), ph = Math.min((room - 2 * T) / SC.n, m ? (isP() ? 24 : 29) : u * 3.8), h = ph * SC.n + 2 * T, bw = T * .62, cw = (w - 2 * T - 2 * bw) / 3;
+  G = { W, H, x, y, w, h, T, ph, cw, holes: [0, 1, 2].map(i => [x + T + i * (cw + bw), cw]), rods: [...Array(SC.n)].map((_, i) => y + T + ph * (i + .5)), CW: cv.clientWidth, R: ph * .455 };
+}
+function tally() {
+  const v = pool.filter(r => r.v != null && r.g >= 0); SC = scale(v.map(r => r.v)); geo();
+  const C = SC.C = [...Array(SC.n)].map(() => [[], [], []]); for (const r of v.sort(byCut)) C[rodOf(r.v)][r.g].push(r);
+  const mx = Math.max(1, ...C.flat().map(a => a.length)), tmin = isM() ? 5 : 6.5; SC.u = [1, 2, 5, 10, 20, 50].find(u => G.cw / Math.ceil(mx / u) >= tmin) || 50; SC.t = Math.min(G.R * 1.02, (G.cw - 4) / Math.ceil(mx / SC.u)); G.R = Math.min(G.R, Math.max(SC.t * 2.3, 10));
+  SC.at = new Map(); C.forEach((c, i) => c.forEach((a, g) => a.forEach((r, k) => SC.at.set(r.i, `${i}|${g}|${Math.floor(k / SC.u)}`))));
+}
+function beads(now) {                                  /* 알마다 지금 자리에서 새 자리로 */
+  const N = new Map(); SC.C.forEach((c, i) => c.forEach((a, g) => { const n = Math.ceil(a.length / SC.u), off = st.g != null && st.g !== g;
+    for (let j = 0; j < n; j++) { const k = `${i}|${g}|${j}`, o = BK.get(k), s = a.slice(j * SC.u, (j + 1) * SC.u), to = { x: G.holes[g][0] + 2 + SC.t * (j + .5), y: G.rods[i], R: G.R, h: SC.t * .5 - .3, a: off ? .16 : 1, d: st.me != null && s.filter(inMe).length * 2 >= s.length ? 1 : 0, e: 2 + SC.t * j }; N.set(k, { p: o ? at3(o, now) : { ...to, x: to.x + 40 + j * 2, a: 0 }, to, w: o ? 0 : Math.min(j * 9 + i * 8, 300) }); } }));
+  for (const [k, o] of BK) if (!N.has(k)) { const p = at3(o, now); if (p.a > .03) N.set(k, { p, to: { ...p, x: p.x + 34, a: 0 }, w: 0 }); }
+  BK = N; t0 = now;
+}
+const at3 = (o, now) => { const q = clamp((now - t0 - o.w) / 420, 0, 1), e = 1 - (1 - q) ** 3, r = {}; for (const k in o.to) r[k] = o.p[k] + (o.to[k] - o.p[k]) * e; return r; };
+function paint(now) {
+  if (buf.length < BK.size * 8) buf = new Float32Array(BK.size * 8 + 512); let n = 0; for (const [k, o] of BK) { const b = at3(o, now); if (b.a < .02) continue; const l = hov === k ? 1 : 0; buf.set([b.x, b.y, b.R, b.h, Math.max(b.d, l), l, b.a, b.e], n * 8); n++; }
+  const dpr = Math.min(devicePixelRatio || 1, slow ? 1 : 2); if (K) K.draw({ w: G.CW, h: G.H, dpr, fade: isM() ? 1e4 : G.W, F: [G.x, G.y, G.w, G.h, G.T], holes: G.holes, rods: G.rods, rr: Math.max(1.3, G.ph * .055), pitch: G.ph, inst: buf, n, hot: hot < 0 ? -1 : G.rods[hot] }); else if (c2) plain(n, dpr);
+}
+function plain(n, d) {                                 /* WebGL이 없는 브라우저: 같은 자리에 단순한 그림 */
+  cv.width = G.CW * d; cv.height = G.H * d; const x = c2, T = G.T; x.setTransform(d, 0, 0, d, 0, 0); x.shadowColor = "rgba(60,20,32,.35)"; x.shadowBlur = 22 * d; x.shadowOffsetX = 9 * d; x.shadowOffsetY = 12 * d; x.fillStyle = "#4a1424"; x.fillRect(G.x, G.y, G.w, G.h); x.shadowColor = "transparent";
+  for (const h of G.holes) { x.fillStyle = "#ece3da"; x.fillRect(h[0], G.y + T, h[1], G.h - 2 * T); } for (const y of G.rods) { if (hot >= 0 && G.rods[hot] === y) { x.fillStyle = "#fffaf0"; for (const h of G.holes) x.fillRect(h[0], y - G.ph / 2, h[1], G.ph); } x.fillStyle = "#b08a4a"; for (const h of G.holes) x.fillRect(h[0], y - 1, h[1], 2); }
+  for (let i = 0; i < n; i++) { const [a, b, R, h, g, , o] = buf.subarray(i * 8, i * 8 + 8), q = x.createLinearGradient(a - h, 0, a + h, 0); q.addColorStop(0, g ? "#f0bd52" : "#a3213f"); q.addColorStop(1, g ? "#b06f12" : "#4c0b1c"); x.globalAlpha = o; x.fillStyle = q; x.beginPath(); x.moveTo(a, b - R); x.lineTo(a + h, b - R * .46); x.lineTo(a + h, b + R * .46); x.lineTo(a, b + R); x.lineTo(a - h, b + R * .46); x.lineTo(a - h, b - R * .46); x.fill(); } x.globalAlpha = 1;
+}
+function go() { cancelAnimationFrame(raf); if (still.matches || document.hidden || slow) { paint(1e12); return; } const f = now => { paint(now); if (now - t0 < 760) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+const quick = () => { cancelAnimationFrame(raf); const now = performance.now(); paint(slow ? 1e12 : now); if (!slow && now - t0 < 760) go(); };
+function speed() {                                     /* 그래픽 장치가 없는 컴퓨터에서는 움직임 없이 한 번에 그린다 */
+  if (!K || slow) return; const one = () => { const t = performance.now(); paint(performance.now()); K.gl.readPixels(0, 0, 1, 1, K.gl.RGBA, K.gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; }; one(); if (Math.min(one(), one()) > 45) { slow = true; go(); }
+}
+const BEAD = '<svg viewBox="0 0 8 20" aria-hidden="true"><path fill="#8c1a35" d="M4 0 8 5.4V14.6L4 20 0 14.6V5.4z"/></svg>';
+function labels() {
+  const n = [0, 1, 2].map(g => res.filter(r => r.g === g && !r.nc).length), m = isM(), R = G.W - G.x, my = i => st.me != null && rodOf(clamp(st.me + st.w, 0, 100)) <= i && i <= rodOf(clamp(st.me - st.w, 0, 100));
+  $("gh").innerHTML = n.map((v, g) => `<button type="button" data-g="${g}" aria-pressed="${st.g === g}" title="${GN[g]}군만 보기" style="left:${G.holes[g][0]}px;top:${G.y}px">${GN[g]}군<b>${cm(v)}</b></button>`).join("");
+  $("ay").innerHTML = G.rods.map((y, i) => `<button type="button" data-r="${i}"${my(i) ? ' class="my"' : ""} style="right:${R + (m ? 6 : 10)}px;top:${y}px">${SC.cut && i === SC.n - 1 ? `${from(i) + SC.w} 미만` : SC.w === 1 ? from(i) : `${from(i)}<small>~${upto(i)}</small>`}</button>`).join("");
+  const u = $("un"), me = document.querySelector(".me"), lb = me.firstElementChild; u.innerHTML = SC.at.size ? `${BEAD}<span><i>= </i>모집단위 ${SC.u}개</span>` : res.length ? "<span>공시된 평균백분위 없음</span>" : ""; u.style.right = R - G.w + "px"; u.style.top = me.offsetTop + lb.offsetTop + lb.offsetHeight / 2 + "px"; u.style.transform = "translateY(-50%)";
+}
+function spy() {                                       /* 장부에서 읽고 있는 줄의 살에 볕이 든다 */
+  let i = -1; if (!isM() && /^v-?$/.test(st.sort) && scrollY > 8) { const y = $("bar").getBoundingClientRect().bottom + 20, e = document.elementFromPoint(Math.min(innerWidth - 80, $("book").getBoundingClientRect().left + 200), y), a = e && e.closest(".r"), r = a && ROWS[+a.dataset.i]; if (r && r.v != null) i = rodOf(r.v); }
+  if (i === hot) return; hot = i; for (const b of $("ay").children) b.classList.toggle("on", +b.dataset.r === i); quick();
+}
+
+/* ───── 장부 ───── */
+const star = z => z && z.bt ? "<sup>※</sup>" : "", yv = z => z && z.a != null ? pf(z.a) + star(z) : "–", sj = (z, k) => z && z.p70 && z.p70[k] != null ? pf(z.p70[k]) : "–", chg = () => /^(up|dn)$/.test(st.sort);
+/* 긴 이름은 끊어도 자연스러운 자리에서 줄이 바뀐다 */
+const HG = /[가-힣]/, wb = f => { const M = new Map(); return s => { if (!M.has(s)) { const t = esc(s); let o = ""; for (let i = 0; i < t.length; i++) o += (i > 1 && HG.test(t[i - 1]) && HG.test(t[i]) && f(t.slice(0, i), t.slice(i)) ? "<wbr>" : "") + t[i]; M.set(s, o); } return M.get(s); }; };      /* 뒤돌아보기 정규식은 iOS 16.4 아래에서 읽지 못하므로 쓰지 않는다 */
+const brE = wb((a, b) => /[가-힣]{3}$/.test(a) && /^(수급자|대상자|졸업자|차상위|특별전형|학생|선발)/.test(b) || /[가-힣]{2}$/.test(a) && !/특별$/.test(a) && /^전형/.test(b) || /[가-힣]및$/.test(a));
+const brD = wb((a, b) => /[가-힣]{4}$/.test(a) && (/^(공학과|공학부|공학전공|계열)/.test(b) || !/공$/.test(a) && /^(학과|학부)/.test(b) || !/(자율|자유|융합|통합)$/.test(a) && /^전공/.test(b)) || /[가-힣]{2}대학$/.test(a) && /^[가-힣]{3}/.test(b));
+function row(r) {
+  const z = r.y[0] || {}, k = r.vk, v = r.v, P = isP(), m2 = z.m ? z.m[2] : null, on = cur === r.i, gun = GN[r.g] || "군외";
+  const old = P ? [1, 2].filter(i => r.y[i] && r.y[i].a != null).map(i => `<span class="ys${k === i ? " k" : ""}">${YS[i]} ${yv(r.y[i])}</span>`).join("") : "";
+  const sc = i => { const h = v == null && r.y[i] ? r.y[i].hs[1] : null; return typeof h === "number" ? `${rt(h)}<small>환산점수</small>` : ""; }, p = i => { const h = sc(i); return `<div class="p${i > 1 ? " b" : ""}${k === i && v != null ? " k" : ""}${h ? " h" : ""}">${h || yv(r.y[i])}</div>`; };      /* 평균백분위가 없는 줄은 해마다 제 칸에 환산점수를 적는다 */
+  const val = v != null ? `<div class="v${k ? " o" : ""}">${k ? "–" : yv(r.y[0])}${old}</div>` : P && r.h != null ? `<div class="v h">${rt(r.h)}<small>${r.hk ? YS[r.hk] + " " : ""}환산점수</small></div>` : sc(0) ? `<div class="v h">${sc(0)}</div>` : `<div class="v o">–</div>`, dx = chg() ? `<div class="d">${r.dx == null ? "–" : sg(r.dx)}</div>` : "", name = `<h3><button type="button" aria-expanded="${on}"><span>${esc(r.u)}</span> ${brD(r.d)}</button></h3>`, a = `<article class="r${on ? " on" : ""}" data-i="${r.i}">`, tail = `</article>${on ? detail(r) : ""}`;
+  if (P) return `${a}${val}<div class="n">${name}<p><b>${GN[r.g] ? gun + "군" : gun}</b> ${esc(r.rs)} · ${esc(r.e)}</p><p>모집 ${cm(m2)} · 경쟁률 ${rt(z.c)} · 충원 ${cm(z.w)}${chg() ? ` · <b>전년도와의 차 ${sg(r.dx)}</b>` : ""}</p></div>${tail}`;
+  const wide = isW() ? `<div></div><div class="x w2">${sj(z, "kor")}</div><div class="x w2">${sj(z, "math")}</div><div class="x w2">${z.p70 ? tam(z.p70).replace(/<i.*?<\/i>/g, "") : "–"}</div><div class="x w2">${sj(z, "eng")}</div>${isX() ? `<div class="x w2">${z.hs ? rt(z.hs[1]) : "–"}</div>` : ""}` : "";
+  return `${a}${val}${p(1)}${p(2)}${dx}<div class="g">${gun}</div><div class="rs1">${esc(r.rs)}</div><div class="n">${name}</div><div class="e"${r.e0 !== r.e ? ` title="${esc(r.e0)}"` : ""}>${brE(r.e)}</div><div class="x">${cm(m2)}</div><div class="x">${rt(z.c)}</div><div class="x c3">${cm(z.w)}</div>${wide}${tail}`;
+}
+function detail(r) { const T = tables(r); return `<div class="dt" data-d="${r.i}"><div class="tw">${T.cut ? `<div>${T.cut}${T.nt}</div><div>${T.rest}</div>` : `<div>${T.rest}</div><div>${T.nt}</div>`}</div>${T.rl}${T.lk}</div>`; }
+const near = (a, b) => Math.abs(a.v - st.me) - Math.abs(b.v - st.me) || byCut(a, b), CH = 30;
+let SEC = [], ck = [], done = new Set(), at = new Map(), mark = -1;            /* SEC 30줄씩 묶은 덩이, ck 그 자리, done 그려 둔 덩이, at 줄 → 덩이, mark 내 평균백분위 선이 들어갈 줄 */
+function build() {
+  const pick = r => st.g == null || r.g === st.g, main = res.filter(r => !r.nc && pick(r)), rest = res.filter(r => r.nc && pick(r)), s = st.sort; SEC = []; at.clear(); mark = -1; document.body.classList.toggle("dx", chg());
+  const cut = (a, h) => { for (let i = 0; i < a.length; i += CH) { const c = a.slice(i, i + CH); for (const r of c) at.set(r.i, SEC.length); SEC.push({ a: c, h: i ? "" : h, n: a.length }); } };
+  if (s === "v" || s === "v-" || s === "me") { const a = main.filter(r => r.v != null).sort(s === "me" ? near : KEY[s]); if (st.me != null && s !== "me") { const e = a.findIndex(r => s === "v" ? r.v <= st.me : r.v >= st.me); mark = a.length ? e < 0 ? -2 : a[e].i : -1; } cut(a, ""); if (mark === -2) SEC[SEC.length - 1].end = 1; if (st.me == null) cut(main.filter(r => r.v == null).sort(byName), "평균백분위 없이 공시된 모집단위"); }
+  else if (chg()) { const a = main.filter(r => r.dx != null).sort(KEY[s]), ok = r => !r.y[0].bt && !r.y[1].bt; cut(a.filter(ok), ""); cut(a.filter(r => !ok(r)), "산출 기준이 달라 전년도와 비교하기 어려운 모집단위"); }
+  else cut(main.sort(KEY[s]), "");
+  if (st.me == null && !chg()) cut(rest.sort(byName), "3개년 모두 70%컷이 공시되지 않은 모집단위");
+  const h = isP() ? 94 : rem() * 2.95; L.innerHTML = SEC.length ? SEC.map((s, i) => `<div data-s="${i}" style="height:${Math.round(s.a.length * h + (s.h ? 70 : 0))}px"></div>`).join("") : `<p class="none">조건에 맞는 모집단위가 없습니다.<button type="button" data-rs="all">조건 모두 지우기</button></p>`; ck = SEC.length ? [...L.children] : []; done.clear(); fill();
+}
+const line = () => `<div class="mk">내 평균백분위<b>${pf(st.me)}</b></div>`;
+function put(i) { const s = SEC[i]; ck[i].innerHTML = (s.h ? `<h2 class="sep">${s.h}<b>${cm(s.n)}</b></h2>` : "") + s.a.map(r => (r.i === mark ? line() : "") + row(r)).join("") + (s.end ? line() : ""); ck[i].style.height = ""; done.add(i); }
+function fill() {                                      /* 보이는 곳 가까이만 그린다 */
+  if (!ck.length) return; let a = 0, b = ck.length - 1; while (a < b) { const m = (a + b) >> 1; if (ck[m].getBoundingClientRect().bottom < -900) a = m + 1; else b = m; }
+  for (let i = a; i < ck.length && ck[i].getBoundingClientRect().top < innerHeight + 1200; i++) if (!done.has(i)) put(i);
+  if (done.size > 40) for (const i of done) { const q = ck[i].getBoundingClientRect(); if (q.bottom < -8000 || q.top > innerHeight + 8000) { ck[i].style.height = q.height + "px"; ck[i].innerHTML = ""; done.delete(i); } }
+}
+const barH = () => isM() ? 8 : $("bar").offsetHeight, find1 = i => L.querySelector(`.r[data-i="${i}"]`);
+function reach(i) { const c = at.get(i); if (c == null) return; if (!done.has(c)) put(c); for (let n = 0; n < 5; n++) { const q = find1(i).getBoundingClientRect().top - barH(); if (Math.abs(q) < 2) break; scrollBy(0, q); fill(); } }
+function open(i, jump) {
+  const was = cur; cur = cur === i ? null : i;
+  for (const k of new Set([was, cur])) { const e = k == null ? null : find1(k); if (!e) continue; const d = e.nextElementSibling, f = e.contains(document.activeElement); if (d && d.matches(".dt")) d.remove(); e.outerHTML = row(ROWS[k]); if (f) find1(k).querySelector("h3 button").focus({ preventScroll: true }); }
+  if (jump && cur != null) reach(cur); lit(null);
+}
+let tick = 0; addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; fill(); spy(); $("fb").classList.toggle("on", scrollY > 700); }); }, { passive: true });
+
+/* ───── 조건 ───── */
+const RG = [["수도권", ["서울", "경기", "인천"]], ["충청권", ["대전", "세종", "충남", "충북"]], ["호남권", ["광주·전남", "전북"]], ["영남권", ["대구", "경북", "부산", "울산", "경남"]], ["강원·제주권", ["강원", "제주"]]].map(([h, l]) => [h, l.map(x => D.REG.indexOf(x))]);
+const FG = [["인문·사회", ["경영·경제", "언어·문학·지역", "법·행정·경찰·군사", "역사·철학·문화", "사회·심리", "정치·국제", "사회복지·아동", "미디어·광고", "관광·호텔·외식", "신학·종교"]], ["자연·공학", ["컴퓨터·인공지능", "전기·전자·반도체", "기계·항공·모빌리티", "화공·신소재·에너지", "건축·토목·도시", "산업·안전", "생명·바이오", "수학·통계", "물리·천문", "화학", "지구·환경", "농림·수산·동물", "식품·영양", "의류·생활과학"]], ["의료·보건", ["의예", "치의예", "한의예", "약학", "수의예", "간호", "보건·재활"]], ["교육", ["초등·유아·특수교육", "국어·영어·사회 교과교육", "수학·과학·기술 교과교육", "예체능 교과교육", "교육학"]], ["예체능", ["미술·디자인", "음악", "체육·무용", "연극·영상·게임", "뷰티·미용"]], ["통합 모집", ["자유전공·무전공", "계열·단과대 모집"]]].map(([h, l]) => [h, l.map(x => D.FD.indexOf(x))]);
+const UG = { s: "서울 주요 15개 대학", k: "거점국립대학교", e: "교육대학교·한국교원대학교", w: "여자대학교" };
+if ([...RG, ...FG].some(g => g[1].includes(-1)) || new Set(FG.flatMap(g => g[1])).size !== D.FD.length || new Set(RG.flatMap(g => g[1])).size !== D.REG.length) console.error("조건 묶음에 빠진 항목이 있음");
+const pack = (s, gs, name) => { const left = new Set(s), o = []; for (const [h, l] of gs) if (l.length > 1 && l.every(v => left.has(v))) { o.push(h); l.forEach(v => left.delete(v)); } for (const [, l] of gs) for (const v of l) if (left.has(v)) o.push(name[v]); return o; };      /* 묶음을 모두 고르면 묶음 이름으로 */
+const picked = { reg: () => [...pack(st.reg, RG, D.REG), ...Object.keys(UG).filter(k => st.ug.has(k)).map(k => UG[k])], fd: () => pack(st.fd, FG, D.FD), kd: () => [...st.kd].sort().map(i => D.KD[i]) }, some = () => st.reg.size || st.ug.size || st.fd.size || st.kd.size || st.g != null || st.me != null;
+const words = () => [["지역", picked.reg()], ["계열", picked.fd()], ["전형", picked.kd()], ["모집군", st.g == null ? [] : [GN[st.g] + "군"]], ["내 평균백분위", st.me == null ? [] : [`${pf(st.me)}(±${st.w})`]], ["검색어", st.q.trim() ? [st.q.trim()] : []]].filter(x => x[1].length).map(x => x[0] + " " + x[1].join(", "));
+let popk = "";
+const opts = () => SORTS.flatMap(([k, l]) => k === "u" && st.me != null ? [["me", "내 평균백분위와 가까운 순"], [k, l]] : [[k, l]]), sortName = () => opts().find(x => x[0] === st.sort)[1];
+function selbar() {
+  const b = (k, l, none) => { const a = picked[k](), v = a.length > 1 ? `${a[0]} 외 ${a.length - 1}` : a[0]; return `<button type="button" data-p="${k}" class="${v ? "on" : ""}" aria-expanded="${popk === k}" aria-controls="pop"><i>${l}</i> <b>${esc(v || none)}</b></button>`; };
+  $("sel").innerHTML = b("reg", "지역", "전국") + b("fd", "계열", "전체") + b("kd", "전형", "전체") + `<label class="pick"><span class="sr">정렬</span><select id="sort">${opts().map(([k, l]) => `<option value="${k}"${k === st.sort ? " selected" : ""}>${l}</option>`).join("")}</select></label>` + (some() ? `<button type="button" class="rs" data-rs="1">조건 지우기</button>` : "") + `<button type="button" class="xl" id="xl">엑셀 저장</button>`;
+}
+function pop(k, stay) {
+  if (!stay) popk = popk === k ? "" : k; const p = $("pop"); p.classList.toggle("on", !!popk); for (const b of $("sel").querySelectorAll("[data-p]")) b.setAttribute("aria-expanded", b.dataset.p === popk); if (!popk) { p.innerHTML = ""; return; }
+  const w = (k, v, l) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${v === "" ? !st[k].size && (k !== "reg" || !st.ug.size) : st[k].has(v)}">${esc(l)}</button>`, g = (k, gs, name) => gs.map(([h, l]) => `<div class="gr"><button type="button" class="gn" data-k="${k}" data-all="${l.join()}" aria-pressed="${l.every(v => st[k].has(v))}">${h}</button><div>${l.map(v => w(k, v, name[v])).join("")}</div></div>`).join("");
+  const y = p.scrollTop, x = `<button type="button" class="cx" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>`;
+  p.innerHTML = x + (popk === "reg" ? `<div class="g0">${w("reg", "", "전국")}</div>` + g("reg", RG, D.REG) + `<div class="gr"><span class="gn" style="padding:.34rem 0">대학 묶음</span><div>${Object.keys(UG).map(k => w("ug", k, UG[k])).join("")}</div></div>` : popk === "kd" ? w("kd", "", "전체") + D.KD.map((l, i) => w("kd", i, l)).join("") : `<div class="g0">${w("fd", "", "전체")}</div>` + g("fd", FG, D.FD)); p.scrollTop = stay ? y : 0;
+  const s = $("sel").getBoundingClientRect(), o = (p.offsetParent || document.body).getBoundingClientRect(); p.style.top = s.bottom - o.top + 6 + "px";
+}
+function head() {
+  const s = st.sort, b = (l, a, z, t) => { const on = s === a || s === z; return `<button type="button" data-s="${on && z && s === a ? z : a}" class="${on ? "on" : ""}" title="${t}">${l}${on ? `<i>${s === z || a === "u" ? "↑" : "↓"}</i>` : ""}</button>`; };
+  $("th").innerHTML = `<div class="cap">국어·수학·탐구 평균백분위 70%컷</div>${isW() ? `<div class="cap c2">2026학년도 영역별 70%컷</div>` : ""}<div>${b("2026", "v", "v-", "70%컷 순으로 정렬")}</div><div>2025</div><div>2024</div>${chg() ? `<div>${b("변화", "up", "dn", "전년도와의 차 순으로 정렬")}</div>` : ""}<div>군</div><div class="rs1">지역</div><div>${b("모집단위", "u", "", "대학 이름 순으로 정렬")}</div><div class="e">전형</div><div class="x">${b("모집", "n", "", "모집인원 많은 순으로 정렬")}</div><div class="x">${b("경쟁률", "c", "c-", "경쟁률 순으로 정렬")}</div><div class="x c3">충원</div>${isW() ? `<div></div><div class="x">국어</div><div class="x">수학</div><div class="x">탐구</div><div class="x">영어</div>${isX() ? `<div class="x">환산점수</div>` : ""}` : ""}`;
+}
+function render() {
+  const raw = $("me").value.trim().replace(",", "."), v = parseFloat(raw); st.me = /^\d{1,3}(\.\d*)?$/.test(raw) && v >= 0 && v <= 100 ? v : null; st.w = +$("wd").value; if (st.me == null && st.sort === "me") st.sort = "v"; hov = null; hot = -1;
+  const both = r => !chg() || r.dx != null; res = find().filter(both); pool = st.me == null ? res : find(true).filter(both);      /* 전년도와 견주는 순에서는 두 해 값이 모두 있는 모집단위만 */
+  count(); $("qb").classList.toggle("has", !!$("q").value); selbar(); head(); lay(); build(); roll(); keep();
+}
+function count() {                                     /* 오른쪽 위의 건수: 목록에 나온 모집단위와 대학의 수 */
+  const l = res.filter(r => st.g == null || r.g === st.g), a = l.filter(r => !r.nc), n = a.length, z = l.length; $("fd").innerHTML = n || !z || st.me != null ? `<b>${cm(n)}</b><span>모집단위 · ${new Set(a.map(r => UB[r.ui])).size}개 대학</span>` : `<b>${cm(z)}</b><span>컷이 공시되지 않은 모집단위</span>`;
+}
+function lay() {                                       /* 주판의 크기와 눈금 */
+  const h = v => document.documentElement.style.setProperty("--dh", v + "px"); if (isM()) h(560); tally(); if (isM()) { const R = G.R; h(Math.round(G.y + G.h + 30)); geo(); G.R = R; } labels();
+}
+const roll = () => { beads(performance.now()); go(); };
+const search = () => { cur = null; if (!isM() && scrollY > 0) scrollTo(0, 0); render(); }, typed = () => { st.q = $("q").value; search(); };
+function clear(all) { for (const k of ["reg", "ug", "fd", "kd"]) st[k].clear(); st.g = null; $("me").value = ""; if (all) $("q").value = st.q = ""; search(); if (popk) pop(popk, true); }
+
+/* ── 주소에 조건 남기기: #q=간호&me=80&w=3&g=가&reg=서울,경기&ug=s&fd=간호&kd=일반&s=u ── */
+let tk = 0; const names = (s, l) => [...s].map(i => l[i]).join(",");
+const hash = () => { const p = [["q", st.q.trim()], ["me", st.me], ["w", st.me != null && st.w !== 3 ? st.w : ""], ["g", GN[st.g]], ["reg", names(st.reg, D.REG)], ["ug", [...st.ug].join("")], ["fd", names(st.fd, D.FD)], ["kd", names(st.kd, D.KD)], ["s", st.sort === "v" ? "" : st.sort]].filter(x => x[1] != null && x[1] !== ""); return p.length ? "#" + p.map(([k, v]) => k + "=" + encodeURIComponent(v).replace(/%2C/g, ",")).join("&") : ""; };
+const keep = () => { clearTimeout(tk); tk = setTimeout(() => { try { history.replaceState(null, "", location.pathname + hash()); } catch (e) { /* 잦은 저장을 막는 브라우저가 있다 */ } }, 400); };
+function load() {
+  const u = new URLSearchParams(location.hash.includes("=") ? location.hash.slice(1) : location.search), set = (k, l) => { st[k].clear(); for (const x of (u.get(k) || "").split(",")) { const i = l.indexOf(x); if (i >= 0) st[k].add(i); } };
+  $("q").value = st.q = u.get("q") || ""; $("me").value = u.get("me") || ""; $("wd").value = ["1", "2", "5"].includes(u.get("w")) ? u.get("w") : "3"; const g = GN.indexOf(u.get("g")); st.g = g < 0 ? null : g; set("reg", D.REG); set("fd", D.FD); set("kd", D.KD); st.ug.clear(); for (const c of u.get("ug") || "") if (UG[c]) st.ug.add(c); st.sort = SORTS.some(x => x[0] === u.get("s")) || u.get("s") === "me" ? u.get("s") : "v";
+}
+addEventListener("hashchange", () => { if (location.hash.includes("=")) { load(); search(); } });
+
+/* ───── 조작 ───── */
+let tm = 0; $("q").addEventListener("input", () => { $("qb").classList.toggle("has", !!$("q").value); clearTimeout(tm); tm = setTimeout(typed, 140); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { clearTimeout(tm); typed(); if (isM()) $("q").blur(); } });
+$("qx").addEventListener("click", () => { $("q").value = ""; typed(); $("q").focus(); });
+$("me").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(typed, 220); }); $("me").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(tm); typed(); if (isM()) $("me").blur(); } }); $("wd").addEventListener("change", typed);
+$("sel").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.p) pop(b.dataset.p); else if (b.dataset.rs) clear(); else if (b.id === "xl") xl(b); });
+$("sel").addEventListener("change", e => { if (e.target.id === "sort") { st.sort = e.target.value; search(); $("sort").focus({ preventScroll: true }); } });
+$("th").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const n = [...$("th").querySelectorAll("button")].indexOf(b), k = b.dataset.s; if (k !== st.sort) { st.sort = k; search(); } const f = $("th").querySelectorAll("button")[n]; if (f) f.focus({ preventScroll: true }); });
+$("pop").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; if (b.matches(".cx")) { pop(popk); return; } const { k, v, all } = b.dataset, s = st[k];
+  if (all) { const l = all.split(",").map(Number), on = l.every(x => s.has(x)); for (const x of l) on ? s.delete(x) : s.add(x); } else if (v === "") { s.clear(); if (k === "reg") st.ug.clear(); } else { const x = k === "ug" ? v : +v; s.has(x) ? s.delete(x) : s.add(x); }
+  search(); pop(popk, true); const f = [...$("pop").querySelectorAll("button")].find(x => x.dataset.k === k && x.dataset.v === v && x.dataset.all === all); if (f) f.focus({ preventScroll: true });
+});
+document.addEventListener("click", e => { if (!popk || e.target.closest("#pop,#sel")) return; pop(popk); if (e.target.closest("#list,#cvw")) e.stopPropagation(); }, true);      /* 창 밖을 누르면 창만 닫는다 */
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (popk) { const k = popk; pop(k); $("sel").querySelector(`[data-p="${k}"]`).focus(); } else if (cur != null) open(cur); });
+$("gh").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const g = +b.dataset.g; st.g = st.g === g ? null : g; cur = null; if (!isM() && scrollY > 0) scrollTo(0, 0); count(); selbar(); labels(); build(); roll(); keep(); $("gh").children[g].focus({ preventScroll: true }); });
+$("ay").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const l = SC.C[+b.dataset.r].flat().filter(r => at.has(r.i)).sort(st.sort === "v-" ? KEY["v-"] : byCut); if (l.length) reach(l[0].i); });
+L.addEventListener("click", e => {
+  if (e.target.closest("[data-rs]")) { clear(true); return; }
+  const g = e.target.closest("[data-go]"); if (g) { const i = +g.dataset.go; if (!at.has(i)) { if (chg()) st.sort = "v"; clear(true); for (const q of [ROWS[i].u + " " + ROWS[i].d, ROWS[i].u]) { $("q").value = st.q = q; render(); if (at.has(i)) break; } } if (!at.has(i)) return; open(i, true); find1(i).querySelector("h3 button").focus({ preventScroll: true }); return; }
+  const a = e.target.closest(".r"); if (a && String(getSelection()).length < 2) open(+a.dataset.i);
+});
+$("fb").addEventListener("click", () => { scrollTo(0, 0); $("q").focus({ preventScroll: true }); $("q").select(); });
+
+/* 알과 줄이 서로를 가리킨다 */
+const lit = i => { const j = i == null ? cur : i, k = j == null ? null : SC.at.get(j) || null; if (k !== hov) { hov = k; quick(); } }, lit2 = k => { if (k !== hov) { hov = k; quick(); } };
+L.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const a = e.target.closest(".r"); lit(a ? +a.dataset.i : null); }); L.addEventListener("pointerleave", () => lit(null));
+function hit(e) { const q = $("cvw").getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, i = Math.floor((y - G.y - G.T) / G.ph), g = G.holes.findIndex(h => x >= h[0] && x < h[0] + h[1]); if (i < 0 || i >= SC.n || g < 0) return null; const j = Math.floor((x - G.holes[g][0] - 2) / SC.t), a = SC.C[i][g].slice(j * SC.u, (j + 1) * SC.u); return a.length ? { i, g, j, a, k: `${i}|${g}|${j}`, n: SC.C[i][g].length } : null; }
+$("cvw").addEventListener("pointermove", e => {
+  const h = e.pointerType === "touch" ? null : hit(e), T = $("tip"); $("cvw").style.cursor = h ? "pointer" : ""; if (!h) { T.classList.remove("on"); lit(null); return; } const r = h.a[0];
+  T.innerHTML = SC.u === 1 ? `<b>${pf(r.v)}</b>${esc(r.u)} ${esc(r.d)}<i>${GN[r.g]}군 · ${esc(r.e)}${r.vk ? " · " + YS[r.vk] + "학년도" : ""}</i>` : `<b>${SC.cut && h.i === SC.n - 1 ? from(h.i) + SC.w + " 미만" : SC.w === 1 ? from(h.i) : from(h.i) + "~" + upto(h.i)}</b>${GN[h.g]}군 ${cm(h.n)}개`; T.classList.add("on");
+  T.style.left = clamp(G.holes[h.g][0] + 2 + SC.t * (h.j + .5) - T.offsetWidth / 2, 8, Math.max(8, document.documentElement.clientWidth - T.offsetWidth - 8)) + "px"; T.style.top = G.rods[h.i] - G.R - T.offsetHeight - 10 + "px"; lit2(h.k);
+});
+$("cvw").addEventListener("pointerleave", () => { $("tip").classList.remove("on"); lit(null); });
+$("cvw").addEventListener("click", e => { const h = hit(e); if (!h) return; const r = h.a[0]; $("tip").classList.remove("on"); if (!at.has(r.i)) { $("me").value = ""; st.g = null; render(); } if (SC.u > 1) reach(r.i); else if (cur !== r.i) open(r.i, true); });
+
+/* ───── 엑셀, 인쇄, 창 크기 ───── */
+async function xl(b) {
+  if (b.disabled) return; const a = SEC.flatMap(s => s.a), t = b.textContent; b.disabled = true; b.textContent = "저장 중"; await new Promise(f => setTimeout(f, 30));
+  try { const l = document.createElement("a"), d = new Date(), p = n => String(n).padStart(2, "0"); l.href = URL.createObjectURL(await workbook(a, words(), sortName(), d)); l.download = `정시_입시결과_2024-2026학년도_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.xlsx`; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 60000); b.textContent = t; } catch (e) { console.error(e); b.textContent = "저장하지 못함"; }
+  b.disabled = false;
+}
+$("xl2").addEventListener("click", () => xl($("xl2")));
+const PN = 14; addEventListener("beforeprint", () => {
+  prt = true; const w = words(), all = SEC.flatMap(s => s.a), n = all.length; $("ph").innerHTML = `<b>정시(수능위주) 입시결과 2024~2026학년도</b><span>${w.length ? esc(w.join(" · ")) + " · " : ""}${sortName()} · ${howmany(all)}</span>`; head(); ck.forEach((e, i) => { if (i < PN) put(i); else e.hidden = true; }); $("pr").textContent = n > PN * CH ? `모집단위 ${cm(n)}개 가운데 앞의 ${PN * CH}개를 인쇄함` : "";
+});
+addEventListener("afterprint", () => { prt = false; head(); ck.forEach((e, i) => { e.hidden = false; if (i < PN && done.has(i)) put(i); }); $("ph").innerHTML = $("pr").textContent = ""; fill(); });
+let w0 = innerWidth, h0 = innerHeight; addEventListener("resize", () => { if (prt) return; if (innerWidth === w0 && (isM() || innerHeight === h0)) { fill(); return; } const same = innerWidth === w0, i = cur, y = scrollY; w0 = innerWidth; h0 = innerHeight; BK.clear(); if (popk) pop(popk); if (same) { lay(); roll(); fill(); return; } cur = null; render(); if (i != null && at.has(i)) open(i, true); else if (y) scrollTo(0, y); });
+load(); boot(true); render(); setTimeout(speed, 1500);
+if (document.fonts) { const f = () => { if (!prt && (cv.clientWidth !== G.CW || !isM() && Math.abs($("bar").offsetHeight - G.y) > .4)) { lay(); roll(); } }; document.fonts.ready.then(f); document.fonts.addEventListener("loadingdone", f); }      /* 글꼴이 늦게 와서 머리 높이가 달라지면 다시 맞춘다 */
+window.PAGE = { ROWS, st, find, open, render, row, detail, words, workbook, get res() { return res; }, get SC() { return SC; }, get G() { return G; }, get SEC() { return SEC; }, get gl() { return !!K; }, get slow() { return slow; }, flat() { swap(); boot(false); quick(); } };
+})();
+</script>
+</body>
 </html>
