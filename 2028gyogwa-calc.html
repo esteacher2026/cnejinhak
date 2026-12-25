@@ -28,12 +28,18 @@ button{cursor:pointer}
 /* ---------- 짜임 ---------- */
 .app{display:grid;grid-template-columns:208px minmax(0,1fr) 388px;min-height:100vh}
 .bar{display:none}
-nav{background:var(--tint);position:sticky;top:0;height:100vh;overflow:auto;padding:30px 0 40px;scrollbar-width:thin;overscroll-behavior:contain}
+nav{background:var(--tint);position:sticky;top:0;height:100vh;overflow:auto;padding:0 0 40px;scrollbar-width:thin;overscroll-behavior:contain}
 main{padding:30px 30px 60px 32px;min-width:0}
 aside{background:var(--deep);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:30px 30px 34px;scrollbar-width:thin;scrollbar-color:#2c5c68 transparent;overscroll-behavior:contain}
 
 /* ---------- 대학 목록 ---------- */
-.org{margin:0 24px 10px;font-size:12px;font-weight:700;letter-spacing:-.03em;line-height:1.4;color:var(--teal);white-space:nowrap}main>.org{display:none;margin:0 0 4px}
+.org{margin:0 24px 10px;font-size:12px;font-weight:700;letter-spacing:-.03em;line-height:1.4;color:var(--teal);white-space:nowrap}
+/* 진학정보실 메인으로 가는 단추: 넓은 화면은 대학 목록 맨 위의 띠, 좁은 화면(1360 미만)은 기관 이름과 같은 줄.
+   좁은 화면에서 여닫는 목록에는 두지 않음: 대학 선택 단추와 자리가 겹쳐, 두 번 누르면 메인으로 나가게 됨 */
+.home{background:var(--teal);color:#fff;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}.home:hover{background:#0a7087}
+.home::before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 0 2px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1.5px) rotate(45deg)}
+nav .home{display:block;margin-bottom:24px;padding:11px 24px}nav .home:focus-visible{outline-color:#fff;outline-offset:-4px}
+.hd{display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 8px}.hd .org{margin:0}.hd .home{flex:none;padding:7px 13px 7px 11px;border-radius:3px}
 .ask{margin:-8px 0 16px;font-size:13px;font-weight:700;line-height:1.6;letter-spacing:-.01em;color:#9a5b00}.ovw .ask{margin-top:9px}
 nav h1{font-size:23px;font-weight:800;line-height:1.28;letter-spacing:-.03em;margin:0 24px 22px}
 nav h1 small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.01em;margin-bottom:5px}
@@ -126,7 +132,7 @@ tr.has td{border-bottom:0!important}
 .ds.fd .d,.ds.fo .d,.ds.fo .o{display:inline-block}
 tr.em td{height:34px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--hair)}
 .foot{margin:36px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink2);max-width:92ch}
-.foot p{margin:0 0 7px}
+.foot p{margin:0 0 7px}.foot .by b{font-weight:700;color:var(--ink)}
 
 /* ---------- 성적 불러오기 ---------- */
 .ld{display:flex;align-items:center;gap:7px 14px;margin:15px 0 0}.ld .go{flex:none;font-size:14.5px;padding:8px 17px}.ld .go:disabled{opacity:.55;cursor:default}
@@ -268,12 +274,12 @@ aside .tx+.eg{margin-top:10px}
 
 /* ---------- 좁은 화면 ----------
    과목별 환산점수 칸이 126px보다 좁아지지 않도록 나눔: 1360부터 세 칸, 1180부터 두 칸, 768부터 표 모양 */
-@media screen and (min-width:1760px){.app{grid-template-columns:232px minmax(0,1fr) 440px}main{padding:36px 48px 70px}main>*{max-width:1180px}aside{padding:36px 38px 40px}nav{padding-top:36px}}
-@media screen and (max-width:1500px){.app{grid-template-columns:192px minmax(0,1fr) 352px}main{padding:28px 24px 56px 26px}aside{padding:28px 24px 32px}nav h1,nav h3,nav .org{margin-left:20px;margin-right:12px}nav h1{font-size:21px}nav input{width:calc(100% - 40px);margin:0 20px}nav .key{margin-left:20px}nav #list button{padding-left:20px;padding-right:12px}
+@media screen and (min-width:1760px){.app{grid-template-columns:232px minmax(0,1fr) 440px}main{padding:36px 48px 70px}main>*{max-width:1180px}aside{padding:36px 38px 40px}nav .home{margin-bottom:30px}}
+@media screen and (max-width:1500px){.app{grid-template-columns:192px minmax(0,1fr) 352px}main{padding:28px 24px 56px 26px}aside{padding:28px 24px 32px}nav h1,nav h3,nav .org{margin-left:20px;margin-right:12px}nav .home{padding-left:20px}nav h1{font-size:21px}nav input{width:calc(100% - 40px);margin:0 20px}nav .key{margin-left:20px}nav #list button{padding-left:20px;padding-right:12px}
   .t col.n{width:200px}.t col.g{width:146px}.t col.a{width:126px}.t col.d{width:56px}.t col.x{width:22px}.mk button{width:23.6px}td.p{padding-left:10px!important}.score b{font-size:80px}.score.sm b{font-size:60px}.score.xs b{font-size:49px}.score.mn b{font-size:43px}}
 @media screen and (max-width:1359px){:root{--top:58px}
   .app{grid-template-columns:minmax(0,1fr) 352px}
-  main>.org{display:block}
+  .hd{display:flex}
   .ttl{display:block;margin:0 0 12px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink2)}.ttl b{font-weight:800;color:var(--teal)}
   .bar{position:sticky;top:0;z-index:12;height:58px;display:flex;align-items:center;gap:16px;background:var(--deep);color:#fff;padding:0 24px}
   .bar button{border:0;background:none;color:#fff;font-size:18px;font-weight:800;letter-spacing:-.02em;padding:4px 0;text-align:left;min-width:0;display:flex;align-items:baseline;gap:9px}
@@ -283,7 +289,7 @@ aside .tx+.eg{margin-top:10px}
   .bar #bs{margin-left:auto;flex:none;display:block;font-size:14px;font-weight:500;letter-spacing:0;color:#a9c6ce;white-space:nowrap;cursor:default}.bar #bs b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.03em;margin-right:4px}
   .bar :focus-visible{outline-color:#fff}
   aside{top:58px;height:calc(100vh - 58px)}
-  nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:20;transform:translateX(-102%);transition:transform .18s;visibility:hidden}
+  nav .home{display:none}nav{padding-top:30px;position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:20;transform:translateX(-102%);transition:transform .18s;visibility:hidden}
   body.nav nav{transform:none;visibility:visible;box-shadow:0 0 40px rgba(10,32,38,.3)}}
 @media screen and (max-width:1179px){.bar #bs{cursor:pointer}.bar #bs::after{display:inline-block;margin-left:9px}.app{display:block}main{padding:26px 28px 40px}aside{position:static;height:auto;padding:30px 28px 44px;scroll-margin-top:58px}aside>*{max-width:560px}}
 @media screen and (min-width:768px) and (max-width:1000px){.ov col.sw{width:0}.sw span{display:none}}
@@ -370,6 +376,7 @@ aside .tx+.eg{margin-top:10px}
 <header class="bar"><button id="menu" aria-expanded="false" aria-controls="nav"><small>대학 선택</small><span id="bu"></span></button><button id="bs" aria-label="산출 결과로 이동"></button></header>
 <div class="app">
 <nav id="nav" aria-label="대학 목록">
+<a class="home" href="index.html">진학정보실 메인</a>
 <p class="org">충청남도교육청진로융합교육원</p>
 <h1><small>2028학년도 학생부교과전형</small>교과 환산점수<br>산출</h1>
 <input id="q" type="search" placeholder="대학 이름 검색" autocomplete="off" spellcheck="false" aria-label="대학 이름 검색">
@@ -377,7 +384,7 @@ aside .tx+.eg{margin-top:10px}
 <div id="list"></div>
 </nav>
 <main>
-<p class="org">충청남도교육청진로융합교육원</p>
+<div class="hd"><p class="org">충청남도교육청진로융합교육원</p><a class="home" href="index.html">진학정보실 메인</a></div>
 <p class="ttl">2028학년도 학생부교과전형 <b>교과 환산점수 산출</b></p>
 <div class="top"><h2 class="vw"><button data-v="s">과목별 성적</button><button data-v="u">대학별 산출 결과</button></h2><p id="sum"></p><button class="txt" id="clear" hidden>모두 지우기</button>
 <div class="trk" role="group" aria-label="계열">계열<button data-t="0">인문</button><button data-t="1">자연</button></div></div>
@@ -399,6 +406,7 @@ aside .tx+.eg{margin-top:10px}
 <p>교과성적만 산출하며 출결, 면접, 학교폭력 조치사항과 수능최저학력기준 충족 여부는 반영하지 않습니다. 보통교과 과목을 기준으로 하고 전문교과는 산출 대상에서 제외합니다. 대학마다 만점, 산출 방법, 소수점 처리 기준이 달라 대학 간 점수는 서로 비교할 수 없습니다.</p>
 <p>2028년 2월 고등학교 졸업예정자를 기준으로 시행계획에 따라 산출한 참고 자료이며, 수시 모집요강은 2027. 5. 31.까지 발표됩니다. 근거에 적은 쪽은 시행계획 PDF 파일의 쪽 번호입니다.</p>
 <p class="np">입력하거나 불러온 성적은 저장하거나 전송하지 않으며, 화면을 닫으면 사라집니다. 불러온 파일에서는 교과 성적과 반·번호만 가져오며, 이름과 그 밖의 기록은 남기지 않습니다.</p>
+<p class="by">제작: <b>충청남도교육청진로융합교육원 교육연구사 정재연</b></p>
 <p>출처: 2028학년도 대학입학전형 시행계획</p>
 </div>
 </main>
