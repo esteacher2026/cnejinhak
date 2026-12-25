@@ -264,7 +264,7 @@ function strata(moving) {
 }
 axis(); strata();
 </script>
-<script src="data.js?v=958be1e6"></script>
+<script src="data.js?v=ac6f1430"></script>
 <script>
 if (!window.D) $("wait").textContent = "자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주십시오.";
 else (() => {
@@ -274,10 +274,10 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&am
 const cm = v => v == null ? "–" : Number(v).toLocaleString("ko-KR");
 const sg = v => (v > 0 ? "+" : v < 0 ? "-" : "") + (Math.abs(v) / 100).toFixed(2);
 const nz = v => String(v == null ? "" : v).toLowerCase().replace(/[\s·ㆍ・‧･.,()\[\]{}:_\-\/&＆]/g, "").replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "");
-/* 줄: [대학, 전형, 모집단위, 계열, 50, 70, 모집, 경쟁률, 충원, 표시, 사유, 기준, 2025, 2024, 전형의 변화, 2028(이어진 전형에 이 모집단위가 없으면 그 전형의 이름만), 2028 다른 전형(교과·종합이 다른 전형이면 맨 앞에 1, 모집단위를 나누어 선발하면 2), 전 과목 평균] */
+/* 줄: [대학, 전형, 모집단위, 계열, 50, 70, 모집, 경쟁률, 충원, 표시, 사유, 기준, 2025, 2024, 전형의 변화, 2028(이어진 전형에 이 모집단위가 없으면 그 전형의 이름만), 2028 다른 전형(교과·종합이 다른 전형이면 맨 앞에 1, 모집단위를 나누어 선발하면 2), 전 과목 평균, 지난해 등급을 비운 까닭] */
 const ROWS = D.R.map((a, i) => {
   const U = D.U[a[0]], P = D.P[a[1]], h = [a[12], a[13]].map(x => x ? { g50: x[0], g70: x[1], n: x[2], c: x[3], w: x[4], o: x[5] ? D.ON[x[5] - 1] : "" } : {});
-  const r = { i, ui: a[0], u: U[0], rg: U[1], reg: D.REG[U[1]], t: P[0], e: P[1], d: D.DP[a[2]], f: a[3], q: a[9] || 0, why: a[10] ? D.WHY[a[10] - 1] : "", sc: a[11] || 0, mv: a[14] ? D.MV[a[14] - 1] : null, y28: Array.isArray(a[15]) ? a[15] : null, e28: typeof a[15] === "string" ? a[15] : "", alt: a[16] ? a[16].filter(Array.isArray) : null, x: a[16] && a[16][0] === 1, pt: a[16] && a[16][0] === 2, av: a[17] || null };
+  const r = { i, ui: a[0], u: U[0], rg: U[1], reg: D.REG[U[1]], t: P[0], e: P[1], d: D.DP[a[2]], f: a[3], q: a[9] || 0, why: a[10] ? D.WHY[a[10] - 1] : "", sc: a[11] || 0, mv: a[14] ? D.MV[a[14] - 1] : null, y28: Array.isArray(a[15]) ? a[15] : null, e28: typeof a[15] === "string" ? a[15] : "", alt: a[16] ? a[16].filter(Array.isArray) : null, x: a[16] && a[16][0] === 1, pt: a[16] && a[16][0] === 2, av: a[17] || null, ng: a[18] ? D.NG[a[18] - 1] : "" };
   r.y = [{ g50: a[4], g70: a[5], n: a[6], c: a[7], w: a[8] }, h[0], h[1]];
   if (r.q === 2) r.y[0].g50 = r.y[0].g70 = null;
   if (r.q === 3) r.y[0].g70 = null;
@@ -361,6 +361,7 @@ function notes(r) {
   if (r.q === 1) o.push("50%컷의 등급 숫자가 70%컷보다 크게 공시됨");
   if (r.q === 2) o.push("50%컷과 70%컷이 모두 1.00으로 공시되어 표시하지 않음");
   if (r.q === 3) o.push("70%컷이 1.00으로 공시되어 표시하지 않음");
+  if (r.ng) o.push(r.ng);
   const od = [1, 2].filter(k => r.y[k].o); if (od.length) o.push(od.length === 2 && r.y[1].o === r.y[2].o ? `2024·2025학년도 공시 당시 전형 이름은 ${r.y[1].o}` : od.map(k => `${YS[k]}학년도 공시 당시 전형 이름은 ${r.y[k].o}`).join(", "));
   if (r.mv && r.dx != null) o.push(`이 모집단위의 70%컷은 전년도 대비 ${sg(r.dx)}. 같은 전형 ${r.mv[1]}개 모집단위의 변화 중앙값은 ${sg(r.mv[0])}`);
   return o;
