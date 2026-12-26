@@ -275,7 +275,7 @@ function campusTokens(name) {
   for (const [k, v] of Object.entries(map)) if (inner.includes(k.toUpperCase())) return v;
   return [norm(m[1])];
 }
-const CITY_REGION = { 천안: '충남' };
+const CITY_REGION = { 천안: '충남', 죽전: '경기' };
 
 // PLAN 항목 → 후보 레코드(같은 base 이름 묶음). 제목 기반 매칭(GIST/DGIST 등 정확) 후 university 폴백.
 function resolveCandidates(e) {

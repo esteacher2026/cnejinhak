@@ -667,7 +667,7 @@
       pointer-events: none;
       opacity: 0.55;
     }
-    .search-wrap input { padding-left: 2.4rem; }
+    .search-wrap input[type="search"] { padding-left: 2.4rem; }
     .search-clear {
       position: absolute;
       right: 0.5rem;
@@ -1605,7 +1605,7 @@
           <div class="control">
             <label for="searchInput">대학명 검색</label>
             <div class="search-wrap" id="searchWrap">
-              <input id="searchInput" type="search" placeholder="대학명을 입력하세요 (Ctrl+F 또는 /)" autocomplete="off" />
+              <input id="searchInput" type="search" placeholder="대학명 입력 (Ctrl+F, /)" autocomplete="off" />
               <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">×</button>
             </div>
           </div>
