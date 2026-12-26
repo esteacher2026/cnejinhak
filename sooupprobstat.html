@@ -1104,7 +1104,7 @@ td.mcode:hover{text-decoration:underline}
 .v4-essay summary,.v4-et summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--atmo,#0f6980)}
 .v4-essay .ans{background:var(--paper-soft);padding:.75rem .9rem;margin-top:.6rem}
 .v4-essay .ans p{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-2)}
-.v4-score{border-collapse:collapse;margin-top:.6rem;font-size:.84rem;width:100%}
+.v4-score{border-collapse:collapse;margin-top:.6rem;font-size:.84rem;width:100%;min-width:0}
 .v4-score td{border:1px solid var(--line);padding:.45rem .6rem}
 .v4-score td:first-child{width:56px;text-align:center;font-weight:700}
 .v4-et{border:1px solid var(--line);padding:.85rem 1rem;margin-bottom:.6rem;background:var(--card)}
@@ -1288,7 +1288,12 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   .v4-switch{max-width:none}
   .v4-plansum{width:100%}
   .pz-top{padding:.8rem 1rem}
+  /* 긴 과목 이름이 화면 밖으로 나가지 않도록 머리 제목을 줄바꿈한다(제목 칸은 오른쪽 여백까지 쓴다) */
+  .topbar .brand{max-width:calc(100% + 1rem);margin-right:-1rem}
+  .brand .b-text{min-width:0}
+  .brand .b-text strong{white-space:normal;word-break:keep-all;line-height:1.35}
 }
+@media(max-width:340px){.brand .b-text span{letter-spacing:0}}
 
 /* 한글 라벨은 모노 폰트 대신 본문 산세리프(모노 폰트의 한글 대체 글꼴이 깨져 보임) */
 .v4-ubd span,.v4-exp-row span,.v4-goal span,.v4-exit span,.v4-unit-g span,.v4-flow-row>div[data-l]::before,.pz-top,.pz-flow span,.st-hd span,#recBytes{font-family:"IBM Plex Sans KR",sans-serif!important;letter-spacing:.02em!important;font-weight:700}
@@ -1313,7 +1318,7 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
 <div class="brand">
 <div class="mark">P</div>
 <div class="b-text">
-<strong>일반선택 확률과 통계 수업설계 워크북</strong>
+<strong>일반선택 확률과 통계 수업설계&nbsp;워크북</strong>
 <span>개념기반탐구 · 16개 성취기준 · 학생부종합 대응</span>
 </div>
 </div>

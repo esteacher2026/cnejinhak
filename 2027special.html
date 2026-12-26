@@ -415,7 +415,7 @@
       word-break:break-all;overflow-wrap:anywhere;
     }
     .brand{font-size:15px}
-    .nav{padding:10px 16px}
+    .nav{padding:10px 16px;gap:10px}
     .stat-row{grid-template-columns:1fr}
     .filter-bar{grid-template-columns:1fr}
     .tl-row{grid-template-columns:1fr}
@@ -445,6 +445,7 @@
     .checker-actions .mini-btn{width:100%}
     .footer-base{flex-direction:column}
   }
+  @media (max-width:340px){.brand{font-size:14px;gap:8px}}
   @media print{
     .topbar,.hero-actions,.filter-bar,.table-actions,.checker,.footer-side,.nav-home{display:none!important}
     body{background:#fff}

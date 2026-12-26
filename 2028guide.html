@@ -328,7 +328,8 @@ table.data .num-cell{font-variant-numeric:tabular-nums;text-align:center;font-we
   .nav-links.open{display:flex}
   .nav-links a{padding:11px 14px;font-size:14px}
   .nav-toggle{display:block;margin-left:auto}
-  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .chart-canvas-wrap canvas{max-width:100%}
   .section{padding:60px 18px}
   .hero{padding:120px 18px 80px}
   .footer-top{flex-direction:column}.footer-meta{text-align:left}
