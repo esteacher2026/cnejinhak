@@ -1088,7 +1088,7 @@ td.mcode:hover{text-decoration:underline}
 .v4-essay summary,.v4-et summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--atmo,#0f6980)}
 .v4-essay .ans{background:var(--paper-soft);padding:.75rem .9rem;margin-top:.6rem}
 .v4-essay .ans p{margin:.3rem 0 0;font-size:.88rem;color:var(--ink-2)}
-.v4-score{border-collapse:collapse;margin-top:.6rem;font-size:.84rem;width:100%}
+.v4-score{border-collapse:collapse;margin-top:.6rem;font-size:.84rem;width:100%;min-width:0}
 .v4-score td{border:1px solid var(--line);padding:.45rem .6rem}
 .v4-score td:first-child{width:56px;text-align:center;font-weight:700}
 .v4-et{border:1px solid var(--line);padding:.85rem 1rem;margin-bottom:.6rem;background:var(--card)}
@@ -1227,9 +1227,19 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   .pr-head span{font-size:8.5pt;color:#555}
   .pr-head h1{font-size:15pt;margin:.15rem 0 .6rem;font-family:"Gowun Batang",serif}
   #printArea h2{font-size:11.5pt;margin:.9rem 0 .35rem;break-after:avoid}
-  .pr-t,#printArea table{width:100%;border-collapse:collapse;margin-bottom:.4rem}
+  .pr-t,#printArea table{width:100%;min-width:0;border-collapse:collapse;margin-bottom:.4rem}
   .pr-t th,.pr-t td,#printArea table th,#printArea table td{border:1px solid #777;padding:4px 6px;vertical-align:top;font-size:9pt;text-align:left}
   .pr-t th{background:#eee;width:14%}
+  /* 맨 윗줄에 열 제목이 있는 표: 14%는 왼쪽 항목 이름 칸의 너비이므로, 열마다 글의 길이에 맞추어 따로 둔다 */
+  .pr-les th,.pr-rub th,.pr-unit th{width:auto}
+  .pr-les th:nth-child(2){width:42%}
+  .pr-rub th:first-child{width:15%}
+  .pr-rub th:nth-child(2){width:7%}
+  .pr-rub th:nth-child(3){width:30%}
+  .pr-rub th:nth-child(4){width:26%}
+  .pr-unit th:first-child{width:15%}
+  .pr-unit th:nth-child(2){width:28%}
+  .pr-unit th:nth-child(3){width:9%}
   .pr-t tr{break-inside:avoid}
   .pr-src{font-size:8pt;color:#555;margin:0}
   .pr-name{border:1px solid #000;padding:5px 8px;margin-bottom:.5rem;font-size:10pt}
@@ -1272,7 +1282,12 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   .v4-switch{max-width:none}
   .v4-plansum{width:100%}
   .pz-top{padding:.8rem 1rem}
+  /* 긴 과목 이름이 화면 밖으로 나가지 않도록 머리 제목을 줄바꿈한다(제목 칸은 오른쪽 여백까지 쓴다) */
+  .topbar .brand{max-width:calc(100% + 1rem);margin-right:-1rem}
+  .brand .b-text{min-width:0}
+  .brand .b-text strong{white-space:normal;word-break:keep-all;line-height:1.35}
 }
+@media(max-width:340px){.brand .b-text span{letter-spacing:0}}
 
 /* 한글 라벨은 모노 폰트 대신 본문 산세리프(모노 폰트의 한글 대체 글꼴이 깨져 보임) */
 .v4-ubd span,.v4-exp-row span,.v4-goal span,.v4-exit span,.v4-unit-g span,.v4-flow-row>div[data-l]::before,.pz-top,.pz-flow span,.st-hd span,#recBytes{font-family:"IBM Plex Sans KR",sans-serif!important;letter-spacing:.02em!important;font-weight:700}
@@ -1297,7 +1312,7 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
 <div class="brand">
 <div class="mark">Σ</div>
 <div class="b-text">
-<strong>일반선택 대수 수업설계 워크북</strong>
+<strong>일반선택 대수 수업설계&nbsp;워크북</strong>
 <span>개념기반탐구 · 18개 성취기준 · 학생부종합 대응</span>
 </div>
 </div>
@@ -1903,11 +1918,11 @@ function lessonDoc(x){
     '<tr><th>탐구 질문</th><td colspan="3">사실: ' + esc(x.questions[0]) + '<br>개념: ' + esc(x.questions[1]) + '<br>논쟁: ' + esc(x.questions[2]) + '<br>전이: ' + esc(x.questions[3]) + '</td></tr></table>';
   if (v.hook) h += '<h2>도입 자료 — ' + esc(v.hook.title) + '</h2><table class="pr-t">' + v.hook.items.map(function(it){ return '<tr><th>' + esc(it.label) + '</th><td>' + esc(it.text) + '</td></tr>'; }).join("") + '<tr><th>첫 질문</th><td>' + esc(v.hook.prompt) + '</td></tr></table><p class="pr-src">출처: ' + esc(v.hook.source) + '</p>';
   (v.lessons || []).forEach(function(l){
-    h += '<h2>' + l.n + '차시 — ' + esc(l.goal) + '</h2><table class="pr-t"><tr><th style="width:12%">단계(분)</th><th>교사 활동</th><th>학생 활동</th><th style="width:16%">산출물</th></tr>' +
+    h += '<h2>' + l.n + '차시 — ' + esc(l.goal) + '</h2><table class="pr-t pr-les"><tr><th style="width:12%">단계(분)</th><th>교사 활동</th><th>학생 활동</th><th style="width:16%">산출물</th></tr>' +
       l.flow.map(function(s){ return '<tr><td>' + esc(s.stage) + ' (' + s.min + ')</td><td>' + esc(s.teacher) + '</td><td>' + esc(s.student) + '</td><td>' + esc(s.output) + '</td></tr>'; }).join("") +
       '<tr><th>마무리 질문</th><td colspan="3">' + esc(l.exit) + '</td></tr></table>';
   });
-  if (v.rubric) h += '<h2>채점기준표</h2><table class="pr-t"><tr><th>평가 요소</th><th>배점</th><th>상</th><th>중</th><th>하</th></tr>' + v.rubric.map(function(r){ return '<tr><td>' + esc(r.criterion) + '</td><td>' + r.weight + '</td><td>' + esc(r.levels["상"]) + '</td><td>' + esc(r.levels["중"]) + '</td><td>' + esc(r.levels["하"]) + '</td></tr>'; }).join("") + '</table>';
+  if (v.rubric) h += '<h2>채점기준표</h2><table class="pr-t pr-rub"><tr><th>평가 요소</th><th>배점</th><th>상</th><th>중</th><th>하</th></tr>' + v.rubric.map(function(r){ return '<tr><td>' + esc(r.criterion) + '</td><td>' + r.weight + '</td><td>' + esc(r.levels["상"]) + '</td><td>' + esc(r.levels["중"]) + '</td><td>' + esc(r.levels["하"]) + '</td></tr>'; }).join("") + '</table>';
   if (v.essay) h += '<h2>서술형 문항</h2><p>' + esc(v.essay.stem) + '</p><p><b>조건</b> ' + esc(v.essay.conditions.join(" / ")) + '</p><p><b>예시 답안</b> ' + esc(v.essay.answer) + '</p>';
   h += '<h2>오개념·지도 유의점</h2><p><b>오개념</b> ' + esc(x.misconception) + ' → ' + esc(x.correction) + '</p>' + (x.failure ? '<p><b>실패 상황</b> ' + esc(x.failure) + '</p>' : '') + (v.differentiation ? '<p><b>지원</b> ' + esc(v.differentiation.support) + '</p><p><b>심화</b> ' + esc(v.differentiation.extend) + '</p>' : '');
   return h;
@@ -1933,7 +1948,7 @@ window.printUnit = function(uid){
   var u = CONF.units.find(function(z){ return z.id === uid; });
   var h = docHead(u.id + " " + u.title) + '<table class="pr-t"><tr><th>단원 일반화</th><td>' + esc(u.generalization) + '</td></tr><tr><th>단원 탐구 질문</th><td>' + esc(u.question) + '</td></tr>' +
     ["goal:목표","role:역할","audience:청중","situation:상황","product:산출물","standards:평가 기준"].map(function(p){ var a = p.split(":"); return '<tr><th>GRASPS ' + a[1] + '</th><td>' + esc(u.grasps[a[0]]) + '</td></tr>'; }).join("") + '</table>';
-  h += '<h2>성취기준과 차시</h2><table class="pr-t"><tr><th>코드</th><th>수업 제목</th><th>차시</th><th>일반화</th></tr>' + u.codes.map(function(c){ var x = DATA.find(function(d){return d.code===c;}); return x ? '<tr><td>' + esc(x.code) + '</td><td>' + esc(x.title) + '</td><td>' + esc(x.period) + '</td><td>' + esc(x.studentGeneral) + '</td></tr>' : ''; }).join("") + '</table>';
+  h += '<h2>성취기준과 차시</h2><table class="pr-t pr-unit"><tr><th>코드</th><th>수업 제목</th><th>차시</th><th>일반화</th></tr>' + u.codes.map(function(c){ var x = DATA.find(function(d){return d.code===c;}); return x ? '<tr><td>' + esc(x.code) + '</td><td>' + esc(x.title) + '</td><td>' + esc(x.period) + '</td><td>' + esc(x.studentGeneral) + '</td></tr>' : ''; }).join("") + '</table>';
   doPrint(h);
 };
 window.printPlan = function(){ doPrint(docHead(CONF.subject + " 학기 운영계획") + $("planTable").outerHTML.replace(/<input[^>]*value="(\d+)"[^>]*>/g, "$1")); };
