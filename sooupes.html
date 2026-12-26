@@ -1301,7 +1301,32 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
 .st-qs li{margin:.3rem 0}
 .st-q{margin:0 0 .5rem;color:var(--ink);font-weight:600}
 .st-card textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;line-height:1.7;padding:.6rem .7rem;border:1px solid var(--line);resize:vertical}
+.st-ans{display:none}
 .st-bar{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;gap:1rem;flex-wrap:wrap}
+
+/* 긴 수식이 칸을 넓히지 않도록 칸 안에서 줄을 바꾼다 */
+.cards3 .card,.q-grid .q,.blk .ans,.sample-record{overflow-wrap:anywhere}
+/* 알림 글: 예전 양식에 규칙이 없는 과목(물리학·화학)에도 같은 모양을 쓰고, 쉬는 동안에는 감춘다 */
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,140%);background:var(--ink);color:var(--paper-soft);padding:.7rem 1rem;z-index:300;font-size:.85rem;border-radius:2px;transition:.22s ease;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* 수학·영어 다섯 과목의 개요와 운영 가이드: 예전 양식에 모양 규칙이 없어 숫자와 글이 붙어 보이던 칸 */
+.stats>div:not(.stat){padding:1.4rem 1.3rem;border-right:1px solid var(--line)}
+.stats>div:not(.stat):last-child{border-right:0}
+.stats>div:not(.stat)>b{display:block;font-family:"Fraunces",serif;font-size:2.6rem;font-weight:900;line-height:1}
+.stats>div:not(.stat)>span{display:block;margin-top:.55rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1rem}
+.flow>div{background:var(--card);border:1px solid var(--line);padding:1rem 1.1rem}
+.flow>div>b{display:block;margin-bottom:.35rem}
+.flow>div>span{font-size:.9rem;line-height:1.7;color:var(--muted)}
+.flow+.cards3{margin-top:.75rem}
+.guide-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:1.4rem 1.5rem}
+.guide-card+.guide-card{margin-top:.9rem}
+.guide-card h3{margin:0 0 .6rem;font-size:1.15rem}
+.guide-card p{margin:0;font-size:.92rem;line-height:1.7;color:var(--muted)}
+@media(min-width:1181px){.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.guide-card+.guide-card{margin-top:0}}
+@media(max-width:1180px){.flow{grid-template-columns:repeat(2,1fr)}.stats>div:not(.stat):nth-child(2){border-right:0}.stats>div:not(.stat):nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.stats>div:not(.stat){border-right:0;padding:1rem 1.2rem}.stats>div:not(.stat)+div{border-top:1px solid var(--line)}}
 
 /* 인쇄 문서 */
 #printArea{display:none}
@@ -1314,8 +1339,9 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   .pr-head h1{font-size:15pt;margin:.15rem 0 .6rem;font-family:"Gowun Batang",serif}
   #printArea h2{font-size:11.5pt;margin:.9rem 0 .35rem;break-after:avoid}
   .pr-t,#printArea table{width:100%;min-width:0;border-collapse:collapse;margin-bottom:.4rem}
-  .pr-t th,.pr-t td,#printArea table th,#printArea table td{border:1px solid #777;padding:4px 6px;vertical-align:top;font-size:9pt;text-align:left}
-  .pr-t th{background:#eee;width:14%}
+  .pr-t th,.pr-t td,#printArea table th,#printArea table td{border:1px solid #777;padding:4px 6px;vertical-align:top;font-size:9pt;text-align:left;color:#000}
+  #printArea table th{background:#eee}
+  .pr-t th{width:14%}
   /* 맨 윗줄에 열 제목이 있는 표: 14%는 왼쪽 항목 이름 칸의 너비이므로, 열마다 글의 길이에 맞추어 따로 둔다 */
   .pr-les th,.pr-rub th,.pr-unit th{width:auto}
   .pr-les th:nth-child(2){width:42%}
@@ -1339,7 +1365,11 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   #printArea input{border:0}
   body.student-mode .topbar,body.student-mode .st-bar,body.student-mode .fab-home{display:none!important}
   body.student-mode .st-card{break-inside:avoid;border-color:#999}
-  body.student-mode textarea{border:0;resize:none;overflow:visible}
+  /* 학생이 내는 인쇄물에는 활동지만: 교사용 개요·매트릭스·운영 가이드는 빼고, 답은 잘리지 않게 전체를 낸다 */
+  body.student-mode .view:not(#student){display:none!important}
+  body.student-mode textarea{display:none}
+  body.student-mode .st-ans{display:block;min-height:122px;padding:.6rem .7rem;font-size:.95rem;line-height:1.7;color:#000;white-space:pre-wrap;overflow-wrap:anywhere}
+  body.student-mode .st-ans3{min-height:97px}
   @page{margin:14mm 13mm}
 }
 
@@ -2262,19 +2292,22 @@ function renderStudent(){
   var KEY = "sooup4_ans_" + FILE_ID + "_" + codeKey(x.code) + "_" + lv;
   var saved = store(KEY) || {};
   var qs = sheetQuestions(x, lv);
+  // 글상자는 인쇄할 때 보이는 줄까지만 나오므로, 같은 답을 담은 칸을 함께 두어 인쇄에서는 답 전체가 나오게 한다
+  function ansBox(k, rows){ return '<textarea data-k="' + k + '" rows="' + rows + '">' + esc(saved[k] || "") + '</textarea><div class="st-ans st-ans' + rows + '">' + esc(saved[k] || "") + '</div>'; }
   var h = '<div class="st-wrap"><div class="st-hd"><span>' + esc(CONF.subject) + ' · ' + esc(x.code) + ' · ' + LV_NAME[lv] + ' 활동지</span><h1>' + esc(x.title) + '</h1>' +
     '<div class="st-name"><input data-k="name" placeholder="학번·이름" value="' + esc(saved.name || "") + '"></div></div>';
   if (v.hook) h += '<div class="st-card">' + hookHtml(v.hook) + '</div>';
   h += '<div class="st-card"><b class="st-l">탐구 질문</b><ul class="st-qs"><li>' + esc(x.questions[0]) + '</li><li>' + esc(x.questions[1]) + '</li><li>' + esc(x.questions[2]) + '</li></ul></div>';
-  h += qs.map(function(q, k){ return '<div class="st-card"><p class="st-q"><b>' + (k+1) + '.</b> ' + esc(q) + '</p><textarea data-k="q' + k + '" rows="4">' + esc(saved["q"+k] || "") + '</textarea></div>'; }).join("");
-  h += '<div class="st-card"><p class="st-q"><b>정리.</b> 오늘 탐구로 내가 세운 일반화 문장을 쓰시오.</p><textarea data-k="gen" rows="3">' + esc(saved.gen || "") + '</textarea></div>';
-  h += '<div class="st-card"><p class="st-q"><b>전이.</b> ' + esc(x.questions[3]) + '</p><textarea data-k="tr" rows="3">' + esc(saved.tr || "") + '</textarea></div>';
+  h += qs.map(function(q, k){ return '<div class="st-card"><p class="st-q"><b>' + (k+1) + '.</b> ' + esc(q) + '</p>' + ansBox("q" + k, 4) + '</div>'; }).join("");
+  h += '<div class="st-card"><p class="st-q"><b>정리.</b> 오늘 탐구로 내가 세운 일반화 문장을 쓰시오.</p>' + ansBox("gen", 3) + '</div>';
+  h += '<div class="st-card"><p class="st-q"><b>전이.</b> ' + esc(x.questions[3]) + '</p>' + ansBox("tr", 3) + '</div>';
   h += '<div class="st-bar"><span id="stSaved" class="v4-sub">입력 내용은 이 기기에 자동 저장됩니다</span><button class="btn fill" onclick="window.print()">인쇄 · PDF로 저장</button></div></div>';
   $("student").innerHTML = h;
   openView("student", true);
   $("student").addEventListener("input", function(e){
     var k = e.target.dataset.k; if (!k) return;
     var s = store(KEY) || {}; s[k] = e.target.value; store(KEY, s);
+    if (e.target.tagName === "TEXTAREA") e.target.nextElementSibling.textContent = e.target.value;
     $("stSaved").textContent = "저장됨 " + new Date().toLocaleTimeString("ko-KR", {hour:"2-digit", minute:"2-digit"});
   });
 }

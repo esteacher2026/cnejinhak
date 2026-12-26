@@ -1240,7 +1240,32 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
 .st-qs li{margin:.3rem 0}
 .st-q{margin:0 0 .5rem;color:var(--ink);font-weight:600}
 .st-card textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;line-height:1.7;padding:.6rem .7rem;border:1px solid var(--line);resize:vertical}
+.st-ans{display:none}
 .st-bar{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;gap:1rem;flex-wrap:wrap}
+
+/* 긴 수식이 칸을 넓히지 않도록 칸 안에서 줄을 바꾼다 */
+.cards3 .card,.q-grid .q,.blk .ans,.sample-record{overflow-wrap:anywhere}
+/* 알림 글: 예전 양식에 규칙이 없는 과목(물리학·화학)에도 같은 모양을 쓰고, 쉬는 동안에는 감춘다 */
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,140%);background:var(--ink);color:var(--paper-soft);padding:.7rem 1rem;z-index:300;font-size:.85rem;border-radius:2px;transition:.22s ease;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* 수학·영어 다섯 과목의 개요와 운영 가이드: 예전 양식에 모양 규칙이 없어 숫자와 글이 붙어 보이던 칸 */
+.stats>div:not(.stat){padding:1.4rem 1.3rem;border-right:1px solid var(--line)}
+.stats>div:not(.stat):last-child{border-right:0}
+.stats>div:not(.stat)>b{display:block;font-family:"Fraunces",serif;font-size:2.6rem;font-weight:900;line-height:1}
+.stats>div:not(.stat)>span{display:block;margin-top:.55rem;font-size:.8rem;font-weight:600;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1rem}
+.flow>div{background:var(--card);border:1px solid var(--line);padding:1rem 1.1rem}
+.flow>div>b{display:block;margin-bottom:.35rem}
+.flow>div>span{font-size:.9rem;line-height:1.7;color:var(--muted)}
+.flow+.cards3{margin-top:.75rem}
+.guide-card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:1.4rem 1.5rem}
+.guide-card+.guide-card{margin-top:.9rem}
+.guide-card h3{margin:0 0 .6rem;font-size:1.15rem}
+.guide-card p{margin:0;font-size:.92rem;line-height:1.7;color:var(--muted)}
+@media(min-width:1181px){.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.guide-card+.guide-card{margin-top:0}}
+@media(max-width:1180px){.flow{grid-template-columns:repeat(2,1fr)}.stats>div:not(.stat):nth-child(2){border-right:0}.stats>div:not(.stat):nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.stats>div:not(.stat){border-right:0;padding:1rem 1.2rem}.stats>div:not(.stat)+div{border-top:1px solid var(--line)}}
 
 /* 인쇄 문서 */
 #printArea{display:none}
@@ -1253,8 +1278,9 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   .pr-head h1{font-size:15pt;margin:.15rem 0 .6rem;font-family:"Gowun Batang",serif}
   #printArea h2{font-size:11.5pt;margin:.9rem 0 .35rem;break-after:avoid}
   .pr-t,#printArea table{width:100%;min-width:0;border-collapse:collapse;margin-bottom:.4rem}
-  .pr-t th,.pr-t td,#printArea table th,#printArea table td{border:1px solid #777;padding:4px 6px;vertical-align:top;font-size:9pt;text-align:left}
-  .pr-t th{background:#eee;width:14%}
+  .pr-t th,.pr-t td,#printArea table th,#printArea table td{border:1px solid #777;padding:4px 6px;vertical-align:top;font-size:9pt;text-align:left;color:#000}
+  #printArea table th{background:#eee}
+  .pr-t th{width:14%}
   /* 맨 윗줄에 열 제목이 있는 표: 14%는 왼쪽 항목 이름 칸의 너비이므로, 열마다 글의 길이에 맞추어 따로 둔다 */
   .pr-les th,.pr-rub th,.pr-unit th{width:auto}
   .pr-les th:nth-child(2){width:42%}
@@ -1278,7 +1304,11 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
   #printArea input{border:0}
   body.student-mode .topbar,body.student-mode .st-bar,body.student-mode .fab-home{display:none!important}
   body.student-mode .st-card{break-inside:avoid;border-color:#999}
-  body.student-mode textarea{border:0;resize:none;overflow:visible}
+  /* 학생이 내는 인쇄물에는 활동지만: 교사용 개요·매트릭스·운영 가이드는 빼고, 답은 잘리지 않게 전체를 낸다 */
+  body.student-mode .view:not(#student){display:none!important}
+  body.student-mode textarea{display:none}
+  body.student-mode .st-ans{display:block;min-height:122px;padding:.6rem .7rem;font-size:.95rem;line-height:1.7;color:#000;white-space:pre-wrap;overflow-wrap:anywhere}
+  body.student-mode .st-ans3{min-height:97px}
   @page{margin:14mm 13mm}
 }
 
@@ -1361,7 +1391,9 @@ body.student-mode .topbar .nav,body.student-mode .fab-home,body.student-mode .fo
 <section id="home" class="view active">
 <div id="v4Home"></div>
 <div class="cover"><div class="cover-grid"><div class="cover-meta"><div class="kicker">2022 Revised Curriculum · English Reading and Writing</div><h1 class="cover-title">영어 독해와 작문<br />성취기준별<br /><em>개념기반탐구</em> 수업<br />플랫폼</h1><p class="lead">영어 독해와 작문 17개 성취기준을 읽기 전략, 근거 기반 독해, 논리·함축·매체 읽기, 사실·경험·의견 작문, 요약·서식·윤리적 고쳐쓰기, Greenwashing 리플릿과 공정여행 계획서 프로젝트로 재구성했습니다. 핵심은 읽은 내용을 정확히 이해하는 데서 멈추지 않고, 목적과 형식에 맞는 글쓰기 산출물로 전이하는 과정입니다.</p><div class="actions"><button class="btn fill" onclick="openView('standards')">성취기준별 수업 설계 시작</button><button class="btn" onclick="openView('matrix')">17개 수업 한눈에 보기</button><button class="btn" onclick="downloadCSV()">CSV 내려받기</button></div></div><aside class="cover-side"><dl><dt>제작</dt><dd>충청남도교육청진로융합교육원 교육연구사 정재연</dd><dt>대상</dt><dd>고등학교 일반선택 영어 독해와 작문 담당교사</dd><dt>기준</dt><dd>교육부 고시 제2022-33호 [별책 14] 영어과 교육과정</dd><dt>설계 원리</dt><dd>Erickson &amp; Lanning Concept-Based Inquiry</dd><dt>활용</dt><dd>세부 정보 · 주제 · 심정과 의도 · 논리 관계 · 함축 의미 · 글 구조 · 매체 정보 · 문화 관점 · 읽기 전략 · 사실 설명 · 경험 설명 · 의견 제시 · 요약 · 서식 · 고쳐쓰기 · 쓰기 전략</dd></dl></aside></div></div>
-  <section class="sec intro"><div class="idx">Design Principle</div><h2>읽기 전략이 작문 산출물로 전이되는 수업</h2><p>이 과목의 수업은 지문 정답 확인에서 끝나지 않습니다. 학생은 읽기 목적을 세우고, 근거를 표시하고, 글의 구조와 함축 의미를 해석한 뒤, 읽은 내용을 요약·설명·의견·서식·매체 산출물로 재구성해야 합니다. 따라서 세특 기록도 결과물이 아니라 읽기와 쓰기를 오가는 사고 과정이 중심이 됩니다.</p><div class="principles"><div class="principle"><div class="num">01</div><h3>근거로 읽기</h3><p>세부 정보, 주제, 심정, 논리 관계, 함축 의미를 배경지식과 맥락 정보로 검증합니다.</p></div><div class="principle"><div class="num">02</div><h3>구조로 쓰기</h3><p>읽은 글의 전개 방식과 핵심 정보를 요약, 설명, 의견, 서식, 매체 글쓰기 구조로 전환합니다.</p></div><div class="principle"><div class="num">03</div><h3>윤리로 고쳐쓰기</h3><p>출처, 쓰기 윤리, AI·번역 도구 활용, peer feedback, revision commentary를 산출물에 남깁니다.</p></div></div>
+  <section class="sec intro"><div class="idx">Design Principle</div><h2>읽기 전략이 작문 산출물로 전이되는 수업</h2><p>이 과목의 수업은 지문 정답 확인에서 끝나지 않습니다. 학생은 읽기 목적을 세우고, 근거를 표시하고, 글의 구조와 함축 의미를 해석한 뒤, 읽은 내용을 요약·설명·의견·서식·매체 산출물로 재구성해야 합니다. 따라서 세특 기록도 결과물이 아니라 읽기와 쓰기를 오가는 사고 과정이 중심이 됩니다.</p><div class="principles"><div class="principle"><div class="num">01</div><h3>근거로 읽기</h3><p>세부 정보, 주제, 심정, 논리 관계, 함축 의미를 배경지식과 맥락 정보로 검증합니다.</p></div><div class="principle"><div class="num">02</div><h3>구조로 쓰기</h3><p>읽은 글의 전개 방식과 핵심 정보를 요약, 설명, 의견, 서식, 매체 글쓰기 구조로 전환합니다.</p></div><div class="principle"><div class="num">03</div><h3>윤리로 고쳐쓰기</h3><p>출처, 쓰기 윤리, AI·번역 도구 활용, peer feedback, revision commentary를 산출물에 남깁니다.</p></div></div></section>
+  <section class="sec"><div class="theory-section"><h3>개념기반탐구가 학생부종합전형에서 강력한 이유</h3><p>대학이 이 과목에서 보고 싶은 것은 단순한 독해 점수가 아니라 <b>학생이 어떤 읽기 전략을 선택했고, 어떤 근거로 의미를 해석했으며, 읽은 내용을 어떻게 자신의 글로 재구성하고 고쳐 썼는지</b>입니다.</p><p>각 성취기준 상세 탭에는 reading strategy log, evidence annotation, discourse map, implication ladder, summary reconstruction sheet, genre checklist, source-use checklist, revision commentary처럼 학생부 기록의 근거가 되는 수행 장면을 배치했습니다.</p><div class="admission-proof-grid"><div class="admission-proof-card"><span class="tag">Reading</span><h4>자기주도 독해</h4><p>읽기 전·중·후 전략을 선택하고 근거와 구조를 표시해 글의 의미를 해석합니다.</p></div><div class="admission-proof-card"><span class="tag">Writing</span><h4>작문 전이</h4><p>읽은 내용을 사실 설명, 경험 글, 의견문, 요약문, 서식, 매체 산출물로 재구성합니다.</p></div><div class="admission-proof-card"><span class="tag">Revision</span><h4>쓰기 윤리와 수정</h4><p>출처와 피드백을 점검하고 초안의 내용·형식·표현을 근거 있게 개선합니다.</p></div></div><div class="ref">- H. L. Erickson, L. A. Lanning &amp; R. French, <em>Concept-Based Curriculum and Instruction for the Thinking Classroom</em> (2017)</div></div></section>
+  <section class="sec"><div class="idx">CBI Flow</div><h2>영어 독해와 작문 개념기반탐구 6단계</h2><div class="flow"><div><b>1. 읽기 목적 세우기</b><span>글의 유형, 독해 목적, 예상 산출물, 필요한 읽기 전략을 먼저 정합니다.</span></div><div><b>2. 근거와 구조 발견</b><span>세부 정보, 주제, 논리 관계, 함축 의미, 매체 형식, 문화 관점을 표시합니다.</span></div><div><b>3. 개념 갈등 명료화</b><span>단어 일치 오답, 구조 오해, 함축 오독, 출처 불명확성, 형식 부적합을 드러냅니다.</span></div><div><b>4. 작문으로 전이</b><span>summary, explanation, opinion, form writing, leaflet, plan draft로 읽은 내용을 재구성합니다.</span></div><div><b>5. 피드백과 윤리 점검</b><span>peer feedback, source check, genre check, revision commentary로 초안을 개선합니다.</span></div><div><b>6. 전략 성찰과 공유</b><span>읽기·쓰기 전략의 효과를 성찰하고 다음 글에 전이할 기준을 기록합니다.</span></div></div><div class="lang-map"><div class="node"><b>독해 Reading</b><span>배경지식, 맥락 정보, 사실 정보로 긴 글의 의미와 구조를 파악합니다.</span></div><div class="node"><b>작문 Writing</b><span>읽은 내용을 목적과 형식에 맞게 설명, 요약, 의견, 서식, 매체 산출물로 전환합니다.</span></div><div class="node"><b>전략·윤리 Strategy</b><span>자기주도 전략, 출처, 쓰기 윤리, 피드백 반영을 수행 증거로 남깁니다.</span></div></div></section>
 </section>
 
 <section id="standards" class="view">
@@ -2060,19 +2092,22 @@ function renderStudent(){
   var KEY = "sooup4_ans_" + FILE_ID + "_" + codeKey(x.code) + "_" + lv;
   var saved = store(KEY) || {};
   var qs = sheetQuestions(x, lv);
+  // 글상자는 인쇄할 때 보이는 줄까지만 나오므로, 같은 답을 담은 칸을 함께 두어 인쇄에서는 답 전체가 나오게 한다
+  function ansBox(k, rows){ return '<textarea data-k="' + k + '" rows="' + rows + '">' + esc(saved[k] || "") + '</textarea><div class="st-ans st-ans' + rows + '">' + esc(saved[k] || "") + '</div>'; }
   var h = '<div class="st-wrap"><div class="st-hd"><span>' + esc(CONF.subject) + ' · ' + esc(x.code) + ' · ' + LV_NAME[lv] + ' 활동지</span><h1>' + esc(x.title) + '</h1>' +
     '<div class="st-name"><input data-k="name" placeholder="학번·이름" value="' + esc(saved.name || "") + '"></div></div>';
   if (v.hook) h += '<div class="st-card">' + hookHtml(v.hook) + '</div>';
   h += '<div class="st-card"><b class="st-l">탐구 질문</b><ul class="st-qs"><li>' + esc(x.questions[0]) + '</li><li>' + esc(x.questions[1]) + '</li><li>' + esc(x.questions[2]) + '</li></ul></div>';
-  h += qs.map(function(q, k){ return '<div class="st-card"><p class="st-q"><b>' + (k+1) + '.</b> ' + esc(q) + '</p><textarea data-k="q' + k + '" rows="4">' + esc(saved["q"+k] || "") + '</textarea></div>'; }).join("");
-  h += '<div class="st-card"><p class="st-q"><b>정리.</b> 오늘 탐구로 내가 세운 일반화 문장을 쓰시오.</p><textarea data-k="gen" rows="3">' + esc(saved.gen || "") + '</textarea></div>';
-  h += '<div class="st-card"><p class="st-q"><b>전이.</b> ' + esc(x.questions[3]) + '</p><textarea data-k="tr" rows="3">' + esc(saved.tr || "") + '</textarea></div>';
+  h += qs.map(function(q, k){ return '<div class="st-card"><p class="st-q"><b>' + (k+1) + '.</b> ' + esc(q) + '</p>' + ansBox("q" + k, 4) + '</div>'; }).join("");
+  h += '<div class="st-card"><p class="st-q"><b>정리.</b> 오늘 탐구로 내가 세운 일반화 문장을 쓰시오.</p>' + ansBox("gen", 3) + '</div>';
+  h += '<div class="st-card"><p class="st-q"><b>전이.</b> ' + esc(x.questions[3]) + '</p>' + ansBox("tr", 3) + '</div>';
   h += '<div class="st-bar"><span id="stSaved" class="v4-sub">입력 내용은 이 기기에 자동 저장됩니다</span><button class="btn fill" onclick="window.print()">인쇄 · PDF로 저장</button></div></div>';
   $("student").innerHTML = h;
   openView("student", true);
   $("student").addEventListener("input", function(e){
     var k = e.target.dataset.k; if (!k) return;
     var s = store(KEY) || {}; s[k] = e.target.value; store(KEY, s);
+    if (e.target.tagName === "TEXTAREA") e.target.nextElementSibling.textContent = e.target.value;
     $("stSaved").textContent = "저장됨 " + new Date().toLocaleTimeString("ko-KR", {hour:"2-digit", minute:"2-digit"});
   });
 }
