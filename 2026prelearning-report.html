@@ -124,7 +124,7 @@
       margin: 14px 0 0; padding: 14px; background: var(--paper);
       border: 1px solid var(--line); border-radius: 14px;
       box-shadow: 0 1px 0 rgba(21, 31, 48, .03);
-      display: grid; gap: 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
     }
     .filterbar.stuck { box-shadow: 0 14px 26px rgba(21, 31, 48, .12); }
     .search { position: relative; }
@@ -244,7 +244,7 @@
     @media (max-width: 560px) {
       .topbar-inner { padding: 9px 13px; }
       .brand-sub { display: none; }
-      .top-actions .btn.ghost { display: none; }
+      .brand-title { white-space: normal; word-break: keep-all; }
       .wrap { padding: 14px 13px 76px; }
       .stat-strip { gap: 8px; }
       .stat { padding: 11px 12px; }

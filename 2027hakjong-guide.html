@@ -576,7 +576,7 @@
         <div class="stat"><strong id="statSchools">0</strong><span>대학·기관</span></div>
         <div class="stat"><strong id="statFiles">0</strong><span>전체 자료</span></div>
         <div class="stat"><strong id="statHakjong">0</strong><span>학생부종합</span></div>
-        <div class="stat"><strong id="statPdf">0</strong><span>PDF 원문</span></div>
+        <div class="stat"><strong id="statJuyo">0</strong><span>학생부위주</span></div>
       </div>
     </section>
 
@@ -616,7 +616,7 @@
 
     <section class="results" id="results" aria-live="polite" aria-label="대학별 학생부종합전형 가이드북 목록"></section>
 
-    <p class="note">각 자료는 대학이 발표한 원문으로 연결됩니다. 전형 세부사항은 원문과 대학 입학처 공지를 함께 확인해 주세요.</p>
+    <p class="note">‘미리보기’는 새 창에서 원문을 열고, ‘다운로드’는 PDF 파일을 내려받습니다. 모든 자료는 대학이 발표한 원문이며, 전형 세부사항은 대학 입학처 공지를 함께 확인하시기 바랍니다.</p>
 
     <footer>
       <strong>EST 진학정보실</strong>
@@ -668,12 +668,16 @@
           return regionRank(a) - regionRank(b) || a.localeCompare(b, 'ko');
         });
       }
+      function normGuide(type) {
+        type = clean(type);
+        if (type === '학생부전형') return '학생부위주전형';
+        return type || '가이드북';
+      }
       function guideAlias(type) {
         if (type === '학생부종합전형') return '학생부종합 학종 종합전형';
-        if (type === '학생부위주전형') return '학생부위주 학생부 중심';
-        if (type === '학생부전형') return '학생부전형 학생부교과 학생부종합';
-        if (type === '농어촌 안내') return '농어촌 특별전형';
-        if (type === '미술계열전형') return '미술 미대 예체능';
+        if (type === '학생부위주전형') return '학생부위주 학생부전형 학생부교과 교과 종합 통합';
+        if (type === '농어촌 안내') return '농어촌 특별전형 기회균형';
+        if (type === '미술계열전형') return '미술 미대 예체능 실기';
         return '';
       }
       function fileType(item) {
@@ -681,17 +685,26 @@
         return /\.pdf$/i.test(clean(item.title)) ? 'PDF' : 'FILE';
       }
       function fileLabel(file) {
-        var text = clean(file.title).replace(/\.(pdf|hwpx?|docx?|pptx?|zip)$/i, '');
-        text = text.replace(/2027\s*학년도/g, ' ').replace(/2026\s*/g, ' ').replace(/2027/g, ' ');
+        var t = clean(file.title).replace(/\.(pdf|hwpx?|docx?|pptx?|zip|png)$/i, '');
+        t = t.replace(/202\d\s*학년도/g, ' ').replace(/20\d{2}/g, ' ').replace(/\s+/g, ' ').trim();
+        t = t.replace(/성신여자대학교/g, ' ').replace(/한양대\s*\(에리카\)/gi, ' ');
         [file.university, file.university.replace(/\(.*?\)/g, '').trim()].forEach(function (name) {
           if (!name) return;
-          text = text.replace(new RegExp('^' + escRe(name) + '(?:학교)?'), ' ');
+          var re = /대$/.test(name) ? new RegExp('^' + escRe(name) + '(?:학교|학원|학)?') : new RegExp('^' + escRe(name));
+          t = t.replace(re, '').replace(/^[\s·,_\-「」]+/, '').trim();
         });
-        text = text.replace(/성신여자대학교/g, ' ').replace(/한양대\s*\(에리카\)/gi, ' ');
-        text = text.replace(/[_「」]/g, ' ').replace(/\b\d{6,8}\b/g, ' ');
-        text = text.replace(/\s+/g, ' ').replace(/^[\s·,_-]+|[\s·,_-]+$/g, '').trim();
-        if (!text || !/[가-힣A-Za-z0-9]/.test(text)) text = file.guideType || '가이드북';
-        return text;
+        t = t.replace(/\b\d{4,8}\b/g, ' ').replace(/[「」]/g, ' ').replace(/단면|양면/g, ' ');
+        t = t.replace(/\(\s*\)|\[\s*\]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s·,_\-]+|[\s·,_\-]+$/g, '').trim();
+        if (/[)\]」]/.test(t) && !/[([「]/.test(t)) t = t.replace(/[)\]」]/g, '').replace(/\s+/g, ' ').trim();
+        t = t.replace(/([가-힣])(가이드북)/g, '$1 $2');
+        return /[가-힣A-Za-z0-9]/.test(t) ? t : '';
+      }
+      function subLabel(label, guideType) {
+        if (!label) return '';
+        var core = clean(guideType).replace(/\s+/g, '');
+        if (!core) return label;
+        var pattern = '^' + core.split('').map(escRe).join('\\s*') + '\\s*';
+        return label.replace(new RegExp(pattern), '').trim();
       }
       function highlight(text, terms) {
         var safe = esc(text);
@@ -715,7 +728,7 @@
         var title = clean(item.title);
         var university = clean(item.university);
         var region = clean(item.region) || '기타';
-        var guideType = clean(item.guideType) || '가이드북';
+        var guideType = normGuide(item.guideType);
         var type = fileType(item);
         return {
           id: id,
@@ -732,7 +745,10 @@
         seenIds[file.id] = true;
         return true;
       });
-      files.forEach(function (file) { file.label = fileLabel(file); });
+      files.forEach(function (file) {
+        file.label = fileLabel(file);
+        file.sub = subLabel(file.label, file.guideType);
+      });
 
       function guideMatch(file) {
         if (!state.guide) return true;
@@ -761,8 +777,7 @@
           return {
             university: university,
             files: list,
-            regions: sortRegions(list.map(function (file) { return file.region; })),
-            guideTypes: unique(list.map(function (file) { return file.guideType; }))
+            regions: sortRegions(list.map(function (file) { return file.region; }))
           };
         });
         groups.sort(function (a, b) {
@@ -791,7 +806,6 @@
         renderChipRow('guideRow', [
           { value: '학생부종합전형', label: '학생부종합전형' },
           { value: '학생부위주전형', label: '학생부위주전형' },
-          { value: '학생부전형', label: '학생부전형' },
           { value: '특화자료', label: '특화자료' }
         ], 'guide', state.guide);
       }
@@ -800,19 +814,17 @@
         $('statSchools').textContent = universities.length;
         $('statFiles').textContent = files.length;
         $('statHakjong').textContent = files.filter(function (file) { return file.guideType === '학생부종합전형'; }).length;
-        $('statPdf').textContent = files.filter(function (file) { return file.type === 'PDF'; }).length;
-      }
-      function badgeClass(type) {
-        return specialTypes.indexOf(type) >= 0 ? 'badge special' : 'badge type';
+        $('statJuyo').textContent = files.filter(function (file) { return file.guideType === '학생부위주전형'; }).length;
       }
       function renderRow(file) {
+        var sub = file.sub ? '<div class="file-meta">' + highlight(file.sub, currentTerms) + '</div>' : '';
         return '' +
           '<div class="file-row">' +
             '<div class="file-main">' +
               '<span class="filetype">' + esc(file.type) + '</span>' +
               '<div>' +
-                '<div class="file-title">' + highlight(file.label, currentTerms) + '</div>' +
-                '<div class="file-meta">' + esc(file.guideType) + '</div>' +
+                '<div class="file-title">' + highlight(file.guideType, currentTerms) + '</div>' +
+                sub +
               '</div>' +
             '</div>' +
             '<div class="file-actions">' +
@@ -824,9 +836,7 @@
       function renderCard(groupItem) {
         var badges = groupItem.regions.map(function (region) {
           return '<span class="badge">' + esc(region) + '</span>';
-        }).concat(groupItem.guideTypes.map(function (type) {
-          return '<span class="' + badgeClass(type) + '">' + esc(type) + '</span>';
-        })).join('');
+        }).join('');
         return '' +
           '<article class="uni-card">' +
             '<div class="uni-head">' +

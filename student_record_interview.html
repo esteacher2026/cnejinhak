@@ -22,7 +22,10 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="학생부 활동·탐구 면접 질문 생성 - 충청남도교육청" />
   <meta name="twitter:description" content="학생부 활동명과 지원 분야를 입력하면 활동 경험과 탐구 과정에 맞춘 면접 예상문항을 생성합니다." />
-  <link rel="stylesheet" href="student_record_interview_styles.css" />
+  <meta name="theme-color" content="#123247" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="student_record_interview_styles.css?v=20261226" />
   <script>
     (function () {
       try {
@@ -49,7 +52,7 @@
       <p class="top-lead">학생부에 적힌 활동명과 지원 분야를 입력하면 활동 경험, 탐구 질문, 방법 선택, 협력 과정, 성찰과 후속 탐구를 중심으로 심층 문항을 구성합니다.</p>
       <div class="hero-stats" aria-label="도구 요약">
         <span class="stat-chip"><b id="statQuestions">30</b>맞춤 예상문항</span>
-        <span class="stat-chip"><b>5</b>활동 유형 자동 인식</span>
+        <span class="stat-chip"><b id="statProfiles">8</b>활동 유형 자동 인식</span>
         <span class="stat-chip"><b id="statDims">9</b>평가요소 루브릭</span>
         <span class="stat-chip"><b id="statUnis">104</b>대학 면접 평가기준</span>
       </div>
@@ -149,10 +152,11 @@
             <div class="mock-progressbar"><i id="mockProgressFill"></i></div>
             <div class="mock-actions">
               <button class="tool-btn" id="prevMockBtn" type="button">이전 문항</button>
+              <button class="tool-btn" id="pauseMockBtn" type="button">일시정지</button>
               <button class="tool-btn" id="skipStageBtn" type="button">단계 넘기기</button>
               <button class="tool-btn" id="nextMockBtn" type="button">다음 문항</button>
             </div>
-            <p class="mock-hint">단축키 : Space 단계 넘기기 · ← → 문항 이동</p>
+            <p class="mock-hint">단축키 : Space 단계 넘기기 · ← → 문항 이동 · P 일시정지</p>
           </div>
           <label class="field">
             <span>답변 메모 (문항별 자동 저장)</span>
@@ -178,8 +182,11 @@
             <button class="tool-btn" id="copyBtn" type="button">복사</button>
             <button class="tool-btn" id="downloadBtn" type="button">TXT</button>
             <button class="tool-btn" id="printBtn" type="button">인쇄</button>
+            <button class="tool-btn" id="worksheetBtn" type="button" title="답변 작성란이 포함된 인쇄용 워크시트">워크시트</button>
+            <button class="tool-btn" id="shareBtn" type="button" title="현재 활동명·설정이 담긴 링크 복사">공유</button>
           </div>
         </div>
+        <p class="print-meta" id="printMeta"></p>
 
         <div class="intent-strip" id="intentStrip"></div>
         <div class="filter-note" id="filterNote" hidden></div>
@@ -210,6 +217,7 @@
       <div class="tabs" role="tablist">
         <button class="tab on" data-tab="universities" type="button">대학별 평가기준</button>
         <button class="tab" data-tab="rubric" type="button">평가 루브릭</button>
+        <button class="tab" data-tab="guide" type="button">면접 실전 가이드</button>
       </div>
 
       <div class="tab-body on" id="tab-universities">
@@ -226,12 +234,114 @@
       <div class="tab-body" id="tab-rubric">
         <div id="rubricGrid" class="rubric-grid"></div>
       </div>
+
+      <div class="tab-body" id="tab-guide">
+        <div class="guide-intro">
+          <h3>서류 기반 면접의 평가 관점</h3>
+          <p>학생부종합전형 면접은 제출 서류(학교생활기록부)를 토대로 진행하는 서류 기반 면접이 다수입니다. <b>기록된 활동의 사실 여부와 본인의 역할</b>, <b>활동 과정을 스스로 설명하는 능력</b>을 중심으로 평가합니다.</p>
+          <div class="guide-cards">
+            <div class="guide-card"><b>① 서류의 진위 확인</b><span>학교생활기록부의 기록이 사실인지, 본인의 역할이 기록과 일치하는지 확인합니다. 활동의 세부 과정을 묻는 질문에 구체적으로 답변할 수 있어야 합니다.</span></div>
+            <div class="guide-card"><b>② 역량 확인</b><span>활동의 동기, 수행 과정, 배운 점을 통해 학업역량, 진로역량, 공동체역량을 평가합니다. 결과보다 과정과 판단의 근거가 중요합니다.</span></div>
+            <div class="guide-card"><b>③ 의사소통 태도</b><span>질문의 의도를 정확히 파악하고 결론부터 답변하는지, 모르는 내용을 사실대로 인정하는지를 함께 평가합니다.</span></div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>답변의 기본 구조</h3>
+          <div class="guide-steps">
+            <div class="guide-step"><i>1</i><b>결론 제시</b><span>질문에 대한 답을 첫 문장에 제시합니다. (예: "가장 중요했던 개념은 ○○입니다.")</span></div>
+            <div class="guide-step"><i>2</i><b>과정과 근거</b><span>그렇게 판단한 이유를 활동 장면, 자료, 수치로 뒷받침합니다.</span></div>
+            <div class="guide-step"><i>3</i><b>한계와 배운 점</b><span>부족했던 점이나 한계를 스스로 설명하면 답변의 신뢰도가 높아집니다.</span></div>
+            <div class="guide-step"><i>4</i><b>후속 활동 연계</b><span>이후에 이어진 탐구나 입학 후 학업 계획과 연계하여 마무리합니다.</span></div>
+          </div>
+          <p class="guide-note">권장 답변 시간 : 사실 확인 질문 30초, 과정 설명 질문 1분, 심층 질문 1분 30초 이내</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>답변 비교 예시</h3>
+          <p class="guide-sub">질문 : 이 실험에서 가장 어려웠던 점은 무엇이었나요?</p>
+          <div class="guide-compare">
+            <div class="compare-col bad">
+              <b>보완이 필요한 답변</b>
+              <p>"시간이 부족해서 힘들었지만 열심히 노력해서 잘 마무리했습니다. 이 경험으로 성실함을 배웠습니다."</p>
+              <ul>
+                <li>활동 고유의 내용이 없는 일반적인 답변</li>
+                <li>'열심히', '성실함' 등 추상적인 표현으로 마무리</li>
+                <li>어려움의 내용과 원인이 드러나지 않음</li>
+              </ul>
+            </div>
+            <div class="compare-col good">
+              <b>우수한 답변</b>
+              <p>"온도 변인 통제가 가장 어려웠습니다. 교실 실험이라 항온 장치가 없어 측정 시각을 고정하고 대조군을 같은 장소에 두는 방식으로 보완했습니다. 완전한 통제는 아니어서 결론도 '경향성 확인' 수준으로 제한했습니다."</p>
+              <ul>
+                <li>어려움을 구체적인 지점(변인 통제)으로 제시</li>
+                <li>스스로 찾은 보완 방법을 설명</li>
+                <li>한계를 인정하고 결론의 범위를 조정하여 탐구역량을 드러냄</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>유의해야 할 답변 유형</h3>
+          <div class="guide-cards mistakes">
+            <div class="guide-card"><b>활동 나열</b><span>수행한 활동을 순서대로 모두 설명하는 답변입니다. 질문이 요구하는 장면을 선택하여 구체적으로 설명해야 합니다.</span></div>
+            <div class="guide-card"><b>암기식 답변</b><span>문장을 외워 말하는 답변은 추가 질문에 대응하기 어렵습니다. 핵심어를 중심으로 준비해야 합니다.</span></div>
+            <div class="guide-card"><b>과장된 역할</b><span>실제보다 부풀린 역할은 세부 질문에서 드러납니다. 수행한 범위를 사실대로 설명해야 합니다.</span></div>
+            <div class="guide-card"><b>불확실한 내용의 단정</b><span>정확히 알지 못하는 개념은 아는 범위와 추론한 내용을 구분하여 답변해야 합니다.</span></div>
+            <div class="guide-card"><b>결과 중심 서술</b><span>수상이나 완성 여부보다 과정에서의 판단과 시행착오를 설명해야 합니다.</span></div>
+            <div class="guide-card"><b>추상적인 다짐</b><span>"열심히 하겠습니다"보다 구체적인 탐구 질문이나 학업 계획으로 마무리해야 합니다.</span></div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>상황별 대응 방법</h3>
+          <ul class="guide-list">
+            <li><b>질문을 정확히 듣지 못한 경우</b> : "죄송하지만 질문을 한 번 더 말씀해 주시겠습니까?"라고 정중하게 요청합니다.</li>
+            <li><b>생각할 시간이 필요한 경우</b> : "잠시 생각할 시간을 주시겠습니까?"라고 양해를 구한 뒤 3~5초 동안 답변의 순서를 정리합니다.</li>
+            <li><b>모르는 내용을 질문받은 경우</b> : 아는 부분까지 답변하고 추론한 내용임을 밝힙니다. (예: "그 부분은 정확히 알지 못합니다. 다만 ○○ 원리를 적용하면 ~라고 추론할 수 있습니다.")</li>
+            <li><b>답변 중 오류를 인지한 경우</b> : "방금 말씀드린 내용을 정정하겠습니다."라고 말한 뒤 바로잡습니다.</li>
+          </ul>
+        </div>
+
+        <div class="guide-section">
+          <h3>면접 준비 점검표</h3>
+          <div class="guide-check-grid">
+            <div class="check-block">
+              <b>면접 14일 전~7일 전</b>
+              <ul class="guide-list">
+                <li>학교생활기록부를 출력하여 전 영역을 정독</li>
+                <li>주요 활동별 예상문항을 생성하고 핵심어 중심으로 답변 개요 작성</li>
+                <li>활동별 1분 요약 답변 연습 (탐구 질문, 과정, 배운 점 순서)</li>
+              </ul>
+            </div>
+            <div class="check-block">
+              <b>면접 6일 전~1일 전</b>
+              <ul class="guide-list">
+                <li>모의면접 기능으로 시간을 재며 답변하고 녹음하여 점검</li>
+                <li>지원 대학의 면접 시간, 방식, 평가요소 확인 (대학별 평가기준 탭)</li>
+                <li>★로 표시한 핵심 문항 반복 점검</li>
+              </ul>
+            </div>
+            <div class="check-block">
+              <b>면접 당일</b>
+              <ul class="guide-list">
+                <li>수험표, 신분증 등 지참물과 입실 완료 시각 확인</li>
+                <li>대기 시간에는 활동별 핵심어 메모만 확인</li>
+                <li>입실 인사, 착석 자세, 마지막 발언 한 문장 준비</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <p class="guide-footnote">※ 면접 방식, 시간, 평가요소는 대학과 전형에 따라 다릅니다. 지원 대학의 해당 학년도 모집요강과 선행학습 영향평가 보고서(기출문항)를 반드시 확인해야 합니다.</p>
+      </div>
     </section>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="student_record_interview_data.js"></script>
-  <script src="student_record_interview_app.js"></script>
+  <script src="student_record_interview_app.js?v=20261226"></script>
 </body>
 </html>

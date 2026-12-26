@@ -1,4 +1,5 @@
 ﻿// 2028학년도 대학입학전형시행계획 원문 다운로드 데이터
+// region에는 지역을 쉼표로 여러 개 적을 수 있고, note는 자료 유형 아래에 보이는 짧은 설명입니다.
 window.ADMISSION_PLANS_2028 = [
   {
     "region": "강원·제주",
@@ -78,7 +79,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "HWP",
     "yearStatus": "2028",
     "id": "1W4yoL2h0xTqYXB3AApa0fepyOqXeA9AA",
-    "title": "7. （춘천, 삼척캠퍼스） 2028학년도 외국인 학부 입학전형시행계획.hwp"
+    "title": "7. （춘천, 삼척캠퍼스） 2028학년도 외국인 학부 입학전형시행계획.hwp",
+    "note": "외국인 학부"
   },
   {
     "region": "강원·제주",
@@ -108,7 +110,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1uwL5PQ3CH5z1FMNNcsJXMNKkVaE39Qb4",
-    "title": "2028학년도 상지대 대학입학전형시행계획(외국인전형)_홈페이지 공개.pdf"
+    "title": "2028학년도 상지대 대학입학전형시행계획(외국인전형)_홈페이지 공개.pdf",
+    "note": "외국인전형"
   },
   {
     "region": "강원·제주",
@@ -191,7 +194,7 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 강남대학교 대학입학전형계획 주요사항.pdf"
   },
   {
-    "region": "경기·인천",
+    "region": "경기·인천, 서울",
     "university": "경기대",
     "campus": "",
     "docType": "시행계획",
@@ -201,24 +204,26 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 경기대 대학입학전형 시행계획(공지용).pdf"
   },
   {
-    "region": "경기·인천",
+    "region": "경기·인천, 서울",
     "university": "경기대",
     "campus": "",
-    "docType": "재외국민·외국인",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1CocMvS4-ZkHx62yuJSFcosSNlUzRinuZ",
-    "title": "2028학년도 경기대 대학입학전형 시행계획(외국인포함)-공지용.pdf"
+    "title": "2028학년도 경기대 대학입학전형 시행계획(외국인포함)-공지용.pdf",
+    "note": "외국인전형 포함"
   },
   {
-    "region": "경기·인천",
+    "region": "경기·인천, 충청",
     "university": "단국대",
-    "campus": "",
-    "docType": "재외국민·외국인",
+    "campus": "죽전, 천안",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1AdNJTjYZ_jEXBucA87LldvrqOFmaf5ky",
-    "title": "2028학년도 단국대 대학입학전형시행계획(재외국민 포함)_배포용_20260430.pdf"
+    "title": "2028학년도 단국대 대학입학전형시행계획(재외국민 포함)_배포용_20260430.pdf",
+    "note": "재외국민전형 포함"
   },
   {
     "region": "경기·인천",
@@ -228,7 +233,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1nq5c0W9qWmoHkNy99x83B94AweFjc3C8",
-    "title": "2028학년도 단국대 외국인 신입학 특별전형 기본계획(안)_배포용_20260430.pdf"
+    "title": "2028학년도 단국대 외국인 신입학 특별전형 기본계획(안)_배포용_20260430.pdf",
+    "note": "외국인 특별전형"
   },
   {
     "region": "경기·인천",
@@ -251,7 +257,7 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 루터대학교+대학입학전형시행계획.pdf"
   },
   {
-    "region": "경기·인천",
+    "region": "경기·인천, 서울",
     "university": "명지대",
     "campus": "",
     "docType": "시행계획",
@@ -348,7 +354,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1SCjLCHZjmScjFv1YpaKFd5sQPAkwnkoZ",
-    "title": "2028학년도 아주대학교 부모가 모두 외국인인 외국인전형 시행계획(안).pdf"
+    "title": "2028학년도 아주대학교 부모가 모두 외국인인 외국인전형 시행계획(안).pdf",
+    "note": "부모가 모두 외국인인 외국인"
   },
   {
     "region": "경기·인천",
@@ -379,16 +386,6 @@ window.ADMISSION_PLANS_2028 = [
     "yearStatus": "2028",
     "id": "16_zjWLH122DBjYjMpZQMpZQoG3p6hbgV",
     "title": "2028학년도 용인대학교 대학입학전형 주요사항(안)(최종)_공지용.pdf"
-  },
-  {
-    "region": "경기·인천",
-    "university": "을지대",
-    "campus": "",
-    "docType": "재외국민·외국인",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1ctFTLOjIWn9ZGTVfPJmioH8ROaQFIdYC",
-    "title": "2028학년도 을지대학교 대학입학 전형계획(재외국민과 외국인 포함).pdf"
   },
   {
     "region": "경기·인천",
@@ -487,16 +484,6 @@ window.ADMISSION_PLANS_2028 = [
     "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
-    "id": "1fs4To5oVJ-iDiBX8NijFRO5GZ_cMkQkU",
-    "title": "2028학년도 평택대학교 대학입학전형시행계획_202604[배포용].pdf"
-  },
-  {
-    "region": "경기·인천",
-    "university": "평택대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
     "id": "171gNssGK03aY_JZCmjB4QDu4Tp0W1LKx",
     "title": "2028학년도 평택대학교 대학입학전형시행계획.pdf"
   },
@@ -554,11 +541,12 @@ window.ADMISSION_PLANS_2028 = [
     "region": "경기·인천",
     "university": "한양대",
     "campus": "ERICA",
-    "docType": "재외국민·외국인",
+    "docType": "주요사항",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1_7gLomB2_l-RW-7HNxzMDTP2uKbsYYhs",
-    "title": "2028학년도 한양대학교ERICA 신입학전형계획주요사항(재외국민포함).pdf"
+    "title": "2028학년도 한양대학교ERICA 신입학전형계획주요사항(재외국민포함).pdf",
+    "note": "재외국민전형 포함"
   },
   {
     "region": "경기·인천",
@@ -611,7 +599,7 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 광주교대 대학입학전형시행계획 1부.hwp"
   },
   {
-    "region": "교대",
+    "region": "교대, 대구·경북",
     "university": "대구교대",
     "campus": "",
     "docType": "시행계획",
@@ -742,33 +730,14 @@ window.ADMISSION_PLANS_2028 = [
   },
   {
     "region": "대구·경북",
-    "university": "김천대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1Iyko3WysNlz5UZdT3xND55x12wq6-pds",
-    "title": "2028학년도 김천대학교 대학입학전형시행계획_공지.pdf"
-  },
-  {
-    "region": "대구·경북",
     "university": "대구가톨릭대",
     "campus": "",
-    "docType": "재외국민·외국인",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1ofuXNxUTiSUTmOFP1uK37QxLd31YDQiJ",
-    "title": "2028학년도 대구가톨릭대학교 신입생 대학입학전형 시행계획(재외국민 포함)(공개용).pdf"
-  },
-  {
-    "region": "대구·경북",
-    "university": "대구교대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1ENFcJbQMrEU6upePGQ-RZY1XYH2nWX8-",
-    "title": "2028학년도 대구교대 대학입학전형 시행계획.pdf"
+    "title": "2028학년도 대구가톨릭대학교 신입생 대학입학전형 시행계획(재외국민 포함)(공개용).pdf",
+    "note": "재외국민전형 포함"
   },
   {
     "region": "대구·경북",
@@ -778,17 +747,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1JhLfcLm_jAAuEqOrtTQcXEAN6hUzETgA",
-    "title": "2028학년도 대구대 대학입학전형 시행계획(2027교육편제)_최종.pdf"
-  },
-  {
-    "region": "대구·경북",
-    "university": "대구예대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1BujLfzVMFcC_SOGTxtc9k6ekjfQbJEVW",
-    "title": "2028학년도 대구예대 세부시행계획-최종.pdf"
+    "title": "2028학년도 대구대 대학입학전형 시행계획(2027교육편제)_최종.pdf",
+    "note": "2027학년도 교육편제 기준"
   },
   {
     "region": "대구·경북",
@@ -818,7 +778,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1ipxa8lQZakd4mqQVyQmR-5ztILt9aN-Q",
-    "title": "2028학년도 대신대 대학입학전형 시행계획(2027교육편제)_최종.pdf"
+    "title": "2028학년도 대신대 대학입학전형 시행계획(2027교육편제)_최종.pdf",
+    "note": "2027학년도 교육편제 기준"
   },
   {
     "region": "대구·경북",
@@ -948,7 +909,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1DJ5VWtolzKaZM0yqNxbmFo9C4o6MDnsc",
-    "title": "2028학년도 고신대학교_전형기간자율화_시행계획.pdf"
+    "title": "2028학년도 고신대학교_전형기간자율화_시행계획.pdf",
+    "note": "전형기간 자율화"
   },
   {
     "region": "부산·울산·경남",
@@ -958,7 +920,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1e0fn-bzZ1mY0YElQobdUOvKdqVKUxcYX",
-    "title": "2028학년도 고신대학교_재외국민및외국인(2%_이내)_시행계획.pdf"
+    "title": "2028학년도 고신대학교_재외국민및외국인(2%_이내)_시행계획.pdf",
+    "note": "재외국민 및 외국인(2% 이내)"
   },
   {
     "region": "부산·울산·경남",
@@ -1126,7 +1089,7 @@ window.ADMISSION_PLANS_2028 = [
     "campus": "",
     "docType": "시행계획",
     "fileType": "PDF",
-    "yearStatus": "확인필요",
+    "yearStatus": "2028",
     "id": "1yll_OkvMv_KLrF7lFQxuJ31GZbZBopwC",
     "title": "2026학년도 인제대학교 대학입학전형시행계획_20260430!.pdf"
   },
@@ -1167,28 +1130,8 @@ window.ADMISSION_PLANS_2028 = [
     "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
-    "id": "1DXiBp2yzxGiR1N76w2VHBwCyYf8Zue5t",
-    "title": "2028학년도 건국대 입학전형시행계획_260330.pdf"
-  },
-  {
-    "region": "서울",
-    "university": "건국대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
     "id": "13HvtXLcoJNIgDLd-_P8Fb5h8VnLyBMYM",
     "title": "2028학년도 건국대 입학전형시행계획.pdf"
-  },
-  {
-    "region": "서울",
-    "university": "경기대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1hl47oUfIBafDXjiDNkB7U-6s2JQjM_6T",
-    "title": "2028학년도 경기대 대학입학전형 시행계획.pdf"
   },
   {
     "region": "서울",
@@ -1238,7 +1181,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1C_aVKWbtZ4HckUIB0IryYoJZd3JUrkJW",
-    "title": "2028학년도 덕성여대 신입학 전형계획 주요사항_공지용0413.pdf"
+    "title": "2028학년도 덕성여대 신입학 전형계획 주요사항_공지용0413.pdf",
+    "note": "2026. 4. 13. 공지"
   },
   {
     "region": "서울",
@@ -1248,7 +1192,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1iAxgP1n3y29yzxabiP2EAuAyhK8hX3cK",
-    "title": "2028학년도 덕성여대 신입학 전형계획 주요사항_공지용260408.pdf"
+    "title": "2028학년도 덕성여대 신입학 전형계획 주요사항_공지용260408.pdf",
+    "note": "2026. 4. 8. 공지"
   },
   {
     "region": "서울",
@@ -1269,16 +1214,6 @@ window.ADMISSION_PLANS_2028 = [
     "yearStatus": "2028",
     "id": "1thtvpRUKIK97YEOMcilK9RjUsHEeuFXA",
     "title": "2028학년도 동덕여대 신입학 대학입학전형 시행계획.pdf"
-  },
-  {
-    "region": "서울",
-    "university": "명지대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1iUSNva164R0Ti7dpdXj0I5XC4eR-LPl5",
-    "title": "2028학년도 명지대 입학전형 시행계획.pdf"
   },
   {
     "region": "서울",
@@ -1338,7 +1273,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "11590DGdgnCfNwbZ-4QEo3jCnbxRNsRYt",
-    "title": "2028학년도 서울기독대 대학입학전형 수시 및 정시 주요계획(안).pdf"
+    "title": "2028학년도 서울기독대 대학입학전형 수시 및 정시 주요계획(안).pdf",
+    "note": "수시 및 정시 주요계획"
   },
   {
     "region": "서울",
@@ -1379,16 +1315,6 @@ window.ADMISSION_PLANS_2028 = [
     "yearStatus": "2028",
     "id": "1aIugKuqwtHYSRiWzx04VYke9BfX3qieX",
     "title": "2028학년도 서울한영대 시행계획(2026.04).pdf"
-  },
-  {
-    "region": "서울",
-    "university": "서울한영대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1T7t-VDD4nkrK3IW2yvlubuXINodLoXJE",
-    "title": "2028학년도 서울한영대학교 대학입학전형시행계획_공지.pdf"
   },
   {
     "region": "서울",
@@ -1508,7 +1434,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1fsazi8CgzK9RagqzETGW0-FkI9Q7p_ml",
-    "title": "2028학년도 추계예술대 대학입학전형시행계획(안)(고교내신+5등급제+도입).pdf"
+    "title": "2028학년도 추계예술대 대학입학전형시행계획(안)(고교내신+5등급제+도입).pdf",
+    "note": "고교내신 5등급제 도입"
   },
   {
     "region": "서울",
@@ -1571,7 +1498,7 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 홍익대학교 입학전형시행계획..pdf"
   },
   {
-    "region": "이공계·특수목적",
+    "region": "이공계·특수목적, 충청",
     "university": "한국전통문화대",
     "campus": "",
     "docType": "시행계획",
@@ -1584,7 +1511,7 @@ window.ADMISSION_PLANS_2028 = [
     "region": "이공계·특수목적",
     "university": "DGIST",
     "campus": "",
-    "docType": "기타자료",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "15kd_jJQcTmhkvEWqQAWEKlMPTkISANwe",
@@ -1598,13 +1525,14 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1LTZIsEw5ibuZ07Z3Ap4rgz5Bv6zjtB6T",
-    "title": "GIST_2028.pdf"
+    "title": "GIST_2028.pdf",
+    "note": "입학전형 안내"
   },
   {
     "region": "이공계·특수목적",
     "university": "KAIST",
     "campus": "",
-    "docType": "기타자료",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1lPG-j65QNODyN7E834zzjksDSk8vBWjd",
@@ -1624,7 +1552,7 @@ window.ADMISSION_PLANS_2028 = [
     "region": "이공계·특수목적",
     "university": "KENTECH",
     "campus": "",
-    "docType": "기타자료",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1QVLGpWZ3OSAgXBdNbCfz8fMi-sZLsko5",
@@ -1638,13 +1566,14 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "12_mn6Eiw9EyLMC5X4HE9CwtvkbaqyUtr",
-    "title": "2028학년도_POSTECH_대학입학전형_시행계획_통합.pdf"
+    "title": "2028학년도_POSTECH_대학입학전형_시행계획_통합.pdf",
+    "note": "외국인전형 포함"
   },
   {
     "region": "이공계·특수목적",
     "university": "UNIST",
     "campus": "",
-    "docType": "기타자료",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1VnaE6UKL5vd_6nwR7SJLbaMN4X8dUpo0",
@@ -1748,7 +1677,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1qTQ4EJAzhkJ6V0Qx-GW5FPgXzFkJ3jHm",
-    "title": "2028학년도 국립한밭대 외국인특별전형 시행계획 (최종).pdf"
+    "title": "2028학년도 국립한밭대 외국인특별전형 시행계획 (최종).pdf",
+    "note": "외국인 특별전형"
   },
   {
     "region": "충청",
@@ -1759,16 +1689,6 @@ window.ADMISSION_PLANS_2028 = [
     "yearStatus": "2028",
     "id": "1hlGSkPQYde0RuDYjdbeYjE6FUfyJCYF8",
     "title": "2028학년도 극동대학교 대학입학전형시행계획(최종).pdf"
-  },
-  {
-    "region": "충청",
-    "university": "금강대",
-    "campus": "",
-    "docType": "기본계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1eZvt7C5oA6wOPFI7pSVo0eC_S0O6-4Za",
-    "title": "2028학년도 금강대학교 대학입학전형 기본계획.pdf"
   },
   {
     "region": "충청",
@@ -1812,16 +1732,6 @@ window.ADMISSION_PLANS_2028 = [
   },
   {
     "region": "충청",
-    "university": "단국대",
-    "campus": "천안",
-    "docType": "기본계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1Sv6tQDP04leRx9e6tAF8bfxASVIy1Dgu",
-    "title": "2028학년도 단국대학교 천안 대학입학전형 기본계획.pdf"
-  },
-  {
-    "region": "충청",
     "university": "대전가톨릭대",
     "campus": "",
     "docType": "기본계획",
@@ -1847,16 +1757,6 @@ window.ADMISSION_PLANS_2028 = [
     "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
-    "id": "1sx4DF9VUlRCYpiBIDyEd-9g8tlpNK_8z",
-    "title": "1.2028학년도대전대학교신입학시행계획(최종).pdf"
-  },
-  {
-    "region": "충청",
-    "university": "대전대",
-    "campus": "",
-    "docType": "시행계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
     "id": "1zeGSFETtOYODN6Sevcq4-ymkMch8FRAf",
     "title": "2028학년도 대전대학교 신입학시행계획(최종).pdf"
   },
@@ -1868,7 +1768,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1x5-PxqBnQXQj8Y9VZTehpxEMaXkXh4hu",
-    "title": "4.2028학년도혜화커뮤니티칼리지신입학시행계획(안).pdf"
+    "title": "4.2028학년도혜화커뮤니티칼리지신입학시행계획(안).pdf",
+    "note": "혜화커뮤니티칼리지"
   },
   {
     "region": "충청",
@@ -1878,7 +1779,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1g74C820tSzZOPwX567JdiZC271p3fgo9",
-    "title": "3.2028순수외국인신입학특별전형기본계획_한국어.pdf"
+    "title": "3.2028순수외국인신입학특별전형기본계획_한국어.pdf",
+    "note": "순수외국인 특별전형"
   },
   {
     "region": "충청",
@@ -1899,16 +1801,6 @@ window.ADMISSION_PLANS_2028 = [
     "yearStatus": "2028",
     "id": "1Q25bOGnbKj0WqtR8toDgUzRH4v0IvwYv",
     "title": "2028학년도 목원대학교 대학입학전형 기본계획.pdf"
-  },
-  {
-    "region": "충청",
-    "university": "배재대",
-    "campus": "",
-    "docType": "기본계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "10zTmwNB6ipeDvgeeyrWCEnAyGCFqsxY3",
-    "title": "2028학년도 배재대학교 대학입학전형 기본계획.pdf"
   },
   {
     "region": "충청",
@@ -2001,14 +1893,15 @@ window.ADMISSION_PLANS_2028 = [
     "title": "2028학년도 유원대학교 대학입학전형시행계획_최종본.pdf"
   },
   {
-    "region": "충청",
+    "region": "충청, 경기·인천",
     "university": "을지대",
     "campus": "",
     "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "18H6ljm2E1oM9hZ8PYT9X3_czSaM8ER4D",
-    "title": "2028학년도 을지대학교 대학입학전형시행계획.pdf"
+    "title": "2028학년도 을지대학교 대학입학전형시행계획.pdf",
+    "note": "재외국민·외국인전형 포함"
   },
   {
     "region": "충청",
@@ -2058,7 +1951,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "13uyH-1lkCGdNUa6PmtHh1Jq6QGIdKMhg",
-    "title": "2028학년도 충남대학교 재외국민특별전형 시행계획.pdf"
+    "title": "2028학년도 충남대학교 재외국민특별전형 시행계획.pdf",
+    "note": "재외국민 특별전형"
   },
   {
     "region": "충청",
@@ -2098,7 +1992,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1uP3SblF5oVkQkELDQH7uahNR2YJUL7pi",
-    "title": "2028학년도 한국교원대학교 대학입학 외국인 특별전형 시행계획.pdf"
+    "title": "2028학년도 한국교원대학교 대학입학 외국인 특별전형 시행계획.pdf",
+    "note": "외국인 특별전형"
   },
   {
     "region": "충청",
@@ -2112,29 +2007,9 @@ window.ADMISSION_PLANS_2028 = [
   },
   {
     "region": "충청",
-    "university": "한국전통문화대",
-    "campus": "",
-    "docType": "기본계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1nnOrKG5qMncUtzaqPOm1GQFnm85m5ird",
-    "title": "2028학년도 한국전통문화대학교 대학입학전형 기본계획.pdf"
-  },
-  {
-    "region": "충청",
     "university": "한국침례신학대",
     "campus": "",
-    "docType": "기본계획",
-    "fileType": "PDF",
-    "yearStatus": "2028",
-    "id": "1OpUhK-95nLMix-YfiPsF39LzGz8LmlIV",
-    "title": "2028학년도 한국침례신학대학교 대학입학전형 기본계획.pdf"
-  },
-  {
-    "region": "충청",
-    "university": "한국침례신학대",
-    "campus": "",
-    "docType": "주요사항",
+    "docType": "시행계획",
     "fileType": "PDF",
     "yearStatus": "2028",
     "id": "1v55pjx3HgFgCgKX7uaVOwdM_lhM2R6Nz",
@@ -2428,7 +2303,8 @@ window.ADMISSION_PLANS_2028 = [
     "fileType": "HWP",
     "yearStatus": "2028",
     "id": "1CknLqdQvdvvx1H3mUj42BEXeoWFDFzC-",
-    "title": "2028학년도 조선대학교 대학입학전형 기본계획(지역의사선발 반영).hwp"
+    "title": "2028학년도 조선대학교 대학입학전형 기본계획(지역의사선발 반영).hwp",
+    "note": "지역의사선발전형 반영"
   },
   {
     "region": "호남",

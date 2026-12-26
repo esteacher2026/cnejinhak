@@ -107,7 +107,7 @@
     .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 999px; background: var(--green); }
     h1 { margin-bottom: 8px; color: var(--ink); font-size: 34px; line-height: 1.18; font-weight: 900; }
     .lead { max-width: 760px; margin-bottom: 0; color: var(--text); font-size: 15.5px; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .stat {
       min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius);
       background: var(--paper); box-shadow: 0 1px 0 rgba(17, 24, 39, .03);
@@ -141,7 +141,7 @@
     }
     .search.has-value .clear { display: grid; }
     .search .clear:hover { background: #e2e8f0; color: var(--ink); }
-    .search input:focus-visible, .chip:focus-visible, .btn:focus-visible, select:focus-visible, .toggle:focus-visible-within {
+    .search input:focus-visible, .chip:focus-visible, .btn:focus-visible, select:focus-visible {
       outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(29, 67, 128, .16);
     }
     .label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 900; }
@@ -159,19 +159,13 @@
     .chip:hover { border-color: #b7c5d6; }
     .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
     .control-grid {
-      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) 210px 180px;
+      display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) 210px;
       gap: 12px; align-items: end;
     }
     .select-wrap select {
       width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: var(--radius);
       background: #fff; color: var(--ink); padding: 8px 10px; font-weight: 800; outline: none;
     }
-    .toggle {
-      min-height: 40px; display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: #fff; color: var(--text); font-size: 13px; font-weight: 800;
-    }
-    .toggle input { width: 16px; height: 16px; accent-color: var(--navy); }
     .resultbar {
       margin: 14px 2px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       color: var(--muted); font-size: 13px; font-weight: 800;
@@ -193,8 +187,6 @@
       font-size: 11.5px; font-weight: 900; white-space: nowrap;
     }
     .badge.region { background: var(--blue-soft); color: var(--navy); }
-    .badge.doc { background: var(--green-soft); color: var(--green); }
-    .badge.warn { background: var(--amber-soft); color: var(--amber); }
     .file-list { display: grid; border-top: 1px solid var(--line-soft); }
     .file-row {
       display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;
@@ -209,11 +201,7 @@
     .filetype.xlsx { background: var(--green-soft); color: var(--green); }
     .file-title { color: var(--ink); font-size: 14px; font-weight: 800; line-height: 1.36; overflow-wrap: anywhere; }
     .file-meta { margin-top: 4px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .meta {
-      display: inline-flex; align-items: center; min-height: 20px; padding: 1px 7px;
-      border-radius: 999px; background: #f1f5f9; color: var(--muted); font-size: 11.5px; font-weight: 800;
-    }
-    .meta.warn { background: var(--amber-soft); color: var(--amber); }
+    .file-meta .sub { color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.4; }
     .file-actions { display: flex; gap: 7px; flex: 0 0 auto; }
     mark { padding: 0 1px; border-radius: 3px; background: #ffe69a; color: inherit; }
     .empty {
@@ -297,10 +285,8 @@
       <div class="stats" aria-label="자료 요약">
         <div class="stat"><strong id="statSchools">0</strong><span>대학·기관</span></div>
         <div class="stat"><strong id="statFiles">0</strong><span>전체 자료</span></div>
-        <div class="stat"><strong id="statPdf">0</strong><span>PDF</span></div>
-        <div class="stat"><strong id="statHwp">0</strong><span>HWP</span></div>
-        <div class="stat"><strong id="statXlsx">0</strong><span>XLSX</span></div>
-        <div class="stat"><strong id="statCheck">0</strong><span>확인 필요</span></div>
+        <div class="stat"><strong id="statMain">0</strong><span>시행계획</span></div>
+        <div class="stat"><strong id="statEtc">0</strong><span>그 외 자료</span></div>
       </div>
     </section>
 
@@ -334,10 +320,6 @@
             <option value="count">자료 많은 순</option>
           </select>
         </label>
-        <label class="toggle">
-          <input id="checkOnly" type="checkbox">
-          확인 필요만 보기
-        </label>
       </div>
     </section>
 
@@ -348,7 +330,7 @@
 
     <section class="results" id="results" aria-live="polite" aria-label="대학별 대학입학전형시행계획 목록"></section>
 
-    <p class="note">‘원문 열기’는 새 창에서 자료를 확인하고, ‘다운로드’는 파일을 내려받습니다. 일부 파일명에 표시 연도가 다른 자료는 확인 필요 배지로 구분했습니다.</p>
+    <p class="note">‘원문 열기’는 새 창에서 자료를 확인하고, ‘다운로드’는 파일을 내려받습니다.</p>
 
     <footer>
       <strong>EST 진학정보실</strong>
@@ -358,7 +340,7 @@
 
   <button class="totop" id="toTop" type="button" aria-label="맨 위로" hidden>↑</button>
 
-  <script src="2028admission-plan-data.js"></script>
+  <script src="2028admission-plan-data.js?v=20261226"></script>
   <script>
     (function () {
       'use strict';
@@ -367,7 +349,7 @@
       var regionOrder = ['서울', '경기·인천', '강원·제주', '충청', '호남', '대구·경북', '부산·울산·경남', '교대', '이공계·특수목적'];
       var docOrder = ['시행계획', '기본계획', '주요사항', '모집인원', '재외국민·외국인', '주요변경사항', '모집요강', '기타자료'];
       var typeOrder = ['PDF', 'HWP', 'HWPX', 'XLSX', 'FILE'];
-      var state = { query: '', region: '', docType: '', fileType: '', sort: 'name', checkOnly: false };
+      var state = { query: '', region: '', docType: '', fileType: '', sort: 'name' };
       var currentTerms = [];
 
       function $(id) { return document.getElementById(id); }
@@ -408,34 +390,17 @@
         });
         return safe;
       }
-      function displayTitle(file) {
-        var title = clean(file.title);
-        title = title.replace(/\.(pdf|hwpx?|xlsx?|docx?|pptx?)$/i, '');
-        title = title.replace(/^★?\(?최종\)?\s*/g, '').replace(/^\d+\.\s*/, '');
-        title = title.replace(/2028\s*학년도/g, ' ').replace(/2028/g, ' ');
-        title = title.replace(/\b20\d{4}\b/g, ' ').replace(/\b\d{6,8}\b/g, ' ');
-        var university = clean(file.university);
-        [university, university.replace(/\(.*?\)/g, '')].forEach(function (name) {
-          name = clean(name);
-          if (!name) return;
-          var re = /대$|교대$/.test(name) ? new RegExp('^' + escRe(name) + '(?:학교|학원|학)?') : new RegExp('^' + escRe(name));
-          title = title.replace(re, '').replace(/^[\s·,_\-「」]+/, '').trim();
-        });
-        title = title.replace(/대학입학전형|입학전형|신입학|공지용|홈페이지|업로드|배포용|최종본|최종|공개용|게시용/g, function (word) {
-          return /전형/.test(word) ? word : ' ';
-        });
-        title = title.replace(/[「」]/g, ' ').replace(/\(\s*\)|\[\s*\]/g, ' ');
-        title = title.replace(/\s+/g, ' ').replace(/^[\s·,_\-]+|[\s·,_\-]+$/g, '').trim();
-        return title || clean(file.docType) || '원문 자료';
+      function allRegions(list) {
+        return [].concat.apply([], list.map(function (file) { return file.regions; }));
       }
       function searchText(file) {
-        return norm([file.region, file.university, file.campus, file.docType, file.fileType, file.yearStatus, file.title].join(' '));
+        return norm([file.regions.join(' '), file.university, file.campus, file.docType, file.note, file.fileType, file.yearStatus, file.title].join(' '));
       }
 
       var seen = {};
       var files = raw.map(function (item) {
         return {
-          region: clean(item.region),
+          regions: clean(item.region).split(/,\s*/).filter(Boolean),
           university: clean(item.university),
           campus: clean(item.campus),
           docType: clean(item.docType) || '기타자료',
@@ -443,7 +408,7 @@
           yearStatus: clean(item.yearStatus) || '2028',
           id: String(item.id || '').replace(/\s+/g, '').trim(),
           title: clean(item.title),
-          label: ''
+          note: clean(item.note)
         };
       }).filter(function (item) {
         if (!item.id || !item.title || !item.university || seen[item.id]) return false;
@@ -451,17 +416,15 @@
         return true;
       });
       files.forEach(function (file) {
-        file.label = displayTitle(file);
         file.search = searchText(file);
       });
 
       function updateStats() {
         $('statSchools').textContent = unique(files.map(function (file) { return file.university; })).length;
         $('statFiles').textContent = files.length;
-        $('statPdf').textContent = files.filter(function (file) { return file.fileType === 'PDF'; }).length;
-        $('statHwp').textContent = files.filter(function (file) { return file.fileType === 'HWP' || file.fileType === 'HWPX'; }).length;
-        $('statXlsx').textContent = files.filter(function (file) { return file.fileType === 'XLSX'; }).length;
-        $('statCheck').textContent = files.filter(function (file) { return file.yearStatus !== '2028'; }).length;
+        var main = files.filter(function (file) { return file.docType === '시행계획'; }).length;
+        $('statMain').textContent = main;
+        $('statEtc').textContent = files.length - main;
       }
       function renderChipRow(id, items, dataName, currentValue) {
         var html = ['<button class="chip" type="button" data-' + dataName + '="" aria-pressed="' + (currentValue ? 'false' : 'true') + '">전체</button>'];
@@ -471,17 +434,16 @@
         $(id).innerHTML = html.join('');
       }
       function buildChips() {
-        renderChipRow('regionRow', sortKnown(files.map(function (file) { return file.region; }), regionOrder), 'region', state.region);
+        renderChipRow('regionRow', sortKnown(allRegions(files), regionOrder), 'region', state.region);
         renderChipRow('docRow', sortKnown(files.map(function (file) { return file.docType; }), docOrder), 'doc', state.docType);
         renderChipRow('typeRow', sortKnown(files.map(function (file) { return file.fileType; }), typeOrder), 'type', state.fileType);
       }
       function filtered() {
         var tokens = clean(state.query).split(/\s+/).filter(Boolean).map(norm);
         return files.filter(function (file) {
-          if (state.region && file.region !== state.region) return false;
+          if (state.region && file.regions.indexOf(state.region) < 0) return false;
           if (state.docType && file.docType !== state.docType) return false;
           if (state.fileType && file.fileType !== state.fileType) return false;
-          if (state.checkOnly && file.yearStatus === '2028') return false;
           if (tokens.length && !tokens.every(function (token) { return file.search.indexOf(token) >= 0; })) return false;
           return true;
         });
@@ -494,14 +456,14 @@
         });
         var groups = Object.keys(map).map(function (university) {
           var list = map[university].sort(function (a, b) {
-            return rank(docOrder, a.docType) - rank(docOrder, b.docType) || a.label.localeCompare(b.label, 'ko');
+            return rank(docOrder, a.docType) - rank(docOrder, b.docType) ||
+              (a.campus || '').localeCompare(b.campus || '', 'ko') ||
+              a.note.localeCompare(b.note, 'ko');
           });
           return {
             university: university,
             files: list,
-            regions: sortKnown(list.map(function (file) { return file.region; }), regionOrder),
-            docTypes: sortKnown(list.map(function (file) { return file.docType; }), docOrder),
-            hasCheck: list.some(function (file) { return file.yearStatus !== '2028'; })
+            regions: sortKnown(allRegions(list), regionOrder)
           };
         });
         groups.sort(function (a, b) {
@@ -512,18 +474,18 @@
         return groups;
       }
       function renderRow(file) {
-        var metas = [
-          '<span class="meta">' + esc(file.docType) + '</span>'
-        ];
-        if (file.campus) metas.push('<span class="meta">' + esc(file.campus) + '</span>');
-        if (file.yearStatus !== '2028') metas.push('<span class="meta warn">연도 확인 필요</span>');
+        var bits = [];
+        if (file.campus) bits.push(highlight(file.campus, currentTerms));
+        if (file.note) bits.push(highlight(file.note, currentTerms));
+        var sub = bits.length ? '<span class="sub">' + bits.join(' · ') + '</span>' : '';
+        var meta = sub ? '<div class="file-meta">' + sub + '</div>' : '';
         return '' +
           '<div class="file-row">' +
             '<div class="file-main">' +
               '<span class="filetype ' + esc(typeClass(file.fileType)) + '">' + esc(file.fileType) + '</span>' +
               '<div>' +
-                '<div class="file-title">' + highlight(file.label, currentTerms) + '</div>' +
-                '<div class="file-meta">' + metas.join('') + '</div>' +
+                '<div class="file-title">' + highlight(file.docType, currentTerms) + '</div>' +
+                meta +
               '</div>' +
             '</div>' +
             '<div class="file-actions">' +
@@ -533,9 +495,7 @@
           '</div>';
       }
       function renderCard(item) {
-        var badges = item.regions.map(function (region) { return '<span class="badge region">' + esc(region) + '</span>'; })
-          .concat(item.docTypes.slice(0, 2).map(function (doc) { return '<span class="badge doc">' + esc(doc) + '</span>'; }));
-        if (item.hasCheck) badges.push('<span class="badge warn">확인 필요</span>');
+        var badges = item.regions.map(function (region) { return '<span class="badge region">' + esc(region) + '</span>'; });
         if (item.files.length > 1) badges.push('<span class="badge">' + item.files.length + '개 자료</span>');
         return '' +
           '<article class="uni-card">' +
@@ -551,7 +511,7 @@
         var items = filtered();
         var groups = group(items);
         $('summary').textContent = groups.length + '개 대학·기관 · ' + items.length + '개 자료 표시';
-        $('resetBtn').hidden = !(state.query || state.region || state.docType || state.fileType || state.sort !== 'name' || state.checkOnly);
+        $('resetBtn').hidden = !(state.query || state.region || state.docType || state.fileType || state.sort !== 'name');
         if (!groups.length) {
           $('results').innerHTML = '' +
             '<div class="empty">' +
@@ -574,11 +534,9 @@
         state.docType = '';
         state.fileType = '';
         state.sort = 'name';
-        state.checkOnly = false;
         $('q').value = '';
         $('search').classList.remove('has-value');
         $('sorter').value = state.sort;
-        $('checkOnly').checked = false;
         setPressed('regionRow', 'region', state.region);
         setPressed('docRow', 'doc', state.docType);
         setPressed('typeRow', 'type', state.fileType);
@@ -612,10 +570,6 @@
         bindChip('typeRow', 'type', 'fileType');
         $('sorter').addEventListener('change', function (event) {
           state.sort = event.target.value;
-          render();
-        });
-        $('checkOnly').addEventListener('change', function (event) {
-          state.checkOnly = event.target.checked;
           render();
         });
         $('resetBtn').addEventListener('click', function () { resetAll(true); });

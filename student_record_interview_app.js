@@ -1,5 +1,138 @@
 const DATA = window.INTERVIEW_APP_DATA;
 
+const EXTRA_TEMPLATES = [
+  {
+    slot: "self_planning",
+    dimension: "self",
+    title: "계획 수립",
+    text: "{activity}를 시작하기 전에 목표, 일정, 필요한 자료를 스스로 어떻게 계획했나요?",
+    intent: "활동을 주도적으로 설계하고 관리한 경험을 확인합니다.",
+    tails: ["계획대로 되지 않았을 때 가장 먼저 조정한 것은 무엇인가요?", "지금 다시 계획을 세운다면 무엇을 바꾸겠습니까?"],
+  },
+  {
+    slot: "self_obstacle",
+    dimension: "self",
+    title: "장애물 극복",
+    text: "{activity}를 진행하며 가장 큰 걸림돌은 무엇이었고, 이를 스스로 어떻게 해결했나요?",
+    intent: "어려움 앞에서 포기하지 않고 해결 방법을 찾은 주도성을 확인합니다.",
+    tails: ["도움을 요청한 부분과 스스로 해결한 부분을 구분해 말해 줄 수 있나요?", "그 해결 방법이 최선이었다고 지금도 생각하나요?"],
+  },
+  {
+    slot: "self_resource",
+    dimension: "self",
+    title: "자원 활용",
+    text: "{activity}에 필요한 지식이나 자료가 부족했을 때 어떤 방법으로 보완했나요?",
+    intent: "부족한 자원을 스스로 찾아 학습을 확장한 경험을 확인합니다.",
+    tails: ["찾은 자료 중 수준이 높아 이해하기 어려웠던 것은 어떻게 소화했나요?", "그 과정에서 새로 알게 된 학습 방법이 있나요?"],
+  },
+  {
+    slot: "self_priority",
+    dimension: "self",
+    title: "선택과 집중",
+    text: "여러 활동 가운데 {activity}에 더 많은 시간을 쓰기로 결정한 이유는 무엇인가요?",
+    intent: "자신의 관심과 우선순위를 근거 있게 판단했는지 확인합니다.",
+    tails: ["그 선택 때문에 포기하거나 미룬 것은 무엇이었나요?", "결과적으로 그 판단이 옳았다고 보는 근거는 무엇인가요?"],
+  },
+  {
+    slot: "concept_apply",
+    dimension: "academic",
+    title: "개념 적용",
+    text: "{activity}에서 다룬 개념을 다른 단원이나 실생활 문제에 적용한다면 어떤 예를 들 수 있나요?",
+    intent: "배운 개념을 새로운 맥락으로 전이할 수 있는지 확인합니다.",
+    tails: ["그 적용이 성립하려면 어떤 조건이 같아야 하나요?", "적용이 어려운 반례가 있다면 무엇일까요?"],
+  },
+  {
+    slot: "misconception",
+    dimension: "academic",
+    title: "오개념 교정",
+    text: "{activity}를 하면서 처음에 잘못 알고 있었거나 새롭게 정확히 이해하게 된 개념이 있나요?",
+    intent: "학습 과정에서 자신의 이해를 점검하고 수정한 경험을 확인합니다.",
+    tails: ["잘못 알고 있었다는 사실을 어떤 계기로 알아차렸나요?", "바로잡은 이해를 어떻게 확인했나요?"],
+  },
+  {
+    slot: "deepen",
+    dimension: "academic",
+    title: "심화 학습",
+    text: "{activity} 이후 교과서 수준을 넘어 더 찾아본 내용이 있다면 무엇이고, 어떻게 이해해 나갔나요?",
+    intent: "교과를 출발점으로 자발적 심화 학습이 이어졌는지 확인합니다.",
+    tails: ["가장 이해하기 어려웠던 부분은 어떻게 해결했나요?", "그 내용이 활동의 결론을 바꾸거나 보완해 주었나요?"],
+  },
+  {
+    slot: "quantify",
+    dimension: "inquiry",
+    title: "판단 기준",
+    text: "{activity}에서 결과를 판단할 때 사용한 기준이나 측정 방법은 무엇이었고, 그 기준이 적절하다고 본 이유는 무엇인가요?",
+    intent: "결과 판정 기준을 스스로 세우고 정당화할 수 있는지 확인합니다.",
+    tails: ["기준을 다르게 잡으면 결론이 달라질 수 있나요?", "그 기준의 한계는 무엇이라고 보나요?"],
+  },
+  {
+    slot: "reframe",
+    dimension: "creative",
+    title: "관점 전환",
+    text: "{activity}를 전혀 다른 관점, 예를 들어 반대 입장이나 다른 학문의 시각에서 본다면 어떤 새로운 질문이 생기나요?",
+    intent: "익숙한 결론을 다른 틀로 다시 보는 사고 유연성을 확인합니다.",
+    tails: ["그 관점에서 보면 기존 결론의 어떤 부분이 약해지나요?", "두 관점을 종합하면 어떤 결론이 가능할까요?"],
+  },
+  {
+    slot: "improve",
+    dimension: "creative",
+    title: "개선 제안",
+    text: "{activity}의 과정이나 결과물에서 한 가지를 반드시 개선해야 한다면 무엇을 어떻게 바꾸겠습니까?",
+    intent: "자신의 산출물을 비판적으로 재검토하는 태도를 확인합니다.",
+    tails: ["그 개선이 가장 시급하다고 판단한 근거는 무엇인가요?", "개선에 필요한 자원이나 지식은 어떻게 확보하겠습니까?"],
+  },
+  {
+    slot: "trend",
+    dimension: "major",
+    title: "분야 동향",
+    text: "{major} 분야에서 최근 관심 있게 본 이슈나 변화가 있다면 {activity} 경험과 연결해 설명해 줄 수 있나요?",
+    intent: "지원 분야에 대한 최신 관심과 활동 경험의 연결을 확인합니다.",
+    tails: ["그 이슈를 어떤 자료나 경로로 접했나요?", "그 변화가 본인의 진로 계획에 어떤 영향을 주었나요?"],
+  },
+  {
+    slot: "writing",
+    dimension: "communication",
+    title: "글로 전달",
+    text: "{activity} 내용을 보고서나 발표 자료로 정리할 때 읽는 사람이 이해하기 쉽도록 어떤 구성을 택했나요?",
+    intent: "글과 자료로 생각을 구조화해 전달하는 능력을 확인합니다.",
+    tails: ["가장 전달하기 어려웠던 내용은 어떻게 표현을 바꾸었나요?", "지금 다시 쓴다면 구성에서 무엇을 바꾸겠습니까?"],
+  },
+  {
+    slot: "peer_learning",
+    dimension: "collaboration",
+    title: "동료 배움",
+    text: "{activity}에서 함께한 친구들에게 배운 점이나, 반대로 본인이 도움을 준 부분은 무엇인가요?",
+    intent: "협력 속에서 서로 배우고 기여하는 상호성을 확인합니다.",
+    tails: ["친구의 방식이 본인 방식보다 나았던 지점은 무엇인가요?", "도움을 줄 때 상대가 스스로 해결하도록 어떻게 배려했나요?"],
+  },
+  {
+    slot: "weakness",
+    dimension: "reflection",
+    title: "보완점",
+    text: "{activity}를 돌아볼 때 스스로 가장 아쉬웠던 점과, 이후 이를 보완하기 위해 실제로 한 일은 무엇인가요?",
+    intent: "아쉬움을 인식하는 데서 그치지 않고 행동으로 옮겼는지 확인합니다.",
+    tails: ["보완 노력이 실제 효과가 있었는지 어떻게 확인했나요?", "아직 남아 있는 과제는 무엇인가요?"],
+  },
+  {
+    slot: "basic_intro",
+    dimension: "basic",
+    title: "자기소개",
+    text: "{activity} 경험을 포함해 자신을 1분 안에 소개한다면 어떻게 말하겠습니까?",
+    intent: "핵심 경험을 중심으로 자신을 간결하게 표현하는지 확인합니다.",
+    tails: ["소개에서 가장 먼저 말한 내용을 그렇게 고른 이유는 무엇인가요?", "그 소개가 지원 전공과 어떻게 연결되나요?"],
+  },
+  {
+    slot: "basic_plan",
+    dimension: "basic",
+    title: "입학 후 계획",
+    text: "{major}에 입학한다면 첫해에 꼭 해 보고 싶은 공부나 활동은 무엇인가요?",
+    intent: "입학 후 학업 계획이 경험에 근거해 구체적인지 확인합니다.",
+    tails: ["그 계획이 {activity} 경험과 어떻게 이어지나요?", "계획을 실행하는 데 예상되는 어려움은 무엇인가요?"],
+  },
+];
+
+if (DATA && Array.isArray(DATA.templates)) DATA.templates = [...DATA.templates, ...EXTRA_TEMPLATES];
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 const number = new Intl.NumberFormat("ko-KR");
@@ -41,7 +174,9 @@ const state = {
   mockRemaining: 30,
   mockStageTotal: 30,
   mockTimer: null,
+  mockPaused: false,
   audioCtx: null,
+  lastGen: null,
 };
 
 const standardColors = {
@@ -95,6 +230,10 @@ const exampleActivities = [
   { activity: "지역 아동센터 학습 멘토링 봉사활동", major: "교육학·사회복지 계열" },
   { activity: "교내 급식 잔반 감소 캠페인 공동 프로젝트", major: "경영·사회과학 계열" },
   { activity: "머신러닝을 활용한 지역 교통량 예측 모델 제작 프로젝트", major: "컴퓨터공학·AI 계열" },
+  { activity: "인공지능 윤리 쟁점 찬반 토론 및 입론서 작성", major: "철학·컴퓨터공학 계열" },
+  { activity: "『침묵의 봄』 독서 후 환경 정책 비교 서평 작성", major: "환경·정책 계열" },
+  { activity: "감염병 확산 수학 모형 시뮬레이션 탐구", major: "의예·수학 계열" },
+  { activity: "학교 축제 무대 공연 기획 및 안무 창작 활동", major: "공연예술·체육 계열" },
 ];
 
 const regionGroups = [
@@ -123,7 +262,19 @@ const activitySuffixes = [
   "봉사활동",
   "멘토링",
   "개선",
+  "캠페인",
+  "서평",
+  "독서",
+  "공연",
+  "전시",
+  "창작",
+  "대회",
+  "기획",
+  "작성",
 ];
+
+// 활동의 성격을 정하는 끝말. 토론·독서·예술 단서보다 뒤에 오면 나머지 다섯 유형 가운데에서 판별
+const activityHeads = ["실험", "측정", "관찰", "배양", "분석", "통계", "시각화", "보고서", "조사", "탐구", "연구", "논문", "봉사", "멘토링", "캠페인", "개선", "나눔"];
 
 const activityProfiles = [
   {
@@ -177,7 +328,7 @@ const activityProfiles = [
   {
     id: "report",
     label: "조사·보고서형",
-    clues: ["보고서", "조사", "탐구", "논문", "기사", "독서", "문헌", "정책", "요인", "사례"],
+    clues: ["보고서", "조사", "탐구", "논문", "기사", "문헌", "정책", "요인", "사례"],
     priority: ["question_refinement", "source_reliability", "evidence", "alternative", "limitation", "follow_up_inquiry"],
     guidance: "조사·보고서형 활동으로 읽었습니다. 질문 구체화, 자료 선별, 근거의 질, 반대 관점 검토를 중심으로 문항을 구성합니다.",
     questions: {
@@ -218,7 +369,7 @@ const activityProfiles = [
   {
     id: "collab",
     label: "공동연구·동아리형",
-    clues: ["동아리", "공동", "팀", "협력", "역할", "조정", "연구", "프로젝트", "발표", "토론"],
+    clues: ["동아리", "공동", "팀", "협력", "역할", "조정", "연구", "프로젝트"],
     priority: ["collaboration_role", "conflict", "responsibility", "presentation", "reflection_change", "follow_up_inquiry"],
     guidance: "공동연구·동아리형 활동으로 읽었습니다. 역할 분담, 갈등 조정, 공동 산출물, 자신의 기여도를 중심으로 문항을 구성합니다.",
     questions: {
@@ -233,6 +384,83 @@ const activityProfiles = [
     tails: {
       collaboration_role: ["본인이 빠졌다면 결과가 어떻게 달라졌을까요?", "역할 분담이 공정했는지 어떻게 판단했나요?"],
       conflict: ["상대 의견에서 받아들인 부분은 무엇이었나요?", "갈등 이후 팀의 방식이 어떻게 달라졌나요?"],
+    },
+  },
+  {
+    id: "debate",
+    label: "토론·발표형",
+    themed: true,
+    clues: ["토론", /(^| )토의/g, "찬반", "논제", "반론", "입론", "설득", "연설", "스피치", "디베이트", "말하기", /모의 ?(유엔|un|재판|법정|의회|국회)/g],
+    weakClues: ["발표", "논증"],
+    priority: ["question_refinement", "source_reliability", "evidence", "alternative", "persuasion", "communication_audience", "listening", "limitation", "follow_up_inquiry"],
+    guidance: "토론·발표형 활동으로 읽었습니다. 논제 이해, 근거의 질, 반론 수용, 설득 전략을 중심으로 문항을 구성합니다.",
+    questions: {
+      inquiry_question: "{activity}에서 다룬 논제나 주제의 핵심 쟁점을 본인의 말로 정리하면 무엇인가요?",
+      question_refinement: "{activity}를 준비하며 넓은 주제를 토론 가능한 쟁점으로 좁힌 기준은 무엇이었나요?",
+      source_reliability: "{activity}에서 주장을 뒷받침할 자료를 고를 때 신뢰도와 최신성을 어떻게 확인했나요?",
+      evidence: "{activity}에서 본인 주장의 가장 강한 근거는 무엇이었고, 왜 그것이 설득력이 있다고 보았나요?",
+      alternative: "{activity}에서 상대측의 가장 날카로운 반론은 무엇이었고, 어떻게 대응했나요?",
+      persuasion: "{activity}에서 논리적 근거 외에 청중을 설득하기 위해 사용한 표현이나 전략이 있었나요?",
+      presentation: "{activity}에서 발표나 입론의 첫 문장을 어떻게 시작했고, 그렇게 구성한 이유는 무엇인가요?",
+      listening: "{activity} 중 상대나 청중의 지적을 듣고 본인의 논리를 수정한 경험이 있나요?",
+      limitation: "{activity}를 마친 뒤 본인 주장에서 여전히 약하다고 느낀 부분은 무엇인가요?",
+      follow_up_inquiry: "{activity}의 쟁점을 더 깊이 탐구한다면 어떤 자료나 관점을 추가로 검토하고 싶나요?",
+    },
+    tails: {
+      evidence: ["그 근거가 반박당한다면 어떤 2차 근거를 준비했나요?", "근거의 출처가 편향적일 가능성은 어떻게 점검했나요?"],
+      alternative: ["상대 반론에서 타당하다고 인정한 부분은 무엇인가요?", "그 반론을 받아들이면 본인 주장은 어디까지 수정되어야 하나요?"],
+      persuasion: ["논리와 감정 호소의 균형을 어떻게 잡았나요?", "설득이 통하지 않았던 청중에게는 무엇이 부족했다고 보나요?"],
+    },
+  },
+  {
+    id: "reading",
+    label: "독서·문헌탐구형",
+    themed: true,
+    clues: [/독서(?!실)/g, /독서 ?토론/g, "서평", /저자(?!극|세)/g, "소설", "시집", /필사(?!적|즉)/g, "독후", /비평(?!준|형)/g, "읽기", "읽고", /(^| )책(?!상|임|무|략|정|가방|갈피|꽂이)/g, /(^|[^천인])문학/g, /고전(?!압|적| ?(역학|물리|경제|주의|음악|무용))/g],
+    priority: ["question_refinement", "source_reliability", "evidence", "alternative", "comparison", "reflection_change", "follow_up_inquiry"],
+    guidance: "독서·문헌탐구형 활동으로 읽었습니다. 책에서 출발한 질문, 저자 주장에 대한 비판적 검토, 삶·전공과의 연결을 중심으로 문항을 구성합니다.",
+    questions: {
+      inquiry_question: "{activity}에서 책을 읽으며 갖게 된 가장 중요한 질문은 무엇이었고, 왜 그 질문이 남았나요?",
+      question_refinement: "{activity}에서 책의 여러 내용 중 하나의 주제로 생각을 좁힌 기준은 무엇이었나요?",
+      source_reliability: "{activity}에서 저자의 주장을 그대로 받아들이지 않고 따로 확인해 본 내용이 있나요?",
+      evidence: "{activity}에서 저자의 핵심 주장 하나를 고르고, 그 주장을 뒷받침하는 근거가 충분했는지 평가해 주세요.",
+      alternative: "{activity}에서 저자와 다른 해석이나 반대 입장이 가능하다면 어떤 지점에서 그런가요?",
+      comparison: "{activity}에서 읽은 책을 다른 책이나 자료와 비교했을 때 관점의 차이는 무엇이었나요?",
+      reflection_change: "{activity} 이후 세상이나 자신을 보는 방식에서 실제로 달라진 점은 무엇인가요?",
+      limitation: "{activity}에서 책 한 권으로 이해하기에는 부족했던 부분은 무엇이었고, 어떻게 보완했나요?",
+      follow_up_inquiry: "{activity}에서 생긴 질문을 이어 간다면 다음에 읽거나 조사하고 싶은 것은 무엇인가요?",
+    },
+    tails: {
+      evidence: ["저자의 근거 중 가장 약하다고 본 것은 무엇인가요?", "그 주장을 검증할 다른 자료가 있다면 무엇일까요?"],
+      comparison: ["두 관점의 차이가 생기는 근본 원인은 무엇이라고 보나요?", "본인은 어느 쪽에 더 가깝고 그 이유는 무엇인가요?"],
+      reflection_change: ["그 변화가 이후 행동으로 이어진 사례가 있나요?", "책을 읽기 전의 생각도 나름의 근거가 있었다면 무엇이었나요?"],
+    },
+  },
+  {
+    id: "art",
+    label: "예술·체육·창작형",
+    themed: true,
+    clues: [/공연(?!장)/g, /전시(?!실| ?(작전|상황|체제|동원))/g, "창작", /디자인(?! ?(씽킹|싱킹|사고))/g, "연주", "합창", "오케스트라", "뮤지컬", "미술", /(^| )그림(?!자|말| ?문자)/g, "안무", "무용", "댄스", "연극", /체육(?!관)/g, /스포츠 ?클럽/g, /(축구|농구|배구|야구|탁구|배드민턴|태권도|육상|수영|체력)(부| ?(클럽|동아리|대회|경기|리그|시합|훈련|연습))/g],
+    weakClues: ["작품"],
+    priority: ["planning", "method_choice", "unexpected", "collaboration_role", "presentation", "reflection_change", "follow_up_inquiry"],
+    guidance: "예술·체육·창작형 활동으로 읽었습니다. 의도와 표현, 연습 과정, 시행착오, 무대·작품의 완성 경험을 중심으로 문항을 구성합니다.",
+    questions: {
+      inquiry_question: "{activity}에서 표현하거나 도달하고 싶었던 목표는 무엇이었고, 그 목표를 어떻게 구체화했나요?",
+      planning: "{activity}를 완성하기까지 연습이나 제작 과정을 어떤 단계로 계획하고 관리했나요?",
+      method: "{activity}에서 선택한 표현 방식이나 훈련 방법이 목표에 적합하다고 본 이유는 무엇인가요?",
+      method_choice: "{activity}에서 다른 표현 방식이나 방법과 비교해 그 방식을 택한 이유는 무엇인가요?",
+      unexpected: "{activity}에서 연습이나 본 무대에서 뜻대로 되지 않았던 순간은 언제였고, 어떻게 대처했나요?",
+      collaboration_role: "{activity}가 여럿이 함께한 활동이었다면 전체 완성도를 위해 본인이 맡은 몫은 무엇이었나요?",
+      presentation: "{activity}의 결과물을 관객이나 심사자에게 보여줄 때 가장 전달하고 싶었던 것은 무엇인가요?",
+      evidence: "{activity}에서 본인의 실력이나 표현이 나아졌다고 판단한 근거는 무엇인가요?",
+      limitation: "{activity}에서 스스로 가장 아쉬웠던 부분은 무엇이며, 무엇이 부족해서였다고 분석하나요?",
+      reflection_change: "{activity}를 통해 연습이나 표현을 대하는 태도에서 달라진 점은 무엇인가요?",
+      follow_up_inquiry: "{activity}를 발전시킨다면 다음에는 어떤 목표와 방법으로 도전하겠습니까?",
+    },
+    tails: {
+      unexpected: ["같은 상황이 다시 온다면 무엇을 미리 준비하겠습니까?", "그 경험이 이후 연습 방식에 어떤 변화를 주었나요?"],
+      presentation: ["의도가 관객에게 전달되었는지 어떻게 확인했나요?", "전달되지 않았다면 어디를 고치겠습니까?"],
+      reflection_change: ["그 태도 변화가 다른 교과 학습에도 영향을 주었나요?", "재능과 노력의 관계를 이 활동에서 어떻게 경험했나요?"],
     },
   },
 ];
@@ -371,6 +599,8 @@ function fillHeroStats() {
   $("#statDims").textContent = DATA.dimensions.length;
   $("#statUnis").textContent = DATA.jinhak.universities.length;
   $("#statQuestions").textContent = $("#countSelect").value;
+  const profiles = $("#statProfiles");
+  if (profiles) profiles.textContent = activityProfiles.length;
 }
 
 function saveInputs() {
@@ -420,12 +650,37 @@ function hasActivitySuffix(activity) {
   return activitySuffixes.some((suffix) => activity.includes(suffix));
 }
 
+function clueHits(text, clues = []) {
+  let count = 0;
+  let last = -1;
+  for (const clue of clues) {
+    const at = clue instanceof RegExp
+      ? Math.max(-1, ...Array.from(text.matchAll(clue), (match) => match.index))
+      : text.lastIndexOf(clue);
+    if (at < 0) continue;
+    count += 1;
+    last = Math.max(last, at);
+  }
+  return { count, last };
+}
+
 function detectActivityProfile(activity) {
   const text = normalize(activity);
-  let best = null;
-  let bestScore = -1;
 
+  // 1) 토론·독서·예술: 단서가 활동의 끝말보다 뒤에 있을 때
+  const headAt = clueHits(text, activityHeads).last;
+  const themed = activityProfiles
+    .filter((profile) => profile.themed)
+    .map((profile) => ({ profile, ...clueHits(text, profile.clues) }))
+    .filter((item) => item.count > 0 && item.last > headAt)
+    .sort((a, b) => b.count - a.count || b.last - a.last);
+  if (themed.length) return themed[0].profile;
+
+  // 2) 나머지 다섯 유형: 단서 점수
+  let best = null;
+  let bestScore = 0;
   for (const profile of activityProfiles) {
+    if (profile.themed) continue;
     let score = 0;
     for (const clue of profile.clues) {
       if (text.includes(normalize(clue))) score += clue.length >= 4 ? 3 : 2;
@@ -435,8 +690,10 @@ function detectActivityProfile(activity) {
       bestScore = score;
     }
   }
+  if (best) return best;
 
-  return bestScore > 0 ? best : activityProfiles[2];
+  // 3) 다른 단서가 없을 때만 '발표', '작품' 같은 넓은 말로 판별
+  return activityProfiles.find((profile) => clueHits(text, profile.weakClues).count > 0) || activityProfiles[2];
 }
 
 function renderActivityFeedback(activity, profile) {
@@ -444,10 +701,12 @@ function renderActivityFeedback(activity, profile) {
   const feedback = $("#activityFeedback");
   if (!feedback) return;
   const trackNote = trackNotes[$("#trackSelect").value] || "";
+  const lineCount = ($("#keywordInput").value || "").split(/\n/).map((line) => line.trim()).filter(Boolean).length;
+  const multiNote = lineCount > 1 ? "여러 줄이 입력되어 첫 줄을 활동명으로 사용합니다. 활동은 한 번에 하나씩 생성해 주세요." : "";
   feedback.classList.toggle("warn", !hasSuffix);
-  feedback.textContent = hasSuffix
-    ? `${profile.guidance} 현재 활동명은 학생부식 활동명으로 충분히 읽힙니다. ${trackNote}`.trim()
-    : `${profile.guidance} 다만 활동명 끝을 '탐구', '실험', '분석 보고서', '프로젝트', '활동'처럼 마무리하면 질문이 더 자연스럽게 맞춰집니다. ${trackNote}`.trim();
+  feedback.textContent = (hasSuffix
+    ? `${profile.guidance} 현재 활동명은 학생부식 활동명으로 충분히 읽힙니다. ${trackNote} ${multiNote}`
+    : `${profile.guidance} 다만 활동명 끝을 '탐구', '실험', '분석 보고서', '프로젝트', '활동'처럼 마무리하면 질문이 더 자연스럽게 맞춰집니다. ${trackNote} ${multiNote}`).trim();
 }
 
 function sortTemplatesForProfile(list, profile, fallbackPriority = []) {
@@ -482,6 +741,9 @@ function selectTemplates(focus, includeBasic, count = 30, profile = null, track 
     report: ["inquiry", "academic", "creative", "inquiry", "major", "reflection", "communication", "self", "collaboration"],
     service: ["inquiry", "collaboration", "communication", "reflection", "self", "inquiry", "major", "creative", "academic"],
     collab: ["collaboration", "inquiry", "communication", "reflection", "self", "major", "creative", "academic"],
+    debate: ["communication", "inquiry", "creative", "academic", "communication", "major", "reflection", "self", "collaboration"],
+    reading: ["inquiry", "academic", "creative", "major", "inquiry", "reflection", "communication", "self", "collaboration"],
+    art: ["self", "major", "collaboration", "communication", "reflection", "inquiry", "creative", "academic"],
   };
   const baseOrder = orderByProfile[profile?.id] || [
     "inquiry",
@@ -550,13 +812,41 @@ function profileIntent(template, profile) {
     report: "조사 질문, 근거의 질, 반대 관점 검토가 드러나는지 확인합니다.",
     service: "대상 이해, 소통 방식, 개선 근거와 공동체적 의미를 확인합니다.",
     collab: "공동 활동 속 실제 역할, 조율 과정, 본인의 기여도를 확인합니다.",
+    debate: "쟁점 이해, 근거의 질, 반론 수용과 설득 전략을 확인합니다.",
+    reading: "책에서 출발한 질문, 저자 주장에 대한 비판적 검토, 관점 변화를 확인합니다.",
+    art: "표현 의도, 연습 과정의 관리, 시행착오 대처와 완성 경험을 확인합니다.",
   };
   if (profile?.questions?.[template.slot] && additions[profile.id]) return additions[profile.id];
   return template.intent;
 }
 
+function firstActivityLine() {
+  const raw = $("#keywordInput").value || "";
+  return raw.split(/\n/).map((line) => line.trim()).filter(Boolean)[0] || "학생부 활동";
+}
+
+function buildQuestionItem(template, number, context) {
+  const { profile, activity, major, hard } = context;
+  const d = dim(template.dimension);
+  const questionText = profileQuestionText(template, profile);
+  const tails = profileTails(template, profile, hard);
+  return {
+    id: `g${number}`,
+    number,
+    question: replaceTokens(questionText, activity, major),
+    dimension: template.dimension,
+    slot: template.slot,
+    title: template.title,
+    intent: profileIntent(template, profile),
+    tails: tails.map((tail) => replaceTokens(tail, activity, major)),
+    difficulty: Math.min(5, 2 + ((number - 1) % 4) + (["creative", "inquiry"].includes(template.dimension) ? 1 : 0)),
+    color: d.color,
+    profileLabel: profile.label,
+  };
+}
+
 function generate() {
-  const activity = compact($("#keywordInput").value || "학생부 활동", 100);
+  const activity = compact(firstActivityLine(), 100);
   const major = compact($("#majorInput").value || "지원 전공", 80);
   const focus = $("#focusSelect").value;
   const track = $("#trackSelect").value;
@@ -567,32 +857,38 @@ function generate() {
   const templates = selectTemplates(focus, includeBasic, count, profile, track);
   renderActivityFeedback(activity, profile);
 
-  state.generated = templates.map((template, index) => {
-    const d = dim(template.dimension);
-    const questionText = profileQuestionText(template, profile);
-    const tails = profileTails(template, profile, hard);
-    return {
-      id: `g${index + 1}`,
-      number: index + 1,
-      question: replaceTokens(questionText, activity, major),
-      dimension: template.dimension,
-      title: template.title,
-      intent: profileIntent(template, profile),
-      tails: tails.map((tail) => replaceTokens(tail, activity, major)),
-      difficulty: Math.min(5, 2 + (index % 4) + (["creative", "inquiry"].includes(template.dimension) ? 1 : 0)),
-      color: d.color,
-      profileLabel: profile.label,
-    };
-  });
+  state.lastGen = { profile, activity, major, hard };
+  state.generated = templates.map((template, index) => buildQuestionItem(template, index + 1, state.lastGen));
 
   state.selectedQuestion = 0;
   state.mockOrder = [];
   state.mockPos = 0;
   $("#resultTitle").textContent = `${activity} 면접 예상문항`;
   $("#statQuestions").textContent = state.generated.length;
+  const printMeta = $("#printMeta");
+  if (printMeta) printMeta.textContent = `활동명 ${activity} · 지원 분야 ${major} · jinhak.esteacher.kr`;
   saveInputs();
   renderAll();
   updateMockDisplay();
+}
+
+function replaceQuestion(index) {
+  const item = state.generated[index];
+  if (!item || !state.lastGen) return;
+  const used = new Set(state.generated.map((entry) => `${entry.dimension}|${entry.slot}`));
+  const pool = DATA.templates.filter((template) => template.dimension === item.dimension);
+  const at = pool.findIndex((template) => template.slot === item.slot);
+  const candidate = [...pool.slice(at + 1), ...pool.slice(0, at)].find(
+    (template) => !used.has(`${template.dimension}|${template.slot}`)
+  );
+  if (!candidate) {
+    toast(`${dim(item.dimension).name} 예비 문항을 모두 사용했습니다.`);
+    return;
+  }
+  state.generated[index] = buildQuestionItem(candidate, item.number, state.lastGen);
+  if (state.selectedQuestion === index) renderAnswer();
+  renderQuestions();
+  toast("같은 평가요소의 다른 문항으로 교체했습니다.");
 }
 
 function renderAll() {
@@ -662,22 +958,26 @@ function renderQuestions() {
     const starred = state.stars.has(qkey(item.question));
     return `<article class="question-card ${index === state.selectedQuestion ? "selected" : ""}" style="border-left-color:${esc(d.color)};animation-delay:${Math.min(order * 25, 400)}ms" data-index="${index}">
       <div class="question-main">
-        <div class="qno">Q${item.number}</div>
+        <div class="qno" style="background:${esc(d.color)}">Q${item.number}</div>
         <div>
           <p class="qtext">${esc(item.question)}</p>
           <div class="qmeta">
-            <span class="badge" style="border-color:${esc(d.color)};color:${esc(d.color)}">${esc(d.name)}</span>
+            <span class="badge dim-badge" style="border-color:${esc(d.color)};color:${esc(d.color)}">${esc(d.name)}</span>
             <span class="badge">난도 ${"●".repeat(item.difficulty)}${"○".repeat(5 - item.difficulty)}</span>
             <span class="badge">${esc(item.profileLabel)}</span>
             <span class="badge">${esc(item.title)}</span>
           </div>
         </div>
-        <button class="star-btn ${starred ? "on" : ""}" type="button" data-star="${index}" title="중요 문항 표시" aria-label="중요 문항 표시" aria-pressed="${starred}">${starred ? "★" : "☆"}</button>
+        <div class="card-actions">
+          <button class="star-btn ${starred ? "on" : ""}" type="button" data-star="${index}" title="중요 문항 표시" aria-label="중요 문항 표시" aria-pressed="${starred}">${starred ? "★" : "☆"}</button>
+          <button class="swap-btn" type="button" data-swap="${index}" title="같은 평가요소의 다른 문항으로 교체" aria-label="문항 교체">⇄</button>
+        </div>
       </div>
       <div class="tail-box">
         <p>꼬리질문</p>
         <ul>${item.tails.map((tail) => `<li>${esc(tail)}</li>`).join("")}</ul>
       </div>
+      <div class="answer-lines" aria-hidden="true"><i></i><i></i><i></i></div>
     </article>`;
   }).join("");
 
@@ -685,6 +985,11 @@ function renderQuestions() {
     const starBtn = event.target.closest(".star-btn");
     if (starBtn) {
       toggleStar(Number(starBtn.dataset.star));
+      return;
+    }
+    const swapBtn = event.target.closest(".swap-btn");
+    if (swapBtn) {
+      replaceQuestion(Number(swapBtn.dataset.swap));
       return;
     }
     const card = event.target.closest(".question-card");
@@ -967,12 +1272,28 @@ function clearMockTimer() {
   state.mockTimer = null;
 }
 
+function setPauseButton() {
+  const btn = $("#pauseMockBtn");
+  if (btn) btn.textContent = state.mockPaused ? "계속" : "일시정지";
+}
+
+function toggleMockPause() {
+  if (!state.mockTimer) return;
+  state.mockPaused = !state.mockPaused;
+  setPauseButton();
+  updateMockDisplay();
+  toast(state.mockPaused ? "타이머를 일시정지했습니다." : "타이머를 다시 시작합니다.");
+}
+
 function startMockTimer(seconds) {
   clearMockTimer();
+  state.mockPaused = false;
+  setPauseButton();
   state.mockStageTotal = Math.max(1, Number(seconds) || 0);
   state.mockRemaining = Math.max(0, Number(seconds) || 0);
   updateMockDisplay();
   state.mockTimer = setInterval(() => {
+    if (state.mockPaused) return;
     state.mockRemaining -= 1;
     if (state.mockRemaining <= 0) {
       if (state.mockStage === "prep") {
@@ -1036,7 +1357,7 @@ function updateMockDisplay() {
   timer.classList.toggle("danger", Boolean(danger));
 
   const stage = $("#mockStage");
-  stage.textContent = isAnswer ? "답변" : "준비";
+  stage.textContent = (isAnswer ? "답변" : "준비") + (state.mockPaused ? " · 일시정지" : "");
   stage.classList.toggle("answer", isAnswer);
 
   const fill = $("#timerFill");
@@ -1048,17 +1369,64 @@ function updateMockDisplay() {
   $("#mockQuestion").textContent = item ? item.question : "먼저 문항을 생성한 뒤 모의면접을 시작하세요.";
 }
 
-function copyQuestions() {
-  const text = exportText();
-  navigator.clipboard?.writeText(text).then(() => toast("복사했습니다.")).catch(() => {
+function copyText(text, message) {
+  const fallback = () => {
     const area = document.createElement("textarea");
     area.value = text;
     document.body.append(area);
     area.select();
     document.execCommand("copy");
     area.remove();
-    toast("복사했습니다.");
-  });
+    toast(message);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(message)).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function copyQuestions() {
+  copyText(exportText(), "복사했습니다.");
+}
+
+function shareLink() {
+  const params = new URLSearchParams();
+  params.set("a", compact(firstActivityLine(), 100));
+  params.set("m", compact($("#majorInput").value || "", 80));
+  if ($("#trackSelect").value) params.set("t", $("#trackSelect").value);
+  if ($("#focusSelect").value) params.set("f", $("#focusSelect").value);
+  params.set("c", $("#countSelect").value);
+  const url = `${location.origin}${location.pathname}#${params.toString()}`;
+  copyText(url, "설정이 담긴 링크를 복사했습니다. 붙여넣어 공유하세요.");
+}
+
+function applyHashParams() {
+  if (!location.hash || location.hash.length < 2) return false;
+  let params;
+  try {
+    params = new URLSearchParams(location.hash.slice(1));
+  } catch {
+    return false;
+  }
+  const activity = params.get("a");
+  if (!activity) return false;
+  $("#keywordInput").value = activity;
+  if (params.get("m")) $("#majorInput").value = params.get("m");
+  const track = params.get("t");
+  if (track && ["인문", "자연", "의약", "예체능"].includes(track)) $("#trackSelect").value = track;
+  const focus = params.get("f");
+  if (focus && DATA.dimensions.some((item) => item.id === focus)) $("#focusSelect").value = focus;
+  const count = params.get("c");
+  if (count && ["10", "20", "30"].includes(count)) $("#countSelect").value = count;
+  return true;
+}
+
+function printWorksheet() {
+  document.body.classList.add("worksheet");
+  window.addEventListener("afterprint", () => document.body.classList.remove("worksheet"), { once: true });
+  window.print();
+  setTimeout(() => document.body.classList.remove("worksheet"), 3000);
 }
 
 function exportText() {
@@ -1099,12 +1467,26 @@ function bindEvents() {
 
   $("#generateBtn").addEventListener("click", generate);
   $("#keywordInput").addEventListener("input", () => {
-    const activity = compact($("#keywordInput").value || "학생부 활동", 100);
+    const activity = compact(firstActivityLine(), 100);
     renderActivityFeedback(activity, detectActivityProfile(activity));
+  });
+  $("#keywordInput").addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      generate();
+    }
+  });
+  $("#majorInput").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      generate();
+    }
   });
   $("#trackSelect").addEventListener("change", generate);
   $("#focusSelect").addEventListener("change", generate);
   $("#countSelect").addEventListener("change", generate);
+  $("#genericToggle").addEventListener("change", generate);
+  $("#hardToggle").addEventListener("change", generate);
 
   $("#starFilterBtn").addEventListener("click", () => {
     state.starOnly = !state.starOnly;
@@ -1120,6 +1502,8 @@ function bindEvents() {
   $("#copyBtn").addEventListener("click", copyQuestions);
   $("#downloadBtn").addEventListener("click", downloadQuestions);
   $("#printBtn").addEventListener("click", () => window.print());
+  $("#worksheetBtn").addEventListener("click", printWorksheet);
+  $("#shareBtn").addEventListener("click", shareLink);
   $("#resetBtn").addEventListener("click", () => {
     $("#keywordInput").value = "바이오 플라스틱 제작 및 생분해성 비교 실험";
     $("#majorInput").value = "환경공학·생명과학 계열";
@@ -1149,6 +1533,7 @@ function bindEvents() {
   });
   $("#nextMockBtn").addEventListener("click", () => moveMockQuestion(1));
   $("#prevMockBtn").addEventListener("click", () => moveMockQuestion(-1));
+  $("#pauseMockBtn").addEventListener("click", toggleMockPause);
 
   $("#mockNotes").addEventListener("input", () => {
     const item = currentMockItem();
@@ -1174,7 +1559,13 @@ function bindEvents() {
       moveMockQuestion(1);
     } else if (event.key === "ArrowLeft") {
       moveMockQuestion(-1);
+    } else if (event.key === "p" || event.key === "P") {
+      toggleMockPause();
     }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (applyHashParams()) generate();
   });
 
   $("#universitySearch").addEventListener("input", renderUniversities);
@@ -1196,6 +1587,8 @@ function init() {
   fillControls();
   renderExampleChips();
   restoreInputs();
+  const fromLink = applyHashParams();
+  if (fromLink) toast("공유 링크의 설정으로 문항을 생성합니다.");
   fillHeroStats();
   bindEvents();
   renderRegionChips();
