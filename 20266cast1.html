@@ -718,7 +718,7 @@
     .calc-input { border-right: 0; border-bottom: 1px solid var(--line); padding: 28px 24px; }
     .calc-output { padding: 28px 24px; }
     .grade-number { font-size: 68px; }
-    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi { border-bottom: 1px solid var(--line); }
     .kpi:nth-child(odd) { border-right: 1px solid var(--line); }
     .kpi:nth-child(3), .kpi:nth-child(4) { border-bottom: 0; }
@@ -740,6 +740,11 @@
     footer.page-footer { padding: 24px 20px 80px; flex-direction: column; gap: 16px; }
     footer.page-footer .footer-mark { text-align: left; }
     .dist-row { grid-template-columns: 48px 1fr 96px; }
+  }
+  @media (max-width: 480px) {
+    .kpi { padding: 22px 14px; }
+    .kpi-value { font-size: clamp(24px, 7.7vw, 34px); }
+    .kpi-label, .kpi-sub { word-break: keep-all; overflow-wrap: anywhere; }
   }
 </style>
 </head>

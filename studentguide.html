@@ -259,7 +259,7 @@ main{max-width:1440px;margin:0 auto;padding:24px}
 .toc-open{display:none}
 /* 본문 내 찾기 바 (스티키) */
 .findbar{position:sticky;top:var(--stick);z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:8px 26px;display:flex;gap:8px;align-items:center}
-.findbar .field{flex:1;max-width:360px;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--paper)}
+.findbar .field{flex:1;min-width:0;max-width:360px;display:flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--paper)}
 .findbar .field:focus-within{border-color:var(--ink-2)}
 .findbar input{flex:1;border:none;outline:none;background:transparent;font-size:13px;min-width:0}
 .findbar .cnt{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
@@ -529,7 +529,7 @@ footer .ver{font-family:var(--mono);font-size:11px}
   .hero{grid-template-columns:1fr}
   .quick-grid{grid-template-columns:repeat(2,1fr)}
   .home-cols{grid-template-columns:1fr}
-  .check-layout{grid-template-columns:1fr}
+  .check-layout{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:1023px){
   .toc{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);max-height:none;z-index:80;border-radius:0;transform:translateX(-105%);transition:transform .22s ease-out;box-shadow:var(--shadow-lg)}
@@ -557,6 +557,7 @@ footer .ver{font-family:var(--mono);font-size:11px}
   .detail-body{padding:18px 16px 24px}
   .findbar{padding:8px 16px}
   .findbar .curpos{display:none}
+  .findbar .cnt{min-width:0}
   .pager{padding:0 16px 18px;grid-template-columns:1fr}
   .pager .ph{display:none}
   .hero-main{padding:22px 18px}

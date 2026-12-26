@@ -1501,6 +1501,18 @@
       .ftr-bottom { flex-direction: column; }
     }
 
+    /* 좁은 휴대전화: 유형·정렬 단추는 한 줄로 두고, 정렬 메뉴는 화면 안에 둔다 */
+    @media (max-width: 389px) {
+      #typeMenu .menu-k, #sortMenu.is-set .menu-k { display: none; }
+    }
+    @media (max-width: 359px) {
+      .pane-tools { gap: 6px; }
+      .menu-btn { padding: 0 7px 0 10px; }
+      #sortMenu:not(.is-set) .menu-k { color: var(--ink); font-weight: 700; }
+      #sortMenu:not(.is-set) .menu-v { display: none; }
+      #sortMenu .menu-panel { min-width: 160px; }
+    }
+
     @media (hover: none) {
       .fav-btn { opacity: 0.8; }
       .card:hover { transform: none; }
