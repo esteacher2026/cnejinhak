@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <style>
-:root{--bg:#0c0607;--glow:#ffeadd;--dim:#e2c9bf;--paper:#f5efe4;--ink:#2b181b;--soft:#745a5b;--ac:#8a1f36;--line:rgba(90,30,40,.2);--pw:2.62500;--py:0.19250;--px:0.54167;--mr:0.9550/0.8600;--m0:5.086%;--mw:89.753%;--mt:9.884%;--mu:30.666%}
+:root{--bg:#0c0607;--glow:#ffeadd;--dim:#e2c9bf;--paper:#f5efe4;--ink:#2b181b;--soft:#745a5b;--ac:#8a1f36;--line:rgba(90,30,40,.2);--pw:2.62500;--py:0.19250;--px:0.54167;--mr:0.9550/0.8600;--m0:5.086%;--mw:89.753%;--mt:8.901%;--mu:30.666%}
 :root{--sans:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;--serif:"Noto Serif KR",serif;--pad:clamp(16px,4vw,108px)}
 *{box-sizing:border-box}
 html{background:var(--bg);scrollbar-color:color-mix(in srgb,var(--glow) 34%,var(--bg)) var(--bg);scrollbar-gutter:stable;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -43,8 +43,8 @@ img{display:block}
 
 /* 상영관 — 그림(assets/video)은 화면의 폭 --w에 맞춰 놓는다. 그림 안의 화면 자리는 build.py가 넣는다 */
 .hold{position:relative;background:var(--bg)}
-.hall{--H:calc(100svh - 104px);--w:max(46.4vw,min(60vw,calc((var(--H) - 268px)*16/9)));--sy:min(98px,calc(var(--w)*.186));--mx:4vw;
-  position:relative;overflow:hidden;background:var(--bg);height:min(max(var(--H),calc(var(--sy) + var(--w)*.5625 + clamp(160px,26svh,236px))),calc(var(--sy) + var(--w)*.97))}
+.hall{--H:calc(100svh - 104px);--s0:clamp(98px,5vw,192px);--w:max(46.4vw,min(60vw,calc((var(--H) - 170px - var(--s0))*16/9)));--sy:min(var(--s0),calc(var(--w)*.186));--mx:4vw;
+  position:relative;overflow:hidden;background:var(--bg);height:min(max(var(--H),calc(var(--w)*.5625 + min(98px,var(--sy)) + clamp(160px,26svh,236px))),calc(var(--sy) + var(--w)*.97))}
 .pic{position:absolute;width:calc(var(--w)*var(--pw));aspect-ratio:9/4;top:calc(var(--sy) - var(--w)*var(--py));right:calc(var(--mx) - var(--w)*var(--px));transition:filter 1.1s ease;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 .hall::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:clamp(84px,7vw,170px);background:linear-gradient(color-mix(in srgb,var(--bg) 58%,transparent),transparent)}
 .flip .pic{right:auto;left:calc(var(--mx) - var(--w)*var(--px))}
@@ -84,9 +84,10 @@ h1{font:900 clamp(31px,3.35vw,92px)/1.16 var(--serif);letter-spacing:-.045em;whi
 .lead{margin-top:.7em;font-size:clamp(15px,1.12vw,26px);line-height:1.6;color:var(--dim)}
 .names{margin-top:clamp(18px,2.3vw,54px);display:grid;grid-auto-flow:row;justify-content:start;column-gap:clamp(20px,2.6vw,64px)}
 .names.two{grid-template-columns:auto auto}
-.names button{position:relative;font:700 clamp(18px,1.72vw,42px)/1.3 var(--serif);letter-spacing:-.03em;padding:.24em 0;color:var(--dim);transition:color .3s,translate .3s}
+.names :is(button,a){position:relative;font:700 clamp(18px,1.72vw,42px)/1.3 var(--serif);letter-spacing:-.03em;padding:.24em 0;color:var(--dim);transition:color .3s,translate .3s}
 .names.sm button{font-size:clamp(17px,1.36vw,32px)}
-.names button:hover{color:var(--glow)}
+.names.three{grid-template-columns:repeat(3,auto);column-gap:clamp(24px,2.9vw,74px)}
+.names :is(button,a):hover{color:var(--glow)}
 .names button[aria-pressed=true]{color:#fff;translate:.62em 0;text-shadow:0 0 26px color-mix(in srgb,var(--glow) 60%,transparent)}
 .names button::before{content:"";position:absolute;left:-.62em;top:50%;width:.3em;height:.3em;border-radius:50%;background:var(--glow);box-shadow:0 0 14px 2px var(--glow);translate:0 -50%;opacity:0;transition:opacity .3s}
 .names button[aria-pressed=true]::before{opacity:1}
@@ -115,7 +116,7 @@ h1{font:900 clamp(31px,3.35vw,92px)/1.16 var(--serif);letter-spacing:-.045em;whi
 .top a{padding:8px 0;color:var(--dim);white-space:nowrap}
 .top .home{font-weight:700;color:var(--glow);letter-spacing:-.01em}
 .top nav{display:flex;gap:clamp(18px,2.2vw,50px)}
-.top nav [aria-current]{color:#fff;font-weight:600;box-shadow:0 1px 0 0 var(--glow)}
+.top nav [aria-current]{color:#fff;font-weight:600;background:linear-gradient(var(--glow),var(--glow)) 0 100%/100% 1px no-repeat}
 
 /* 상영 안내지 — 영상 목록 */
 .paper{position:relative;z-index:1;color:var(--ink);background:var(--paper);padding:0 var(--pad) clamp(44px,5vw,110px);box-shadow:0 -1px 0 color-mix(in srgb,var(--paper) 70%,#fff),0 -26px 60px rgba(0,0,0,.7)}
@@ -153,13 +154,28 @@ h2,h3,.cap b{text-wrap:balance}
 .find input{width:100%;height:clamp(46px,3.1vw,70px);border:0;border-bottom:2px solid var(--ink);background:none;border-radius:0;padding:0 34px 0 clamp(32px,2.3vw,50px);font-size:clamp(17px,1.2vw,27px)}
 .find input::placeholder{color:var(--soft);opacity:1}
 .find input::-webkit-search-cancel-button{cursor:pointer}
-.find input:focus{outline:0;border-color:var(--ac);box-shadow:0 1px 0 0 var(--ac)}
+.find input:focus{outline:0;border-color:var(--ac);background:linear-gradient(var(--ac),var(--ac)) 0 100%/100% 1px no-repeat}
 .find svg{position:absolute;left:0;top:50%;translate:0 -50%;width:clamp(21px,1.5vw,34px);height:auto;pointer-events:none}
 .bar nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.75vw,44px);font-size:clamp(15px,1.06vw,24px);font-weight:500}
 .bar nav a{padding:8px 0;color:var(--soft)}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--ac)}
-.bar nav a[aria-current]{font-weight:700;box-shadow:0 2px 0 0 var(--ac)}
+.bar nav a[aria-current]{font-weight:700;background:linear-gradient(var(--ac),var(--ac)) 0 100%/100% 2px no-repeat}
 .bar select{display:none}
+.tp{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.75vw,44px);font-size:clamp(15px,1.06vw,24px);font-weight:500}
+.tp button{padding:8px 0;color:var(--soft)}
+.tp button:hover,.tp [aria-pressed=true]{color:var(--ac)}
+.tp [aria-pressed=true]{font-weight:700;background:linear-gradient(var(--ac),var(--ac)) 0 100%/100% 2px no-repeat}
+
+/* 시·도교육청 — 왼쪽 차례는 목록을 내려도 따라온다 */
+.split{display:grid;grid-template-columns:clamp(112px,9vw,240px) minmax(0,1fr);column-gap:clamp(26px,3.4vw,92px)}
+.idx{position:sticky;top:clamp(66px,4.9vw,110px);max-height:calc(100svh - clamp(66px,4.9vw,110px));overflow-y:auto;scrollbar-width:none;align-self:start;padding:clamp(34px,3.6vw,84px) 0 2px;display:grid;font:700 max(14px,min(clamp(17px,1.32vw,32px),2.6svh))/1.3 var(--serif);letter-spacing:-.03em}
+.idx a{display:flex;align-items:baseline;justify-content:space-between;padding:.3em 0;color:var(--soft);border-bottom:1px solid var(--line);transition:color .2s,opacity .3s}
+.idx a:hover,.idx a[aria-current]{color:var(--ac)}
+.idx a[aria-current]{border-color:var(--ac);background:linear-gradient(var(--ac),var(--ac)) 0 100%/100% 1px no-repeat}
+.idx small{font:500 max(14px,.74em)/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}
+.idx .off{opacity:.34;pointer-events:none}
+.chl{display:flex;flex-wrap:wrap;gap:0 clamp(18px,1.6vw,40px)}
+.g .chn{margin-top:.5em}
 .found{padding-top:clamp(22px,2.4vw,52px);font-size:clamp(16px,1.15vw,26px);color:var(--soft)}
 .found b{color:var(--ink)}
 .g{padding:clamp(38px,4vw,92px) 0 0;scroll-margin-top:clamp(48px,4.4vw,96px)}
@@ -188,7 +204,7 @@ footer .lk a{padding:6px 0;color:var(--glow);text-decoration:underline;text-unde
   .pic,.flip .pic{position:relative;left:0;right:0;top:0;width:100%;aspect-ratio:var(--mr);-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
   .stage{position:relative}
   .hall::before{display:none}
-  .screen,.flip .screen{left:var(--m0);right:auto;top:var(--mt);width:var(--mw)}
+  .screen,.flip .screen{left:var(--m0);right:auto;top:0;margin-top:var(--mt);width:var(--mw)}
   .cap,.flip .cap{position:relative;left:auto;right:auto;width:auto;top:0;margin:calc(var(--mu)*-1 + 9px) var(--m0) 0;gap:12px;align-items:flex-start}
   .cap b{font-size:clamp(16px,4.4vw,27px)}
   .cap>.all{display:none}
@@ -207,13 +223,15 @@ footer .lk a{padding:6px 0;color:var(--glow);text-decoration:underline;text-unde
   .lead{font-size:clamp(15px,4vw,20px);margin-top:.35em}
   .names,.names.sm{margin-top:18px;grid-template-columns:auto auto;justify-content:space-between;column-gap:14px}
   .names.sm{grid-template-columns:auto}
-  .names button,.names.sm button{font-size:clamp(17px,4.9vw,27px);padding:.36em 0}
+  .names.three{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .names :is(button,a),.names.sm button{font-size:clamp(17px,4.9vw,27px);padding:.36em 0}
   .names button[aria-pressed=true]{translate:.55em 0}
   .now h2{font-size:clamp(19px,5.2vw,28px)}
   .now ol{overflow:visible}
   .now li a{padding:.5em 0;font-size:clamp(15px,4.1vw,19px)}
   .top,.top.flip{padding:9px var(--pad) 0;font-size:15px;gap:12px}
   .top nav{gap:14px}
+  .top nav [aria-current]{display:none}
   .over{overflow-y:auto;padding-top:60px}
   .over .x{position:fixed;top:4px;right:6px}
   .u{display:block;padding:40px 0}
@@ -227,6 +245,12 @@ footer .lk a{padding:6px 0;color:var(--glow);text-decoration:underline;text-unde
   .find{flex:1 1 0}
   .bar nav{display:none}
   .bar select{display:block;flex:0 1 auto;max-width:46%;height:46px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;font-size:16px}
+  .pick{flex-wrap:wrap;gap:0 14px}
+  .pick .find{flex:1 0 100%}
+  .pick .tp,.idx{display:none}
+  .bar.pick select{flex:1 1 0;max-width:none;min-width:0;border-bottom-width:1px;height:44px}
+  .split{display:block}
+  .split .g{scroll-margin-top:92px}
   .cs{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px 22px}
   .cs .c{display:grid;grid-template-columns:42% 1fr;column-gap:14px;align-items:start}
   .cs .c h3{margin-top:-.25em}
@@ -252,7 +276,7 @@ footer .lk a{padding:6px 0;color:var(--glow);text-decoration:underline;text-unde
 </div>
 <button class="x" type="button" aria-label="닫기"></button>
 </section>
-<header class="top"><a class="home" href="https://jinhak.esteacher.kr/index.html">EST 진학정보실</a><nav aria-label="영상 자료"><a href="dong.html" aria-current=page>입시동영상 모음</a><a href="jinhakdong2.html">진학해유</a></nav></header>
+<header class="top"><a class="home" href="https://jinhak.esteacher.kr/index.html">EST 진학정보실</a><nav aria-label="영상 자료"><a href="dong.html" aria-current=page>입시동영상 모음</a><a href="jinhakdong2.html">진학해유</a><a href="sidodong.html">시⁠·⁠도교육청</a></nav></header>
 </div>
 <main class="paper">
 <section class="u" id="khu" data-g="khu"><header><h2>경희대학교</h2><a class="chn" href="https://www.youtube.com/@%EA%B2%BD%ED%9D%AC%EB%8C%80%ED%95%99%EA%B5%90%EC%9E%85%ED%95%99%EC%B2%98" target="_blank" rel="noopener">경희대학교입학처 유튜브</a></header><div class="vs"><article class="v" data-id="pmL6N__TYw8"><a class="th" href="https://www.youtube.com/watch?v=pmL6N__TYw8" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi_webp/pmL6N__TYw8/sddefault.webp" srcset="https://i.ytimg.com/vi_webp/pmL6N__TYw8/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/pmL6N__TYw8/sddefault.webp 640w, https://i.ytimg.com/vi_webp/pmL6N__TYw8/maxresdefault.webp 1280w" sizes="(max-width:760px) 94vw, 32vw" alt="" loading="lazy" decoding="async"></a><div><h3><a href="https://www.youtube.com/watch?v=pmL6N__TYw8" target="_blank" rel="noopener">2028 5등급제, 대학은 학업역량을 어떻게 평가할까?</a></h3><p class="mt"><span>2026. 9. 4.</span><span>19분 14초</span></p><ol class="ch"><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=26s" data-t="26" target="_blank" rel="noopener"><time>0:26</time><span>2028 대입 변화와 내신 5등급제</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=74s" data-t="74" target="_blank" rel="noopener"><time>1:14</time><span>5등급제의 변별력과 대학의 평가 요소</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=178s" data-t="178" target="_blank" rel="noopener"><time>2:58</time><span>석차등급과 성취도를 함께 반영하는 대학</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=323s" data-t="323" target="_blank" rel="noopener"><time>5:23</time><span>석차등급과 성취도가 엇갈리는 지원자의 비교</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=397s" data-t="397" target="_blank" rel="noopener"><time>6:37</time><span>원점수와 성취도별 분포 비율의 해석</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=573s" data-t="573" target="_blank" rel="noopener"><time>9:33</time><span>네오르네상스전형 서류형 신설과 성취도 중심 평가</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=634s" data-t="634" target="_blank" rel="noopener"><time>10:34</time><span>성취평가 모니터링과 A 비율</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=743s" data-t="743" target="_blank" rel="noopener"><time>12:23</time><span>성취도별 분할점수</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=826s" data-t="826" target="_blank" rel="noopener"><time>13:46</time><span>수행평가와 지필평가 비율 자료의 활용</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=971s" data-t="971" target="_blank" rel="noopener"><time>16:11</time><span>학생부와 수능을 함께 반영하는 전형</span></a></li><li><a href="https://www.youtube.com/watch?v=pmL6N__TYw8&amp;t=1047s" data-t="1047" target="_blank" rel="noopener"><time>17:27</time><span>정시 수능위주전형의 학생부 반영</span></a></li></ol></div></article><article class="v" data-id="Rs9RPdJK1DE"><a class="th" href="https://www.youtube.com/watch?v=Rs9RPdJK1DE" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi_webp/Rs9RPdJK1DE/sddefault.webp" srcset="https://i.ytimg.com/vi_webp/Rs9RPdJK1DE/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/Rs9RPdJK1DE/sddefault.webp 640w, https://i.ytimg.com/vi_webp/Rs9RPdJK1DE/maxresdefault.webp 1280w" sizes="(max-width:760px) 94vw, 32vw" alt="" loading="lazy" decoding="async"></a><div><h3><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE" target="_blank" rel="noopener">경희대가 보는 과목 선택, 자연계열 “핵심과목 vs 권장과목”</a></h3><p class="mt"><span>2026. 9. 4.</span><span>15분 19초</span></p><ol class="ch"><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=39s" data-t="39" target="_blank" rel="noopener"><time>0:39</time><span>2028학년도 자연계열 모집단위별 핵심과목과 권장과목</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=125s" data-t="125" target="_blank" rel="noopener"><time>2:05</time><span>성적과 진로 연계 사이의 과목 선택</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=187s" data-t="187" target="_blank" rel="noopener"><time>3:07</time><span>2028학년도 전형의 교과 이수 평가와 성취도 반영</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=279s" data-t="279" target="_blank" rel="noopener"><time>4:39</time><span>핵심과목과 권장과목의 평가 방식 차이</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=343s" data-t="343" target="_blank" rel="noopener"><time>5:43</time><span>지원자와 합격자의 과목 이수 현황</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=428s" data-t="428" target="_blank" rel="noopener"><time>7:08</time><span>인문⁠·⁠사회계열의 과목 선택</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=592s" data-t="592" target="_blank" rel="noopener"><time>9:52</time><span>공학계열 지원자의 물리학 이수</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=628s" data-t="628" target="_blank" rel="noopener"><time>10:28</time><span>공동교육과정 이수의 평가</span></a></li><li><a href="https://www.youtube.com/watch?v=Rs9RPdJK1DE&amp;t=763s" data-t="763" target="_blank" rel="noopener"><time>12:43</time><span>합격 사례로 본 과목 이수</span></a></li></ol></div></article><article class="v" data-id="yj_nzK3IQnU"><a class="th" href="https://www.youtube.com/watch?v=yj_nzK3IQnU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi_webp/yj_nzK3IQnU/sddefault.webp" srcset="https://i.ytimg.com/vi_webp/yj_nzK3IQnU/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/yj_nzK3IQnU/sddefault.webp 640w, https://i.ytimg.com/vi_webp/yj_nzK3IQnU/maxresdefault.webp 1280w" sizes="(max-width:760px) 94vw, 32vw" alt="" loading="lazy" decoding="async"></a><div><h3><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU" target="_blank" rel="noopener">고교학점제, 고1 과목선택은?</a></h3><p class="mt"><span>2025. 8. 29.</span><span>13분 42초</span><em>2028학년도 시행계획 발표 전 영상</em></p><ol class="ch"><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=52s" data-t="52" target="_blank" rel="noopener"><time>0:52</time><span>2022 개정 교육과정의 선택 과목 구성</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=85s" data-t="85" target="_blank" rel="noopener"><time>1:25</time><span>고교학점제에 대한 학생의 기대와 우려</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=163s" data-t="163" target="_blank" rel="noopener"><time>2:43</time><span>핵심과목⁠·⁠권장과목과 학교의 과목 개설</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=246s" data-t="246" target="_blank" rel="noopener"><time>4:06</time><span>진로와 적성에 따른 과목 선택</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=333s" data-t="333" target="_blank" rel="noopener"><time>5:33</time><span>국어와 영어 교과의 중요성</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=367s" data-t="367" target="_blank" rel="noopener"><time>6:07</time><span>융합 선택 과목과 교양 과목</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=483s" data-t="483" target="_blank" rel="noopener"><time>8:03</time><span>학교에 개설되지 않은 과목의 이수 방법</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=562s" data-t="562" target="_blank" rel="noopener"><time>9:22</time><span>수능 범위에서 제외된 과목의 이수</span></a></li><li><a href="https://www.youtube.com/watch?v=yj_nzK3IQnU&amp;t=717s" data-t="717" target="_blank" rel="noopener"><time>11:57</time><span>이수 학점과 과목 수에 대한 평가</span></a></li></ol></div></article><article class="v" data-id="eZ1ZNuuuaxg"><a class="th" href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi_webp/eZ1ZNuuuaxg/sddefault.webp" srcset="https://i.ytimg.com/vi_webp/eZ1ZNuuuaxg/mqdefault.webp 320w, https://i.ytimg.com/vi_webp/eZ1ZNuuuaxg/sddefault.webp 640w, https://i.ytimg.com/vi_webp/eZ1ZNuuuaxg/maxresdefault.webp 1280w" sizes="(max-width:760px) 94vw, 32vw" alt="" loading="lazy" decoding="async"></a><div><h3><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg" target="_blank" rel="noopener">2028대입, 학생부 모든 전형에 도입하나?</a></h3><p class="mt"><span>2025. 2. 25.</span><span>37분 51초</span><em>2028학년도 시행계획 발표 전 영상</em></p><ol class="ch"><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=51s" data-t="51" target="_blank" rel="noopener"><time>0:51</time><span>통합형 수능으로의 변화</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=162s" data-t="162" target="_blank" rel="noopener"><time>2:42</time><span>2022 개정 교육과정과 과목 선택</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=464s" data-t="464" target="_blank" rel="noopener"><time>7:44</time><span>내신 5등급제와 대학의 학생 선발</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=612s" data-t="612" target="_blank" rel="noopener"><time>10:12</time><span>1등급 10% 체제의 변별력</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=864s" data-t="864" target="_blank" rel="noopener"><time>14:24</time><span>학생부교과전형의 변화 전망</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=1059s" data-t="1059" target="_blank" rel="noopener"><time>17:39</time><span>학생부종합전형의 과목 선택 평가</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=1313s" data-t="1313" target="_blank" rel="noopener"><time>21:53</time><span>석차등급과 성취도의 활용</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=1552s" data-t="1552" target="_blank" rel="noopener"><time>25:52</time><span>수행평가 비율 등 새로 제공되는 자료</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=1803s" data-t="1803" target="_blank" rel="noopener"><time>30:03</time><span>정시모집의 학생부 반영</span></a></li><li><a href="https://www.youtube.com/watch?v=eZ1ZNuuuaxg&amp;t=1996s" data-t="1996" target="_blank" rel="noopener"><time>33:16</time><span>수능 영역별 반영 방법</span></a></li></ol></div></article></div></section>
@@ -384,11 +408,12 @@ document.addEventListener('click', e => {
 });
 names.forEach(b => b.addEventListener('pointerenter', () => { const a = ART[b.dataset.k]; if (a) new Image().src = a + (matchMedia('(max-width:760px)').matches ? '-m' : '') + '.webp'; }, { once: true }));
 
-/* 검색(진학해유) — 제목, 검색어, 구간. 세 글자부터는 띄어쓰기를 가리지 않는다(수능최저 = 수능 최저) */
+/* 검색 — 제목, 검색어, 구간(시·도교육청 화면은 교육청 이름도). 세 글자부터는 띄어쓰기를 가리지 않는다(수능최저 = 수능 최저) */
 const q = $('#q');
 if (q) {
+  const topic = $$('.tp button'), tsel = $('.bar .st'), idx = $$('.idx a').filter(a => a.hash); let tp = '';
   const all = Object.values(V), found = $('.found'), bar = $('.bar'), flat = s => s.normalize('NFC').toLowerCase().replace(/\u2060/g, ''), key = s => [flat(s), flat(s).replace(/\s/g, '')], has = (s, k) => s[0].includes(k) || k.length > 2 && s[1].includes(k);
-  for (const v of all) { v.s = [v.t, ...(v.el.dataset.w || '').split('|')].map(key); v.c = v.ch.map(([, x]) => key(x)); v.h = v.el.querySelector('h3').textContent; }
+  for (const v of all) { v.s = [v.t, ...(v.el.dataset.w || '').split('|'), ...(topic.length ? [v.gn] : [])].map(key); v.c = v.ch.map(([, x]) => key(x)); v.h = v.el.querySelector('h3').textContent; }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hi = (s, w) => {
     if (!w.length) return esc(s);
@@ -399,7 +424,7 @@ if (q) {
     const w = flat(q.value).trim().split(/\s+/).filter(Boolean); let n = 0;
     for (const v of all) {
       const c = w.length ? v.ch.filter((_, i) => w.every(k => has(v.c[i], k))) : [];
-      const ok = w.every(k => v.s.some(s => has(s, k))) || c.length > 0;
+      const ok = (!tp || v.el.dataset.k === tp) && (w.every(k => v.s.some(s => has(s, k))) || c.length > 0);
       v.el.hidden = !ok; n += ok;
       ($('h3 a', v.el) || $('h3', v.el)).innerHTML = hi(v.h, w);
       let b = $('.hit', v.el);
@@ -411,11 +436,16 @@ if (q) {
       }
     }
     for (const g of $$('.g')) { for (const b of $$('.cs,.ps', g)) b.hidden = !$('[data-id]:not([hidden])', b); const m = $$('[data-id]:not([hidden])', g).length; g.hidden = !m; $('small', g).textContent = m + '편'; }
+    for (const a of idx) { const m = $$('[data-id]:not([hidden])', $(a.hash)).length; $('small', a).textContent = m || ''; a.classList.toggle('off', !m); a.tabIndex = m ? 0 : -1; }
     found.hidden = !w.length; found.innerHTML = `<b>${esc(q.value.trim())}</b> 검색 결과 ${n}편`;
   };
-  q.addEventListener('input', () => { run2(); const y = bar.offsetTop; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); });
-  const nav = $$('.bar nav a'), sel = $('.bar select');
-  sel.addEventListener('change', () => { q.value = ''; run2(); document.getElementById(sel.value).scrollIntoView(); });
+  const top = () => { const y = hold.offsetHeight; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); };
+  q.addEventListener('input', () => { run2(); top(); });
+  const nav = $$('.bar nav a,.idx a'), sel = $('.bar .sg');
+  const pick = k => { tp = k; topic.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === k)); if (tsel) tsel.value = k; run2(); };
+  topic.forEach(b => b.addEventListener('click', () => { pick(b.dataset.t); top(); }));
+  if (tsel) tsel.addEventListener('change', () => { pick(tsel.value); top(); });
+  sel.addEventListener('change', () => { q.value = ''; run2(); const g = document.getElementById(sel.value); if (g.hidden) pick(''); g.scrollIntoView(); });
   nav.forEach(a => a.addEventListener('click', () => { if (q.value) { q.value = ''; run2(); } }));
   const gs = $$('.g'), io = new IntersectionObserver(es => {
     for (const e of es) e.target.on = e.isIntersecting;
