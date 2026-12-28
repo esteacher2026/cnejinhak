@@ -170,7 +170,7 @@ footer{padding:3rem 0 4rem;font-size:.95rem;color:var(--mu);line-height:1.7}foot
   </footer>
 </div>
 <button class="fb" id="fb" type="button" aria-label="검색으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
-<script src="data.js?v=7128aaea"></script>
+<script src="data.js?v=37202655"></script>
 <script>
 if (!window.D) document.getElementById("list").innerHTML = '<p class="none">자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주십시오.</p>';
 else (() => {
@@ -181,7 +181,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&am
 const cm = v => v == null ? "–" : Number(v).toLocaleString("ko-KR"), rt = v => v == null ? "–" : v === 0 ? "0" : typeof v === "number" ? v.toFixed(v < 100 ? 2 : 1).replace(/(\.\d)0$/, "$1") : v;
 const r2 = v => Math.round(v * 100) / 100, pf = v => v == null ? "–" : String(r2(v)), sg = v => v > 0 ? "+" + r2(v) : v < 0 ? "-" + r2(-v) : "0";
 const nz = v => String(v == null ? "" : v).toLowerCase().replace(/[\s·ㆍ・‧･.,()\[\]{}:_\-\/&＆]/g, "").replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "");
-/* 해마다: m 모집[최초, 이월, 최종], c 경쟁률, w 충원, hs 환산[50, 70, 만점], a 견줄 평균백분위 70%컷, af·ac 그 값의 갈래(c 다시 계산, s 합계, g 등급), p70·p50 영역별, bt ※ 까닭, g 그해 군, dn 그해 이름, nt 미제출 사유 */
+/* 해마다: m 모집[최초, 이월, 최종], c 경쟁률, w 충원, hs 환산[50, 70, 만점], a 견줄 평균백분위 70%컷, af·ac 그 값의 갈래(c 다시 계산, s 합계, g 등급), p70·p50 영역별, bt ※ 까닭, g 그해 군, dn 그해 이름, nt 미제출 사유와 충원인원 설명 */
 const SUB = ["kor", "math", "ta", "t1", "t2", "avg", "eng", "hist", "k1", "k2", "x1", "x2"], sub = a => a ? Object.fromEntries(SUB.map((k, i) => [k, a[i] == null || a[i] === "" ? null : a[i]])) : null, nl = v => v == null ? null : v;
 const yr = a => a ? { m: [nl(a[0]), nl(a[1]), nl(a[2])], c: nl(a[3]), w: nl(a[4]), hs: [nl(a[5]), nl(a[6]), nl(a[7])], a: nl(a[8]), af: a[9] || "", ac: a[10] || "", p70: sub(a[11]), p50: sub(a[12]), bt: a[13] ? D.NT[a[13] - 1] : "", g: a[14] || "", dn: a[15] || "", nt: a[16] ? D.NT[a[16] - 1] : "" } : null;
 const ALSO = { "중앙대(다빈치)": "안성", "한양대(ERICA)": "안산에리카", "동국대(WISE)": "경주", "연세대(미래)": "원주", "건국대(글로컬)": "충주", "한국외대(글로벌)": "용인", "명지대(자연)": "용인", "명지대(인문)": "서울" };   /* 캠퍼스를 소재지로도 찾게 */
