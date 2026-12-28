@@ -90,6 +90,14 @@ th{background:var(--panel2);font-size:13px;white-space:nowrap}
 .more{display:block;margin:16px auto 0}
 .empty{padding:34px 16px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:10px}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+/*찾기잇기*/
+.xline { margin:-2px 0 10px; font-size:14px; color:var(--muted); line-height:1.6; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px; }
+.xline span { display:inline-flex; flex-wrap:wrap; gap:0 18px; }
+.xline a { color:var(--accent); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; white-space:nowrap; padding:4px 0; }
+.xline a:hover { text-decoration-thickness:2px; } .xline b { font-weight:800; }
+.xline.wait span { opacity:.35; pointer-events:none; } .xline[hidden] { display:none; }
+@media (max-width:720px) { .xline span { flex-basis:100%; min-height:38px; } .xline a { padding:7px 0; } }
+/*/찾기잇기*/
 h2.h{font-size:24px;margin:4px 0 4px;letter-spacing:-.02em}
 .sub{color:var(--muted);margin:0 0 16px;max-width:820px}
 .grp{font-size:15px;font-weight:800;margin:20px 0 8px}
@@ -217,6 +225,9 @@ footer p{margin:2px 0}
     </div></div>
     <div class="bar"><span><b id="count"></b>개 주제</span><button type="button" class="btn sm" id="reset" hidden>조건 지우기</button>
       <span class="sp tabview"><button type="button" class="btn sm on" data-vw="cards">카드</button><button type="button" class="btn sm" data-vw="table">표</button></span></div>
+    <!--찾기잇기-->
+    <p class="xline" id="xline" aria-live="polite" hidden>다른 탐구 자료 검색 결과 <span></span></p>
+    <!--/찾기잇기-->
     <div id="list"></div>
     <button type="button" class="btn more" id="more" hidden></button>
   </section>
@@ -362,8 +373,21 @@ function card(t, qs) {
     <h3><a href="#topic=${t.n}" data-open="${t.n}">${hl(t.title, qs)}</a></h3><p>${hl(t.q, qs)}</p>
     <div class="tags"><span class="tag lv-${t.lv}">${t.lv}</span><span class="tag">${esc(S[t.src[0]].name)}</span><span class="tag">${ACC[t.acc]}</span><span class="tag">${esc(t.tm)}</span></div></article>`;
 }
+/*찾기잇기 다른 탐구 자료의 검색 결과 수. 낱말을 넣은 뒤에만 tamgu_search.js를 받는다. 정본 D:/claude/tamgu_search */
+const xEl = document.getElementById('xline'); let xQ = '', xT, xP;
+function xline(q) {
+  q = q.trim(); if (q === xQ) return;
+  xQ = q; clearTimeout(xT); xEl.classList.add('wait'); xEl.hidden = !q;
+  if (!q) { if (window.TS) TS.line(xEl, 'aisc', ''); return; }
+  xT = setTimeout(() => {
+    if (!xP) xP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'tamgu_search.js'; s.onload = ok; s.onerror = () => { xP = null; s.remove(); no(); }; document.head.appendChild(s); });
+    xP.then(() => TS.line(xEl, 'aisc', xQ)).catch(() => { xEl.hidden = true; });
+  }, 300);
+}
+/*/찾기잇기*/
 function renderList(keep) {
   const { L, qs } = computeList(); LIST = L;
+  /*찾기잇기*/ xline(F.q); /*/찾기잇기*/
   if (!keep) shown = 48;
   $('count').textContent = L.length;
   const nF = [F.lv, F.src, F.ty, F.cs, F.sort].filter(Boolean).length;

@@ -283,6 +283,14 @@ mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;bor
 .activef button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--ink2)}
 .activef button.clr{border:0;background:none;text-decoration:underline;color:var(--muted)}
 .synnote{font-size:.84rem;color:var(--muted);margin:-4px 0 10px}
+/*찾기잇기*/
+.xline { margin:-4px 0 10px; font-size:.92rem; color:var(--muted); line-height:1.6; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px; }
+.xline span { display:inline-flex; flex-wrap:wrap; gap:0 18px; }
+.xline a { color:var(--brand2); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; white-space:nowrap; padding:4px 0; }
+.xline a:hover { text-decoration-thickness:2px; } .xline b { font-weight:800; }
+.xline.wait span { opacity:.35; pointer-events:none; } .xline[hidden] { display:none; }
+@media (max-width:720px) { .xline span { flex-basis:100%; min-height:38px; } .xline a { padding:7px 0; } }
+/*/찾기잇기*/
 .suggest button.tq{background:var(--surface2);font-weight:700}
 .suggest button.tq.act,.suggest button.tq:hover{background:color-mix(in srgb,var(--brand2) 12%,var(--surface))}
 /* v4: 이어 하기·사용법 */
@@ -484,6 +492,9 @@ mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;bor
     <div class="activef" id="libActive"></div>
     <div class="listbar"><p class="count" id="libCount"></p><select id="libSort" aria-label="정렬"><option value="">기본 순서</option><option value="easy">쉬운 난도부터</option><option value="short">짧은 기간부터</option></select></div>
     <p class="synnote" id="libSyn" hidden></p>
+    <!--찾기잇기-->
+    <p class="xline" id="xline" aria-live="polite" hidden>다른 탐구 자료 검색 결과 <span></span></p>
+    <!--/찾기잇기-->
     <div class="tgrid" id="libGrid"></div>
     <div class="more"><button class="btn" id="libMore">더 보기</button></div>
   </div></section>
@@ -941,7 +952,20 @@ function initLibrary(){
   $('#libMore').onclick = () => { LST.limit += 60; drawLib(); };
   $('#libGrid').onclick = e => { const b = e.target.closest('[data-tid]'); if(b) openTopic(b.dataset.tid); };
 }
+/*찾기잇기 다른 탐구 자료의 검색 결과 수. 낱말을 넣은 뒤에만 tamgu_search.js를 받는다. 정본 D:/claude/tamgu_search */
+const xEl = document.getElementById('xline'); let xQ = '', xT, xP;
+function xline(q) {
+  q = q.trim(); if (q === xQ) return;
+  xQ = q; clearTimeout(xT); xEl.classList.add('wait'); xEl.hidden = !q;
+  if (!q) { if (window.TS) TS.line(xEl, 'maj', ''); return; }
+  xT = setTimeout(() => {
+    if (!xP) xP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'tamgu_search.js'; s.onload = ok; s.onerror = () => { xP = null; s.remove(); no(); }; document.head.appendChild(s); });
+    xP.then(() => TS.line(xEl, 'maj', xQ)).catch(() => { xEl.hidden = true; });
+  }, 300);
+}
+/*/찾기잇기*/
 function drawLib(){
+  /*찾기잇기*/ xline(LST.q); /*/찾기잇기*/
   if(!INDEX_READY){ $('#libCount').textContent=''; $('#libGrid').innerHTML = '<div class="loading" style="grid-column:1/-1">전체 주제 목록을 불러오는 중입니다(약 2.4MB, 처음 한 번만)…</div>'; $('#libMore').hidden = true; whenIndex().then(() => { initLibrary(); syncLibControls(); restoreScroll(); }); return; }
   initLibrary();
   const qs = parseQ(LST.q);

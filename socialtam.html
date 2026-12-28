@@ -1001,6 +1001,14 @@ main { padding-top:26px }
 .ftoggle { display:none }
 mark { background:rgba(199,154,58,.32); color:inherit; border-radius:3px; padding:0 1px }
 .synnote { font-size:.84rem; color:var(--muted); margin:8px 2px 0 }
+/*찾기잇기*/
+.xline { margin:12px 2px 0; padding-top:8px; border-top:1px solid var(--line); font-size:.93rem; color:var(--muted); line-height:1.6; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px; }
+.xline span { display:inline-flex; flex-wrap:wrap; gap:0 18px; }
+.xline a { color:var(--blue); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; white-space:nowrap; padding:4px 0; }
+.xline a:hover { text-decoration-thickness:2px; } .xline b { font-weight:800; }
+.xline.wait span { opacity:.35; pointer-events:none; } .xline[hidden] { display:none; }
+@media (max-width:720px) { .xline span { flex-basis:100%; min-height:38px; } .xline a { padding:7px 0; } }
+/*/찾기잇기*/
 .tabbar { display:none }
 #printSheet { display:none }
 .modal-foot { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center }
@@ -1022,6 +1030,9 @@ mark { background:rgba(199,154,58,.32); color:inherit; border-radius:3px; paddin
 .stages button.done { color:var(--teal); border-color:var(--teal) }
 .stages button.cur { background:var(--teal); color:#fff; border-color:var(--teal) }
 [data-theme="dark"] .stages button.cur { color:#0b1324 }
+/* 어두운 화면: 바탕이 밝은색으로 바뀌는 단추와 표시에는 짙은 글자를 쓴다 */
+[data-theme="dark"] :is(.brand-mark, .btn.primary, .btn.dark, .path-step:not(.s4) .step-num, .method-menu button.active, .method-menu button.active .count, .quiz-result, .quiz-result h3, .quiz-result p, .float-actions .home, .close, .toast, .icon-btn:hover, .cmp-btn.on, .copy:hover, .copy.done, .quiz-option.selected) { color:#0b1324 }
+[data-theme="dark"] .wiz-opt.on::after { color:#0b1324 }
 .ptabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin:0 0 16px; overflow-x:auto }
 .ptabs button { border:0; background:none; padding:9px 14px; font:inherit; font-weight:700; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap }
 .ptabs button.on { color:var(--navy); border-bottom-color:var(--teal) }
@@ -1287,6 +1298,9 @@ mark { background:rgba(199,154,58,.32); color:inherit; border-radius:3px; paddin
         </div>
       </div>
       <div class="active-chips" id="activeChips" aria-live="polite"></div>
+      <!--찾기잇기-->
+      <p class="xline" id="xline" aria-live="polite" hidden>다른 탐구 자료 검색 결과 <span></span></p>
+      <!--/찾기잇기-->
     </div>
     <div class="lib-summary" id="libSummary" aria-live="polite"></div>
     <div class="topic-grid" id="topicGrid" role="list"></div>
@@ -36165,11 +36179,24 @@ function renderActiveChips() {
   wrap.innerHTML = chips.map(([label, key]) => `<span class="active-chip">${escapeHtml(label)}<button type="button" data-clear="${key}" aria-label="필터 제거">×</button></span>`).join('');
 }
 
+/*찾기잇기 다른 탐구 자료의 검색 결과 수. 낱말을 넣은 뒤에만 tamgu_search.js를 받는다. 정본 D:/claude/tamgu_search */
+const xEl = document.getElementById('xline'); let xQ = '', xT, xP;
+function xline(q) {
+  q = q.trim(); if (q === xQ) return;
+  xQ = q; clearTimeout(xT); xEl.classList.add('wait'); xEl.hidden = !q;
+  if (!q) { if (window.TS) TS.line(xEl, 'soc', ''); return; }
+  xT = setTimeout(() => {
+    if (!xP) xP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'tamgu_search.js'; s.onload = ok; s.onerror = () => { xP = null; s.remove(); no(); }; document.head.appendChild(s); });
+    xP.then(() => TS.line(xEl, 'soc', xQ)).catch(() => { xEl.hidden = true; });
+  }, 300);
+}
+/*/찾기잇기*/
 function renderTopics(resetPage = true) {
   if (resetPage) currentPage = 1;
   const list = sortTopics(filterTopics());
   lastFilteredCount = list.length;
   renderActiveChips();
+  /*찾기잇기*/ xline($('#searchInput').value); /*/찾기잇기*/
   $('#countText').innerHTML = `총 <span class="count-num">${list.length.toLocaleString()}</span>개 주제 표시 · 전체 ${TOPICS.length}개 중${favorites.size > 0 ? ` · 즐겨찾기 ${favorites.size}개` : ''}`;
   if (list.length === 0) {
     $('#topicGrid').innerHTML = `<div class="empty-state">

@@ -645,6 +645,15 @@
     .navn[hidden] { display:none!important; }
     mark { background:rgba(245,158,11,.32); color:inherit; border-radius:3px; padding:0 1px; }
     .synnote { font-size:.84rem; color:var(--muted); margin:6px 0 0; }
+    /*찾기잇기*/
+    .xline { margin:12px 2px 0; padding-top:8px; border-top:1px solid var(--line); font-size:.95rem; color:var(--muted); line-height:1.6; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px; }
+    .xline span { display:inline-flex; flex-wrap:wrap; gap:0 18px; }
+    .xline a { color:#0f766e; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; white-space:nowrap; padding:4px 0; }
+    .xline a:hover { text-decoration-thickness:2px; } .xline b { font-weight:800; }
+    .xline.wait span { opacity:.35; pointer-events:none; } .xline[hidden] { display:none; }
+    [data-theme="dark"] .xline a { color:#5eead4; }
+    @media (max-width:720px) { .xline span { flex-basis:100%; min-height:38px; } .xline a { padding:7px 0; } }
+    /*/찾기잇기*/
     .tabbar { display:none; }
     .plan-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,380px); gap:18px; align-items:start; }
     .plan-grid aside { position:sticky; top:76px; }
@@ -937,6 +946,9 @@
         <div class="active-chips" id="activeChips" aria-live="polite"></div>
         <div class="result-meta"><span id="resultCount"></span><span>카드의 <b>⇄</b>로 최대 3개까지 담아 비교할 수 있습니다</span></div>
         <p class="synnote" id="synNote" hidden></p>
+        <!--찾기잇기-->
+        <p class="xline" id="xline" aria-live="polite" hidden>다른 탐구 자료 검색 결과 <span></span></p>
+        <!--/찾기잇기-->
       </div>
       <div class="lib-summary" id="libSummary" aria-live="polite"></div>
       <div id="topicGrid" class="topic-grid" aria-live="polite"></div>
@@ -3579,6 +3591,18 @@ function renderLibSummary(list) {
   if (precise) parts.push(`<span class="lib-stat">✓ 정밀 가이드 <b>${precise}</b></span>`);
   el.innerHTML = parts.join('');
 }
+/*찾기잇기 다른 탐구 자료의 검색 결과 수. 낱말을 넣은 뒤에만 tamgu_search.js를 받는다. 정본 D:/claude/tamgu_search */
+const xEl = document.getElementById('xline'); let xQ = '', xT, xP;
+function xline(q) {
+  q = q.trim(); if (q === xQ) return;
+  xQ = q; clearTimeout(xT); xEl.classList.add('wait'); xEl.hidden = !q;
+  if (!q) { if (window.TS) TS.line(xEl, 'sci', ''); return; }
+  xT = setTimeout(() => {
+    if (!xP) xP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'tamgu_search.js'; s.onload = ok; s.onerror = () => { xP = null; s.remove(); no(); }; document.head.appendChild(s); });
+    xP.then(() => TS.line(xEl, 'sci', xQ)).catch(() => { xEl.hidden = true; });
+  }, 300);
+}
+/*/찾기잇기*/
 function renderTopics() {
   currentList = sortTopics(TOPICS.filter(topicMatches));
   const label = randomIds ? `랜덤 추천 ${currentList.length}개` : `${currentList.length}개 주제 표시`;
@@ -3587,6 +3611,7 @@ function renderTopics() {
   renderChips();
   renderLibSummary(currentList);
   syncUrl();
+  /*찾기잇기*/ xline(searchInput.value); /*/찾기잇기*/
   if (!currentList.length) {
     grid.innerHTML = `<div class="empty">${favOnly ? '아직 즐겨찾기한 주제가 없습니다. 카드의 ★ 버튼을 눌러 관심 주제를 모아 보세요.' : '조건에 맞는 주제가 없습니다. 더 넓은 말로 찾거나 필터를 줄여 보세요. 제품 이름보다 ‘배터리’, ‘효소’처럼 개념을 적으면 잘 찾아집니다.'}</div>`;
     return;
