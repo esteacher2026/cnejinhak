@@ -691,7 +691,7 @@ const REGS = [["서울15", ["서울15"]], ["서울", ["서울"]], ["경기", ["�
 const QUICK = [["수도권", ["서울15", "서울", "경기", "인천"]], ["충청권", ["충북", "충남", "대전·세종"]]];
 const REG_OF = {}; REGS.forEach(([lab, arr]) => arr.forEach(x => REG_OF[x] = lab));
 const CSAT = [["k", "국어"], ["m", "수학"], ["e", "영어"], ["s", "통합사회"], ["c", "통합과학"], ["h", "한국사"]];
-const HAKJONG13 = ["서울대", "연세대", "고려대", "성균관대", "서강대", "한양대", "이화여대", "중앙대", "경희대", "한국외대", "서울시립대", "건국대", "동국대"];
+const HAKJONG15 = ["서울대", "연세대", "고려대", "성균관대", "서강대", "한양대", "이화여대", "중앙대", "경희대", "한국외대", "서울시립대", "건국대", "동국대", "홍익대", "숙명여대"];
 const Q_NOTE = { d: "대학이 50%컷과 70%컷을 같은 값으로 공시했습니다. 모집인원이 적으면 두 값이 같아질 수 있습니다.", i: "원자료에서 50%컷이 70%컷보다 크게 표기되어 있습니다. 대학 공시자료를 확인해야 합니다.", p: "50%컷·70%컷이 모두 1.00입니다. 실제 공시값이 아닐 수 있습니다." };
 const KNAME = { g: "학생부교과", j: "학생부종합" };
 const ETC = "등급 기준이 다른 모집단위", ETC_NOTE = "2026학년도 70%컷이 일부 과목만 반영한 등급이어서 여유를 계산하지 않습니다. 전 과목을 기준으로 한 최근 값을 함께 표시합니다.";
@@ -984,7 +984,7 @@ function detHtml(r) {
   const ks = r.t + type28(r);      /* 유형이 바뀐 곳은 두 유형의 자료를 함께 안내한다 */
   const to = (k, page, lab) => { const m = (D.meta.qn || {})[k] || {}, q = bu in m ? m[bu] : bu; if (q) go.push(li(SITE + page + "?q=" + encodeURIComponent(q), lab, esc(bu))); };      /* 그 화면이 쓰는 이름으로 넘기고, 실린 전형이 없는 대학이면 두지 않는다 */
   if (ks.includes("g")) { to("g", "2028gyogwa.html", "2028 교과 반영방법"); go.push(li(SITE + "2028gyogwa-calc.html", "2028 교과 환산점수 산출")); }
-  if (ks.includes("j") && HAKJONG13.includes(bu)) go.push(li(SITE + "hakjong2028.html#" + encodeURIComponent(bu), "2028 학생부종합전형 안내", esc(bu)));
+  if (ks.includes("j") && HAKJONG15.includes(bu) && r.u !== "홍익대(세종)") go.push(li(SITE + "hakjong2028.html#" + encodeURIComponent(bu), "2028 학생부종합전형 안내", esc(bu)));
   if (r.min !== "none" || r.mt != null) to("c", "2028castrow.html", "2028 수능최저 빠른보기");
   const ad = L["adiga_" + r.t]; if (ad) go.push(li(ad, "어디가 결과공개"));
   if (L.result) go.push(li(L.result, "대학 입결발표"));
