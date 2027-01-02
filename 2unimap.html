@@ -134,6 +134,8 @@ ul{list-style:none}
 .types{display:flex;padding:3px;border-radius:10px;background:var(--seg-bg);border:1px solid var(--seg-line)}
 .types button{flex:1;font-size:12.5px;font-weight:700;padding:5px 0;border-radius:7px;color:var(--ink2)}
 .types button.on{background:var(--seg-on);color:var(--seg-on-ink);box-shadow:var(--seg-on-sh,none)}
+.types.dots button{flex:1 1 auto;padding:5px 2px}                       /* 유형마다 알 빛깔을 붙인 줄: 글 길이에 맞춰 나눈다 */
+.types .lg-t{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-.5px}
 .xtra{display:flex;align-items:center;gap:8px;width:100%;margin-top:9px;padding:8px 11px;border-radius:10px;text-align:left;font-size:12.5px;font-weight:700;color:var(--chip-ink);background:var(--in-bg);border:1px solid var(--chip-line);transition:border-color .14s,color .14s}
 @media (hover:hover){.xtra:hover{border-color:var(--acc);color:var(--acc)}}
 .xtra small{flex:1;min-width:0;font-size:11.5px;font-weight:500;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -193,6 +195,7 @@ ul{list-style:none}
 .qn1{display:flex;align-items:baseline;gap:10px}
 .qn1 b{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--card-ttl);font-variant-numeric:tabular-nums}
 .qn1 span{font-size:13px;font-weight:600;color:var(--card-ink2)}
+.qn1 em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--card-ink2);white-space:nowrap}       /* 큰 숫자 줄의 오른쪽 끝에 붙는 보조 값(학년 평균) */
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:13px;background:var(--bar-bg)}
 .bar i{display:block;height:100%}
 .bar i+i{margin-left:2px}
@@ -253,12 +256,53 @@ ul{list-style:none}
 .lv-foot{margin-top:40px;padding:18px 12px 0;border-top:1px solid var(--lv-rule);font-size:12px;line-height:1.7;color:var(--lv-ink2)}
 .lv-foot b{font-weight:700;color:var(--lv-ink);margin-right:6px}
 
+/* ===== 점이 많은 갈래(고등학교 지도)에서 더 쓰는 것 ===== */
+.gem{flex:none;display:grid;place-items:center}                    /* 엠블럼 자리에 놓는 유형 빛깔의 알 */
+.gem.s{width:30px;height:30px}.gem.m{width:38px;height:38px}.gem.l{width:58px;height:58px}
+.gem i{display:block;border-radius:50%}
+.gem.s i{width:15px;height:15px}.gem.m i{width:18px;height:18px}.gem.l i{width:34px;height:34px}
+.g-hd.go{cursor:pointer}                                           /* 누르면 그 지역(시·군·구)만 보는 묶음 제목 */
+@media (hover:hover){.g-hd.go:hover{color:var(--acc)}}
+.g-hd.go:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.crumb{display:flex;align-items:center;gap:8px;margin-top:9px;padding:5px 5px 5px 11px;border-radius:10px;font-size:12.5px;color:var(--chip-ink);background:var(--in-bg);border:1px solid var(--chip-line)}
+.crumb[hidden]{display:none}
+.crumb span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{font-weight:800;color:var(--acc)}
+.crumb button{flex:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:7px;color:var(--chip-on-ink);background:var(--chip-on)}
+.xtra.on{border-color:var(--acc)}
+.xtra.on small{color:var(--acc);font-weight:700}
+.cf-g{display:flex;flex-wrap:wrap;gap:6px}                         /* 조건 판의 고르는 단추 */
+.cf-g button{font-size:13px;font-weight:650;padding:7px 12px;border-radius:9px;color:var(--lk-ink);background:var(--lk-bg);border:1px solid var(--lk-line);transition:border-color .14s,color .14s,background .14s}
+@media (hover:hover){.cf-g button:hover{border-color:var(--acc);color:var(--acc)}}
+.cf-g button.on{background:var(--lk-main-bg);color:var(--lk-main-ink);border-color:transparent}
+.cf-x{font-size:12.5px;font-weight:700;color:var(--card-ink2);text-decoration:underline;text-underline-offset:3px}
+.c-more{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}              /* 판 끝의 글 링크 줄 */
+.c-more a.cf-x{display:inline-flex;align-items:center;gap:4px}
+.tagline{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--acc);white-space:nowrap}
+.tyg .tl small{font-weight:500;color:var(--card-ink3)}
+.lv-so{display:none}                                                /* 좁은 화면의 정렬 단추(표 머리글이 없을 때) */
+.lv-hd button{font:inherit;color:inherit;letter-spacing:inherit;display:inline-flex;align-items:center;gap:4px}
+.so{display:inline-block;width:0;height:0;border:4px solid transparent}
+.so.dn{border-top-color:currentColor;margin-top:4px}.so.up{border-bottom-color:currentColor;margin-bottom:4px}
+.lv-n{font-size:12.5px;text-align:right;color:var(--lv-ink2);font-variant-numeric:tabular-nums;padding-right:4px;min-width:0}
+.lv-hd.ag,.lv-row.ag{grid-template-columns:var(--lv-cols-ag)}        /* 시·군·구 집계표 */
+.lv-hd.ag span:nth-child(n+2){text-align:right;padding-right:4px}
+.lv-hd.ag span:nth-child(3),.lv-hd.ag span:nth-child(4){text-align:right}
+.lv-go{display:flex;align-items:center;min-width:0;text-align:left;font-size:14.5px;padding:5px 0}
+.lv-go b{font-weight:700}
+@media (hover:hover){.lv-go:hover b{color:var(--acc)}}
+.lv-hd.hs span:nth-child(3){text-align:center}
+.lv-hd.hs span:nth-child(4){text-align:left;padding-right:0}
+.lv-hd.hs span:nth-child(n+5){text-align:right;padding-right:4px}
+.lv-hd.hs span:last-child{text-align:center;padding-right:0}
+
 /* 목록 칸이 좁으면 표 대신 묶음으로.
-   939: 표가 칸 안에 들어가는 가장 좁은 안쪽 너비(대학교 지도 938, 전문대학 지도 924: 칸 최소 너비의 합 + 칸 사이 8px)보다 넓을 때만 표로 둔다.
+   919: 표가 칸 안에 들어가는 가장 좁은 안쪽 너비(대학교 지도 918, 전문대학 지도 904, 고등학교 지도 878: 칸 최소 너비의 합 + 칸 사이 8px)보다 넓을 때만 표로 둔다.
    860이던 때에는 창 폭 1347~1425(1366 노트북)와 881~899에서 표가 칸 밖으로 넘쳐 가로 스크롤이 생겼다. 갈래의 칸을 늘리면 이 수도 함께 본다(qa/listfit.py).
+   창 폭 1440에서 스크롤 막대(15~17px)가 보이는 윈도 브라우저는 칸 안쪽이 937~939px이다. 그 폭에서도 표가 되도록 이름 칸의 최소 너비를 210px로 두었다(처음에는 230px·문턱 939라 1440에서 묶음이 됐다).
    컨테이너 질의를 모르는 브라우저(iOS 15 이하)용 같은 규칙은 build.py가 이 블록에서 만들어 붙인다(@supports not). */
 .lv-in{container:lv / inline-size}
-@container lv (max-width:939px){
+@container lv (max-width:919px){
   .lv-hd{display:none}
   .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
   .lv-nm{flex:1 0 100%}
@@ -274,6 +318,13 @@ ul{list-style:none}
   .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
   .lv-c a span{display:inline}
   .lv-brk{display:block;flex:1 0 100%;height:0}
+  .lv-n{text-align:left;padding:0;font-size:12px}
+  .lv-n::before{content:attr(data-l);color:var(--lv-ink3)}
+  .lv-n:empty{display:none}
+  .lv-go{flex:1 0 100%;padding:0}
+  .lv-so{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px}
+  .lv-so button{font-size:12.5px;font-weight:650;padding:5px 10px;border-radius:8px;color:var(--lv-ink2);border:1px solid var(--lv-rule2)}
+  .lv-so button.on{color:var(--lv-doc-hv-ink);background:var(--acc);border-color:var(--acc)}
   .lv-g{margin-top:20px;padding:0 4px 8px}
 }
 
@@ -359,6 +410,8 @@ body.street .legend,body.street .plate,body.street .foot{display:none}
 /* 확대해 있을 때는 점과 이름표가 범례 밑으로 지나가므로 범례에 바탕을 깐다(자리는 그대로). 지역·찾기 없이 확대한 때는 큰 숫자를 감춘다 */
 body.zoomed .legend{padding:8px 13px;margin:-8px -13px;border-radius:13px;background:var(--ctl-bg);border:1px solid var(--ctl-line);box-shadow:var(--ctl-sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
+/* 확대해 옮겨 다니면 점과 이름표가 꼬리 글 아래를 지나간다. 그때는 줄마다 글 뒤에 바탕을 깔아 읽히게 한다 */
+body.zoomed.lay-dock .foot p{width:fit-content;max-width:100%;margin-left:-7px;padding:0 7px;border-radius:6px;background:var(--ctl-bg)}
 /* 대학 판이 열리면 그 밑에 깔리는 큰 숫자는 감추고, 남은 지도 폭이 좁으면 범례도 감춘다(확대·바탕 지도 단추와 겹치지 않게) */
 .lay-dock.has-card:not(.flip) .plate{display:none}
 @media (min-width:900px) and (max-width:1439px){
@@ -368,7 +421,10 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
 @media (min-width:900px) and (max-width:1199px){
   .lay-dock:not(.flip) .plate{display:none}
   .lay-dock.has-card:not(.flip) .foot{display:none}   /* 두 판 사이에 제작 글 한 줄이 들어갈 폭이 없다. 제작 표기는 찾기 판 목록 끝과 목록 보기에 있다 */
-  /* 목록 보기에서 대학 판(입시 자료실 포함)을 열면 두 판 사이의 목록 칸이 44~344px로 눌린다. 이 폭에서는 판이 목록 칸 자리를 그대로 차지하고 목록은 그동안 감춘다(찾기 판의 목록은 그대로 쓸 수 있다) */
+}
+/* 목록 보기에서 대학 판(입시 자료실·조건 판 포함)을 열면 두 판 사이의 목록 칸이 눌린다(900에서 44px, 1259에서 349px, 스크롤 막대가 보이면 15~17px 더 좁다).
+   휴대전화에서 가장 좁은 목록(안쪽 296px)보다 좁아지는 이 폭에서는 판이 목록 칸 자리를 그대로 차지하고 목록은 그동안 감춘다(찾기 판의 목록은 그대로 쓸 수 있다). 1260부터는 목록 칸이 판 옆에 남는다 */
+@media (min-width:900px) and (max-width:1259px){
   .lay-dock .app[data-view=list].has-card-in .lv{visibility:hidden}
   .lay-dock:not(.flip) .app[data-view=list].has-card-in .card{left:calc(var(--dockw) + var(--gap)*2);width:auto}
   .lay-dock.flip .app[data-view=list].has-card-in .card{right:calc(var(--dockw) + var(--gap)*2);width:auto}
@@ -449,6 +505,7 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   .pr td b{font-weight:700}
   .pr thead th{padding-top:6pt;font-size:7.8pt;font-weight:700;color:#333;border-bottom:.8pt solid #111;white-space:nowrap}
   .pr .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pr td.t{white-space:nowrap}
   .pr tr{break-inside:avoid}
   .pr tr.g{break-after:avoid}
   .pr tr.g th{padding-top:9pt;font-size:10.2pt;font-weight:700;border-bottom:.8pt solid #111}
@@ -460,7 +517,7 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
 
 /* 컨테이너 질의를 모르는 브라우저용(build.py가 위 @container 블록에서 만듦) */
 @supports not (container-type:inline-size){
-@media (max-width:1425px){
+@media (max-width:1405px){
   .lv-hd{display:none}
   .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
   .lv-nm{flex:1 0 100%}
@@ -476,9 +533,16 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
   .lv-c a span{display:inline}
   .lv-brk{display:block;flex:1 0 100%;height:0}
+  .lv-n{text-align:left;padding:0;font-size:12px}
+  .lv-n::before{content:attr(data-l);color:var(--lv-ink3)}
+  .lv-n:empty{display:none}
+  .lv-go{flex:1 0 100%;padding:0}
+  .lv-so{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px}
+  .lv-so button{font-size:12.5px;font-weight:650;padding:5px 10px;border-radius:8px;color:var(--lv-ink2);border:1px solid var(--lv-rule2)}
+  .lv-so button.on{color:var(--lv-doc-hv-ink);background:var(--acc);border-color:var(--acc)}
   .lv-g{margin-top:20px;padding:0 4px 8px}
 }
-@media (min-width:1426px) and (max-width:1849px){
+@media (min-width:1406px) and (max-width:1829px){
   .app[data-view=list].has-card-in .lv-hd{display:none}
   .app[data-view=list].has-card-in .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
   .app[data-view=list].has-card-in .lv-nm{flex:1 0 100%}
@@ -494,6 +558,13 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   .app[data-view=list].has-card-in .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
   .app[data-view=list].has-card-in .lv-c a span{display:inline}
   .app[data-view=list].has-card-in .lv-brk{display:block;flex:1 0 100%;height:0}
+  .app[data-view=list].has-card-in .lv-n{text-align:left;padding:0;font-size:12px}
+  .app[data-view=list].has-card-in .lv-n::before{content:attr(data-l);color:var(--lv-ink3)}
+  .app[data-view=list].has-card-in .lv-n:empty{display:none}
+  .app[data-view=list].has-card-in .lv-go{flex:1 0 100%;padding:0}
+  .app[data-view=list].has-card-in .lv-so{display:flex;flex-wrap:wrap;gap:6px;padding:12px 4px 4px}
+  .app[data-view=list].has-card-in .lv-so button{font-size:12.5px;font-weight:650;padding:5px 10px;border-radius:8px;color:var(--lv-ink2);border:1px solid var(--lv-rule2)}
+  .app[data-view=list].has-card-in .lv-so button.on{color:var(--lv-doc-hv-ink);background:var(--acc);border-color:var(--acc)}
   .app[data-view=list].has-card-in .lv-g{margin-top:20px;padding:0 4px 8px}
 }
 }
@@ -547,6 +618,15 @@ body.face-a{
 .face-a .lg-pri{background-image:var(--nacre);background-size:120px;box-shadow:inset 0 0 0 .7px rgba(255,255,255,.7)}
 .face-a .lg-pub{background:radial-gradient(circle at 34% 28%,#fff8d8,#f2d78e 30%,#c99f42 70%,#8c6622)}
 .face-a .lg-noq{box-shadow:inset 0 0 0 1.5px #e6c877}
+/* 고등학교 지도: 유형마다 다른 빛깔의 알 — 일반고 자개(바탕 그대로), 특성화고 금, 특목고 옥, 자율고 산호 */
+.face-a .t-s .dot{background:radial-gradient(circle at 34% 28%,#fff8d8 0,#f2d78e 26%,#c99f42 64%,#8c6622 100%);box-shadow:inset 0 0 0 .7px rgba(255,248,210,.8),0 0 0 1px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.85),0 0 10px rgba(230,200,119,.25)}
+.face-a .t-p .dot{background:radial-gradient(circle at 34% 28%,#f1fff6 0,#a9e6c9 26%,#4dab88 64%,#1c6550 100%);box-shadow:inset 0 0 0 .7px rgba(225,255,238,.8),0 0 0 1px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.85),0 0 10px rgba(120,220,180,.22)}
+.face-a .t-a .dot{background:radial-gradient(circle at 34% 28%,#fff2ec 0,#f7bda6 26%,#d96b50 64%,#8c3222 100%);box-shadow:inset 0 0 0 .7px rgba(255,232,222,.8),0 0 0 1px rgba(0,0,0,.6),0 2px 5px rgba(0,0,0,.85),0 0 10px rgba(240,140,110,.22)}
+.face-a .t-s .dot::after,.face-a .t-p .dot::after,.face-a .t-a .dot::after{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.8),rgba(255,255,255,0) 40%)}
+.face-a .gem i,.face-a .lg-t{background-image:var(--nacre);background-size:120px;box-shadow:inset 0 0 0 .7px rgba(255,255,255,.7),0 0 0 1px rgba(0,0,0,.55)}
+.face-a .gem i.t-s,.face-a .lg-t.t-s{background:radial-gradient(circle at 34% 28%,#fff8d8,#f2d78e 30%,#c99f42 70%,#8c6622)}
+.face-a .gem i.t-p,.face-a .lg-t.t-p{background:radial-gradient(circle at 34% 28%,#f1fff6,#a9e6c9 30%,#4dab88 70%,#1c6550)}
+.face-a .gem i.t-a,.face-a .lg-t.t-a{background:radial-gradient(circle at 34% 28%,#fff2ec,#f7bda6 30%,#d96b50 70%,#8c3222)}
 
 /* 거리 지도: 옻칠 빛에 맞춰 어둡게 */
 .face-a.bm-pic .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.8) sepia(.2) brightness(1.2) contrast(.86)}
@@ -780,7 +860,7 @@ window.UMK = {
   load,
   sections,
   lv: {
-    cols: 'minmax(230px,1.7fr) 58px minmax(112px,.9fr) 96px 64px repeat(3,minmax(62px,.45fr)) minmax(128px,.9fr)',
+    cols: 'minmax(210px,1.7fr) 58px minmax(112px,.9fr) 96px 64px repeat(3,minmax(62px,.45fr)) minmax(128px,.9fr)',
     qlab: '2026 입학 ',
     head: ['대학 누리집', '전문대학포털', '대학알리미', '입학 문의'],
     cells: lvCells,
@@ -827,7 +907,8 @@ load().then(boot, fail);
 function boot(D) {
 const P = D.P.map((p, i) => Object.assign(p, { i }));
 const REG = D.R;
-const STAT = { univ: new Set(P.map(p => p.u || p.n)).size, camp: P.length };
+const DENSE = K.dense || null;              /* 점이 아주 많은 갈래(고등학교): 전국 보기는 묶음(시·군·구)으로, 지역을 고르거나 가까이 확대하면 낱낱으로 그린다 */
+const STAT = K.stat ? K.stat(D, P) : { univ: new Set(P.map(p => p.u || p.n)).size, camp: P.length };
 const RK = K.rk || 0.108;                    /* 점 크기: 2.1 + √인원 × RK (첫 맞춤 때 범례가 이 값을 쓰므로 맨 앞에 둔다) */
 
 /* ---------- 찾기 ---------- */
@@ -841,10 +922,13 @@ P.forEach(p => {
   p.cho = cho(norm(p.n)) + ' ' + cho(norm(p.s));
   p.qq = p.q ? p.q[0] : 0;
 });
-const S = { q: '', reg: '', type: '', sel: null, near: null, view: 'map', bm: 'pic' };
+const S = { q: '', reg: '', sg: '', type: '', sel: null, near: null, view: 'map', bm: 'pic' };
+if (K.state) K.state(S);
 function match(p) {
   if (S.reg && p.r !== S.reg) return false;
+  if (S.sg && p.g !== S.sg) return false;
   if (S.type && p.t !== S.type) return false;
+  if (K.match && !K.match(p, S)) return false;
   if (!S.q) return true;
   return S.q.split(/\s+/).filter(Boolean).every(w => {
     const k = norm(w);
@@ -854,6 +938,13 @@ function match(p) {
   });
 }
 let shown = P.slice();
+let drawn = shown;                           /* 지도에 그리는 것. 보통은 shown과 같고, 점이 많은 갈래에서는 묶음이거나 shown의 일부다 */
+/* 묶음(시·군·구마다 한 알): 자리는 고정이고, 크기와 곳 수는 걸러진 것으로 다시 센다 */
+const AG = DENSE ? DENSE.groups(D).map((a, k) => Object.assign(a, { agg: true, i: P.length + k, c: '', q: null, qq: 0, cnt: 0, full: a.n, lw: null })) : [];
+if (DENSE) { const ix = {}; AG.forEach(a => { ix[a.r + '|' + a.g] = a; }); P.forEach(p => { p.ag = ix[p.r + '|' + p.g]; }); }
+let aggMode = false;
+const live = new Set();                      /* 점이 많은 갈래에서 지금 지도에 올라가 있는 점 */
+const ic = p => p.mk && p.mk._icon;
 
 /* ---------- 지도 ---------- */
 const KB = L.latLngBounds([32.9, 124.4], [38.8, 132.05]);
@@ -881,9 +972,17 @@ function pads() {                      /* 판에 가려진 자리를 뺀다 */
   }
   return { tl: [l, 34], br: [r, bot] };
 }
-function focusPads() {   /* 전국 보기의 자리는 늘 전국 보기 크기의 범례로 잰다(확대한 채 재면 범례가 커서 지도가 조금 작게 맞춰진다) */
-  legend(fitZoom);
+/* 거리 지도에 있는 동안에는 범례가 감춰져 pads()가 범례 자리를 비우지 않는다. 그림 지도의 자리(전국·지역)를 잴 때는 잠깐 풀고 잰다 */
+function picPads() {
+  const st = body.classList.contains('street');
+  if (st) body.classList.remove('street');
   const p = pads();
+  if (st) body.classList.add('street');
+  return p;
+}
+function focusPads() {   /* 전국 보기의 자리는 늘 전국 보기 크기의 범례로 잰다(확대한 채 재면 범례가 커서 지도가 조금 작게 맞춰진다) */
+  legend(fitZoom, DENSE ? !S.near && !S.reg && shown.length > DENSE.few : undefined);      /* 점이 많은 갈래: 전국 보기에서 보일 범례(묶음)로 잰다 */
+  const p = picPads();
   /* 휴대전화를 눕혔을 때(낮고 넓은 화면): 세로 화면용 위아래 여백(84·150)을 그대로 쓰면 지도가 150px 남짓으로 줄어 점이 한 덩어리가 된다.
      큰 숫자와 범례는 왼쪽에 있으므로 지도를 그 오른쪽에 두고 위아래 여백을 줄인다 */
   if (mobile() && innerHeight < 520 && innerWidth > innerHeight * 1.2) {
@@ -897,6 +996,7 @@ function focusPads() {   /* 전국 보기의 자리는 늘 전국 보기 크기�
 }
 function fit(anim) {
   const p = focusPads();
+  map.options.zoomSnap = 0.05;                /* 확대 10 이상(정수 단계)에 있다가 돌아와도 전국 보기의 값은 같게. 도착하면 zoomend가 다시 맞춘다 */
   map.fitBounds(FOCUS, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate: !!anim });
 }
 fit(false);
@@ -998,27 +1098,31 @@ $('#bm').addEventListener('click', e => { const b = e.target.closest('[data-bm]'
 try { const s = localStorage.getItem('unimap.bm2'); if (s === 'osm' || s === 'sat') S.bm = s; } catch (_) {}
 
 /* ---------- 점 ---------- */
-const rBase = p => p.q ? 2.1 + Math.sqrt(p.qq) * RK : 2.9;
-const radOf = (p, k) => map.getZoom() >= PIC_END ? Math.max(5.5, Math.min(9, rBase(p) * 0.95)) : Math.max(2.6, rBase(p) * k);
+const rBase = p => p.agg ? 2.1 + Math.sqrt(p.qq) * DENSE.rk : p.q ? 2.1 + Math.sqrt(p.qq) * RK : 2.9;
+const radAt = (p, k, z) => z >= PIC_END ? Math.max(5.5, Math.min(9, rBase(p) * 0.95)) : Math.max(2.6, rBase(p) * k);
+const radOf = (p, k) => radAt(p, k, map.getZoom());
 function rScale(z) {
   const s = map.getSize(), base = Math.max(0.7, Math.min(1.25, Math.min(s.x, s.y * 1.05) / 820));
   return base * Math.max(0.85, Math.min(1.9, 1 + 0.2 * ((z == null ? map.getZoom() : z) - fitZoom)));
 }
 const tipEl = $('#tip');
-P.forEach(p => {
-  const cls = ['pt', 't-' + (p.t === '사립' ? 'pri' : 'pub'), p.q ? '' : 'noq'].join(' ');
+function mark(p) {                            /* 점 하나를 만든다(점이 많은 갈래에서는 처음 그릴 때 만든다) */
+  if (p.mk) return p.mk;
+  const cls = ['pt', 't-' + (K.cls ? K.cls(p) : p.t === '사립' ? 'pri' : 'pub'), p.q || p.agg ? '' : 'noq'].join(' ');
   const icon = L.divIcon({ className: cls, iconSize: [0, 0], html: `<div class="pt-in"><i class="dot" style="--bx:${(p.i * 53) % 300}px;--by:${(p.i * 97) % 300}px"></i><span class="lbl lp-b">${esc(p.s)}${p.m && p.c ? ' ' + esc(shortCamp(p.c)) : ''}</span></div>` });
-  p.mk = L.marker(p.ll, { icon, keyboard: false, zIndexOffset: Math.round(4000 - p.qq) });
-  p.mk.on('click', () => select(p, { from: 'map' }));
+  p.mk = L.marker(p.ll, { icon, keyboard: false, zIndexOffset: p.agg ? 0 : Math.round(4000 - p.qq) });
+  p.mk.on('click', () => { if (p.agg) pickAgg(p); else select(p, { from: 'map' }); });
   p.mk.on('mouseover', () => showTip(p));
   p.mk.on('mouseout', hideTip);
-});
+  return p.mk;
+}
+if (!DENSE) P.forEach(mark);
 function shortCamp(c) { return c.replace(/캠퍼스.*$/, '').replace(/\(.*\)/, '').replace(/교정$/, '').trim().split(' ')[0]; }
 const layer = L.layerGroup().addTo(map);
 function showTip(p) {
-  if (mobile() || !p.mk._icon) return;
+  if (mobile() || !ic(p)) return;
   const r = p.mk._icon.querySelector('.dot').getBoundingClientRect();
-  tipEl.innerHTML = `${esc(p.n)}${p.c ? ' <span style="font-weight:500">' + esc(p.c) + '</span>' : ''}<small>${esc(p.r)}${p.d ? ' ' + esc(p.d.replace(/^\S+\s/, m => p.r === '전남광주' ? m : '')) : ''}${p.q ? ' · ' + K.qShort + ' ' + nf(p.qq) + '명' : ''}</small>`;
+  tipEl.innerHTML = K.tip ? K.tip(p, H) : `${esc(p.n)}${p.c ? ' <span style="font-weight:500">' + esc(p.c) + '</span>' : ''}<small>${esc(p.r)}${p.d ? ' ' + esc(p.d.replace(/^\S+\s/, m => p.r === '전남광주' ? m : '')) : ''}${p.q ? ' · ' + K.qShort + ' ' + nf(p.qq) + '명' : ''}</small>`;
   tipEl.hidden = false;
   tipEl.style.left = (r.left + r.width / 2) + 'px';
   tipEl.style.top = (r.top - 9) + 'px';
@@ -1029,9 +1133,10 @@ function hideTip() { tipEl.hidden = true; }
 let leader = null, pin = null;
 function layout() {
   const k = rScale(), gap = 1.1;
-  const pts = shown.filter(p => p.mk._icon).map(p => { const q = map.latLngToLayerPoint(p.ll); p.rad = radOf(p, k); return { p, x0: q.x, y0: q.y, x: q.x, y: q.y, r: p.rad }; });
+  const pts = drawn.filter(ic).map(p => { const q = map.latLngToLayerPoint(p.ll); p.rad = radOf(p, k); return { p, x0: q.x, y0: q.y, x: q.x, y: q.y, r: p.rad }; });
   const n = pts.length;
-  for (let it = 0; it < 150; it++) {
+  if (n > 260) relaxGrid(pts, gap);
+  else for (let it = 0; it < 150; it++) {
     let moved = 0;
     for (let i = 0; i < n; i++) {
       const a = pts[i];
@@ -1059,6 +1164,39 @@ function layout() {
   labels(pts);
   drawLeader();
 }
+/* 점이 260개를 넘으면(점이 많은 갈래의 지역 보기) 모든 짝을 보지 않고 칸으로 나눠 이웃 칸만 본다. 미는 셈은 위와 같다 */
+function relaxGrid(pts, gap) {
+  const n = pts.length;
+  let mr = 0;
+  for (const o of pts) if (o.r > mr) mr = o.r;
+  const cell = mr * 2 + gap + 1;
+  for (let it = 0; it < 120; it++) {
+    const grid = new Map();
+    for (let i = 0; i < n; i++) { const o = pts[i], key = Math.floor(o.x / cell) * 100003 + Math.floor(o.y / cell); const g = grid.get(key); if (g) g.push(i); else grid.set(key, [i]); }
+    let moved = 0;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], cx = Math.floor(a.x / cell), cy = Math.floor(a.y / cell);
+      for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gy = cy - 1; gy <= cy + 1; gy++) {
+        const g = grid.get(gx * 100003 + gy);
+        if (!g) continue;
+        for (const j of g) {
+          if (j <= i) continue;
+          const b = pts[j], min = a.r + b.r + gap;
+          let dx = b.x - a.x, dy = b.y - a.y;
+          if (dx > min || dx < -min || dy > min || dy < -min) continue;
+          let d = Math.hypot(dx, dy);
+          if (d >= min) continue;
+          if (d < 0.01) { const t = ((a.p.i * 7 + b.p.i * 13) % 360) * Math.PI / 180; dx = Math.cos(t); dy = Math.sin(t); d = 1; }
+          const push = (min - d) * 0.5, ux = dx / d, uy = dy / d, wa = b.r / (a.r + b.r), wb = 1 - wa;
+          a.x -= ux * push * 2 * wa; a.y -= uy * push * 2 * wa; b.x += ux * push * 2 * wb; b.y += uy * push * 2 * wb; moved++;
+        }
+      }
+    }
+    const pull = it < 84 ? 0.028 : 0;
+    if (pull) for (const o of pts) { o.x += (o.x0 - o.x) * pull; o.y += (o.y0 - o.y) * pull; }
+    if (!moved && it > 84) break;
+  }
+}
 const mctx = document.createElement('canvas').getContext('2d');
 function labels(pts) {
   const size = map.getSize(), org = map.containerPointToLayerPoint([0, 0]);
@@ -1077,7 +1215,7 @@ function labels(pts) {
   for (const o of order) {
     const el = o.p.mk._icon.querySelector('.lbl');
     el.className = 'lbl lp-b';
-    if (!vis(o) || (few && o.p.qq < (K.labelMin || 1500) && o.p !== S.sel)) continue;
+    if (!vis(o) || (few && (o.p.agg ? !o.p.top : o.p.qq < (K.labelMin || 1500)) && o.p !== S.sel)) continue;
     if (o.p.lw == null) o.p.lw = mctx.measureText(el.textContent).width + 4;
     const w = o.p.lw, hh = 14, r = o.r;
     const opts = [['lp-b', { l: o.x - w / 2, r: o.x + w / 2, t: o.y + r + 2, b: o.y + r + 2 + hh }], ['lp-r', { l: o.x + r + 4, r: o.x + r + 4 + w, t: o.y - 7, b: o.y + 7 }], ['lp-l', { l: o.x - r - 4 - w, r: o.x - r - 4, t: o.y - 7, b: o.y + 7 }], ['lp-t', { l: o.x - w / 2, r: o.x + w / 2, t: o.y - r - 2 - hh, b: o.y - r - 2 }]];
@@ -1092,80 +1230,191 @@ function drawLeader() {
   if (leader) { map.removeLayer(leader); leader = null; }
   if (pin) { map.removeLayer(pin); pin = null; }
   const p = S.sel;
-  if (!p || !p.mk._icon || Math.hypot(p.dx || 0, p.dy || 0) < p.rad + 4) return;
+  if (!p || !ic(p) || Math.hypot(p.dx || 0, p.dy || 0) < p.rad + 4) return;
   const a = map.latLngToLayerPoint(p.ll), b = map.layerPointToLatLng([a.x + p.dx, a.y + p.dy]);
   leader = L.polyline([p.ll, b], { className: 'leader', interactive: false }).addTo(map);
   pin = L.circleMarker(p.ll, { radius: 3, className: 'home-pin', interactive: false }).addTo(map);
 }
-map.on('zoomend', () => { const hi = map.getZoom() >= 10; map.options.zoomSnap = hi ? 1 : 0.05; map.options.zoomDelta = hi ? 1 : 0.5; syncBase(); layout(); legend(); });
-map.on('moveend', () => labels(shown.filter(p => p.mk._icon).map(p => { const q = map.latLngToLayerPoint(p.ll); return { p, x: q.x + (p.dx || 0), y: q.y + (p.dy || 0), r: p.rad || 4 }; })));
+map.on('zoomend', () => { const hi = map.getZoom() >= 10; map.options.zoomSnap = hi ? 1 : 0.05; map.options.zoomDelta = hi ? 1 : 0.5; syncBase(); if (DENSE) redraw(); layout(); legend(); });
+map.on('moveend', () => { if (DENSE && redraw()) { layout(); legend(); return; } labels(curPts()); });
 map.on('zoomstart movestart', hideTip);
 
 /* ---------- 목록(왼쪽 판) ---------- */
 const listEl = $('#list');
 function emblem(p, sz) {
+  if (K.emblem) return K.emblem(p, sz);
   return p.e ? `<span class="em ${sz}"><img src="${/^https?:/.test(p.e) ? esc(p.e) : EMB + encodeURIComponent(p.e)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="em ${sz} fb" aria-hidden="true">${esc(p.s.replace(/^국립/, '').slice(0, 2))}</span>`;
 }
 function km(a, b) { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); }
+const NONE = K.none || '조건에 맞는 대학이 없습니다.';
+/* 목록의 묶음: [제목, 줄들, 누르면 갈 곳] (갈래가 정하지 않으면 지역별) */
+function groupsOf(a) {
+  if (K.groupsOf) return K.groupsOf(a, S, REG);
+  return REG.map(r => [r, a.filter(p => p.r === r)]).filter(g => g[1].length);
+}
+let listQ = [], listN = 0;
+const LSTEP = 320;                            /* 줄이 이보다 많으면 나눠 그린다(내려가면 이어 붙인다) */
+function listMore() {
+  if (listN >= listQ.length) return false;
+  listEl.insertAdjacentHTML('beforeend', listQ.slice(listN, listN + LSTEP).join(''));
+  listN += LSTEP;
+  return true;
+}
 function renderList() {
   const h = [];
-  if (!shown.length) h.push('<p class="empty">조건에 맞는 대학이 없습니다.</p>');
+  if (!shown.length) h.push(`<p class="empty">${NONE}</p>`);
   else if (S.near) {
     const a = shown.slice().sort((x, y) => x.km - y.km);
     h.push(`<div class="g-hd">내 위치에서 가까운 순</div>`);
     a.forEach(p => h.push(item(p, true)));
-  } else REG.forEach(r => {
-    const a = shown.filter(p => p.r === r);
-    if (!a.length) return;
-    h.push(`<div class="g-hd">${esc(r)}<span>${a.length}</span></div>`);
+  } else groupsOf(shown).forEach(([label, a, go]) => {
+    h.push(go ? `<div class="g-hd go" role="button" tabindex="0" data-r="${esc(go.r)}" data-g="${esc(go.g || '')}">${esc(label)}<span>${a.length}</span></div>` : `<div class="g-hd">${esc(label)}<span>${a.length}</span></div>`);
     a.forEach(p => h.push(item(p)));
   });
   h.push('<p class="credit">제작 충청남도교육청진로융합교육원 교육연구사 정재연</p>');
-  listEl.innerHTML = h.join('');
+  if (h.length <= LSTEP) { listQ = []; listN = 0; listEl.innerHTML = h.join(''); }
+  else { listQ = h; listN = 0; listEl.innerHTML = ''; listEl.scrollTop = 0; listMore(); }
   const q = shown.reduce((s, p) => s + p.qq, 0), uq = new Set(shown.filter(p => p.q).map(p => p.u || p.n)).size;
   $('#count').innerHTML = `<b>${nf(shown.length)}</b>곳${S.reg || S.type || S.q ? '' : K.unit}${q ? `<span class="r">${K.qShort} ${nf(q)}명</span>` : ''}`;
-  $('#gripTxt').textContent = `대학 찾기 · ${nf(shown.length)}곳`;
+  $('#gripTxt').textContent = `${K.noun || '대학'} 찾기 · ${nf(shown.length)}곳`;
   $('#nQuota').textContent = nf(q);
-  $('#plateSub').textContent = (S.reg || '전국') + (S.type ? ' ' + S.type : '') + ` ${nf(uq)}개 대학, ${K.plateTail}`;
+  $('#plateSub').textContent = K.plate ? K.plate(S, shown, nf) : (S.reg || '전국') + (S.type ? ' ' + S.type : '') + ` ${nf(uq)}개 대학, ${K.plateTail}`;
   markActive();
 }
 function item(p, near) {
-  return `<button type="button" class="it" data-i="${p.i}">${emblem(p, 's')}<span class="nm">${esc(p.n)}<small>${esc([p.c, near ? p.r : '', p.d.replace(/^(광주|전남)\s/, '')].filter(Boolean).join(' · '))}</small></span>${near ? `<span class="km">${p.km < 10 ? p.km.toFixed(1) : Math.round(p.km)}km</span>` : p.q ? `<span class="qn">${nf(p.qq)}</span>` : ''}</button>`;
+  const sub = K.itemSub ? K.itemSub(p, near, S) : [p.c, near ? p.r : '', p.d.replace(/^(광주|전남)\s/, '')].filter(Boolean).join(' · ');
+  return `<button type="button" class="it" data-i="${p.i}">${emblem(p, 's')}<span class="nm">${esc(p.n)}<small>${esc(sub)}</small></span>${near ? `<span class="km">${p.km < 10 ? p.km.toFixed(1) : Math.round(p.km)}km</span>` : p.q ? `<span class="qn">${nf(p.qq)}</span>` : ''}</button>`;
 }
-listEl.addEventListener('click', e => { const b = e.target.closest('.it'); if (b) select(P[+b.dataset.i], { from: 'list' }); });
+listEl.addEventListener('click', e => {
+  const b = e.target.closest('.it');
+  if (b) { select(P[+b.dataset.i], { from: 'list' }); return; }
+  const g = e.target.closest('.g-hd.go');          /* 묶음 제목을 누르면 그 지역(시·군·구)만 */
+  if (g) { S.reg = g.dataset.r; S.sg = g.dataset.g; apply({ move: true }); }
+});
+listEl.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('go')) { e.preventDefault(); e.target.click(); } });
+listEl.addEventListener('scroll', () => { if (listN < listQ.length && listEl.scrollTop + listEl.clientHeight > listEl.scrollHeight - 700) listMore(); }, { passive: true });
 function markActive() {
   listEl.querySelectorAll('.it.on').forEach(x => x.classList.remove('on'));
-  if (S.sel) { const el = listEl.querySelector(`.it[data-i="${S.sel.i}"]`); if (el) { el.classList.add('on'); el.scrollIntoView({ block: 'nearest' }); } }
+  if (!S.sel) return;
+  let el = listEl.querySelector(`.it[data-i="${S.sel.i}"]`);
+  while (!el && shown.includes(S.sel) && listMore()) el = listEl.querySelector(`.it[data-i="${S.sel.i}"]`);      /* 아직 그리지 않은 줄이면 거기까지 그린다 */
+  if (el) { el.classList.add('on'); el.scrollIntoView({ block: 'nearest' }); }
 }
 
 /* ---------- 거르기 ---------- */
 $('#regs').innerHTML = `<button type="button" data-r="" class="on">전국</button>` + REG.map(r => `<button type="button" data-r="${r}">${r}</button>`).join('');
+/* 점이 많은 갈래: 지도에 무엇을 그릴지 고른다. 지역을 골랐거나 걸러진 것이 적으면 낱낱으로, 가까이 확대했으면 화면 안의 것만 낱낱으로, 그 밖에는 묶음으로 */
+/* 낱낱으로 그리면 알이 제자리에서 멀리 밀려나는지(붐비는지) 미리 본다: 그 확대 값에서 밀어 내기를 해 보고, 제 반지름의 네 배 넘게 밀린 알의 비율이 문턱(DENSE.crowd)을 넘으면 붐빈다.
+   (경기 495곳을 한 화면에 낱낱으로 그리면 서울 둘레의 학교들이 20km씩 밀려 한 덩어리가 된다. 그럴 때는 시·군·구 묶음으로 보이고, 묶음을 누르거나 더 확대하면 낱낱이 나온다) */
+const crowdMemo = new Map();
+function crowded(list, z) {
+  if (!DENSE.crowd || list.length < 40) return false;
+  const sz = map.getSize();
+  let hs = 0;
+  for (const p of list) hs = (hs * 31 + p.i) | 0;
+  const key = list.length + '|' + hs + '|' + z.toFixed(2) + '|' + sz.x + 'x' + sz.y;
+  if (crowdMemo.has(key)) return crowdMemo.get(key);
+  const k = rScale(z);
+  const pts = list.map(p => { const q = map.project(p.ll, z), r = radAt(p, k, z); return { p, x0: q.x, y0: q.y, x: q.x, y: q.y, r }; });
+  relaxGrid(pts, 1.1);
+  let far = 0;
+  for (const o of pts) if (Math.hypot(o.x - o.x0, o.y - o.y0) > o.r * 4) far++;
+  const v = far > pts.length * DENSE.crowd;
+  if (crowdMemo.size > 80) crowdMemo.clear();
+  crowdMemo.set(key, v);
+  return v;
+}
+/* zt: 지도가 옮겨 갈 확대 값(지역을 골라 옮기는 중이면 도착할 값으로 정한다) */
+function pickDrawn(zt) {
+  if (!DENSE) return shown;
+  aggMode = false;
+  if (S.near) return shown.slice().sort((a, b) => a.km - b.km).slice(0, DENSE.near);
+  const z = zt == null ? map.getZoom() : zt;
+  let cand = null;
+  if (S.reg) { if (shown.length <= DENSE.max) cand = shown; }
+  else if (shown.length <= DENSE.few) return shown;
+  if (cand && !S.sg && crowded(cand, z)) cand = null;      /* 시·군·구 하나만 볼 때는 늘 낱낱 */
+  if (!cand && zt == null && z >= fitZoom + DENSE.zoom) {
+    const b = map.getBounds().pad(0.12), a = shown.filter(p => b.contains(p.ll));
+    if (a.length <= DENSE.view && !crowded(a, z)) { if (S.sel && !a.includes(S.sel) && shown.includes(S.sel)) a.push(S.sel); cand = a; }
+  }
+  if (cand) return cand;
+  aggMode = true;
+  AG.forEach(a => { a.cnt = 0; a.qq = 0; });
+  shown.forEach(p => { p.ag.cnt++; p.ag.qq += p.qq; });
+  const out = AG.filter(a => a.cnt);
+  out.slice().sort((a, b) => b.qq - a.qq).forEach((a, k) => { a.top = k < DENSE.top; });
+  if (S.sel && shown.includes(S.sel)) out.push(S.sel);      /* 묶음을 그리는 동안에도 고른 학교는 한 알로 */
+  return out;
+}
+function syncLayer() {
+  if (!DENSE) {
+    const set = new Set(shown);
+    P.forEach(p => { if (set.has(p)) { if (!layer.hasLayer(p.mk)) layer.addLayer(p.mk); } else if (layer.hasLayer(p.mk)) layer.removeLayer(p.mk); });
+    return;
+  }
+  const set = new Set(drawn);
+  live.forEach(p => { if (!set.has(p)) { layer.removeLayer(p.mk); live.delete(p); } });
+  drawn.forEach(p => { if (!live.has(p)) { layer.addLayer(mark(p)); live.add(p); if (p === S.sel && ic(p)) p.mk._icon.classList.add('sel'); } });
+  if (DENSE.label) drawn.forEach(p => {       /* 묶음의 이름표는 상태에 따라 달라진다(전국에서는 '인천 서구', 인천을 골랐으면 '서구') */
+    if (!p.agg || !ic(p)) return;
+    const t = DENSE.label(p, S);
+    if (p.lt !== t) { p.lt = t; p.mk._icon.querySelector('.lbl').textContent = t; p.lw = null; }
+  });
+}
+function redraw() {                            /* 확대·이동 뒤에 그릴 것을 다시 고른다. 달라졌으면 true */
+  const next = pickDrawn();
+  if (next.length === drawn.length && next.every((p, i) => p === drawn[i])) return false;
+  drawn = next; syncLayer();
+  return true;
+}
+function pickAgg(a) {                          /* 묶음(시·군·구)을 누르면 그곳의 낱낱을 편다 */
+  S.reg = a.r; S.sg = a.g;
+  apply({ move: true });
+}
+function regionView() {                        /* 고른 지역(시·군·구)에 맞춰 볼 자리: 한가운데와 확대 값 */
+  const b = L.latLngBounds(shown.map(p => p.ll)).pad(0.25), pd = picPads();
+  if (mobile()) pd.br = [Math.max(pd.br[0], 62), pd.br[1]];      /* 휴대전화에서는 오른쪽의 확대 단추 밑으로 점이 들어가지 않게 */
+  const tl = L.point(pd.tl), br = L.point(pd.br), snap = map.options.zoomSnap;
+  map.options.zoomSnap = 0.05;                /* 확대 10 이상에 있다가 오면 맞춤 값이 정수로 깎여(9.25 → 9) 같은 지역이 작게 보였다. 어디서 오든 같은 값으로 */
+  let z = Math.min(S.sg ? 12 : 11, map.getBoundsZoom(b, false, tl.add(br)));
+  map.options.zoomSnap = snap;
+  if (z >= 10) z = Math.floor(z + 1e-6);      /* 확대 10 이상은 정수 단계(거리 지도가 흐려지지 않게) */
+  const c = map.unproject(map.project(b.getSouthWest(), z).add(map.project(b.getNorthEast(), z)).divideBy(2).add(br.subtract(tl).divideBy(2)), z);
+  return { c, z };
+}
 function apply(opts) {
   shown = P.filter(match);
-  const set = new Set(shown);
-  P.forEach(p => { if (set.has(p)) { if (!layer.hasLayer(p.mk)) layer.addLayer(p.mk); } else if (layer.hasLayer(p.mk)) layer.removeLayer(p.mk); });
-  body.classList.toggle('has-filter', !!(S.q || S.reg || S.type || S.near));
+  const toReg = !!(opts && opts.move && S.view === 'map' && S.reg && shown.length);
+  let zt = null;
+  if (DENSE && toReg) zt = regionView().z;
+  drawn = pickDrawn(zt);
+  syncLayer();
+  body.classList.toggle('has-filter', !!(S.q || S.reg || S.type || S.near || (K.active && K.active(S))));
   body.classList.toggle('no-quota', !shown.some(p => p.q));      /* 모집인원 자료가 있는 대학이 하나도 없으면 큰 숫자를 감춘다 */
   document.querySelectorAll('#regs button').forEach(b => b.classList.toggle('on', b.dataset.r === S.reg));
   document.querySelectorAll('#types button').forEach(b => b.classList.toggle('on', b.dataset.t === S.type));
   renderList();
   if (S.view === 'list') renderLV();
   pic.redraw();
+  const cr = $('#crumb');                     /* 시·군·구 하나만 보고 있을 때의 표시(점이 많은 갈래) */
+  if (cr) { cr.hidden = !S.sg; cr.innerHTML = S.sg ? `<span><b>${esc(S.sg.replace(/^광주\s/, ''))}</b>만 보는 중</span><button type="button">${esc(S.reg)} 전체 보기</button>` : ''; }
+  if (K.onApply) K.onApply(S, shown);
   if (opts && opts.move && S.view === 'map') {
-    if (S.reg && shown.length) {
-      const b = L.latLngBounds(shown.map(p => p.ll)), pd = pads();
-      if (mobile()) pd.br = [Math.max(pd.br[0], 62), pd.br[1]];      /* 휴대전화에서는 오른쪽의 확대 단추 밑으로 점이 들어가지 않게 */
-      map.flyToBounds(b.pad(0.25), { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, maxZoom: 11, duration: 0.7 });
-    } else if (!S.q) { const pd = focusPads(); map.flyToBounds(FOCUS, { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, duration: 0.7 }); }
+    if (toReg) {
+      const v = regionView();
+      map.flyTo(v.c, v.z, { duration: 0.7 });
+    } else if (!S.q) { map.options.zoomSnap = 0.05; const pd = focusPads(); map.flyToBounds(FOCUS, { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, duration: 0.7 }); }      /* 전국 보기의 값도 어디서 오든 같게 */
   } else if (opts && opts.find && S.view === 'map' && S.q && shown.length) {
     /* 찾은 대학이 지금 보이는 지도 안에 하나도 없으면 그쪽으로 옮긴다(다른 곳을 확대해 둔 채 찾을 때) */
     const pd = pads(), sz = map.getSize();
     const seen = p => { const c = map.latLngToContainerPoint(p.ll); return c.x >= pd.tl[0] && c.x <= sz.x - pd.br[0] && c.y >= pd.tl[1] && c.y <= sz.y - pd.br[1]; };
-    if (!shown.some(seen)) map.flyToBounds(L.latLngBounds(shown.map(p => p.ll)).pad(0.25), { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, maxZoom: Math.min(9.5, fitZoom + 2.25), duration: 0.7 });
+    if (!aggMode && !shown.some(seen)) map.flyToBounds(L.latLngBounds(shown.map(p => p.ll)).pad(0.25), { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, maxZoom: Math.min(9.5, fitZoom + 2.25), duration: 0.7 });
   }
   requestAnimationFrame(layout);
 }
-$('#regs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.reg = b.dataset.r; apply({ move: true }); });
+$('#regs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.reg = b.dataset.r; S.sg = ''; apply({ move: true }); });
+if ($('#crumb')) $('#crumb').addEventListener('click', e => { if (e.target.closest('button')) { S.sg = ''; apply({ move: true }); } });
 $('#types').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.type = b.dataset.t; apply(); });
 let qt;
 $('#q').addEventListener('input', e => { clearTimeout(qt); const v = e.target.value.trim(); qt = setTimeout(() => { S.q = v; apply({ find: true }); }, 120); });
@@ -1181,8 +1430,8 @@ function cardHTML(p) {
   const h = [];
   const where = [p.r, p.d.replace(/^(광주|전남)\s/, m => m)].filter(Boolean).join(' ');
   h.push(xBtn);
-  h.push(`<div class="card-in"><div class="c-hd">${emblem(p, 'l')}<div><p class="c-k"><span class="ty">${esc(p.t)}</span> · ${esc(where)}</p><h2>${esc(p.n)}</h2>${p.c ? `<p class="c-c">${esc(p.c)}</p>` : ''}${p.note ? `<p class="c-note">${esc(p.note)}</p>` : ''}</div></div>`);
-  h.push(`<div class="c-act"><a class="go" href="${esc(p.h)}" target="_blank" rel="noopener">입학처 누리집 ${ext}</a><button type="button" class="sec" data-act="loc">위치 보기</button><a class="sec" href="https://map.kakao.com/link/to/${encodeURIComponent(p.full)},${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">길찾기</a></div>`);
+  h.push(`<div class="card-in"><div class="c-hd">${emblem(p, 'l')}<div><p class="c-k"><span class="ty">${esc(K.cardKey ? K.cardKey(p) : p.t)}</span> · ${esc(where)}</p><h2>${esc(p.n)}</h2>${p.c ? `<p class="c-c">${esc(p.c)}</p>` : ''}${p.note ? `<p class="c-note">${esc(p.note)}</p>` : ''}</div></div>`);
+  h.push(`<div class="c-act">${p.h ? `<a class="go" href="${esc(p.h)}" target="_blank" rel="noopener">${K.goLabel || '입학처 누리집'} ${ext}</a>` : ''}<button type="button" class="sec" data-act="loc">위치 보기</button><a class="sec" href="https://map.kakao.com/link/to/${encodeURIComponent(p.full)},${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">길찾기</a></div>`);
   h.push(K.sections(p, H));
   h.push(`</div>`);
   return h.join('');
@@ -1200,22 +1449,24 @@ function select(p, o) {
   o = o || {};
   const prev = S.sel;
   S.sel = p;
-  if (prev && prev.mk._icon) prev.mk._icon.classList.remove('sel');
+  if (prev && ic(prev)) prev.mk._icon.classList.remove('sel');
   S.panel = false;
   if (!p) {
     card.hidden = true; body.classList.remove('has-card'); app.classList.remove('has-card-in');
     footH();
+    if (DENSE && aggMode && redraw()) requestAnimationFrame(layout);
     setHash(''); markActive(); drawLeader();
     if (S.view === 'map' && !mobile() && !S.reg && Math.abs(map.getZoom() - fitZoom) < 0.45) fit(true);
     return;
   }
-  if (!shown.includes(p)) { S.q = ''; S.reg = ''; S.type = ''; $('#q').value = ''; apply(); }
+  if (!shown.includes(p)) { S.q = ''; S.reg = ''; S.sg = ''; S.type = ''; if (K.clear) K.clear(S); $('#q').value = ''; apply(); }
+  if (DENSE && !drawn.includes(p)) { S.reg = p.r; if (S.sg && S.sg !== p.g) S.sg = ''; apply(); }      /* 묶음으로 보이던 중이면 그 지역의 낱낱을 편다 */
   card.innerHTML = cardHTML(p); card.hidden = false;
   body.classList.add('has-card'); app.classList.add('has-card-in');
   footH();
   card.querySelector('.card-in').scrollTop = 0;
-  if (p.mk._icon) p.mk._icon.classList.add('sel');
-  setHash(p.n + (p.m && p.c ? '/' + p.c : ''));
+  if (ic(p)) p.mk._icon.classList.add('sel');
+  setHash(K.hashOf ? K.hashOf(p) : p.n + (p.m && p.c ? '/' + p.c : ''), !!K.hashOf);
   markActive();
   if (mobile()) $('#dock').classList.remove('open');
   if (S.view === 'map') {
@@ -1233,7 +1484,7 @@ function select(p, o) {
   }
   requestAnimationFrame(() => { labels(curPts()); drawLeader(); });
 }
-function curPts() { return shown.filter(p => p.mk._icon).map(p => { const q = map.latLngToLayerPoint(p.ll); return { p, x: q.x + (p.dx || 0), y: q.y + (p.dy || 0), r: p.rad || 4 }; }); }
+function curPts() { return drawn.filter(ic).map(p => { const q = map.latLngToLayerPoint(p.ll); return { p, x: q.x + (p.dx || 0), y: q.y + (p.dy || 0), r: p.rad || 4 }; }); }
 function offsetCenter(ll, z) {                 /* 판에 가리지 않는 자리의 한가운데에 오게 */
   const pd = pads(), s = map.getSize();
   const cx = (pd.tl[0] + (s.x - pd.br[0])) / 2, cy = mobile() ? s.y * 0.2 : s.y / 2;
@@ -1246,11 +1497,12 @@ card.addEventListener('click', e => {
   if (a && a.dataset.act === 'loc' && S.sel) { if (S.view !== 'map') setView('map'); select(S.sel, { from: 'loc' }); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sel || S.panel)) select(null); });
-function setHash(h) { try { history.replaceState(null, '', h ? '#' + encodeURIComponent(h).replace(/%2F/g, '/') : location.pathname + location.search); } catch (_) {} }
+function setHash(h, raw) { try { history.replaceState(null, '', h ? '#' + (raw ? h : encodeURIComponent(h).replace(/%2F/g, '/')) : location.pathname + location.search); } catch (_) {} }
 function fromHash() {
   let h = '';
   try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
   if (!h) return;
+  if (K.fromHash) { const x = K.fromHash(h, P); if (x) select(x, { from: 'hash' }); return; }
   const [n, c] = h.split('/');
   const k = norm(n);
   const a = P.filter(p => norm(p.n) === k || norm(p.s) === k || (p.alt || []).some(x => norm(x) === k));
@@ -1264,25 +1516,51 @@ const lvIn = $('#lvIn');
 const LV = K.lv;
 lvIn.style.setProperty('--lv-cols', LV.cols);
 lvIn.style.setProperty('--lv-qlab', JSON.stringify(LV.qlab));
+if (LV.colsAg) lvIn.style.setProperty('--lv-cols-ag', LV.colsAg);
+function lvRow(p) {
+  if (LV.row) return LV.row(p, H);
+  return `<div class="lv-row"><button type="button" class="lv-nm" data-i="${p.i}">${emblem(p, 'm')}<span><b>${esc(p.n)}</b>${p.c ? `<small>${esc(p.c)}</small>` : ''}</span></button><span class="lv-ty">${esc(p.t)}</span><span class="lv-rg">${esc(p.d.replace(/^(광주|전남)\s/, '') || p.r)}</span><span class="lv-q num${p.q ? '' : ' none'}">${p.q ? nf(p.qq) + '<small>명</small>' : ''}</span>`
+    + `<span class="lv-brk"></span><span class="lv-c"><a href="${esc(p.h)}" target="_blank" rel="noopener" title="입학처 누리집" aria-label="${esc(p.full)} 입학처 누리집"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>입학처</span></a></span>`
+    + LV.cells(p, H) + `</div>`;
+}
+let lvQ = [], lvN = 0;
+const VSTEP = 400;                            /* 줄이 이보다 많으면 나눠 그린다 */
+function lvMore() {
+  if (lvN >= lvQ.length) return false;
+  lvIn.insertAdjacentHTML('beforeend', lvQ.slice(lvN, lvN + VSTEP).join(''));
+  lvN += VSTEP;
+  return true;
+}
 function renderLV() {
-  const h = [`<div class="lv-hd"><span>대학</span><span>설립</span><span>소재지</span><span>${K.qShort}</span><span>입학처</span>${LV.head.map(t => `<span>${t}</span>`).join('')}</div>`];
-  if (!shown.length) h.push('<p class="empty">조건에 맞는 대학이 없습니다.</p>');
-  REG.forEach(r => {
-    const a = shown.filter(p => p.r === r);
-    if (!a.length) return;
+  const own = LV.render ? LV.render({ shown, S, H, REG, groupsOf }) : null;      /* 갈래가 목록을 통째로 짜 주는 경우(줄이 아주 많을 때의 집계표 등) */
+  if (own) {
+    own.push(`<div class="lv-foot">${LV.foot}</div>`);
+    if (own.length <= VSTEP) { lvQ = []; lvN = 0; lvIn.innerHTML = own.join(''); }
+    else { lvQ = own; lvN = 0; lvIn.innerHTML = ''; lvMore(); }
+    return;
+  }
+  const h = [LV.hd ? LV.hd(S, H) : `<div class="lv-hd"><span>대학</span><span>설립</span><span>소재지</span><span>${K.qShort}</span><span>입학처</span>${LV.head.map(t => `<span>${t}</span>`).join('')}</div>`];
+  if (!shown.length) h.push(`<p class="empty">${NONE}</p>`);
+  const flat = LV.sorted ? LV.sorted(shown, S) : null;          /* 갈래가 정렬한 한 줄 목록을 주면 묶음 없이 */
+  if (flat) flat.forEach(p => h.push(lvRow(p)));
+  else groupsOf(shown).forEach(([label, a]) => {
     const gq = a.reduce((s, p) => s + p.qq, 0);
-    h.push(`<h2 class="lv-g">${esc(r)}<small>캠퍼스 ${a.length}곳${gq ? ` · ${K.qShort} ${nf(gq)}명` : ''}</small></h2>`);
-    a.forEach(p => {
-      h.push(`<div class="lv-row"><button type="button" class="lv-nm" data-i="${p.i}">${emblem(p, 'm')}<span><b>${esc(p.n)}</b>${p.c ? `<small>${esc(p.c)}</small>` : ''}</span></button><span class="lv-ty">${esc(p.t)}</span><span class="lv-rg">${esc(p.d.replace(/^(광주|전남)\s/, '') || p.r)}</span><span class="lv-q num${p.q ? '' : ' none'}">${p.q ? nf(p.qq) + '<small>명</small>' : ''}</span>`);
-      h.push(`<span class="lv-brk"></span><span class="lv-c"><a href="${esc(p.h)}" target="_blank" rel="noopener" title="입학처 누리집" aria-label="${esc(p.full)} 입학처 누리집"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>입학처</span></a></span>`);
-      h.push(LV.cells(p, H));
-      h.push(`</div>`);
-    });
+    h.push(LV.ghead ? LV.ghead(label, a, gq, H) : `<h2 class="lv-g">${esc(label)}<small>캠퍼스 ${a.length}곳${gq ? ` · ${K.qShort} ${nf(gq)}명` : ''}</small></h2>`);
+    a.forEach(p => h.push(lvRow(p)));
   });
   h.push(`<div class="lv-foot">${LV.foot}</div>`);
-  lvIn.innerHTML = h.join('');
+  if (h.length <= VSTEP) { lvQ = []; lvN = 0; lvIn.innerHTML = h.join(''); }
+  else { lvQ = h; lvN = 0; lvIn.innerHTML = ''; lvMore(); }
 }
-lvIn.addEventListener('click', e => { const b = e.target.closest('.lv-nm'); if (b) select(P[+b.dataset.i], { from: 'lv' }); });
+lvIn.addEventListener('click', e => {
+  const b = e.target.closest('.lv-nm');
+  if (b) { select(P[+b.dataset.i], { from: 'lv' }); return; }
+  const go = e.target.closest('.lv-go');               /* 집계표의 줄을 누르면 그 지역(시·군·구)으로 */
+  if (go) { S.reg = go.dataset.r; S.sg = go.dataset.g || ''; apply({ move: true }); $('#lv').scrollTop = 0; return; }
+  const o = e.target.closest('[data-sort]');           /* 머리글을 눌러 정렬(갈래가 쓰는 경우) */
+  if (o && LV.sort) { LV.sort(o.dataset.sort, S); renderLV(); $('#lv').scrollTop = 0; }
+});
+$('#lv').addEventListener('scroll', () => { const e = $('#lv'); if (lvN < lvQ.length && e.scrollTop + e.clientHeight > e.scrollHeight - 900) lvMore(); }, { passive: true });
 function setView(v) {
   S.view = v; app.dataset.view = v;
   document.querySelectorAll('.viewsw button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
@@ -1307,7 +1585,7 @@ $('#near').addEventListener('click', () => {
     meMk = L.marker(me, { icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="me"></div>' }), interactive: false }).addTo(map);
     apply();
     if (mobile()) $('#dock').classList.add('open');
-    const near = P.slice().sort((a, b) => a.km - b.km).slice(0, 6), pd = pads();
+    const near = (DENSE ? shown : P).slice().sort((a, b) => a.km - b.km).slice(0, 6), pd = pads();
     map.flyToBounds(L.latLngBounds(near.map(p => p.ll).concat([me])).pad(0.2), { paddingTopLeft: pd.tl, paddingBottomRight: pd.br, maxZoom: 12, duration: 0.8 });
   }, () => { $('#near').classList.remove('on'); toast('위치 정보를 사용할 수 없습니다.'); }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
 });
@@ -1334,20 +1612,28 @@ $('#near').addEventListener('click', () => {
 
 /* 꼬리 글의 높이만큼 범례를 올린다(좁은 창에서는 꼬리 글이 여러 줄이 된다) */
 function footH() {
+  /* 거리 지도(body.street)에서는 꼬리 글을 감추므로 그대로 재면 0이 된다. 그 값이 남으면 그림 지도로 돌아왔을 때 범례가 꼬리 글을 덮는다.
+     (글꼴이 늦게 실리거나 판을 여닫을 때마다 다시 재므로 거리 지도에 있는 동안에도 불린다) 그래서 잠깐 풀고 잰다. 같은 틱 안에서 되돌리므로 화면은 바뀌지 않는다 */
+  const st = body.classList.contains('street');
+  if (st) body.classList.remove('street');
   const f = document.querySelector('.foot'), c = getComputedStyle(f);
-  document.documentElement.style.setProperty('--foot-h', (c.display !== 'none' && c.position === 'absolute' ? Math.ceil(f.getBoundingClientRect().height) : 0) + 'px');
+  const h = c.display !== 'none' && c.position === 'absolute' ? Math.ceil(f.getBoundingClientRect().height) : 0;
+  if (st) body.classList.add('street');
+  document.documentElement.style.setProperty('--foot-h', h + 'px');
 }
 /* ---------- 범례와 첫 화면 ---------- */
-function legend(z) {
-  const k = rScale(z), G = K.legend, d = q => ((2.1 + Math.sqrt(q) * RK) * k * 2).toFixed(1), sz = G.sizes.map(q => `<span><i class="lg-dot" style="width:${d(q)}px;height:${d(q)}px"></i>${nf(q)}</span>`).join('');
-  $('#legend').innerHTML = `<div class="lg-sz">${sz}<span style="align-self:flex-end;padding-bottom:0">명</span></div><div class="lg-ty"><span><i class="lg-pub"></i>${G.pub}</span><span><i class="lg-pri"></i>${G.pri}</span>${G.noq ? `<span><i class="lg-noq"></i>${G.noq}</span>` : ''}</div>`;
+function legend(z, asAgg) {
+  const ag = asAgg == null ? aggMode : asAgg;
+  const k = rScale(z), G = K.legend, rk = ag ? DENSE.rk : RK, d = q => ((2.1 + Math.sqrt(q) * rk) * k * 2).toFixed(1), sz = (ag ? DENSE.sizes : G.sizes).map(q => `<span><i class="lg-dot" style="width:${d(q)}px;height:${d(q)}px"></i>${nf(q)}</span>`).join('');
+  const ty = G.html ? G.html(ag) : `<span><i class="lg-pub"></i>${G.pub}</span><span><i class="lg-pri"></i>${G.pri}</span>${G.noq ? `<span><i class="lg-noq"></i>${G.noq}</span>` : ''}`;
+  $('#legend').innerHTML = `<div class="lg-sz">${sz}<span style="align-self:flex-end;padding-bottom:0">명</span></div><div class="lg-ty">${ty}</div>`;
 }
 $('#nUniv').textContent = nf(STAT.univ);
 $('#nCamp').textContent = nf(STAT.camp);
 
 /* ---------- 인쇄: 지금 걸러진 대학을 지역별 표로 낸다(화면은 어두운 지도라 그대로는 인쇄되지 않는다) ---------- */
 let printing = false;
-const printHTML = () => K.print({ shown, REG, S, esc, nf });
+const printHTML = () => K.print({ shown, REG, S, esc, nf, groupsOf, AG, aggMode });
 window.addEventListener('beforeprint', () => { printing = true; $('#pr').innerHTML = printHTML(); });
 window.addEventListener('afterprint', () => { printing = false; $('#pr').innerHTML = ''; });
 
@@ -1364,6 +1650,7 @@ let dragged = false;
 map.on('dragstart', () => { dragged = true; });
 function fontsDone() {
   P.forEach(p => { p.lw = null; });
+  AG.forEach(p => { p.lw = null; });
   footH();
   if (!dragged && !S.sel && !S.reg && !S.q && !S.panel && S.view === 'map' && !printing && Math.abs(map.getZoom() - fitZoom) < 0.02) { fit(false); fitZoom = map.getZoom(); map.setMinZoom(Math.max(5, fitZoom - 0.6)); legend(); }
   layout();
@@ -1373,8 +1660,8 @@ if (document.fonts) {
   if (document.fonts.addEventListener) { let ft; document.fonts.addEventListener('loadingdone', () => { clearTimeout(ft); ft = setTimeout(fontsDone, 80); }); }
 }
 fromHash();
-if (K.init) K.init({ P, S, H, select, openPanel, toast, mobile });
-window.__um = { map, P, S, select, layout, setView, openPanel };   /* 점검용 */
+if (K.init) K.init({ P, S, H, select, openPanel, toast, mobile, apply, REG });
+window.__um = { map, P, S, select, layout, setView, openPanel, AG, drawn: () => drawn, agg: () => aggMode };   /* 점검용 */
 }
 })();
 
