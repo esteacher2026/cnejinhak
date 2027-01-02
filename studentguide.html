@@ -1530,11 +1530,11 @@ footer .ver{font-family:var(--mono);font-size:11px}
     const list = [];
     for(const r of RULES.rules){
       for(const kw of (r.keywords || [])){
-        let re;
+        let re, en = false;
         if(r.id === 'R-014' && kw === '고등학교') re = /[가-힣A-Za-z0-9○△×□]+고등학교/g; // 'OO고등학교'처럼 학교명이 붙은 경우만
-        else if(/^[A-Za-z0-9 .\-]+$/.test(kw)) re = new RegExp('(?<![A-Za-z])' + escReg(kw) + '(?![A-Za-z])', 'gi');
+        else if(/^[A-Za-z0-9 .\-]+$/.test(kw)){ re = new RegExp(escReg(kw) + '(?![A-Za-z])', 'gi'); en = true; } // 영문 낱말: 앞 글자는 runCheck에서 본다(뒤보기 정규식은 iOS 16.3 이하 사파리에서 오류)
         else re = new RegExp(escReg(kw), 'g');
-        list.push({rule: r, re});
+        list.push({rule: r, re, en});
       }
       for(const p of (r.patterns || [])){ try{ list.push({rule: r, re: new RegExp(p, 'g')}); }catch(e){} }
     }
@@ -1574,10 +1574,11 @@ footer .ver{font-family:var(--mono);font-size:11px}
     // 금지 표현
     const found = new Map(); const ranges = [];
     if(text.trim()){
-      for(const {rule, re} of matchers){
+      for(const {rule, re, en} of matchers){
         re.lastIndex = 0; let m;
         while((m = re.exec(text))){
           if(!m[0].length){ re.lastIndex++; continue; }
+          if(en && m.index && /[A-Za-z]/.test(text[m.index - 1])){ re.lastIndex = m.index + 1; continue; } // 영문자 바로 뒤에서 시작하는 영문 낱말은 제외(다음 글자부터 다시 찾음)
           ranges.push({a: m.index, b: m.index + m[0].length, sev: rule.severity, rule});
           if(!found.has(rule.id)) found.set(rule.id, {rule, words: new Map()});
           const w = found.get(rule.id).words; w.set(m[0], (w.get(m[0]) || 0) + 1);
