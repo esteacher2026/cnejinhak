@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <script>if(location.hostname==='jinhak.esteacher.kr'){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0VB6E0J6MB';document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-0VB6E0J6MB')}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
@@ -44,7 +44,7 @@ ul{list-style:none}
 /* ===== 머리 ===== */
 .top{display:flex;align-items:center;gap:14px;z-index:30}
 .home{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;padding:7px 11px 7px 9px;border-radius:999px;color:var(--home-ink);background:var(--home-bg);border:1px solid var(--home-line);transition:background .15s,border-color .15s}
-.home:hover{background:var(--home-bg2)}
+@media (hover:hover){.home:hover{background:var(--home-bg2)}}
 .ttl{min-width:0}
 .ttl h1{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ttl)}
 .sub{color:var(--ink2);font-size:13px;font-weight:500;white-space:nowrap}
@@ -71,8 +71,8 @@ ul{list-style:none}
 .pt-in{position:absolute;left:0;top:0;transition:transform .5s cubic-bezier(.2,.75,.2,1);will-change:transform}
 .dot{position:absolute;left:calc(var(--r)*-1px);top:calc(var(--r)*-1px);width:calc(var(--r)*2px);height:calc(var(--r)*2px);border-radius:50%;cursor:pointer;transition:transform .16s,box-shadow .16s,filter .16s}
 .dot::before{content:'';position:absolute;inset:-5px;border-radius:50%}
-.pt:hover{z-index:9000!important}
-.pt:hover .dot{transform:scale(1.22)}
+@media (hover:hover){.pt:hover{z-index:9000!important}}
+@media (hover:hover){.pt:hover .dot{transform:scale(1.22)}}
 .pt.dim .dot{opacity:.16;filter:saturate(.3)}
 .pt.dim{pointer-events:none}
 .pt.sel{z-index:9500!important}
@@ -111,7 +111,7 @@ ul{list-style:none}
 .ctl{position:absolute;z-index:25;display:flex;flex-direction:column;border-radius:13px;overflow:hidden;background:var(--ctl-bg);border:1px solid var(--ctl-line);box-shadow:var(--ctl-sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ctl button{width:38px;height:38px;display:grid;place-items:center;color:var(--ctl-ink);transition:background .14s}
 .ctl button+button{border-top:1px solid var(--ctl-line)}
-.ctl button:hover{background:var(--ctl-hv)}
+@media (hover:hover){.ctl button:hover{background:var(--ctl-hv)}}
 .ctl button.on{color:var(--acc)}
 .bm{position:absolute;z-index:25;display:flex;padding:3px;border-radius:11px;background:var(--ctl-bg);border:1px solid var(--ctl-line);box-shadow:var(--ctl-sh);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .bm button{font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;color:var(--ctl-ink);opacity:.72}
@@ -129,11 +129,15 @@ ul{list-style:none}
 .flt{margin-top:11px;display:flex;flex-direction:column;gap:9px}
 .regs{display:flex;flex-wrap:wrap;gap:5px}
 .regs button{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:8px;color:var(--chip-ink);background:var(--chip-bg);border:1px solid var(--chip-line);transition:all .14s;white-space:nowrap}
-.regs button:hover{border-color:var(--acc);color:var(--acc)}
+@media (hover:hover){.regs button:hover{border-color:var(--acc);color:var(--acc)}}
 .regs button.on{background:var(--chip-on);color:var(--chip-on-ink);border-color:transparent}
 .types{display:flex;padding:3px;border-radius:10px;background:var(--seg-bg);border:1px solid var(--seg-line)}
 .types button{flex:1;font-size:12.5px;font-weight:700;padding:5px 0;border-radius:7px;color:var(--ink2)}
 .types button.on{background:var(--seg-on);color:var(--seg-on-ink);box-shadow:var(--seg-on-sh,none)}
+.xtra{display:flex;align-items:center;gap:8px;width:100%;margin-top:9px;padding:8px 11px;border-radius:10px;text-align:left;font-size:12.5px;font-weight:700;color:var(--chip-ink);background:var(--in-bg);border:1px solid var(--chip-line);transition:border-color .14s,color .14s}
+@media (hover:hover){.xtra:hover{border-color:var(--acc);color:var(--acc)}}
+.xtra small{flex:1;min-width:0;font-size:11.5px;font-weight:500;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xtra svg{flex:none;opacity:.7}
 .count{flex:none;padding:9px 20px 9px;font-size:12.5px;font-weight:500;color:var(--ink2);border-top:1px solid var(--rule);display:flex;align-items:baseline;gap:6px}
 .count b{font-size:15px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
 .count .r{margin-left:auto;font-variant-numeric:tabular-nums}
@@ -143,7 +147,7 @@ ul{list-style:none}
 .g-hd{position:sticky;top:0;z-index:2;display:flex;align-items:baseline;gap:8px;padding:11px 12px 6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--ink2);background:var(--g-bg)}
 .g-hd span{font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
 .it{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:7px 12px;border-radius:11px;transition:background .12s;scroll-margin:40px 0 10px}   /* 고른 줄을 보이게 옮길 때 붙어 있는 지역 머리 밑으로 들어가지 않게 */
-.it:hover{background:var(--it-hv)}
+@media (hover:hover){.it:hover{background:var(--it-hv)}}
 .it.on{background:var(--it-on)}
 .it .nm{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--panel-ink)}
 .it .nm small{display:block;font-size:11.5px;font-weight:500;color:var(--ink3);margin-top:1px}
@@ -163,7 +167,7 @@ ul{list-style:none}
 .card{position:absolute;z-index:40;display:flex;flex-direction:column;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);box-shadow:var(--card-sh);backdrop-filter:var(--panel-bf,none);-webkit-backdrop-filter:var(--panel-bf,none);overflow:hidden}
 .card-in{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
 .card .x{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--card-ink2);background:var(--x-bg);transition:background .14s}
-.card .x:hover{background:var(--x-hv)}
+@media (hover:hover){.card .x:hover{background:var(--x-hv)}}
 .c-hd{display:flex;gap:15px;align-items:center;padding:24px 56px 18px 22px}
 .c-k{font-size:12px;font-weight:700;color:var(--card-ink2);letter-spacing:.01em}
 .c-k .ty{color:var(--acc)}
@@ -173,19 +177,19 @@ ul{list-style:none}
 .c-act{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:0 22px 20px}
 .c-act a,.c-act button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 14px;border-radius:12px;font-size:13.5px;font-weight:700;white-space:nowrap;transition:filter .14s,background .14s,border-color .14s}
 .c-act .go{background:var(--go-bg);color:var(--go-ink);box-shadow:var(--go-sh,none)}
-.c-act .go:hover{filter:brightness(1.08)}
+@media (hover:hover){.c-act .go:hover{filter:brightness(1.08)}}
 .c-act .sec{background:var(--btn2-bg);color:var(--btn2-ink);border:1px solid var(--btn2-line)}
-.c-act .sec:hover{border-color:var(--acc)}
+@media (hover:hover){.c-act .sec:hover{border-color:var(--acc)}}
 .c-sec{padding:18px 22px 20px;border-top:1px solid var(--rule)}
 .c-sec h3{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--card-ink2);margin-bottom:11px;display:flex;align-items:baseline;gap:8px}
 .c-sec h3 small{font-size:11px;font-weight:500;letter-spacing:0;color:var(--card-ink3)}
 .docs li+li{margin-top:6px}
 .docs a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;background:var(--doc-bg);border:1px solid var(--doc-line);transition:border-color .14s,background .14s,transform .14s}
-.docs a:hover{border-color:var(--acc);background:var(--doc-hv)}
+@media (hover:hover){.docs a:hover{border-color:var(--acc);background:var(--doc-hv)}}
 .docs .yr{flex:none;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:3px 7px;border-radius:6px;background:var(--yr-bg);color:var(--yr-ink)}
 .docs .dt{flex:1;min-width:0;font-size:13.5px;font-weight:650;color:var(--card-ink)}
 .docs svg{flex:none;color:var(--card-ink3)}
-.docs a:hover svg{color:var(--acc)}
+@media (hover:hover){.docs a:hover svg{color:var(--acc)}}
 .qn1{display:flex;align-items:baseline;gap:10px}
 .qn1 b{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--card-ttl);font-variant-numeric:tabular-nums}
 .qn1 span{font-size:13px;font-weight:600;color:var(--card-ink2)}
@@ -203,18 +207,26 @@ ul{list-style:none}
 .tyg .tv{font-size:14.5px;font-weight:750;color:var(--card-ink);font-variant-numeric:tabular-nums;line-height:1.3}
 .tyg .tb{height:3px;border-radius:2px;background:var(--bar-bg);margin-top:4px;overflow:hidden}
 .tyg .tb i{display:block;height:100%;background:var(--q-su);border-radius:2px}
+.docs .ds{display:block;font-size:11.5px;font-weight:500;color:var(--card-ink3);margin-top:1px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px;line-height:1.5}
+.kv dt{font-weight:700;color:var(--card-ink3);white-space:nowrap}
+.kv dd{margin:0;font-weight:550;color:var(--card-ink)}
+.c-msg{font-size:12.5px;line-height:1.6;color:var(--card-ink2)}
+.p-hd{padding:26px 56px 18px 22px}
+.p-hd h2{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.25;color:var(--card-ttl)}
+.p-hd p{font-size:12.5px;color:var(--card-ink2);margin-top:5px}
 .lk+.lk{margin-top:13px}
 .lk-k{font-size:11.5px;font-weight:700;color:var(--card-ink3);margin-bottom:6px}
 .lk-g{display:flex;flex-wrap:wrap;gap:6px}
 .lk-g a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:650;padding:6px 10px;border-radius:9px;color:var(--lk-ink);background:var(--lk-bg);border:1px solid var(--lk-line);transition:border-color .14s,color .14s,background .14s}
-.lk-g a:hover{border-color:var(--acc);color:var(--acc)}
+@media (hover:hover){.lk-g a:hover{border-color:var(--acc);color:var(--acc)}}
 .lk-g a.main{background:var(--lk-main-bg);color:var(--lk-main-ink);border-color:transparent}
-.lk-g a.main:hover{filter:brightness(1.08);color:var(--lk-main-ink)}
+@media (hover:hover){.lk-g a.main:hover{filter:brightness(1.08);color:var(--lk-main-ink)}}
 
 /* ===== 목록 보기 ===== */
 .lv{position:absolute;z-index:22;background:var(--lv-bg);color:var(--lv-ink);overflow:auto;overscroll-behavior:contain}
 .lv-in{padding:10px 26px 60px;min-width:0}
-.lv-hd,.lv-row{display:grid;grid-template-columns:minmax(230px,1.7fr) 58px minmax(112px,.9fr) 96px 64px repeat(5,minmax(64px,.5fr));align-items:center;column-gap:8px}
+.lv-hd,.lv-row{display:grid;grid-template-columns:var(--lv-cols);align-items:center;column-gap:8px}   /* 칸 나눔은 갈래(kind_*.js)가 정한다 */
 .lv-hd{position:sticky;top:0;z-index:4;padding:12px 12px 10px;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--lv-ink2);background:var(--lv-bg);border-bottom:1.5px solid var(--lv-rule2)}
 .lv-hd span{text-align:center;line-height:1.25}
 .lv-hd span:first-child,.lv-hd span:nth-child(3){text-align:left}
@@ -222,37 +234,43 @@ ul{list-style:none}
 .lv-g{margin-top:26px;padding:0 12px 8px;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--lv-ttl);display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--lv-rule)}
 .lv-g small{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--lv-ink2);letter-spacing:0}
 .lv-row{padding:8px 12px;border-bottom:1px solid var(--lv-rule);font-size:13.5px;transition:background .12s}
-.lv-row:hover{background:var(--lv-hv)}
+@media (hover:hover){.lv-row:hover{background:var(--lv-hv)}}
 .lv-nm{display:flex;align-items:center;gap:11px;min-width:0;text-align:left}
 .lv-nm b{font-weight:700;font-size:14.5px;line-height:1.3}
 .lv-nm small{display:block;font-size:12px;font-weight:500;color:var(--lv-ink2)}
-.lv-nm:hover b{color:var(--acc)}
+@media (hover:hover){.lv-nm:hover b{color:var(--acc)}}
 .lv-ty{font-size:12px;font-weight:700;text-align:center;color:var(--lv-ink2)}
 .lv-rg{font-size:12.5px;color:var(--lv-ink2);min-width:0}
 .lv-q{text-align:right;padding-right:6px;font-weight:700;font-variant-numeric:tabular-nums}
 .lv-q small{font-weight:500;color:var(--lv-ink3);font-size:12px}
 .lv-c{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
 .lv-c a{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--lv-doc);background:var(--lv-doc-bg);border:1px solid var(--lv-doc-line);transition:all .14s}
-.lv-c a:hover{color:var(--lv-doc-hv-ink);background:var(--acc);border-color:var(--acc)}
+@media (hover:hover){.lv-c a:hover{color:var(--lv-doc-hv-ink);background:var(--acc);border-color:var(--acc)}}
 .lv-c em{font-style:normal;color:var(--lv-ink3);font-size:12px}
 .lv-c a span{display:none}
+.lv-t{font-size:12px;color:var(--lv-ink2);text-align:center;font-variant-numeric:tabular-nums;min-width:0}
 .lv-brk{display:none}
 .lv-foot{margin-top:40px;padding:18px 12px 0;border-top:1px solid var(--lv-rule);font-size:12px;line-height:1.7;color:var(--lv-ink2)}
 .lv-foot b{font-weight:700;color:var(--lv-ink);margin-right:6px}
 
-/* 목록 칸이 좁으면 표 대신 묶음으로 */
+/* 목록 칸이 좁으면 표 대신 묶음으로.
+   939: 표가 칸 안에 들어가는 가장 좁은 안쪽 너비(대학교 지도 938, 전문대학 지도 924: 칸 최소 너비의 합 + 칸 사이 8px)보다 넓을 때만 표로 둔다.
+   860이던 때에는 창 폭 1347~1425(1366 노트북)와 881~899에서 표가 칸 밖으로 넘쳐 가로 스크롤이 생겼다. 갈래의 칸을 늘리면 이 수도 함께 본다(qa/listfit.py).
+   컨테이너 질의를 모르는 브라우저(iOS 15 이하)용 같은 규칙은 build.py가 이 블록에서 만들어 붙인다(@supports not). */
 .lv-in{container:lv / inline-size}
-@container lv (max-width:860px){
+@container lv (max-width:939px){
   .lv-hd{display:none}
   .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
   .lv-nm{flex:1 0 100%}
   .lv-ty,.lv-rg,.lv-q{font-size:12px;text-align:left;padding:0}
   .lv-ty::after,.lv-rg::after{content:'·';margin-left:6px;color:var(--lv-ink3)}
   .lv-q{font-weight:600;color:var(--lv-ink2)}
-  .lv-q::before{content:'2028 모집 '}
+  .lv-q::before{content:var(--lv-qlab)}
   .lv-q.none{display:none}
   .lv-c{flex:0 0 auto;justify-content:flex-start}
   .lv-c.none{display:none}
+  .lv-t{text-align:left;align-self:center}
+  .lv-t:empty{display:none}
   .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
   .lv-c a span{display:inline}
   .lv-brk{display:block;flex:1 0 100%;height:0}
@@ -350,6 +368,10 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
 @media (min-width:900px) and (max-width:1199px){
   .lay-dock:not(.flip) .plate{display:none}
   .lay-dock.has-card:not(.flip) .foot{display:none}   /* 두 판 사이에 제작 글 한 줄이 들어갈 폭이 없다. 제작 표기는 찾기 판 목록 끝과 목록 보기에 있다 */
+  /* 목록 보기에서 대학 판(입시 자료실 포함)을 열면 두 판 사이의 목록 칸이 44~344px로 눌린다. 이 폭에서는 판이 목록 칸 자리를 그대로 차지하고 목록은 그동안 감춘다(찾기 판의 목록은 그대로 쓸 수 있다) */
+  .lay-dock .app[data-view=list].has-card-in .lv{visibility:hidden}
+  .lay-dock:not(.flip) .app[data-view=list].has-card-in .card{left:calc(var(--dockw) + var(--gap)*2);width:auto}
+  .lay-dock.flip .app[data-view=list].has-card-in .card{right:calc(var(--dockw) + var(--gap)*2);width:auto}
 }
 /* 찾기 판과 대학 판 사이가 아주 좁은 창: 바탕 지도 단추를 세로로 세워 확대 단추 위에 둔다 */
 @media (min-width:900px) and (max-width:1019px){
@@ -400,6 +422,10 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   .app[data-view=list] .lv{position:relative;flex:1;min-height:0}
   .lay-bar .app[data-view=list] .lv-in,.lv-in{padding:4px 12px 50px!important}
 }
+/* 휴대전화를 눕혔을 때: 범례 상자를 글 너비만큼만 잡는다(세로 화면에서는 줄바꿈을 위해 화면 폭을 다 쓴다). 지도는 범례 오른쪽에 맞춘다(core.js focusPads) */
+@media (max-width:899px) and (max-height:519px) and (orientation:landscape){
+  .lay-dock .legend,.lay-bar .legend{right:auto;max-width:calc(100% - 72px)}
+}
 @media (max-width:359px){
   .viewsw button{padding:6px 9px}
   .regs button{padding:4px 7px;font-size:12px}
@@ -412,9 +438,11 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   @page{size:A4;margin:13mm 12mm 14mm}
   html,body{height:auto!important;overflow:visible!important;background:#fff!important}
   #app,#tip,#toast{display:none!important}
-  .pr{display:block;font-family:var(--sans);color:#111;font-size:8.6pt;line-height:1.32;word-break:keep-all}
+  /* 인쇄용 표는 기기에 있는 고딕으로 찍는다(윈도: 맑은 고딕). 화면 글꼴 Pretendard는 글자 묶음마다 나눠 받으므로, 인쇄하는 순간에 아직 받지 못한 글자가 다른 글꼴로 섞여 찍힌다.
+     명조(Noto Serif KR)는 가변 글꼴이라 PDF에 Type3로 들어간다. 그래서 굵기도 400·700만 쓴다 */
+  .pr{display:block;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif;color:#111;font-size:8.6pt;line-height:1.32;word-break:keep-all}
   .pr-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:3pt 10pt;padding-bottom:5pt;border-bottom:1.4pt solid #111}
-  .pr-hd h1{margin:0;font-family:var(--serif);font-size:15pt;font-weight:700;letter-spacing:-.02em}
+  .pr-hd h1{margin:0;font-size:15pt;font-weight:700;letter-spacing:-.03em}
   .pr-hd p{margin:0;font-size:9pt;color:#333}
   .pr table{width:100%;border-collapse:collapse}
   .pr th,.pr td{padding:2.2pt 4pt;text-align:left;font-weight:400;border-bottom:.4pt solid #bbb;vertical-align:baseline}
@@ -423,11 +451,51 @@ body.zoomed:not(.has-filter) .plate,body.no-quota .plate{display:none}
   .pr .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .pr tr{break-inside:avoid}
   .pr tr.g{break-after:avoid}
-  .pr tr.g th{padding-top:9pt;font-size:10.2pt;font-weight:800;border-bottom:.8pt solid #111}
-  .pr tr.g small{margin-left:7pt;font-size:8pt;font-weight:500;color:#444}
+  .pr tr.g th{padding-top:9pt;font-size:10.2pt;font-weight:700;border-bottom:.8pt solid #111}
+  .pr tr.g small{margin-left:7pt;font-size:8pt;font-weight:400;color:#444}
   .pr-ft{margin-top:9pt;font-size:7.8pt;line-height:1.55;color:#333}
   .pr-ft p{margin:0}
   .pr-ft b{margin-right:3pt}
+}
+
+/* 컨테이너 질의를 모르는 브라우저용(build.py가 위 @container 블록에서 만듦) */
+@supports not (container-type:inline-size){
+@media (max-width:1425px){
+  .lv-hd{display:none}
+  .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
+  .lv-nm{flex:1 0 100%}
+  .lv-ty,.lv-rg,.lv-q{font-size:12px;text-align:left;padding:0}
+  .lv-ty::after,.lv-rg::after{content:'·';margin-left:6px;color:var(--lv-ink3)}
+  .lv-q{font-weight:600;color:var(--lv-ink2)}
+  .lv-q::before{content:var(--lv-qlab)}
+  .lv-q.none{display:none}
+  .lv-c{flex:0 0 auto;justify-content:flex-start}
+  .lv-c.none{display:none}
+  .lv-t{text-align:left;align-self:center}
+  .lv-t:empty{display:none}
+  .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
+  .lv-c a span{display:inline}
+  .lv-brk{display:block;flex:1 0 100%;height:0}
+  .lv-g{margin-top:20px;padding:0 4px 8px}
+}
+@media (min-width:1426px) and (max-width:1849px){
+  .app[data-view=list].has-card-in .lv-hd{display:none}
+  .app[data-view=list].has-card-in .lv-row{display:flex;flex-wrap:wrap;gap:8px 6px;padding:12px 4px}
+  .app[data-view=list].has-card-in .lv-nm{flex:1 0 100%}
+  .app[data-view=list].has-card-in .lv-ty,.app[data-view=list].has-card-in .lv-rg,.app[data-view=list].has-card-in .lv-q{font-size:12px;text-align:left;padding:0}
+  .app[data-view=list].has-card-in .lv-ty::after,.app[data-view=list].has-card-in .lv-rg::after{content:'·';margin-left:6px;color:var(--lv-ink3)}
+  .app[data-view=list].has-card-in .lv-q{font-weight:600;color:var(--lv-ink2)}
+  .app[data-view=list].has-card-in .lv-q::before{content:var(--lv-qlab)}
+  .app[data-view=list].has-card-in .lv-q.none{display:none}
+  .app[data-view=list].has-card-in .lv-c{flex:0 0 auto;justify-content:flex-start}
+  .app[data-view=list].has-card-in .lv-c.none{display:none}
+  .app[data-view=list].has-card-in .lv-t{text-align:left;align-self:center}
+  .app[data-view=list].has-card-in .lv-t:empty{display:none}
+  .app[data-view=list].has-card-in .lv-c a{width:auto;height:30px;padding:0 9px;gap:5px;display:inline-flex;font-size:12px;font-weight:650}
+  .app[data-view=list].has-card-in .lv-c a span{display:inline}
+  .app[data-view=list].has-card-in .lv-brk{display:block;flex:1 0 100%;height:0}
+  .app[data-view=list].has-card-in .lv-g{margin-top:20px;padding:0 4px 8px}
+}
 }
 
 /* ===== 시안 A 「자개」: 검은 옻칠 바탕에 자개와 금박으로 박은 지도 ===== */
@@ -491,7 +559,7 @@ body.face-a{
 .face-a.bm-osm .foot,.face-a.bm-sat .foot{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .face-a .docs a{position:relative;overflow:hidden}
 .face-a .docs a::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background-image:var(--nacre);background-size:120px;opacity:0;transition:opacity .15s}
-.face-a .docs a:hover::before{opacity:1}
+@media (hover:hover){.face-a .docs a:hover::before{opacity:1}}
 .face-a .lv-g{color:#f2dc9d}
 @media (max-width:899px){
   .face-a .dock{background:rgba(17,13,14,.96)}
@@ -617,23 +685,9 @@ window.FACE = {
   }
 };
 
-/* 대학교 입학안내 지도 — 자료 풀이, 지도, 찾기, 대학 판 */
+/* 대학교 입학안내 지도(4년제) — 자료를 읽는 법과 대학 판·목록·인쇄에 담는 내용. 지도와 찾기는 core.js */
 (() => {
 'use strict';
-const GEO = JSON.parse(document.getElementById('geo').textContent);
-const F = window.FACE;
-const CFG = window.UM || {};
-const SITE = CFG.site || '../';            /* 진학정보실의 다른 자료 */
-const EMB = CFG.emb || 'emblems/';          /* 엠블럼 그림 */
-const DATA = CFG.data || 'data/';           /* 자료 파일 */
-const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const nf = n => Number(n).toLocaleString('ko-KR');
-const mobile = () => window.innerWidth < 900;
-const app = $('#app'), body = document.body;
-body.classList.add('lay-' + F.layout);
-if (F.flip) body.classList.add('flip');
-
 /* ---------- 자료 읽기 ----------
    universities.json  대학 줄마다 설립·입학처·원문 링크(원문 내려받기 도구가 고치는 파일)
    campus.json        캠퍼스마다 이름·좌표·2028 모집인원·다른 자료로 가는 주소, 원문을 어느 줄에서 읽을지
@@ -671,11 +725,122 @@ function merge(U, C, EM) {
   P.sort((a, b) => R.indexOf(a.r) - R.indexOf(b.r) || a.n.localeCompare(b.n, 'ko') || a.c.localeCompare(b.c, 'ko'));
   return { P, R };
 }
+
+/* ---------- 대학 판에 담는 것: 원문, 2028 모집인원, 진학정보실 자료 ---------- */
+const TY = ['학생부교과', '학생부종합', '논술', '실기·실적', '수능', '기타'];
+const LK = { 28: '2028학년도 대입', 27: '2027학년도 대입', res: '2026학년도 입시결과' };
+function docYear(t, p) {               /* '2027 수시모집요강' → 해와 이름. '남해캠퍼스 2027 수시모집요강'처럼 캠퍼스 이름이 앞에 붙은 것은 그 캠퍼스의 판에서는 이름을 뗀다 */
+  let m = t.match(/^(20\d\d)\s*(.*)$/);
+  if (m) return [m[1], m[2]];
+  m = t.match(/^(\S+)\s+(20\d\d)\s+(.*)$/);
+  if (m) return [m[2], p && p.c && (p.c.indexOf(m[1]) === 0 || m[1].indexOf(p.c) === 0) ? m[3] : m[1] + ' ' + m[3]];
+  return ['', t];
+}
+function sections(p, H) {
+  const { esc, nf, ext, SITE } = H, h = [];
+  if (p.docs.length) {
+    h.push(`<section class="c-sec"><h3>원문</h3><ul class="docs">` + p.docs.map(([k, t, u]) => { const [y, nm] = docYear(t, p); return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${y ? `<span class="yr">${y}</span>` : ''}<span class="dt">${esc(nm)}</span>${ext}</a></li>`; }).join('') + `</ul></section>`);
+  }
+  if (p.q) {
+    const [q, su, je, inn, ...ty] = p.q, etc = q - su - je, mx = Math.max(...ty, 1);
+    h.push(`<section class="c-sec"><h3>2028학년도 모집인원 <small>정원 내·외 합계</small></h3><p class="qn1"><b>${nf(q)}</b><span>명</span></p>`);
+    if (q > 0) {
+      h.push(`<div class="bar sj">${su ? `<i style="flex:${su}"></i>` : ''}${je ? `<i style="flex:${je}"></i>` : ''}${etc > 0 ? `<i style="flex:${etc}"></i>` : ''}</div>`);
+      h.push(`<p class="keys"><span><i style="background:var(--q-su)"></i>수시 <b>${nf(su)}</b> ${Math.round(su / q * 100)}%</span><span><i style="background:var(--q-je)"></i>정시 <b>${nf(je)}</b> ${Math.round(je / q * 100)}%</span>${etc > 0 ? `<span><i style="background:var(--q-etc)"></i>전형기간자율 <b>${nf(etc)}</b></span>` : ''}</p>`);
+      h.push(`<div class="tyg">` + ty.map((v, k) => v ? `<div><p class="tl">${TY[k]}</p><p class="tv">${nf(v)}</p><p class="tb"><i style="width:${Math.max(3, v / mx * 100)}%"></i></p></div>` : '').join('') + `</div>`);
+    }
+    h.push(`</section>`);
+  }
+  if (p.links.length) {
+    h.push(`<section class="c-sec"><h3>진학정보실 자료 <small>이 대학의 자리로 열림</small></h3>`);
+    ['28', '27', 'res'].forEach(g => {
+      const a = p.links.filter(l => l[0] === g);
+      if (a.length) h.push(`<div class="lk"><p class="lk-k">${LK[g]}</p><div class="lk-g">` + a.map(([, t, u], i) => `<a ${g === '28' && !i && /전형 조회/.test(t) ? 'class="main" ' : ''}href="${esc(SITE + u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('') + `</div></div>`);
+    });
+    h.push(`</section>`);
+  }
+  return h.join('');
+}
+
+/* ---------- 목록 보기의 원문 칸 ---------- */
+const DOCK = [['plan', '시행계획'], ['susi', '수시요강'], ['jeongsi', '정시요강'], ['report', '선행학습'], ['guide', '학종 가이드북']];
+function lvCells(p, H) {
+  const { esc, docIco } = H;
+  return DOCK.map(([k, lab]) => {
+    const ds = p.docs.filter(d => d[0] === k);
+    return `<span class="lv-c${ds.length ? '' : ' none'}">` + (ds.length ? ds.map(d => `<a href="${esc(d[2])}" target="_blank" rel="noopener" title="${esc(d[1])}" aria-label="${esc(p.full)} ${esc(d[1])}">${docIco}<span>${lab}</span></a>`).join('') : '<em>·</em>') + `</span>`;
+  }).join('');
+}
+
+/* ---------- 인쇄: 지금 걸러진 대학을 지역별 표로 ---------- */
+function print(c) {
+  const { shown, REG, S, esc, nf } = c;
+  const q = shown.reduce((s, p) => s + p.qq, 0);
+  const cond = [S.reg || '전국', S.type, S.q ? `찾는 말 ‘${S.q}’` : ''].filter(Boolean).join(' · ');
+  const h = [`<div class="pr-hd"><h1>대학교 입학안내 지도</h1><p>${esc(cond)} · 캠퍼스 ${nf(shown.length)}곳${q ? ` · 2028학년도 모집인원 ${nf(q)}명` : ''}</p></div>`];
+  h.push('<table><thead><tr><th>대학</th><th>캠퍼스</th><th>설립</th><th>소재지</th><th class="n">2028 모집인원</th><th class="n">수시</th><th class="n">정시</th><th class="n">전형기간자율</th></tr></thead><tbody>');
+  REG.forEach(r => {
+    const a = shown.filter(p => p.r === r);
+    if (!a.length) return;
+    const gq = a.reduce((s, p) => s + p.qq, 0);
+    h.push(`<tr class="g"><th colspan="8">${esc(r)}<small>캠퍼스 ${a.length}곳${gq ? ` · 2028학년도 모집인원 ${nf(gq)}명` : ''}</small></th></tr>`);
+    a.forEach(p => {
+      const e = p.q ? p.q[0] - p.q[1] - p.q[2] : 0;
+      h.push(`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.c)}</td><td>${esc(p.t)}</td><td>${esc(p.d || p.r)}</td>` + (p.q ? `<td class="n"><b>${nf(p.q[0])}</b></td><td class="n">${nf(p.q[1])}</td><td class="n">${nf(p.q[2])}</td><td class="n">${e > 0 ? nf(e) : ''}</td>` : '<td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td>') + '</tr>');
+    });
+  });
+  h.push('</tbody></table>');
+  h.push(`<div class="pr-ft"><p><b>자료</b> 모집인원은 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026. 10. 20. 기준)의 정원 내·외 합계입니다. 모집요강에서 달라질 수 있으므로 반드시 대학의 모집요강을 확인해야 합니다.${shown.some(p => !p.q) ? ' 모집인원 칸이 빈 대학은 특별법에 의해 설치된 대학입니다.' : ''}</p><p><b>제작</b> 충청남도교육청진로융합교육원 교육연구사 정재연 · EST진학정보실 jinhak.esteacher.kr</p></div>`);
+  return h.join('');
+}
+
+window.UMK = {
+  qShort: '2028 모집인원',
+  unit: ' 캠퍼스',
+  plateTail: '정원 내·외 합계',
+  legend: { sizes: [500, 2000, 5000], pub: '국립·공립', pri: '사립', noq: '특별법에 의해 설치된 대학' },
+  rk: 0.108,
+  labelMin: 1500,                /* 전국 보기에서 이름표를 다는 인원 문턱 */
+  nick: { 카이스트: 'kaist', 지스트: 'gist', 디지스트: 'dgist', 유니스트: 'unist', 켄텍: '한국에너지공', 한전공대: '한국에너지공', 포스텍: '포항공과', 포항공대: '포항공과', 한예종: '한국예술종합', 외대: '한국외국어', 한국외대: '한국외국어',
+    서울과기대: '서울과학기술', 과기대: '서울과학기술', 한기대: '한국기술교육', 코리아텍: '한국기술교육', 금오공대: '금오공과', 고대: '고려대', 연대: '연세대', 성대: '성균관대', 중대: '중앙대', 건대: '건국대', 동대: '동국대', 홍대: '홍익대',
+    숙대: '숙명여', 이대: '이화여', 시립대: '서울시립', 교원대: '한국교원', 해사: '해군사관', 육사: '육군사관', 공사: '공군사관', 국간사: '국군간호', 경찰대: '경찰대학', 에리카: 'erica', 강릉원주대: '국립강릉원주' },
+  load: get => Promise.all([get('universities.json'), get('campus.json'), get('emblems.json').catch(() => ({}))]).then(a => merge(a[0], a[1], a[2])),
+  sections,
+  lv: {
+    cols: 'minmax(230px,1.7fr) 58px minmax(112px,.9fr) 96px 64px repeat(5,minmax(64px,.5fr))',
+    qlab: '2028 모집 ',
+    head: DOCK.map(d => d[1]),
+    cells: lvCells,
+    foot: '<p><b>제작</b>충청남도교육청진로융합교육원 교육연구사 정재연</p><p><b>자료</b>대학별 입학처 누리집과 공개 원문. 모집인원은 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026. 10. 20. 기준)의 정원 내·외 합계이며, 모집요강에서 달라질 수 있으므로 반드시 대학의 모집요강을 확인해야 합니다.</p>'
+  },
+  print
+};
+})();
+
+/* 입학안내 지도의 엔진 — 지도, 점, 찾기, 대학 판의 틀. 무엇을 읽어 무엇을 담는지는 kind_*.js(window.UMK)가 정한다 */
+(() => {
+'use strict';
+const GEO = JSON.parse(document.getElementById('geo').textContent);
+const F = window.FACE;
+const CFG = window.UM || {};
+const K = window.UMK;                       /* 지도의 갈래(4년제·전문대)에 따라 달라지는 것 */
+const SITE = CFG.site || '../';            /* 진학정보실의 다른 자료 */
+const EMB = CFG.emb || 'emblems/';          /* 엠블럼 그림 */
+const DATA = CFG.data || 'data/';           /* 자료 파일 */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nf = n => Number(n).toLocaleString('ko-KR');
+const mobile = () => window.innerWidth < 900;
+const app = $('#app'), body = document.body;
+body.classList.add('lay-' + F.layout);
+if (F.flip) body.classList.add('flip');
+
+/* ---------- 자료 읽기(읽는 법은 갈래가 정한다) ---------- */
 function load() {
   const inl = document.getElementById('data');
   if (inl) return Promise.resolve(JSON.parse(inl.textContent));
   const get = f => fetch(DATA + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  return Promise.all([get('universities.json'), get('campus.json'), get('emblems.json').catch(() => ({}))]).then(a => merge(a[0], a[1], a[2]));
+  return K.load(get);
 }
 function fail(e) { $('#list').innerHTML = '<p class="empty">자료를 불러오지 못했습니다. 새로 고침해 주십시오.</p>'; if (window.console) console.error(e); }
 let toastT;
@@ -686,14 +851,13 @@ function boot(D) {
 const P = D.P.map((p, i) => Object.assign(p, { i }));
 const REG = D.R;
 const STAT = { univ: new Set(P.map(p => p.u || p.n)).size, camp: P.length };
+const RK = K.rk || 0.108;                    /* 점 크기: 2.1 + √인원 × RK (첫 맞춤 때 범례가 이 값을 쓰므로 맨 앞에 둔다) */
 
 /* ---------- 찾기 ---------- */
 const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const cho = s => Array.from(s).map(ch => { const c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch; }).join('');
 const norm = s => String(s).toLowerCase().replace(/[\s·()\-]/g, '');
-const NICK = { 카이스트: 'kaist', 지스트: 'gist', 디지스트: 'dgist', 유니스트: 'unist', 켄텍: '한국에너지공', 한전공대: '한국에너지공', 포스텍: '포항공과', 포항공대: '포항공과', 한예종: '한국예술종합', 외대: '한국외국어', 한국외대: '한국외국어',
-  서울과기대: '서울과학기술', 과기대: '서울과학기술', 한기대: '한국기술교육', 코리아텍: '한국기술교육', 금오공대: '금오공과', 고대: '고려대', 연대: '연세대', 성대: '성균관대', 중대: '중앙대', 건대: '건국대', 동대: '동국대', 홍대: '홍익대',
-  숙대: '숙명여', 이대: '이화여', 시립대: '서울시립', 교원대: '한국교원', 해사: '해군사관', 육사: '육군사관', 공사: '공군사관', 국간사: '국군간호', 경찰대: '경찰대학', 에리카: 'erica', 강릉원주대: '국립강릉원주' };
+const NICK = K.nick || {};
 P.forEach(p => {
   p.full = p.n + (p.c ? ' ' + p.c : '');
   p.hay = norm([p.n, p.s, p.c, p.r, p.d, (p.alt || []).join(' ')].join(' '));
@@ -740,7 +904,20 @@ function pads() {                      /* 판에 가려진 자리를 뺀다 */
   }
   return { tl: [l, 34], br: [r, bot] };
 }
-function focusPads() { legend(fitZoom); return pads(); }   /* 전국 보기의 자리는 늘 전국 보기 크기의 범례로 잰다(확대한 채 재면 범례가 커서 지도가 조금 작게 맞춰진다) */
+function focusPads() {   /* 전국 보기의 자리는 늘 전국 보기 크기의 범례로 잰다(확대한 채 재면 범례가 커서 지도가 조금 작게 맞춰진다) */
+  legend(fitZoom);
+  const p = pads();
+  /* 휴대전화를 눕혔을 때(낮고 넓은 화면): 세로 화면용 위아래 여백(84·150)을 그대로 쓰면 지도가 150px 남짓으로 줄어 점이 한 덩어리가 된다.
+     큰 숫자와 범례는 왼쪽에 있으므로 지도를 그 오른쪽에 두고 위아래 여백을 줄인다 */
+  if (mobile() && innerHeight < 520 && innerWidth > innerHeight * 1.2) {
+    const m = $('#map').getBoundingClientRect(), lg = $('#legend'), pl = $('.plate'), q = pl ? pl.getBoundingClientRect() : null;
+    const rg = document.createRange(); rg.selectNodeContents(lg);          /* 휴대전화의 범례 상자는 화면 폭만큼 넓다: 담긴 글의 오른쪽 끝으로 잰다 */
+    const g = getComputedStyle(lg).display !== 'none' ? rg.getBoundingClientRect() : { width: 0, right: 0 };
+    const left = Math.max(g.width ? g.right : 0, q && q.width ? q.right : 0) - m.left + 18;
+    if (left < m.width * 0.5) return { tl: [Math.max(14, left), 66], br: [62, 72] };
+  }
+  return p;
+}
 function fit(anim) {
   const p = focusPads();
   map.fitBounds(FOCUS, { paddingTopLeft: p.tl, paddingBottomRight: p.br, animate: !!anim });
@@ -844,7 +1021,7 @@ $('#bm').addEventListener('click', e => { const b = e.target.closest('[data-bm]'
 try { const s = localStorage.getItem('unimap.bm2'); if (s === 'osm' || s === 'sat') S.bm = s; } catch (_) {}
 
 /* ---------- 점 ---------- */
-const rBase = p => p.q ? 2.1 + Math.sqrt(p.qq) * 0.108 : 2.9;
+const rBase = p => p.q ? 2.1 + Math.sqrt(p.qq) * RK : 2.9;
 const radOf = (p, k) => map.getZoom() >= PIC_END ? Math.max(5.5, Math.min(9, rBase(p) * 0.95)) : Math.max(2.6, rBase(p) * k);
 function rScale(z) {
   const s = map.getSize(), base = Math.max(0.7, Math.min(1.25, Math.min(s.x, s.y * 1.05) / 820));
@@ -864,7 +1041,7 @@ const layer = L.layerGroup().addTo(map);
 function showTip(p) {
   if (mobile() || !p.mk._icon) return;
   const r = p.mk._icon.querySelector('.dot').getBoundingClientRect();
-  tipEl.innerHTML = `${esc(p.n)}${p.c ? ' <span style="font-weight:500">' + esc(p.c) + '</span>' : ''}<small>${esc(p.r)}${p.d ? ' ' + esc(p.d.replace(/^\S+\s/, m => p.r === '전남광주' ? m : '')) : ''}${p.q ? ' · 2028 모집인원 ' + nf(p.qq) + '명' : ''}</small>`;
+  tipEl.innerHTML = `${esc(p.n)}${p.c ? ' <span style="font-weight:500">' + esc(p.c) + '</span>' : ''}<small>${esc(p.r)}${p.d ? ' ' + esc(p.d.replace(/^\S+\s/, m => p.r === '전남광주' ? m : '')) : ''}${p.q ? ' · ' + K.qShort + ' ' + nf(p.qq) + '명' : ''}</small>`;
   tipEl.hidden = false;
   tipEl.style.left = (r.left + r.width / 2) + 'px';
   tipEl.style.top = (r.top - 9) + 'px';
@@ -923,7 +1100,7 @@ function labels(pts) {
   for (const o of order) {
     const el = o.p.mk._icon.querySelector('.lbl');
     el.className = 'lbl lp-b';
-    if (!vis(o) || (few && o.p.qq < 1500 && o.p !== S.sel)) continue;
+    if (!vis(o) || (few && o.p.qq < (K.labelMin || 1500) && o.p !== S.sel)) continue;
     if (o.p.lw == null) o.p.lw = mctx.measureText(el.textContent).width + 4;
     const w = o.p.lw, hh = 14, r = o.r;
     const opts = [['lp-b', { l: o.x - w / 2, r: o.x + w / 2, t: o.y + r + 2, b: o.y + r + 2 + hh }], ['lp-r', { l: o.x + r + 4, r: o.x + r + 4 + w, t: o.y - 7, b: o.y + 7 }], ['lp-l', { l: o.x - r - 4 - w, r: o.x - r - 4, t: o.y - 7, b: o.y + 7 }], ['lp-t', { l: o.x - w / 2, r: o.x + w / 2, t: o.y - r - 2 - hh, b: o.y - r - 2 }]];
@@ -950,7 +1127,7 @@ map.on('zoomstart movestart', hideTip);
 /* ---------- 목록(왼쪽 판) ---------- */
 const listEl = $('#list');
 function emblem(p, sz) {
-  return p.e ? `<span class="em ${sz}"><img src="${EMB}${encodeURIComponent(p.e)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="em ${sz} fb">${esc(p.s.replace(/^국립/, '').slice(0, 2))}</span>`;
+  return p.e ? `<span class="em ${sz}"><img src="${/^https?:/.test(p.e) ? esc(p.e) : EMB + encodeURIComponent(p.e)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : `<span class="em ${sz} fb" aria-hidden="true">${esc(p.s.replace(/^국립/, '').slice(0, 2))}</span>`;
 }
 function km(a, b) { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); }
 function renderList() {
@@ -969,10 +1146,10 @@ function renderList() {
   h.push('<p class="credit">제작 충청남도교육청진로융합교육원 교육연구사 정재연</p>');
   listEl.innerHTML = h.join('');
   const q = shown.reduce((s, p) => s + p.qq, 0), uq = new Set(shown.filter(p => p.q).map(p => p.u || p.n)).size;
-  $('#count').innerHTML = `<b>${nf(shown.length)}</b>곳${S.reg || S.type || S.q ? '' : ' 캠퍼스'}${q ? `<span class="r">2028 모집인원 ${nf(q)}명</span>` : ''}`;
+  $('#count').innerHTML = `<b>${nf(shown.length)}</b>곳${S.reg || S.type || S.q ? '' : K.unit}${q ? `<span class="r">${K.qShort} ${nf(q)}명</span>` : ''}`;
   $('#gripTxt').textContent = `대학 찾기 · ${nf(shown.length)}곳`;
   $('#nQuota').textContent = nf(q);
-  $('#plateSub').textContent = (S.reg || '전국') + (S.type ? ' ' + S.type : '') + ` ${nf(uq)}개 대학, 정원 내·외 합계`;
+  $('#plateSub').textContent = (S.reg || '전국') + (S.type ? ' ' + S.type : '') + ` ${nf(uq)}개 대학, ${K.plateTail}`;
   markActive();
 }
 function item(p, near) {
@@ -1019,51 +1196,35 @@ $('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && shown.length
 
 /* ---------- 대학 판 ---------- */
 const card = $('#card');
-const TY = ['학생부교과', '학생부종합', '논술', '실기·실적', '수능', '기타'];
-const LK = { 28: '2028학년도 대입', 27: '2027학년도 대입', res: '2026학년도 입시결과' };
 const ext = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-function docYear(t, p) {               /* '2027 수시모집요강' → 해와 이름. '남해캠퍼스 2027 수시모집요강'처럼 캠퍼스 이름이 앞에 붙은 것은 그 캠퍼스의 판에서는 이름을 뗀다 */
-  let m = t.match(/^(20\d\d)\s*(.*)$/);
-  if (m) return [m[1], m[2]];
-  m = t.match(/^(\S+)\s+(20\d\d)\s+(.*)$/);
-  if (m) return [m[2], p && p.c && (p.c.indexOf(m[1]) === 0 || m[1].indexOf(p.c) === 0) ? m[3] : m[1] + ' ' + m[3]];
-  return ['', t];
-}
+const docIco = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+const H = { esc, nf, ext, docIco, emblem, SITE };          /* 갈래가 내용을 만들 때 쓰는 도구 */
+const xBtn = '<button type="button" class="x" aria-label="닫기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 function cardHTML(p) {
   const h = [];
   const where = [p.r, p.d.replace(/^(광주|전남)\s/, m => m)].filter(Boolean).join(' ');
-  h.push(`<button type="button" class="x" aria-label="닫기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  h.push(xBtn);
   h.push(`<div class="card-in"><div class="c-hd">${emblem(p, 'l')}<div><p class="c-k"><span class="ty">${esc(p.t)}</span> · ${esc(where)}</p><h2>${esc(p.n)}</h2>${p.c ? `<p class="c-c">${esc(p.c)}</p>` : ''}${p.note ? `<p class="c-note">${esc(p.note)}</p>` : ''}</div></div>`);
   h.push(`<div class="c-act"><a class="go" href="${esc(p.h)}" target="_blank" rel="noopener">입학처 누리집 ${ext}</a><button type="button" class="sec" data-act="loc">위치 보기</button><a class="sec" href="https://map.kakao.com/link/to/${encodeURIComponent(p.full)},${p.ll[0]},${p.ll[1]}" target="_blank" rel="noopener">길찾기</a></div>`);
-  if (p.docs.length) {
-    h.push(`<section class="c-sec"><h3>원문</h3><ul class="docs">` + p.docs.map(([k, t, u]) => { const [y, nm] = docYear(t, p); return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${y ? `<span class="yr">${y}</span>` : ''}<span class="dt">${esc(nm)}</span>${ext}</a></li>`; }).join('') + `</ul></section>`);
-  }
-  if (p.q) {
-    const [q, su, je, inn, ...ty] = p.q, etc = q - su - je, mx = Math.max(...ty, 1);
-    h.push(`<section class="c-sec"><h3>2028학년도 모집인원 <small>정원 내·외 합계</small></h3><p class="qn1"><b>${nf(q)}</b><span>명</span></p>`);
-    if (q > 0) {
-      h.push(`<div class="bar sj">${su ? `<i style="flex:${su}"></i>` : ''}${je ? `<i style="flex:${je}"></i>` : ''}${etc > 0 ? `<i style="flex:${etc}"></i>` : ''}</div>`);
-      h.push(`<p class="keys"><span><i style="background:var(--q-su)"></i>수시 <b>${nf(su)}</b> ${Math.round(su / q * 100)}%</span><span><i style="background:var(--q-je)"></i>정시 <b>${nf(je)}</b> ${Math.round(je / q * 100)}%</span>${etc > 0 ? `<span><i style="background:var(--q-etc)"></i>전형기간자율 <b>${nf(etc)}</b></span>` : ''}</p>`);
-      h.push(`<div class="tyg">` + ty.map((v, k) => v ? `<div><p class="tl">${TY[k]}</p><p class="tv">${nf(v)}</p><p class="tb"><i style="width:${Math.max(3, v / mx * 100)}%"></i></p></div>` : '').join('') + `</div>`);
-    }
-    h.push(`</section>`);
-  }
-  if (p.links.length) {
-    h.push(`<section class="c-sec"><h3>진학정보실 자료 <small>이 대학의 자리로 열림</small></h3>`);
-    ['28', '27', 'res'].forEach(g => {
-      const a = p.links.filter(l => l[0] === g);
-      if (a.length) h.push(`<div class="lk"><p class="lk-k">${LK[g]}</p><div class="lk-g">` + a.map(([, t, u], i) => `<a ${g === '28' && !i && /전형 조회/.test(t) ? 'class="main" ' : ''}href="${esc(SITE + u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('') + `</div></div>`);
-    });
-    h.push(`</section>`);
-  }
+  h.push(K.sections(p, H));
   h.push(`</div>`);
   return h.join('');
+}
+/* 대학 판 자리에 다른 내용(갈래가 주는 안내 묶음)을 연다. 닫는 법은 대학 판과 같다 */
+function openPanel(html) {
+  if (S.sel) select(null);
+  card.innerHTML = xBtn + `<div class="card-in">${html}</div>`; card.hidden = false;
+  S.panel = true;
+  body.classList.add('has-card'); app.classList.add('has-card-in');
+  footH();
+  if (mobile()) $('#dock').classList.remove('open');
 }
 function select(p, o) {
   o = o || {};
   const prev = S.sel;
   S.sel = p;
   if (prev && prev.mk._icon) prev.mk._icon.classList.remove('sel');
+  S.panel = false;
   if (!p) {
     card.hidden = true; body.classList.remove('has-card'); app.classList.remove('has-card-in');
     footH();
@@ -1107,7 +1268,7 @@ card.addEventListener('click', e => {
   const a = e.target.closest('[data-act]');
   if (a && a.dataset.act === 'loc' && S.sel) { if (S.view !== 'map') setView('map'); select(S.sel, { from: 'loc' }); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sel) select(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sel || S.panel)) select(null); });
 function setHash(h) { try { history.replaceState(null, '', h ? '#' + encodeURIComponent(h).replace(/%2F/g, '/') : location.pathname + location.search); } catch (_) {} }
 function fromHash() {
   let h = '';
@@ -1123,27 +1284,25 @@ window.addEventListener('hashchange', fromHash);
 
 /* ---------- 목록 보기 ---------- */
 const lvIn = $('#lvIn');
-const DOCK = [['plan', '시행계획'], ['susi', '수시요강'], ['jeongsi', '정시요강'], ['report', '선행학습'], ['guide', '학종 가이드북']];
-const docIco = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+const LV = K.lv;
+lvIn.style.setProperty('--lv-cols', LV.cols);
+lvIn.style.setProperty('--lv-qlab', JSON.stringify(LV.qlab));
 function renderLV() {
-  const h = [`<div class="lv-hd"><span>대학</span><span>설립</span><span>소재지</span><span>2028 모집인원</span><span>입학처</span>${DOCK.map(d => `<span>${d[1]}</span>`).join('')}</div>`];
+  const h = [`<div class="lv-hd"><span>대학</span><span>설립</span><span>소재지</span><span>${K.qShort}</span><span>입학처</span>${LV.head.map(t => `<span>${t}</span>`).join('')}</div>`];
   if (!shown.length) h.push('<p class="empty">조건에 맞는 대학이 없습니다.</p>');
   REG.forEach(r => {
     const a = shown.filter(p => p.r === r);
     if (!a.length) return;
     const gq = a.reduce((s, p) => s + p.qq, 0);
-    h.push(`<h2 class="lv-g">${esc(r)}<small>캠퍼스 ${a.length}곳${gq ? ` · 2028 모집인원 ${nf(gq)}명` : ''}</small></h2>`);
+    h.push(`<h2 class="lv-g">${esc(r)}<small>캠퍼스 ${a.length}곳${gq ? ` · ${K.qShort} ${nf(gq)}명` : ''}</small></h2>`);
     a.forEach(p => {
       h.push(`<div class="lv-row"><button type="button" class="lv-nm" data-i="${p.i}">${emblem(p, 'm')}<span><b>${esc(p.n)}</b>${p.c ? `<small>${esc(p.c)}</small>` : ''}</span></button><span class="lv-ty">${esc(p.t)}</span><span class="lv-rg">${esc(p.d.replace(/^(광주|전남)\s/, '') || p.r)}</span><span class="lv-q num${p.q ? '' : ' none'}">${p.q ? nf(p.qq) + '<small>명</small>' : ''}</span>`);
       h.push(`<span class="lv-brk"></span><span class="lv-c"><a href="${esc(p.h)}" target="_blank" rel="noopener" title="입학처 누리집" aria-label="${esc(p.full)} 입학처 누리집"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span>입학처</span></a></span>`);
-      DOCK.forEach(([k, lab]) => {
-        const ds = p.docs.filter(d => d[0] === k);
-        h.push(`<span class="lv-c${ds.length ? '' : ' none'}">` + (ds.length ? ds.map(d => `<a href="${esc(d[2])}" target="_blank" rel="noopener" title="${esc(d[1])}" aria-label="${esc(p.full)} ${esc(d[1])}">${docIco}<span>${lab}</span></a>`).join('') : '<em>·</em>') + `</span>`);
-      });
+      h.push(LV.cells(p, H));
       h.push(`</div>`);
     });
   });
-  h.push(`<div class="lv-foot"><p><b>제작</b>충청남도교육청진로융합교육원 교육연구사 정재연</p><p><b>자료</b>대학별 입학처 누리집과 공개 원문. 모집인원은 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026. 10. 20. 기준)의 정원 내·외 합계이며, 모집요강에서 달라질 수 있으므로 반드시 대학의 모집요강을 확인해야 합니다.</p></div>`);
+  h.push(`<div class="lv-foot">${LV.foot}</div>`);
   lvIn.innerHTML = h.join('');
 }
 lvIn.addEventListener('click', e => { const b = e.target.closest('.lv-nm'); if (b) select(P[+b.dataset.i], { from: 'lv' }); });
@@ -1203,33 +1362,15 @@ function footH() {
 }
 /* ---------- 범례와 첫 화면 ---------- */
 function legend(z) {
-  const k = rScale(z), d = q => ((2.1 + Math.sqrt(q) * 0.108) * k * 2).toFixed(1), sz = [500, 2000, 5000].map(q => `<span><i class="lg-dot" style="width:${d(q)}px;height:${d(q)}px"></i>${nf(q)}</span>`).join('');
-  $('#legend').innerHTML = `<div class="lg-sz">${sz}<span style="align-self:flex-end;padding-bottom:0">명</span></div><div class="lg-ty"><span><i class="lg-pub"></i>국립·공립</span><span><i class="lg-pri"></i>사립</span><span><i class="lg-noq"></i>특별법에 의해 설치된 대학</span></div>`;
+  const k = rScale(z), G = K.legend, d = q => ((2.1 + Math.sqrt(q) * RK) * k * 2).toFixed(1), sz = G.sizes.map(q => `<span><i class="lg-dot" style="width:${d(q)}px;height:${d(q)}px"></i>${nf(q)}</span>`).join('');
+  $('#legend').innerHTML = `<div class="lg-sz">${sz}<span style="align-self:flex-end;padding-bottom:0">명</span></div><div class="lg-ty"><span><i class="lg-pub"></i>${G.pub}</span><span><i class="lg-pri"></i>${G.pri}</span>${G.noq ? `<span><i class="lg-noq"></i>${G.noq}</span>` : ''}</div>`;
 }
 $('#nUniv').textContent = nf(STAT.univ);
 $('#nCamp').textContent = nf(STAT.camp);
 
 /* ---------- 인쇄: 지금 걸러진 대학을 지역별 표로 낸다(화면은 어두운 지도라 그대로는 인쇄되지 않는다) ---------- */
 let printing = false;
-function printHTML() {
-  const q = shown.reduce((s, p) => s + p.qq, 0);
-  const cond = [S.reg || '전국', S.type, S.q ? `찾는 말 ‘${S.q}’` : ''].filter(Boolean).join(' · ');
-  const h = [`<div class="pr-hd"><h1>대학교 입학안내 지도</h1><p>${esc(cond)} · 캠퍼스 ${nf(shown.length)}곳${q ? ` · 2028학년도 모집인원 ${nf(q)}명` : ''}</p></div>`];
-  h.push('<table><thead><tr><th>대학</th><th>캠퍼스</th><th>설립</th><th>소재지</th><th class="n">2028 모집인원</th><th class="n">수시</th><th class="n">정시</th><th class="n">전형기간자율</th></tr></thead><tbody>');
-  REG.forEach(r => {
-    const a = shown.filter(p => p.r === r);
-    if (!a.length) return;
-    const gq = a.reduce((s, p) => s + p.qq, 0);
-    h.push(`<tr class="g"><th colspan="8">${esc(r)}<small>캠퍼스 ${a.length}곳${gq ? ` · 2028학년도 모집인원 ${nf(gq)}명` : ''}</small></th></tr>`);
-    a.forEach(p => {
-      const e = p.q ? p.q[0] - p.q[1] - p.q[2] : 0;
-      h.push(`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.c)}</td><td>${esc(p.t)}</td><td>${esc(p.d || p.r)}</td>` + (p.q ? `<td class="n"><b>${nf(p.q[0])}</b></td><td class="n">${nf(p.q[1])}</td><td class="n">${nf(p.q[2])}</td><td class="n">${e > 0 ? nf(e) : ''}</td>` : '<td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td>') + '</tr>');
-    });
-  });
-  h.push('</tbody></table>');
-  h.push(`<div class="pr-ft"><p><b>자료</b> 모집인원은 한국대학교육협의회 「2028학년도 대학입학전형시행계획 주요사항」(2026. 10. 20. 기준)의 정원 내·외 합계입니다. 모집요강에서 달라질 수 있으므로 반드시 대학의 모집요강을 확인해야 합니다.${shown.some(p => !p.q) ? ' 모집인원 칸이 빈 대학은 특별법에 의해 설치된 대학입니다.' : ''}</p><p><b>제작</b> 충청남도교육청진로융합교육원 교육연구사 정재연 · EST진학정보실 jinhak.esteacher.kr</p></div>`);
-  return h.join('');
-}
+const printHTML = () => K.print({ shown, REG, S, esc, nf });
 window.addEventListener('beforeprint', () => { printing = true; $('#pr').innerHTML = printHTML(); });
 window.addEventListener('afterprint', () => { printing = false; $('#pr').innerHTML = ''; });
 
@@ -1240,9 +1381,23 @@ apply();
 legend();
 footH();
 if (!mobile()) { fit(false); fitZoom = map.getZoom(); map.setMinZoom(Math.max(5, fitZoom - 0.6)); syncBase(); layout(); legend(); }
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { P.forEach(p => { p.lw = null; }); footH(); layout(); });
+/* 글꼴이 읽힌 뒤: 이름표 너비와 꼬리 글 높이를 다시 재고, 아직 처음의 전국 보기 그대로이면 자리도 다시 맞춘다.
+   (첫 맞춤은 글꼴이 오기 전의 범례 크기로 재므로 '전국 보기' 단추를 눌렀을 때와 확대 값이 0.05 어긋날 수 있었다. 글꼴은 글자 묶음마다 나눠 오므로 묶음이 올 때마다 다시 본다) */
+let dragged = false;
+map.on('dragstart', () => { dragged = true; });
+function fontsDone() {
+  P.forEach(p => { p.lw = null; });
+  footH();
+  if (!dragged && !S.sel && !S.reg && !S.q && !S.panel && S.view === 'map' && !printing && Math.abs(map.getZoom() - fitZoom) < 0.02) { fit(false); fitZoom = map.getZoom(); map.setMinZoom(Math.max(5, fitZoom - 0.6)); legend(); }
+  layout();
+}
+if (document.fonts) {
+  if (document.fonts.ready) document.fonts.ready.then(fontsDone);
+  if (document.fonts.addEventListener) { let ft; document.fonts.addEventListener('loadingdone', () => { clearTimeout(ft); ft = setTimeout(fontsDone, 80); }); }
+}
 fromHash();
-window.__um = { map, P, S, select, layout, setView };   /* 점검용 */
+if (K.init) K.init({ P, S, H, select, openPanel, toast, mobile });
+window.__um = { map, P, S, select, layout, setView, openPanel };   /* 점검용 */
 }
 })();
 
